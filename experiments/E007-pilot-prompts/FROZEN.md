@@ -113,3 +113,9 @@ Base = `D_enumerate.v2-plan2.md` (v3). Each candidate adds one change to the one
 | `experiments/E010-loop/roundtrip/reverse_prompt.md` | `7f659893f3fcde5541175fcb6aa4c77eb93062d6b08ee92d14ca3b9393a6ec4b` | T3 reverse-inference prompt (table only; structured guess) |
 
 **2026-11-19 lock (T1): E010-v4 = `D_enumerate.v2-plan4-ACB.md`** (hash above). Kept by the keep rule against same-day v3 (silent-error 11% vs 19%; PERMILE 0/2, TR05 0/9, TR01 0/5; nothing else up). `v2-plan3` (v4-draft), `v2-plan4-A` and `v2-plan4-AC` are diagnostic arms only. **The prompt is frozen from here**: no edits before the generalisation test (T2). Standing rules: same-day paired baselines only; any change of the standard re-scores every arm.
+
+**2026-12-03 (E011, Bo): standard extended, scorer unchanged.** `gold_readings.json` → SHA-256 `10cc66cee46f918f0a950228d7e53b8c6a7be3b02334ae91c91ee78128ef7845`.
+- The 6 pilot entries are unchanged. 25 held-out entries (TA01–TA20, TI01–TI05) are appended by `E011-generalisation/gold-draft/merge_gold.py`.
+- `scripts/score_runs.py` stays g8.3 (`97503507…`).
+- Note: `gold_readings.py` no longer reproduces the frozen A1/I1 trap text (decision-8/11 wording was edited in the JSON). Do not regenerate the JSON from it.
+- Pre-registration: `E011-generalisation/PREREG.md`.

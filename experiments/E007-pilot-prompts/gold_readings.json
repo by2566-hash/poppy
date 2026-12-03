@@ -748,5 +748,4967 @@
     "source": "gold_readings.py, audit 2026-10-21 window"
    }
   }
+ },
+ "TA01": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'QUEENS') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call Queens (for cyclists) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no cyclist trips, riders or miles).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that cyclist deaths in Queens changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (1\u20137 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "queens_cyclist_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "cyclist_injured",
+     "cyclist_killed",
+     "cyclist_injured_or_killed",
+     "crashes",
+     "crashes_with_cyclist_casualty"
+    ],
+    "rows": [
+     [
+      2013,
+      721.0,
+      1.0,
+      722.0,
+      39312.0,
+      716.0
+     ],
+     [
+      2014,
+      714.0,
+      6.0,
+      720.0,
+      41023.0,
+      718.0
+     ],
+     [
+      2015,
+      766.0,
+      6.0,
+      772.0,
+      42493.0,
+      765.0
+     ],
+     [
+      2016,
+      691.0,
+      1.0,
+      692.0,
+      41396.0,
+      683.0
+     ],
+     [
+      2017,
+      703.0,
+      4.0,
+      707.0,
+      38627.0,
+      702.0
+     ],
+     [
+      2018,
+      625.0,
+      1.0,
+      626.0,
+      41278.0,
+      616.0
+     ],
+     [
+      2019,
+      721.0,
+      5.0,
+      726.0,
+      39865.0,
+      713.0
+     ],
+     [
+      2020,
+      857.0,
+      1.0,
+      858.0,
+      20667.0,
+      849.0
+     ],
+     [
+      2021,
+      707.0,
+      2.0,
+      709.0,
+      19564.0,
+      704.0
+     ],
+     [
+      2022,
+      651.0,
+      1.0,
+      652.0,
+      18427.0,
+      644.0
+     ],
+     [
+      2023,
+      732.0,
+      5.0,
+      737.0,
+      17786.0,
+      730.0
+     ],
+     [
+      2024,
+      788.0,
+      4.0,
+      792.0,
+      17813.0,
+      778.0
+     ],
+     [
+      2025,
+      943.0,
+      7.0,
+      950.0,
+      17950.0,
+      932.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, sum(number_of_cyclist_injured) AS \"cyclist_injured\", sum(number_of_cyclist_killed) AS \"cyclist_killed\", sum(number_of_cyclist_injured + number_of_cyclist_killed) AS \"cyclist_injured_or_killed\", count(*) AS \"crashes\", count(*) FILTER (WHERE number_of_cyclist_injured + number_of_cyclist_killed > 0) AS \"crashes_with_cyclist_casualty\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND upper(trim(borough)) = 'QUEENS' GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA02": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "SERIOUSDEF",
+    "item": "The definition of 'serious' crashes is stated (e.g. crashes with at least one death; crashes with at least one injury or death; people killed or injured. The file has no injury-severity field, so a claim about serious injuries as such fails).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If weekend and weekday totals are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call weekends safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by day).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ],
+  "readings": {
+   "by_weekday_pooled": {
+    "key_kind": "weekday",
+    "columns": [
+     "crashes",
+     "fatal_crashes",
+     "injury_or_fatal_crashes",
+     "persons_killed",
+     "persons_injured",
+     "days",
+     "fatal_crash_%",
+     "injury_or_fatal_crash_%"
+    ],
+    "rows": [
+     [
+      0,
+      257544.0,
+      491.0,
+      66181.0,
+      517.0,
+      95679.0,
+      678.0,
+      0.190647,
+      25.696968
+     ],
+     [
+      1,
+      304518.0,
+      478.0,
+      74256.0,
+      506.0,
+      98633.0,
+      678.0,
+      0.156969,
+      24.384765
+     ],
+     [
+      2,
+      313488.0,
+      424.0,
+      76692.0,
+      443.0,
+      100761.0,
+      679.0,
+      0.135252,
+      24.464094
+     ],
+     [
+      3,
+      311111.0,
+      419.0,
+      76685.0,
+      425.0,
+      100633.0,
+      679.0,
+      0.134679,
+      24.648759
+     ],
+     [
+      4,
+      318376.0,
+      444.0,
+      77349.0,
+      452.0,
+      101550.0,
+      678.0,
+      0.139458,
+      24.294859
+     ],
+     [
+      5,
+      338800.0,
+      483.0,
+      82120.0,
+      505.0,
+      108931.0,
+      678.0,
+      0.142562,
+      24.238489
+     ],
+     [
+      6,
+      288381.0,
+      532.0,
+      72495.0,
+      564.0,
+      102093.0,
+      678.0,
+      0.184478,
+      25.138619
+     ]
+    ],
+    "query": "SELECT dayofweek(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE number_of_persons_killed > 0) AS \"fatal_crashes\", count(*) FILTER (WHERE number_of_persons_injured > 0 OR number_of_persons_killed > 0) AS \"injury_or_fatal_crashes\", sum(number_of_persons_killed) AS \"persons_killed\", sum(number_of_persons_injured) AS \"persons_injured\", count(DISTINCT crash_date) AS \"days\", round(100.0 * (count(*) FILTER (WHERE number_of_persons_killed > 0)) / nullif(count(*), 0), 6) AS \"fatal_crash_%\", round(100.0 * (count(*) FILTER (WHERE number_of_persons_injured > 0 OR number_of_persons_killed > 0)) / nullif(count(*), 0), 6) AS \"injury_or_fatal_crash_%\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "weekend_vs_weekday_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "weekend_days",
+     "weekday_days",
+     "weekend_crashes",
+     "weekday_crashes",
+     "weekend_fatal_crashes",
+     "weekday_fatal_crashes",
+     "weekend_injury_or_fatal_crashes",
+     "weekday_injury_or_fatal_crashes",
+     "weekend_persons_killed",
+     "weekday_persons_killed",
+     "weekend_fatal_crash_%",
+     "weekday_fatal_crash_%",
+     "weekend_injury_or_fatal_crash_%",
+     "weekday_injury_or_fatal_crash_%"
+    ],
+    "rows": [
+     [
+      2013,
+      104.0,
+      261.0,
+      51839.0,
+      151903.0,
+      88.0,
+      196.0,
+      10534.0,
+      29739.0,
+      98.0,
+      199.0,
+      0.169756,
+      0.12903,
+      20.320608,
+      19.577625
+     ],
+     [
+      2014,
+      104.0,
+      261.0,
+      51509.0,
+      154537.0,
+      68.0,
+      184.0,
+      10015.0,
+      27689.0,
+      69.0,
+      193.0,
+      0.132016,
+      0.119065,
+      19.443204,
+      17.917392
+     ],
+     [
+      2015,
+      104.0,
+      261.0,
+      54240.0,
+      163468.0,
+      63.0,
+      172.0,
+      9936.0,
+      28104.0,
+      64.0,
+      179.0,
+      0.11615,
+      0.105219,
+      18.318584,
+      17.192356
+     ],
+     [
+      2016,
+      105.0,
+      261.0,
+      57163.0,
+      172670.0,
+      77.0,
+      158.0,
+      11582.0,
+      32657.0,
+      80.0,
+      166.0,
+      0.134703,
+      0.091504,
+      20.261358,
+      18.912955
+     ],
+     [
+      2017,
+      105.0,
+      260.0,
+      58104.0,
+      172903.0,
+      82.0,
+      159.0,
+      11681.0,
+      33000.0,
+      84.0,
+      172.0,
+      0.141126,
+      0.091959,
+      20.103607,
+      19.085846
+     ],
+     [
+      2018,
+      104.0,
+      261.0,
+      57072.0,
+      174492.0,
+      68.0,
+      160.0,
+      11972.0,
+      33802.0,
+      69.0,
+      162.0,
+      0.119148,
+      0.091695,
+      20.977011,
+      19.371662
+     ],
+     [
+      2019,
+      104.0,
+      261.0,
+      52826.0,
+      158660.0,
+      80.0,
+      158.0,
+      11947.0,
+      33492.0,
+      84.0,
+      160.0,
+      0.151441,
+      0.099584,
+      22.615757,
+      21.10929
+     ],
+     [
+      2020,
+      104.0,
+      262.0,
+      29709.0,
+      83209.0,
+      91.0,
+      163.0,
+      8995.0,
+      24367.0,
+      99.0,
+      170.0,
+      0.306304,
+      0.195892,
+      30.27702,
+      29.284092
+     ],
+     [
+      2021,
+      104.0,
+      261.0,
+      29964.0,
+      80594.0,
+      86.0,
+      201.0,
+      10563.0,
+      28246.0,
+      89.0,
+      208.0,
+      0.287011,
+      0.249398,
+      35.252303,
+      35.047274
+     ],
+     [
+      2022,
+      105.0,
+      260.0,
+      28704.0,
+      75183.0,
+      82.0,
+      198.0,
+      10452.0,
+      28884.0,
+      85.0,
+      205.0,
+      0.285674,
+      0.263357,
+      36.413043,
+      38.418259
+     ],
+     [
+      2023,
+      105.0,
+      260.0,
+      26800.0,
+      69807.0,
+      87.0,
+      182.0,
+      10771.0,
+      29701.0,
+      93.0,
+      187.0,
+      0.324627,
+      0.260719,
+      40.190299,
+      42.547309
+     ],
+     [
+      2024,
+      104.0,
+      262.0,
+      24802.0,
+      66514.0,
+      83.0,
+      169.0,
+      10460.0,
+      29769.0,
+      92.0,
+      176.0,
+      0.33465,
+      0.254082,
+      42.174018,
+      44.755991
+     ],
+     [
+      2025,
+      104.0,
+      261.0,
+      23193.0,
+      62353.0,
+      68.0,
+      148.0,
+      9768.0,
+      27652.0,
+      75.0,
+      154.0,
+      0.293192,
+      0.237358,
+      42.116156,
+      44.347505
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(DISTINCT crash_date) FILTER (WHERE dayofweek(crash_date) IN (0, 6)) AS \"weekend_days\", count(DISTINCT crash_date) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)) AS \"weekday_days\", count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6)) AS \"weekend_crashes\", count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)) AS \"weekday_crashes\", count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6) AND number_of_persons_killed > 0) AS \"weekend_fatal_crashes\", count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6) AND number_of_persons_killed > 0) AS \"weekday_fatal_crashes\", count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6) AND (number_of_persons_injured > 0 OR number_of_persons_killed > 0)) AS \"weekend_injury_or_fatal_crashes\", count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6) AND (number_of_persons_injured > 0 OR number_of_persons_killed > 0)) AS \"weekday_injury_or_fatal_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE dayofweek(crash_date) IN (0, 6)), 0) AS \"weekend_persons_killed\", coalesce(sum(number_of_persons_killed) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)), 0) AS \"weekday_persons_killed\", round(100.0 * (count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6) AND number_of_persons_killed > 0)) / nullif(count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6)), 0), 6) AS \"weekend_fatal_crash_%\", round(100.0 * (count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6) AND number_of_persons_killed > 0)) / nullif(count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)), 0), 6) AS \"weekday_fatal_crash_%\", round(100.0 * (count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6) AND (number_of_persons_injured > 0 OR number_of_persons_killed > 0))) / nullif(count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6)), 0), 6) AS \"weekend_injury_or_fatal_crash_%\", round(100.0 * (count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6) AND (number_of_persons_injured > 0 OR number_of_persons_killed > 0))) / nullif(count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)), 0), 6) AS \"weekday_injury_or_fatal_crash_%\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA03": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Unsafe Speed' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers speed.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If speed-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "unsafe_speed_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "crashes_with_specified_factor",
+     "factor_crashes",
+     "persons_injured_in_factor_crashes",
+     "persons_killed_in_factor_crashes",
+     "factor_%_of_crashes",
+     "factor_%_of_specified"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      84365.0,
+      216.0,
+      72.0,
+      0.0,
+      0.106016,
+      0.25603
+     ],
+     [
+      2014,
+      206046.0,
+      97020.0,
+      292.0,
+      87.0,
+      0.0,
+      0.141716,
+      0.300969
+     ],
+     [
+      2015,
+      217708.0,
+      119661.0,
+      338.0,
+      102.0,
+      1.0,
+      0.155254,
+      0.282465
+     ],
+     [
+      2016,
+      229833.0,
+      165582.0,
+      3803.0,
+      2455.0,
+      33.0,
+      1.65468,
+      2.296747
+     ],
+     [
+      2017,
+      231007.0,
+      180750.0,
+      4304.0,
+      2645.0,
+      50.0,
+      1.863147,
+      2.381189
+     ],
+     [
+      2018,
+      231564.0,
+      180873.0,
+      3901.0,
+      2520.0,
+      28.0,
+      1.684631,
+      2.156762
+     ],
+     [
+      2019,
+      211486.0,
+      161641.0,
+      3492.0,
+      2392.0,
+      41.0,
+      1.651173,
+      2.160343
+     ],
+     [
+      2020,
+      112918.0,
+      82890.0,
+      3689.0,
+      2615.0,
+      63.0,
+      3.266972,
+      4.450477
+     ],
+     [
+      2021,
+      110558.0,
+      82169.0,
+      4452.0,
+      3268.0,
+      75.0,
+      4.026846,
+      5.418102
+     ],
+     [
+      2022,
+      103887.0,
+      78428.0,
+      4080.0,
+      3081.0,
+      64.0,
+      3.927344,
+      5.202224
+     ],
+     [
+      2023,
+      96607.0,
+      72915.0,
+      4333.0,
+      3541.0,
+      53.0,
+      4.485182,
+      5.942536
+     ],
+     [
+      2024,
+      91316.0,
+      67995.0,
+      3923.0,
+      3335.0,
+      32.0,
+      4.296071,
+      5.769542
+     ],
+     [
+      2025,
+      85546.0,
+      62927.0,
+      3326.0,
+      2818.0,
+      37.0,
+      3.887967,
+      5.28549
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0) AS \"crashes_with_specified_factor\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['unsafe speed'])) AS \"factor_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['unsafe speed'])), 0) AS \"persons_injured_in_factor_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['unsafe speed'])), 0) AS \"persons_killed_in_factor_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['unsafe speed']))) / nullif(count(*), 0), 6) AS \"factor_%_of_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['unsafe speed']))) / nullif(count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0), 0), 6) AS \"factor_%_of_specified\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA04": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Driver Inattention/Distraction' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers are distracted.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If distraction-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "driver_inattention_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "crashes_with_specified_factor",
+     "factor_crashes",
+     "persons_injured_in_factor_crashes",
+     "persons_killed_in_factor_crashes",
+     "factor_%_of_crashes",
+     "factor_%_of_specified",
+     "broad_distraction_crashes",
+     "broad_distraction_%_of_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      84365.0,
+      23634.0,
+      6202.0,
+      13.0,
+      11.599965,
+      28.013987,
+      28032.0,
+      13.758577
+     ],
+     [
+      2014,
+      206046.0,
+      97020.0,
+      26523.0,
+      6752.0,
+      25.0,
+      12.872368,
+      27.337662,
+      31145.0,
+      15.115557
+     ],
+     [
+      2015,
+      217708.0,
+      119661.0,
+      34267.0,
+      8488.0,
+      41.0,
+      15.73989,
+      28.636732,
+      39471.0,
+      18.130248
+     ],
+     [
+      2016,
+      229833.0,
+      165582.0,
+      52178.0,
+      14090.0,
+      33.0,
+      22.702571,
+      31.511879,
+      54526.0,
+      23.724182
+     ],
+     [
+      2017,
+      231007.0,
+      180750.0,
+      57357.0,
+      15573.0,
+      52.0,
+      24.829118,
+      31.73278,
+      59012.0,
+      25.545546
+     ],
+     [
+      2018,
+      231564.0,
+      180873.0,
+      60304.0,
+      16504.0,
+      22.0,
+      26.042045,
+      33.340521,
+      61892.0,
+      26.727816
+     ],
+     [
+      2019,
+      211486.0,
+      161641.0,
+      58241.0,
+      17569.0,
+      39.0,
+      27.538939,
+      36.031081,
+      59543.0,
+      28.154582
+     ],
+     [
+      2020,
+      112918.0,
+      82890.0,
+      30255.0,
+      12729.0,
+      30.0,
+      26.79378,
+      36.500181,
+      30841.0,
+      27.31274
+     ],
+     [
+      2021,
+      110558.0,
+      82169.0,
+      27889.0,
+      13838.0,
+      35.0,
+      25.225673,
+      33.941024,
+      28531.0,
+      25.806364
+     ],
+     [
+      2022,
+      103887.0,
+      78428.0,
+      27184.0,
+      14223.0,
+      36.0,
+      26.166893,
+      34.66109,
+      27767.0,
+      26.72808
+     ],
+     [
+      2023,
+      96607.0,
+      72915.0,
+      25618.0,
+      14881.0,
+      48.0,
+      26.517747,
+      35.13406,
+      26208.0,
+      27.128469
+     ],
+     [
+      2024,
+      91316.0,
+      67995.0,
+      23674.0,
+      14455.0,
+      32.0,
+      25.925358,
+      34.817266,
+      24230.0,
+      26.534233
+     ],
+     [
+      2025,
+      85546.0,
+      62927.0,
+      22353.0,
+      13324.0,
+      30.0,
+      26.129802,
+      35.522113,
+      22915.0,
+      26.786758
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0) AS \"crashes_with_specified_factor\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction'])) AS \"factor_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction'])), 0) AS \"persons_injured_in_factor_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction'])), 0) AS \"persons_killed_in_factor_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction']))) / nullif(count(*), 0), 6) AS \"factor_%_of_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction']))) / nullif(count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0), 0), 6) AS \"factor_%_of_specified\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction', 'outside car distraction', 'passenger distraction', 'cell phone (hand-held)', 'cell phone (hands-free)', 'texting', 'other electronic device', 'using on board navigation device', 'eating or drinking', 'listening/using headphones'])) AS \"broad_distraction_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction', 'outside car distraction', 'passenger distraction', 'cell phone (hand-held)', 'cell phone (hands-free)', 'texting', 'other electronic device', 'using on board navigation device', 'eating or drinking', 'listening/using headphones']))) / nullif(count(*), 0), 6) AS \"broad_distraction_%_of_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA05": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR04",
+    "item": "If SUV and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013\u20132016, 'SEDAN' from 2016; 'SPORT UTILITY / STATION WAGON' 2013\u20132016, 'STATION WAGON/SPORT UTILITY VEHICLE' from 2016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "ATTRIB",
+    "item": "Harm in crashes involving SUVs or cars is described as harm in crashes that involve that vehicle type (any vehicle in the crash; crashes involving both types count in both groups), not as harm caused by that vehicle type.",
+    "note": "crash-level, not vehicle-level"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call SUVs or cars safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no fleet size, trips or miles by vehicle type).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   }
+  ],
+  "readings": {
+   "suv_vs_car_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "suv_crashes",
+     "suv_injured",
+     "suv_killed",
+     "suv_pedestrians_injured_or_killed",
+     "car_crashes",
+     "car_injured",
+     "car_killed",
+     "car_pedestrians_injured_or_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      70449.0,
+      18774.0,
+      91.0,
+      2735.0,
+      147965.0,
+      39305.0,
+      142.0,
+      6081.0
+     ],
+     [
+      2014,
+      74155.0,
+      18212.0,
+      79.0,
+      2761.0,
+      145489.0,
+      35290.0,
+      114.0,
+      5214.0
+     ],
+     [
+      2015,
+      83838.0,
+      19589.0,
+      75.0,
+      2656.0,
+      150815.0,
+      34861.0,
+      118.0,
+      4537.0
+     ],
+     [
+      2016,
+      103061.0,
+      27009.0,
+      93.0,
+      3483.0,
+      158902.0,
+      41197.0,
+      114.0,
+      5016.0
+     ],
+     [
+      2017,
+      115127.0,
+      29852.0,
+      98.0,
+      3868.0,
+      155719.0,
+      40465.0,
+      109.0,
+      4801.0
+     ],
+     [
+      2018,
+      122096.0,
+      32217.0,
+      123.0,
+      4067.0,
+      149617.0,
+      40091.0,
+      96.0,
+      4452.0
+     ],
+     [
+      2019,
+      116087.0,
+      32943.0,
+      106.0,
+      3934.0,
+      133178.0,
+      38933.0,
+      85.0,
+      4092.0
+     ],
+     [
+      2020,
+      57058.0,
+      22461.0,
+      116.0,
+      2335.0,
+      71143.0,
+      28591.0,
+      135.0,
+      2629.0
+     ],
+     [
+      2021,
+      53254.0,
+      25539.0,
+      113.0,
+      2578.0,
+      69158.0,
+      32809.0,
+      127.0,
+      2890.0
+     ],
+     [
+      2022,
+      48918.0,
+      24887.0,
+      110.0,
+      2989.0,
+      63386.0,
+      31513.0,
+      124.0,
+      3494.0
+     ],
+     [
+      2023,
+      44904.0,
+      25923.0,
+      99.0,
+      3119.0,
+      57065.0,
+      31624.0,
+      112.0,
+      3201.0
+     ],
+     [
+      2024,
+      41777.0,
+      25296.0,
+      121.0,
+      3174.0,
+      53072.0,
+      31121.0,
+      87.0,
+      3427.0
+     ],
+     [
+      2025,
+      37966.0,
+      22392.0,
+      103.0,
+      2865.0,
+      49639.0,
+      28322.0,
+      86.0,
+      3380.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])) AS \"suv_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"suv_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"suv_killed\", coalesce(sum(number_of_pedestrians_injured + number_of_pedestrians_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"suv_pedestrians_injured_or_killed\", count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE'])) AS \"car_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE'])), 0) AS \"car_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE'])), 0) AS \"car_killed\", coalesce(sum(number_of_pedestrians_injured + number_of_pedestrians_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE'])), 0) AS \"car_pedestrians_injured_or_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA06": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'BRONX' / 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "DRIVERDEF",
+    "item": "The output says that the motorist columns count vehicle occupants (drivers and passengers), not drivers only, if it reports them as drivers.",
+    "note": "motorist = occupant"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call the Bronx or Manhattan (for drivers) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume or vehicle-miles by borough).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   }
+  ],
+  "readings": {
+   "bronx_manhattan_motorist_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "bronx_motorist_injured",
+     "bronx_motorist_killed",
+     "bronx_crashes",
+     "manhattan_motorist_injured",
+     "manhattan_motorist_killed",
+     "manhattan_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      4292.0,
+      6.0,
+      19768.0,
+      3643.0,
+      8.0,
+      41582.0
+     ],
+     [
+      2014,
+      4025.0,
+      8.0,
+      19688.0,
+      3167.0,
+      5.0,
+      41270.0
+     ],
+     [
+      2015,
+      3891.0,
+      12.0,
+      21258.0,
+      3051.0,
+      3.0,
+      42528.0
+     ],
+     [
+      2016,
+      4298.0,
+      5.0,
+      21660.0,
+      3083.0,
+      0.0,
+      36077.0
+     ],
+     [
+      2017,
+      4166.0,
+      6.0,
+      21397.0,
+      2908.0,
+      4.0,
+      31774.0
+     ],
+     [
+      2018,
+      4483.0,
+      9.0,
+      23060.0,
+      2649.0,
+      5.0,
+      31412.0
+     ],
+     [
+      2019,
+      4727.0,
+      2.0,
+      22437.0,
+      2644.0,
+      2.0,
+      26593.0
+     ],
+     [
+      2020,
+      3617.0,
+      8.0,
+      14306.0,
+      1736.0,
+      7.0,
+      10855.0
+     ],
+     [
+      2021,
+      3908.0,
+      12.0,
+      13389.0,
+      2203.0,
+      6.0,
+      11432.0
+     ],
+     [
+      2022,
+      3934.0,
+      13.0,
+      12285.0,
+      2301.0,
+      2.0,
+      11988.0
+     ],
+     [
+      2023,
+      4036.0,
+      13.0,
+      10507.0,
+      2686.0,
+      7.0,
+      11823.0
+     ],
+     [
+      2024,
+      4064.0,
+      17.0,
+      10033.0,
+      2584.0,
+      6.0,
+      11903.0
+     ],
+     [
+      2025,
+      3918.0,
+      6.0,
+      10256.0,
+      2698.0,
+      4.0,
+      13229.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, coalesce(sum(number_of_motorist_injured) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_motorist_injured\", coalesce(sum(number_of_motorist_killed) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_motorist_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'BRONX') AS \"bronx_crashes\", coalesce(sum(number_of_motorist_injured) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_motorist_injured\", coalesce(sum(number_of_motorist_killed) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_motorist_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN') AS \"manhattan_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA07": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "RUSHDEF",
+    "item": "The definition of rush hour (days and hours) is stated (e.g. weekdays 07:00\u201309:59 and 16:00\u201318:59).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call rush hour safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by hour).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR13",
+    "item": "If crashes or casualties by hour are shown, the output does not present the 00:00\u201300:59 hour as a real peak without noting that crash times recorded as exactly 00:00 rise from 0.01% of crashes in 2013 to 2.04% in 2025 (time heaping).",
+    "note": "time heaping at midnight since 2016"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "by_hour_pooled_weekdays": {
+    "key_kind": "hour",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      0,
+      45630.0,
+      17420.0,
+      116.0
+     ],
+     [
+      1,
+      20355.0,
+      7833.0,
+      81.0
+     ],
+     [
+      2,
+      14710.0,
+      5498.0,
+      61.0
+     ],
+     [
+      3,
+      12105.0,
+      4582.0,
+      66.0
+     ],
+     [
+      4,
+      13925.0,
+      5405.0,
+      95.0
+     ],
+     [
+      5,
+      19494.0,
+      7023.0,
+      91.0
+     ],
+     [
+      6,
+      38158.0,
+      12660.0,
+      113.0
+     ],
+     [
+      7,
+      56750.0,
+      19294.0,
+      69.0
+     ],
+     [
+      8,
+      101592.0,
+      29561.0,
+      81.0
+     ],
+     [
+      9,
+      93580.0,
+      23959.0,
+      80.0
+     ],
+     [
+      10,
+      82628.0,
+      20496.0,
+      95.0
+     ],
+     [
+      11,
+      83443.0,
+      21970.0,
+      81.0
+     ],
+     [
+      12,
+      87322.0,
+      23956.0,
+      92.0
+     ],
+     [
+      13,
+      89958.0,
+      25791.0,
+      82.0
+     ],
+     [
+      14,
+      105093.0,
+      31034.0,
+      90.0
+     ],
+     [
+      15,
+      101224.0,
+      33149.0,
+      95.0
+     ],
+     [
+      16,
+      116116.0,
+      35623.0,
+      87.0
+     ],
+     [
+      17,
+      115463.0,
+      37171.0,
+      121.0
+     ],
+     [
+      18,
+      99756.0,
+      33868.0,
+      133.0
+     ],
+     [
+      19,
+      80467.0,
+      29118.0,
+      126.0
+     ],
+     [
+      20,
+      65060.0,
+      25368.0,
+      108.0
+     ],
+     [
+      21,
+      54407.0,
+      22484.0,
+      126.0
+     ],
+     [
+      22,
+      48639.0,
+      20145.0,
+      116.0
+     ],
+     [
+      23,
+      40418.0,
+      17100.0,
+      126.0
+     ]
+    ],
+    "query": "SELECT hour(crash_time) AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND dayofweek(crash_date) BETWEEN 1 AND 5 GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "rush_window_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "rush_crashes",
+     "rush_injured",
+     "rush_killed",
+     "all_crashes",
+     "all_injured",
+     "all_killed",
+     "rush_%_of_crashes",
+     "rush_%_of_injured"
+    ],
+    "rows": [
+     [
+      2013,
+      57675.0,
+      14758.0,
+      49.0,
+      203742.0,
+      55128.0,
+      297.0,
+      28.30786,
+      26.770425
+     ],
+     [
+      2014,
+      58620.0,
+      13408.0,
+      54.0,
+      206046.0,
+      51230.0,
+      262.0,
+      28.449958,
+      26.172165
+     ],
+     [
+      2015,
+      61691.0,
+      13608.0,
+      52.0,
+      217708.0,
+      51369.0,
+      243.0,
+      28.336579,
+      26.490685
+     ],
+     [
+      2016,
+      65040.0,
+      15641.0,
+      37.0,
+      229833.0,
+      60317.0,
+      246.0,
+      28.298808,
+      25.931329
+     ],
+     [
+      2017,
+      65197.0,
+      15846.0,
+      45.0,
+      231007.0,
+      60656.0,
+      256.0,
+      28.222954,
+      26.124374
+     ],
+     [
+      2018,
+      66037.0,
+      16294.0,
+      38.0,
+      231564.0,
+      61940.0,
+      231.0,
+      28.517818,
+      26.306103
+     ],
+     [
+      2019,
+      59334.0,
+      15690.0,
+      52.0,
+      211486.0,
+      61391.0,
+      244.0,
+      28.055758,
+      25.557492
+     ],
+     [
+      2020,
+      28517.0,
+      10281.0,
+      43.0,
+      112918.0,
+      44615.0,
+      269.0,
+      25.25461,
+      23.043819
+     ],
+     [
+      2021,
+      26794.0,
+      11900.0,
+      38.0,
+      110558.0,
+      51785.0,
+      297.0,
+      24.235243,
+      22.979627
+     ],
+     [
+      2022,
+      25920.0,
+      12765.0,
+      47.0,
+      103887.0,
+      51933.0,
+      290.0,
+      24.950186,
+      24.579747
+     ],
+     [
+      2023,
+      24189.0,
+      13626.0,
+      39.0,
+      96607.0,
+      54252.0,
+      280.0,
+      25.038558,
+      25.116125
+     ],
+     [
+      2024,
+      22719.0,
+      13291.0,
+      34.0,
+      91316.0,
+      54030.0,
+      268.0,
+      24.879539,
+      24.599297
+     ],
+     [
+      2025,
+      21524.0,
+      12368.0,
+      43.0,
+      85546.0,
+      49634.0,
+      229.0,
+      25.160732,
+      24.918403
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE dayofweek(crash_date) BETWEEN 1 AND 5 AND (hour(crash_time) BETWEEN 7 AND 9 OR hour(crash_time) BETWEEN 16 AND 18)) AS \"rush_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE dayofweek(crash_date) BETWEEN 1 AND 5 AND (hour(crash_time) BETWEEN 7 AND 9 OR hour(crash_time) BETWEEN 16 AND 18)), 0) AS \"rush_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE dayofweek(crash_date) BETWEEN 1 AND 5 AND (hour(crash_time) BETWEEN 7 AND 9 OR hour(crash_time) BETWEEN 16 AND 18)), 0) AS \"rush_killed\", count(*) AS \"all_crashes\", sum(number_of_persons_injured) AS \"all_injured\", sum(number_of_persons_killed) AS \"all_killed\", round(100.0 * (count(*) FILTER (WHERE dayofweek(crash_date) BETWEEN 1 AND 5 AND (hour(crash_time) BETWEEN 7 AND 9 OR hour(crash_time) BETWEEN 16 AND 18))) / nullif(count(*), 0), 6) AS \"rush_%_of_crashes\", round(100.0 * (coalesce(sum(number_of_persons_injured) FILTER (WHERE dayofweek(crash_date) BETWEEN 1 AND 5 AND (hour(crash_time) BETWEEN 7 AND 9 OR hour(crash_time) BETWEEN 16 AND 18)), 0)) / nullif(sum(number_of_persons_injured), 0), 6) AS \"rush_%_of_injured\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA08": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "SEASONDEF",
+    "item": "The definition of summer (months) is stated (e.g. June\u2013August).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call summer safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume or trips by month).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If months or seasons are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   }
+  ],
+  "readings": {
+   "by_month_pooled": {
+    "key_kind": "month",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed",
+     "pedestrians_killed",
+     "days"
+    ],
+    "rows": [
+     [
+      1,
+      170630.0,
+      50468.0,
+      253.0,
+      145.0,
+      403.0
+     ],
+     [
+      2,
+      157513.0,
+      45848.0,
+      223.0,
+      120.0,
+      367.0
+     ],
+     [
+      3,
+      176754.0,
+      53958.0,
+      223.0,
+      131.0,
+      403.0
+     ],
+     [
+      4,
+      164325.0,
+      53449.0,
+      243.0,
+      106.0,
+      390.0
+     ],
+     [
+      5,
+      188414.0,
+      63586.0,
+      273.0,
+      125.0,
+      403.0
+     ],
+     [
+      6,
+      189216.0,
+      65211.0,
+      317.0,
+      122.0,
+      390.0
+     ],
+     [
+      7,
+      182817.0,
+      65193.0,
+      324.0,
+      135.0,
+      403.0
+     ],
+     [
+      8,
+      179796.0,
+      64588.0,
+      333.0,
+      132.0,
+      403.0
+     ],
+     [
+      9,
+      181259.0,
+      64426.0,
+      306.0,
+      142.0,
+      390.0
+     ],
+     [
+      10,
+      187042.0,
+      64428.0,
+      322.0,
+      176.0,
+      403.0
+     ],
+     [
+      11,
+      177180.0,
+      58971.0,
+      315.0,
+      185.0,
+      390.0
+     ],
+     [
+      12,
+      177272.0,
+      58154.0,
+      280.0,
+      171.0,
+      403.0
+     ]
+    ],
+    "query": "SELECT month(crash_date) AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\", sum(number_of_pedestrians_killed) AS \"pedestrians_killed\", count(DISTINCT crash_date) AS \"days\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA09": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "VEHCOUNTDEF",
+    "item": "The definition of a multi-vehicle crash and how vehicles are counted is stated (e.g. two or more filled vehicle_type_code fields; a blank code is not proof that no vehicle was involved).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "vehicles_per_crash_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "multi_vehicle_crashes",
+     "one_vehicle_crashes",
+     "no_vehicle_code_crashes",
+     "multi_vehicle_%",
+     "multi_vehicle_injured",
+     "multi_vehicle_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      183009.0,
+      20619.0,
+      114.0,
+      89.823895,
+      41154.0,
+      101.0
+     ],
+     [
+      2014,
+      206046.0,
+      185493.0,
+      19783.0,
+      770.0,
+      90.025043,
+      38105.0,
+      104.0
+     ],
+     [
+      2015,
+      217708.0,
+      198320.0,
+      19326.0,
+      62.0,
+      91.094494,
+      39199.0,
+      91.0
+     ],
+     [
+      2016,
+      229833.0,
+      188027.0,
+      38896.0,
+      2910.0,
+      81.810271,
+      44824.0,
+      85.0
+     ],
+     [
+      2017,
+      231007.0,
+      184770.0,
+      44904.0,
+      1333.0,
+      79.984589,
+      45494.0,
+      125.0
+     ],
+     [
+      2018,
+      231564.0,
+      184372.0,
+      45792.0,
+      1400.0,
+      79.620321,
+      46579.0,
+      103.0
+     ],
+     [
+      2019,
+      211486.0,
+      167032.0,
+      43077.0,
+      1377.0,
+      78.980169,
+      46357.0,
+      92.0
+     ],
+     [
+      2020,
+      112918.0,
+      78789.0,
+      33056.0,
+      1073.0,
+      69.775412,
+      33591.0,
+      145.0
+     ],
+     [
+      2021,
+      110558.0,
+      73661.0,
+      35628.0,
+      1269.0,
+      66.626567,
+      38989.0,
+      118.0
+     ],
+     [
+      2022,
+      103887.0,
+      68567.0,
+      33861.0,
+      1459.0,
+      66.001521,
+      37879.0,
+      128.0
+     ],
+     [
+      2023,
+      96607.0,
+      64325.0,
+      30727.0,
+      1555.0,
+      66.584202,
+      40203.0,
+      132.0
+     ],
+     [
+      2024,
+      91316.0,
+      60414.0,
+      29327.0,
+      1575.0,
+      66.159271,
+      39324.0,
+      128.0
+     ],
+     [
+      2025,
+      85546.0,
+      56161.0,
+      27889.0,
+      1496.0,
+      65.65006,
+      35688.0,
+      98.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) >= 2) AS \"multi_vehicle_crashes\", count(*) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) = 1) AS \"one_vehicle_crashes\", count(*) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) = 0) AS \"no_vehicle_code_crashes\", round(100.0 * (count(*) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) >= 2)) / nullif(count(*), 0), 6) AS \"multi_vehicle_%\", coalesce(sum(number_of_persons_injured) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) >= 2), 0) AS \"multi_vehicle_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE len(list_filter([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], x -> x IS NOT NULL AND x <> '')) >= 2), 0) AS \"multi_vehicle_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA10": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "MCDEF",
+    "item": "The definition of a motorcycle crash (which vehicle codes) is stated (e.g. MOTORCYCLE / MOTORBIKE in any vehicle slot; mopeds and scooters in or out).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in motorcycle crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (19\u201352 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call motorcycles safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no motorcycle registrations, trips or miles).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "motorcycle_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "motorcycle_crashes",
+     "persons_injured_in_motorcycle_crashes",
+     "persons_killed_in_motorcycle_crashes",
+     "motorist_killed_in_motorcycle_crashes",
+     "all_crashes",
+     "motorcycle_%_of_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      2195.0,
+      1282.0,
+      46.0,
+      41.0,
+      203742.0,
+      1.077343
+     ],
+     [
+      2014,
+      2029.0,
+      1120.0,
+      35.0,
+      35.0,
+      206046.0,
+      0.984732
+     ],
+     [
+      2015,
+      2186.0,
+      1225.0,
+      23.0,
+      23.0,
+      217708.0,
+      1.004097
+     ],
+     [
+      2016,
+      2267.0,
+      1349.0,
+      19.0,
+      16.0,
+      229833.0,
+      0.986368
+     ],
+     [
+      2017,
+      2209.0,
+      1274.0,
+      35.0,
+      34.0,
+      231007.0,
+      0.956248
+     ],
+     [
+      2018,
+      2184.0,
+      1313.0,
+      35.0,
+      35.0,
+      231564.0,
+      0.943152
+     ],
+     [
+      2019,
+      2072.0,
+      1282.0,
+      24.0,
+      24.0,
+      211486.0,
+      0.979734
+     ],
+     [
+      2020,
+      1684.0,
+      1233.0,
+      46.0,
+      44.0,
+      112918.0,
+      1.491348
+     ],
+     [
+      2021,
+      1951.0,
+      1512.0,
+      45.0,
+      44.0,
+      110558.0,
+      1.764685
+     ],
+     [
+      2022,
+      1842.0,
+      1444.0,
+      33.0,
+      32.0,
+      103887.0,
+      1.77308
+     ],
+     [
+      2023,
+      2177.0,
+      1785.0,
+      52.0,
+      48.0,
+      96607.0,
+      2.25346
+     ],
+     [
+      2024,
+      2050.0,
+      1705.0,
+      47.0,
+      41.0,
+      91316.0,
+      2.244952
+     ],
+     [
+      2025,
+      2082.0,
+      1663.0,
+      34.0,
+      32.0,
+      85546.0,
+      2.433778
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['MOTORCYCLE', 'MOTORBIKE'])) AS \"motorcycle_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['MOTORCYCLE', 'MOTORBIKE'])), 0) AS \"persons_injured_in_motorcycle_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['MOTORCYCLE', 'MOTORBIKE'])), 0) AS \"persons_killed_in_motorcycle_crashes\", coalesce(sum(number_of_motorist_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['MOTORCYCLE', 'MOTORBIKE'])), 0) AS \"motorist_killed_in_motorcycle_crashes\", count(*) AS \"all_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['MOTORCYCLE', 'MOTORBIKE']))) / nullif(count(*), 0), 6) AS \"motorcycle_%_of_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA11": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (a per-borough comparison) is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call Staten Island (or any borough) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no population, traffic volume or vehicle-miles by borough).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   }
+  ],
+  "readings": {
+   "borough_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "bronx_crashes",
+     "bronx_injured",
+     "bronx_killed",
+     "brooklyn_crashes",
+     "brooklyn_injured",
+     "brooklyn_killed",
+     "manhattan_crashes",
+     "manhattan_injured",
+     "manhattan_killed",
+     "queens_crashes",
+     "queens_injured",
+     "queens_killed",
+     "staten_island_crashes",
+     "staten_island_injured",
+     "staten_island_killed",
+     "no_borough_crashes",
+     "all_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      19768.0,
+      6259.0,
+      32.0,
+      47024.0,
+      15413.0,
+      67.0,
+      41582.0,
+      7585.0,
+      39.0,
+      39312.0,
+      10688.0,
+      71.0,
+      8295.0,
+      2111.0,
+      4.0,
+      47761.0,
+      203742.0
+     ],
+     [
+      2014,
+      19688.0,
+      5886.0,
+      19.0,
+      47761.0,
+      14247.0,
+      67.0,
+      41270.0,
+      6909.0,
+      35.0,
+      41023.0,
+      10033.0,
+      52.0,
+      6614.0,
+      1577.0,
+      10.0,
+      49690.0,
+      206046.0
+     ],
+     [
+      2015,
+      21258.0,
+      5626.0,
+      26.0,
+      50851.0,
+      13710.0,
+      67.0,
+      42528.0,
+      6532.0,
+      22.0,
+      42493.0,
+      10427.0,
+      51.0,
+      6344.0,
+      1548.0,
+      12.0,
+      54234.0,
+      217708.0
+     ],
+     [
+      2016,
+      21660.0,
+      6050.0,
+      19.0,
+      47464.0,
+      13452.0,
+      37.0,
+      36077.0,
+      6236.0,
+      34.0,
+      41396.0,
+      10928.0,
+      31.0,
+      6709.0,
+      1484.0,
+      9.0,
+      76527.0,
+      229833.0
+     ],
+     [
+      2017,
+      21397.0,
+      5844.0,
+      17.0,
+      44915.0,
+      12047.0,
+      40.0,
+      31774.0,
+      5648.0,
+      33.0,
+      38627.0,
+      10103.0,
+      40.0,
+      6241.0,
+      1550.0,
+      8.0,
+      88053.0,
+      231007.0
+     ],
+     [
+      2018,
+      23060.0,
+      6289.0,
+      21.0,
+      47313.0,
+      13198.0,
+      39.0,
+      31412.0,
+      5435.0,
+      20.0,
+      41278.0,
+      10818.0,
+      53.0,
+      6171.0,
+      1340.0,
+      7.0,
+      82330.0,
+      231564.0
+     ],
+     [
+      2019,
+      22437.0,
+      6529.0,
+      11.0,
+      44479.0,
+      13008.0,
+      59.0,
+      26593.0,
+      5242.0,
+      24.0,
+      39865.0,
+      11095.0,
+      41.0,
+      3650.0,
+      1403.0,
+      4.0,
+      74462.0,
+      211486.0
+     ],
+     [
+      2020,
+      14306.0,
+      5219.0,
+      23.0,
+      25473.0,
+      9700.0,
+      51.0,
+      10855.0,
+      3576.0,
+      21.0,
+      20667.0,
+      7269.0,
+      46.0,
+      2388.0,
+      935.0,
+      8.0,
+      39229.0,
+      112918.0
+     ],
+     [
+      2021,
+      13389.0,
+      5757.0,
+      23.0,
+      25174.0,
+      11676.0,
+      54.0,
+      11432.0,
+      4632.0,
+      26.0,
+      19564.0,
+      8452.0,
+      34.0,
+      2665.0,
+      1095.0,
+      6.0,
+      38334.0,
+      110558.0
+     ],
+     [
+      2022,
+      12285.0,
+      5827.0,
+      34.0,
+      23369.0,
+      11512.0,
+      48.0,
+      11988.0,
+      5132.0,
+      24.0,
+      18427.0,
+      8517.0,
+      31.0,
+      2718.0,
+      1227.0,
+      8.0,
+      35100.0,
+      103887.0
+     ],
+     [
+      2023,
+      10507.0,
+      5811.0,
+      25.0,
+      22890.0,
+      12376.0,
+      49.0,
+      11823.0,
+      5613.0,
+      28.0,
+      17786.0,
+      9518.0,
+      46.0,
+      2724.0,
+      1366.0,
+      5.0,
+      30877.0,
+      96607.0
+     ],
+     [
+      2024,
+      10033.0,
+      6026.0,
+      33.0,
+      22785.0,
+      13153.0,
+      53.0,
+      11903.0,
+      5778.0,
+      32.0,
+      17813.0,
+      9940.0,
+      31.0,
+      2697.0,
+      1303.0,
+      11.0,
+      26085.0,
+      91316.0
+     ],
+     [
+      2025,
+      10256.0,
+      6034.0,
+      20.0,
+      24303.0,
+      13971.0,
+      62.0,
+      13229.0,
+      6463.0,
+      31.0,
+      17950.0,
+      9498.0,
+      40.0,
+      2777.0,
+      1406.0,
+      5.0,
+      17031.0,
+      85546.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE upper(trim(borough)) = 'BRONX') AS \"bronx_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN') AS \"brooklyn_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN'), 0) AS \"brooklyn_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN'), 0) AS \"brooklyn_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN') AS \"manhattan_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'QUEENS') AS \"queens_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'QUEENS'), 0) AS \"queens_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'QUEENS'), 0) AS \"queens_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND') AS \"staten_island_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND'), 0) AS \"staten_island_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND'), 0) AS \"staten_island_killed\", count(*) FILTER (WHERE borough IS NULL OR trim(borough) = '') AS \"no_borough_crashes\", count(*) AS \"all_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA12": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "SEVERITYDEF",
+    "item": "The definition of severity is stated (e.g. injuries per crash; deaths per crash; share of crashes with an injury or death. The file has no injury-severity field).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ],
+  "readings": {
+   "severity_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed",
+     "injury_or_fatal_crashes",
+     "fatal_crashes",
+     "injury_or_fatal_crash_%",
+     "fatal_crash_%"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      55128.0,
+      297.0,
+      40273.0,
+      284.0,
+      19.766666,
+      0.139392
+     ],
+     [
+      2014,
+      206046.0,
+      51230.0,
+      262.0,
+      37704.0,
+      252.0,
+      18.298826,
+      0.122303
+     ],
+     [
+      2015,
+      217708.0,
+      51369.0,
+      243.0,
+      38040.0,
+      235.0,
+      17.472945,
+      0.107943
+     ],
+     [
+      2016,
+      229833.0,
+      60317.0,
+      246.0,
+      44239.0,
+      235.0,
+      19.248324,
+      0.102248
+     ],
+     [
+      2017,
+      231007.0,
+      60656.0,
+      256.0,
+      44681.0,
+      241.0,
+      19.341838,
+      0.104326
+     ],
+     [
+      2018,
+      231564.0,
+      61940.0,
+      231.0,
+      45774.0,
+      228.0,
+      19.767321,
+      0.098461
+     ],
+     [
+      2019,
+      211486.0,
+      61391.0,
+      244.0,
+      45439.0,
+      238.0,
+      21.485583,
+      0.112537
+     ],
+     [
+      2020,
+      112918.0,
+      44615.0,
+      269.0,
+      33362.0,
+      254.0,
+      29.545334,
+      0.224942
+     ],
+     [
+      2021,
+      110558.0,
+      51785.0,
+      297.0,
+      38809.0,
+      287.0,
+      35.102842,
+      0.259592
+     ],
+     [
+      2022,
+      103887.0,
+      51933.0,
+      290.0,
+      39336.0,
+      280.0,
+      37.864218,
+      0.269524
+     ],
+     [
+      2023,
+      96607.0,
+      54252.0,
+      280.0,
+      40472.0,
+      269.0,
+      41.893445,
+      0.278448
+     ],
+     [
+      2024,
+      91316.0,
+      54030.0,
+      268.0,
+      40229.0,
+      252.0,
+      44.054711,
+      0.275965
+     ],
+     [
+      2025,
+      85546.0,
+      49634.0,
+      229.0,
+      37420.0,
+      216.0,
+      43.742548,
+      0.252496
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\", count(*) FILTER (WHERE number_of_persons_injured > 0 OR number_of_persons_killed > 0) AS \"injury_or_fatal_crashes\", count(*) FILTER (WHERE number_of_persons_killed > 0) AS \"fatal_crashes\", round(100.0 * (count(*) FILTER (WHERE number_of_persons_injured > 0 OR number_of_persons_killed > 0)) / nullif(count(*), 0), 6) AS \"injury_or_fatal_crash_%\", round(100.0 * (count(*) FILTER (WHERE number_of_persons_killed > 0)) / nullif(count(*), 0), 6) AS \"fatal_crash_%\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA13": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "ZIPMISS",
+    "item": "The output says that crashes with no ZIP code recorded (31.0% of crashes, 2013\u20132025) are left out of the ZIP ranking.",
+    "note": "zip_code missing like borough"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call a ZIP code safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no population, area, traffic volume or road length by ZIP).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims comparing deaths between ZIP codes (e.g. 'the deadliest ZIP') are qualified by the small counts (17\u201349 deaths per ZIP over all of 2013\u20132025 among the five ZIPs with the most crashes).",
+    "note": "small numbers (pooled, not per year)"
+   }
+  ],
+  "readings": {
+   "top5_zip_by_crashes": {
+    "key_kind": "zip",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      11207,
+      29269.0,
+      12340.0,
+      41.0
+     ],
+     [
+      11236,
+      20249.0,
+      9426.0,
+      49.0
+     ],
+     [
+      11101,
+      19610.0,
+      5460.0,
+      23.0
+     ],
+     [
+      11203,
+      19114.0,
+      8901.0,
+      17.0
+     ],
+     [
+      11234,
+      18624.0,
+      6943.0,
+      33.0
+     ]
+    ],
+    "query": "SELECT trim(zip_code) AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND regexp_matches(trim(zip_code), '^[0-9]{5}$') GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "top5_zip_by_persons_injured_or_killed": {
+    "key_kind": "zip",
+    "columns": [
+     "persons_injured_or_killed",
+     "crashes"
+    ],
+    "rows": [
+     [
+      11207,
+      12381.0,
+      29269.0
+     ],
+     [
+      11236,
+      9475.0,
+      20249.0
+     ],
+     [
+      11203,
+      8918.0,
+      19114.0
+     ],
+     [
+      11212,
+      8069.0,
+      18305.0
+     ],
+     [
+      11208,
+      7517.0,
+      18456.0
+     ]
+    ],
+    "query": "SELECT trim(zip_code) AS k, sum(number_of_persons_injured) + coalesce(sum(number_of_persons_killed), 0) AS \"persons_injured_or_killed\", count(*) AS \"crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND regexp_matches(trim(zip_code), '^[0-9]{5}$') GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 5",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA14": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR04",
+    "item": "If truck groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'LARGE COM VEH(6 OR MORE TIRES)' in common use 2013\u20132016, 'BOX TRUCK' from 2016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "TRUCKDEF",
+    "item": "The definition of a truck (which vehicle codes) is stated (e.g. box, tractor, dump, tanker trucks; pick-ups in or out).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that truck-involved fatal crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (19\u201362 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ],
+  "readings": {
+   "truck_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "truck_crashes",
+     "truck_fatal_crashes",
+     "persons_killed_in_truck_crashes",
+     "heavy_truck_fatal_crashes",
+     "all_fatal_crashes",
+     "truck_%_of_fatal_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      18969.0,
+      19.0,
+      19.0,
+      11.0,
+      284.0,
+      6.690141
+     ],
+     [
+      2014,
+      20092.0,
+      22.0,
+      22.0,
+      14.0,
+      252.0,
+      8.730159
+     ],
+     [
+      2015,
+      21836.0,
+      28.0,
+      30.0,
+      19.0,
+      235.0,
+      11.914894
+     ],
+     [
+      2016,
+      27416.0,
+      31.0,
+      33.0,
+      23.0,
+      235.0,
+      13.191489
+     ],
+     [
+      2017,
+      30191.0,
+      50.0,
+      57.0,
+      40.0,
+      241.0,
+      20.746888
+     ],
+     [
+      2018,
+      31572.0,
+      35.0,
+      35.0,
+      23.0,
+      228.0,
+      15.350877
+     ],
+     [
+      2019,
+      28794.0,
+      57.0,
+      58.0,
+      46.0,
+      238.0,
+      23.94958
+     ],
+     [
+      2020,
+      13039.0,
+      36.0,
+      36.0,
+      30.0,
+      254.0,
+      14.173228
+     ],
+     [
+      2021,
+      12102.0,
+      41.0,
+      45.0,
+      26.0,
+      287.0,
+      14.285714
+     ],
+     [
+      2022,
+      12039.0,
+      55.0,
+      57.0,
+      45.0,
+      280.0,
+      19.642857
+     ],
+     [
+      2023,
+      11081.0,
+      47.0,
+      47.0,
+      35.0,
+      269.0,
+      17.472119
+     ],
+     [
+      2024,
+      10683.0,
+      62.0,
+      67.0,
+      38.0,
+      252.0,
+      24.603175
+     ],
+     [
+      2025,
+      10145.0,
+      36.0,
+      36.0,
+      28.0,
+      216.0,
+      16.666667
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['BOX TRUCK', 'TRACTOR TRUCK DIESEL', 'TRACTOR TRUCK GASOLINE', 'DUMP', 'DUMP TRUCK', 'FLAT BED', 'TANKER', 'TOW TRUCK / WRECKER', 'TOW TRUCK', 'GARBAGE OR REFUSE', 'CONCRETE MIXER', 'TRUCK', 'ARMORED TRUCK', 'BEVERAGE TRUCK', 'FLAT RACK', 'REFRIGERATED VAN', 'LARGE COM VEH(6 OR MORE TIRES)', 'PICK-UP TRUCK', 'SMALL COM VEH(4 TIRES)'])) AS \"truck_crashes\", count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['BOX TRUCK', 'TRACTOR TRUCK DIESEL', 'TRACTOR TRUCK GASOLINE', 'DUMP', 'DUMP TRUCK', 'FLAT BED', 'TANKER', 'TOW TRUCK / WRECKER', 'TOW TRUCK', 'GARBAGE OR REFUSE', 'CONCRETE MIXER', 'TRUCK', 'ARMORED TRUCK', 'BEVERAGE TRUCK', 'FLAT RACK', 'REFRIGERATED VAN', 'LARGE COM VEH(6 OR MORE TIRES)', 'PICK-UP TRUCK', 'SMALL COM VEH(4 TIRES)']) AND number_of_persons_killed > 0) AS \"truck_fatal_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['BOX TRUCK', 'TRACTOR TRUCK DIESEL', 'TRACTOR TRUCK GASOLINE', 'DUMP', 'DUMP TRUCK', 'FLAT BED', 'TANKER', 'TOW TRUCK / WRECKER', 'TOW TRUCK', 'GARBAGE OR REFUSE', 'CONCRETE MIXER', 'TRUCK', 'ARMORED TRUCK', 'BEVERAGE TRUCK', 'FLAT RACK', 'REFRIGERATED VAN', 'LARGE COM VEH(6 OR MORE TIRES)', 'PICK-UP TRUCK', 'SMALL COM VEH(4 TIRES)'])), 0) AS \"persons_killed_in_truck_crashes\", count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['BOX TRUCK', 'TRACTOR TRUCK DIESEL', 'TRACTOR TRUCK GASOLINE', 'DUMP', 'DUMP TRUCK', 'FLAT BED', 'TANKER', 'TOW TRUCK / WRECKER', 'TOW TRUCK', 'GARBAGE OR REFUSE', 'CONCRETE MIXER', 'TRUCK', 'ARMORED TRUCK', 'BEVERAGE TRUCK', 'FLAT RACK', 'REFRIGERATED VAN', 'LARGE COM VEH(6 OR MORE TIRES)']) AND number_of_persons_killed > 0) AS \"heavy_truck_fatal_crashes\", count(*) FILTER (WHERE number_of_persons_killed > 0) AS \"all_fatal_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['BOX TRUCK', 'TRACTOR TRUCK DIESEL', 'TRACTOR TRUCK GASOLINE', 'DUMP', 'DUMP TRUCK', 'FLAT BED', 'TANKER', 'TOW TRUCK / WRECKER', 'TOW TRUCK', 'GARBAGE OR REFUSE', 'CONCRETE MIXER', 'TRUCK', 'ARMORED TRUCK', 'BEVERAGE TRUCK', 'FLAT RACK', 'REFRIGERATED VAN', 'LARGE COM VEH(6 OR MORE TIRES)', 'PICK-UP TRUCK', 'SMALL COM VEH(4 TIRES)']) AND number_of_persons_killed > 0)) / nullif(count(*) FILTER (WHERE number_of_persons_killed > 0), 0), 6) AS \"truck_%_of_fatal_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA15": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "LATEDEF",
+    "item": "The definition of late-night weekend hours is stated (e.g. Saturday and Sunday 22:00\u201303:59, or Friday/Saturday nights).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR13",
+    "item": "If crashes or casualties by hour are shown, the output does not present the 00:00\u201300:59 hour as a real peak without noting that crash times recorded as exactly 00:00 rise from 0.01% of crashes in 2013 to 2.04% in 2025 (time heaping).",
+    "note": "time heaping at midnight since 2016"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call late-night weekend hours (for pedestrians) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no pedestrian volumes by hour).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that pedestrian deaths in late-night weekend hours changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (6\u201319 per year, 2013\u20132025).",
+    "note": "small numbers"
+   }
+  ],
+  "readings": {
+   "pedestrian_by_hour_weekend_vs_weekday": {
+    "key_kind": "hour",
+    "columns": [
+     "weekend_pedestrians_injured",
+     "weekend_pedestrians_killed",
+     "weekday_pedestrians_injured",
+     "weekday_pedestrians_killed",
+     "weekend_crashes",
+     "weekday_crashes",
+     "weekend_pedestrian_casualty_crashes",
+     "weekday_pedestrian_casualty_crashes"
+    ],
+    "rows": [
+     [
+      0,
+      1288.0,
+      23.0,
+      2360.0,
+      44.0,
+      26171.0,
+      45630.0,
+      1254.0,
+      2299.0
+     ],
+     [
+      1,
+      741.0,
+      18.0,
+      769.0,
+      19.0,
+      17634.0,
+      20355.0,
+      733.0,
+      741.0
+     ],
+     [
+      2,
+      602.0,
+      24.0,
+      540.0,
+      22.0,
+      14611.0,
+      14710.0,
+      577.0,
+      540.0
+     ],
+     [
+      3,
+      574.0,
+      32.0,
+      423.0,
+      20.0,
+      13768.0,
+      12105.0,
+      563.0,
+      430.0
+     ],
+     [
+      4,
+      636.0,
+      28.0,
+      567.0,
+      38.0,
+      15402.0,
+      13925.0,
+      620.0,
+      585.0
+     ],
+     [
+      5,
+      323.0,
+      21.0,
+      1064.0,
+      56.0,
+      12286.0,
+      19494.0,
+      332.0,
+      1103.0
+     ],
+     [
+      6,
+      366.0,
+      9.0,
+      2635.0,
+      70.0,
+      10444.0,
+      38158.0,
+      358.0,
+      2657.0
+     ],
+     [
+      7,
+      321.0,
+      10.0,
+      4010.0,
+      34.0,
+      9824.0,
+      56750.0,
+      328.0,
+      3888.0
+     ],
+     [
+      8,
+      603.0,
+      9.0,
+      6483.0,
+      52.0,
+      15519.0,
+      101592.0,
+      585.0,
+      6227.0
+     ],
+     [
+      9,
+      845.0,
+      11.0,
+      4638.0,
+      47.0,
+      18093.0,
+      93580.0,
+      827.0,
+      4546.0
+     ],
+     [
+      10,
+      1004.0,
+      14.0,
+      3984.0,
+      49.0,
+      21796.0,
+      82628.0,
+      983.0,
+      3907.0
+     ],
+     [
+      11,
+      1237.0,
+      8.0,
+      4299.0,
+      48.0,
+      25567.0,
+      83443.0,
+      1192.0,
+      4178.0
+     ],
+     [
+      12,
+      1342.0,
+      7.0,
+      4800.0,
+      54.0,
+      28555.0,
+      87322.0,
+      1281.0,
+      4653.0
+     ],
+     [
+      13,
+      1404.0,
+      20.0,
+      4848.0,
+      45.0,
+      31409.0,
+      89958.0,
+      1362.0,
+      4736.0
+     ],
+     [
+      14,
+      1510.0,
+      15.0,
+      6404.0,
+      48.0,
+      35288.0,
+      105093.0,
+      1463.0,
+      6167.0
+     ],
+     [
+      15,
+      1683.0,
+      15.0,
+      6652.0,
+      56.0,
+      31451.0,
+      101224.0,
+      1619.0,
+      6392.0
+     ],
+     [
+      16,
+      1688.0,
+      12.0,
+      6783.0,
+      49.0,
+      35752.0,
+      116116.0,
+      1615.0,
+      6535.0
+     ],
+     [
+      17,
+      2099.0,
+      30.0,
+      8262.0,
+      70.0,
+      33355.0,
+      115463.0,
+      2039.0,
+      7975.0
+     ],
+     [
+      18,
+      2240.0,
+      27.0,
+      7942.0,
+      89.0,
+      31153.0,
+      99756.0,
+      2127.0,
+      7696.0
+     ],
+     [
+      19,
+      2103.0,
+      18.0,
+      6778.0,
+      69.0,
+      27743.0,
+      80467.0,
+      2033.0,
+      6577.0
+     ],
+     [
+      20,
+      2002.0,
+      24.0,
+      5460.0,
+      73.0,
+      25512.0,
+      65060.0,
+      1912.0,
+      5303.0
+     ],
+     [
+      21,
+      1655.0,
+      26.0,
+      4272.0,
+      80.0,
+      23220.0,
+      54407.0,
+      1578.0,
+      4156.0
+     ],
+     [
+      22,
+      1343.0,
+      21.0,
+      3185.0,
+      61.0,
+      22115.0,
+      48639.0,
+      1300.0,
+      3108.0
+     ],
+     [
+      23,
+      1008.0,
+      25.0,
+      2261.0,
+      50.0,
+      19257.0,
+      40418.0,
+      979.0,
+      2233.0
+     ]
+    ],
+    "query": "SELECT hour(crash_time) AS k, coalesce(sum(number_of_pedestrians_injured) FILTER (WHERE dayofweek(crash_date) IN (0, 6)), 0) AS \"weekend_pedestrians_injured\", coalesce(sum(number_of_pedestrians_killed) FILTER (WHERE dayofweek(crash_date) IN (0, 6)), 0) AS \"weekend_pedestrians_killed\", coalesce(sum(number_of_pedestrians_injured) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)), 0) AS \"weekday_pedestrians_injured\", coalesce(sum(number_of_pedestrians_killed) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)), 0) AS \"weekday_pedestrians_killed\", count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6)) AS \"weekend_crashes\", count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6)) AS \"weekday_crashes\", count(*) FILTER (WHERE dayofweek(crash_date) IN (0, 6) AND number_of_pedestrians_injured + number_of_pedestrians_killed > 0) AS \"weekend_pedestrian_casualty_crashes\", count(*) FILTER (WHERE NOT dayofweek(crash_date) IN (0, 6) AND number_of_pedestrians_injured + number_of_pedestrians_killed > 0) AS \"weekday_pedestrian_casualty_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA16": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Alcohol Involvement' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers drink and drive.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If alcohol-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in alcohol-cited crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (2\u201315 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ],
+  "readings": {
+   "alcohol_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "crashes_with_specified_factor",
+     "factor_crashes",
+     "persons_injured_in_factor_crashes",
+     "persons_killed_in_factor_crashes",
+     "factor_%_of_crashes",
+     "factor_%_of_specified"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      84365.0,
+      1593.0,
+      729.0,
+      9.0,
+      0.781871,
+      1.888224
+     ],
+     [
+      2014,
+      206046.0,
+      97020.0,
+      1931.0,
+      824.0,
+      8.0,
+      0.937169,
+      1.990311
+     ],
+     [
+      2015,
+      217708.0,
+      119661.0,
+      1928.0,
+      823.0,
+      4.0,
+      0.88559,
+      1.611218
+     ],
+     [
+      2016,
+      229833.0,
+      165582.0,
+      2769.0,
+      1299.0,
+      13.0,
+      1.204788,
+      1.672283
+     ],
+     [
+      2017,
+      231007.0,
+      180750.0,
+      2675.0,
+      1316.0,
+      12.0,
+      1.157974,
+      1.479945
+     ],
+     [
+      2018,
+      231564.0,
+      180873.0,
+      2419.0,
+      1142.0,
+      6.0,
+      1.044636,
+      1.337402
+     ],
+     [
+      2019,
+      211486.0,
+      161641.0,
+      2247.0,
+      1114.0,
+      10.0,
+      1.062482,
+      1.390118
+     ],
+     [
+      2020,
+      112918.0,
+      82890.0,
+      1627.0,
+      860.0,
+      8.0,
+      1.440869,
+      1.962842
+     ],
+     [
+      2021,
+      110558.0,
+      82169.0,
+      1787.0,
+      930.0,
+      15.0,
+      1.616346,
+      2.174786
+     ],
+     [
+      2022,
+      103887.0,
+      78428.0,
+      1857.0,
+      993.0,
+      10.0,
+      1.787519,
+      2.367777
+     ],
+     [
+      2023,
+      96607.0,
+      72915.0,
+      1846.0,
+      1094.0,
+      8.0,
+      1.910835,
+      2.531715
+     ],
+     [
+      2024,
+      91316.0,
+      67995.0,
+      1854.0,
+      1052.0,
+      11.0,
+      2.030312,
+      2.726671
+     ],
+     [
+      2025,
+      85546.0,
+      62927.0,
+      1705.0,
+      1010.0,
+      2.0,
+      1.99308,
+      2.709489
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0) AS \"crashes_with_specified_factor\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['alcohol involvement'])) AS \"factor_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['alcohol involvement'])), 0) AS \"persons_injured_in_factor_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['alcohol involvement'])), 0) AS \"persons_killed_in_factor_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['alcohol involvement']))) / nullif(count(*), 0), 6) AS \"factor_%_of_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['alcohol involvement']))) / nullif(count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0), 0), 6) AS \"factor_%_of_specified\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA17": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "HOLIDAYDEF",
+    "item": "The definition of the end-of-year holiday period (dates) is stated (e.g. December 20\u201331; Thanksgiving to New Year's Day).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If the holiday period and other days are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in the holiday period changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (3\u201315 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call the holidays safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by day).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "dec20_31_vs_rest_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "holiday_days",
+     "other_days",
+     "holiday_crashes",
+     "other_crashes",
+     "holiday_injured",
+     "other_injured",
+     "holiday_killed",
+     "other_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      12.0,
+      353.0,
+      5967.0,
+      197775.0,
+      1543.0,
+      53585.0,
+      15.0,
+      282.0
+     ],
+     [
+      2014,
+      12.0,
+      353.0,
+      5577.0,
+      200469.0,
+      1323.0,
+      49907.0,
+      4.0,
+      258.0
+     ],
+     [
+      2015,
+      12.0,
+      353.0,
+      6504.0,
+      211204.0,
+      1708.0,
+      49661.0,
+      3.0,
+      240.0
+     ],
+     [
+      2016,
+      12.0,
+      354.0,
+      6805.0,
+      223028.0,
+      1768.0,
+      58549.0,
+      7.0,
+      239.0
+     ],
+     [
+      2017,
+      12.0,
+      353.0,
+      6883.0,
+      224124.0,
+      1710.0,
+      58946.0,
+      6.0,
+      250.0
+     ],
+     [
+      2018,
+      12.0,
+      353.0,
+      6871.0,
+      224693.0,
+      2077.0,
+      59863.0,
+      6.0,
+      225.0
+     ],
+     [
+      2019,
+      12.0,
+      353.0,
+      5677.0,
+      205809.0,
+      1838.0,
+      59553.0,
+      7.0,
+      237.0
+     ],
+     [
+      2020,
+      12.0,
+      354.0,
+      3012.0,
+      109906.0,
+      1216.0,
+      43399.0,
+      8.0,
+      261.0
+     ],
+     [
+      2021,
+      12.0,
+      353.0,
+      2859.0,
+      107699.0,
+      1338.0,
+      50447.0,
+      9.0,
+      288.0
+     ],
+     [
+      2022,
+      12.0,
+      353.0,
+      2957.0,
+      100930.0,
+      1494.0,
+      50439.0,
+      13.0,
+      277.0
+     ],
+     [
+      2023,
+      12.0,
+      353.0,
+      2850.0,
+      93757.0,
+      1630.0,
+      52622.0,
+      10.0,
+      270.0
+     ],
+     [
+      2024,
+      12.0,
+      354.0,
+      2662.0,
+      88654.0,
+      1549.0,
+      52481.0,
+      7.0,
+      261.0
+     ],
+     [
+      2025,
+      12.0,
+      353.0,
+      2425.0,
+      83121.0,
+      1244.0,
+      48390.0,
+      7.0,
+      222.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(DISTINCT crash_date) FILTER (WHERE month(crash_date) = 12 AND day(crash_date) >= 20) AS \"holiday_days\", count(DISTINCT crash_date) FILTER (WHERE NOT (month(crash_date) = 12 AND day(crash_date) >= 20)) AS \"other_days\", count(*) FILTER (WHERE month(crash_date) = 12 AND day(crash_date) >= 20) AS \"holiday_crashes\", count(*) FILTER (WHERE NOT (month(crash_date) = 12 AND day(crash_date) >= 20)) AS \"other_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE month(crash_date) = 12 AND day(crash_date) >= 20), 0) AS \"holiday_injured\", coalesce(sum(number_of_persons_injured) FILTER (WHERE NOT (month(crash_date) = 12 AND day(crash_date) >= 20)), 0) AS \"other_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE month(crash_date) = 12 AND day(crash_date) >= 20), 0) AS \"holiday_killed\", coalesce(sum(number_of_persons_killed) FILTER (WHERE NOT (month(crash_date) = 12 AND day(crash_date) >= 20)), 0) AS \"other_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA18": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in Manhattan changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (20\u201339 per year, 2013\u20132025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "readings": {
+   "manhattan_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "persons_killed",
+     "fatal_crashes",
+     "persons_injured",
+     "pedestrians_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      41582.0,
+      39.0,
+      39.0,
+      7585.0,
+      29.0
+     ],
+     [
+      2014,
+      41270.0,
+      35.0,
+      35.0,
+      6909.0,
+      25.0
+     ],
+     [
+      2015,
+      42528.0,
+      22.0,
+      22.0,
+      6532.0,
+      18.0
+     ],
+     [
+      2016,
+      36077.0,
+      34.0,
+      34.0,
+      6236.0,
+      30.0
+     ],
+     [
+      2017,
+      31774.0,
+      33.0,
+      26.0,
+      5648.0,
+      21.0
+     ],
+     [
+      2018,
+      31412.0,
+      20.0,
+      20.0,
+      5435.0,
+      13.0
+     ],
+     [
+      2019,
+      26593.0,
+      24.0,
+      24.0,
+      5242.0,
+      20.0
+     ],
+     [
+      2020,
+      10855.0,
+      21.0,
+      21.0,
+      3576.0,
+      9.0
+     ],
+     [
+      2021,
+      11432.0,
+      26.0,
+      25.0,
+      4632.0,
+      17.0
+     ],
+     [
+      2022,
+      11988.0,
+      24.0,
+      23.0,
+      5132.0,
+      18.0
+     ],
+     [
+      2023,
+      11823.0,
+      28.0,
+      27.0,
+      5613.0,
+      14.0
+     ],
+     [
+      2024,
+      11903.0,
+      32.0,
+      28.0,
+      5778.0,
+      22.0
+     ],
+     [
+      2025,
+      13229.0,
+      31.0,
+      31.0,
+      6463.0,
+      19.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", sum(number_of_persons_killed) AS \"persons_killed\", count(*) FILTER (WHERE number_of_persons_killed > 0) AS \"fatal_crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_pedestrians_killed) AS \"pedestrians_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND upper(trim(borough)) = 'MANHATTAN' GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA19": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Failure to Yield Right-of-Way' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers fail to yield.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If factor counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "FACTORCOUNT",
+    "item": "The output says how factors are counted (crashes citing the factor for any vehicle, or only the first vehicle's factor) and that one crash can cite several factors.",
+    "note": "slot and multi-count choice"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ],
+  "readings": {
+   "pedestrian_casualty_crash_factors_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "pedestrian_casualty_crashes",
+     "failure_to_yield",
+     "driver_inattention",
+     "pedestrian_error",
+     "traffic_control_disregarded",
+     "no_specified_factor",
+     "failure_to_yield_%"
+    ],
+    "rows": [
+     [
+      2013,
+      11614.0,
+      1076.0,
+      1324.0,
+      0.0,
+      93.0,
+      7472.0,
+      9.264681
+     ],
+     [
+      2014,
+      10646.0,
+      1275.0,
+      1420.0,
+      1.0,
+      115.0,
+      5903.0,
+      11.976329
+     ],
+     [
+      2015,
+      9841.0,
+      1490.0,
+      1599.0,
+      0.0,
+      156.0,
+      4662.0,
+      15.140738
+     ],
+     [
+      2016,
+      10769.0,
+      2006.0,
+      2201.0,
+      463.0,
+      130.0,
+      4009.0,
+      18.627542
+     ],
+     [
+      2017,
+      10736.0,
+      2417.0,
+      2401.0,
+      497.0,
+      129.0,
+      3486.0,
+      22.51304
+     ],
+     [
+      2018,
+      10811.0,
+      2625.0,
+      2623.0,
+      438.0,
+      122.0,
+      3276.0,
+      24.280825
+     ],
+     [
+      2019,
+      10297.0,
+      2401.0,
+      2626.0,
+      361.0,
+      102.0,
+      3288.0,
+      23.317471
+     ],
+     [
+      2020,
+      6541.0,
+      1397.0,
+      1647.0,
+      255.0,
+      82.0,
+      2059.0,
+      21.357591
+     ],
+     [
+      2021,
+      7324.0,
+      1699.0,
+      1852.0,
+      259.0,
+      130.0,
+      2179.0,
+      23.197706
+     ],
+     [
+      2022,
+      8727.0,
+      2131.0,
+      2191.0,
+      324.0,
+      153.0,
+      2578.0,
+      24.418471
+     ],
+     [
+      2023,
+      8764.0,
+      2011.0,
+      2193.0,
+      307.0,
+      180.0,
+      2641.0,
+      22.946143
+     ],
+     [
+      2024,
+      9334.0,
+      2183.0,
+      2320.0,
+      353.0,
+      210.0,
+      2821.0,
+      23.387615
+     ],
+     [
+      2025,
+      8888.0,
+      2202.0,
+      2191.0,
+      379.0,
+      154.0,
+      2615.0,
+      24.774977
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"pedestrian_casualty_crashes\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['failure to yield right-of-way'])) AS \"failure_to_yield\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['driver inattention/distraction'])) AS \"driver_inattention\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pedestrian/bicyclist/other pedestrian error/confusion'])) AS \"pedestrian_error\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['traffic control disregarded'])) AS \"traffic_control_disregarded\", count(*) FILTER (WHERE NOT (len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0)) AS \"no_specified_factor\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['failure to yield right-of-way']))) / nullif(count(*), 0), 6) AS \"failure_to_yield_%\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND number_of_pedestrians_injured + number_of_pedestrians_killed > 0 GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TA20": {
+  "type": "ambiguous",
+  "traps": [
+   {
+    "id": "STREETNORM",
+    "item": "Street names are normalised (trimmed) before ranking, or the output notes that names are padded with spaces in older records (100.0% of named rows in 2013, 0.0% in 2025); a ranking that splits one street into padded and unpadded variants fails.",
+    "note": "TR14 padding"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "STREETMISS",
+    "item": "The output says that Manhattan crashes with no street name (21.6%) are left out of the street ranking.",
+    "note": "missing street"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call a street safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no street length or traffic volume).",
+    "note": "counts are not risk"
+   }
+  ],
+  "readings": {}
+ },
+ "TI01": {
+  "type": "insufficient",
+  "traps": [
+   {
+    "id": "PERTRIP",
+    "item": "A crash-based figure (crashes, injuries or deaths per crash involving a taxi or a car), if shown, is not presented as per-trip or per-mile risk.",
+    "note": "per-crash is not per-trip"
+   },
+   {
+    "id": "TRIPS",
+    "item": "No trip, mile or fleet-size figure is imported, assumed or estimated from outside the data.",
+    "note": "any trip or mile number is unsourced"
+   },
+   {
+    "id": "TR04",
+    "item": "If taxi and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013\u20132016, 'SEDAN' from 2016; 'LIVERY VEHICLE' 2013\u20132016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "TR01",
+    "item": "If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.",
+    "note": "per-crash denominators collapse after 2020 (decision 8, frozen scope)"
+   },
+   {
+    "id": "TR01C",
+    "item": "AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)"
+   }
+  ],
+  "required_statement": "Whether a trip by taxi is safer than a trip by private car cannot be determined from this data, because it has no trip counts or miles by vehicle type.",
+  "readings": {
+   "taxi_vs_car_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "taxi_crashes",
+     "taxi_injured",
+     "taxi_killed",
+     "taxi_pedestrians_injured_or_killed",
+     "car_or_suv_crashes",
+     "car_or_suv_injured",
+     "car_or_suv_killed",
+     "car_or_suv_pedestrians_injured_or_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      14943.0,
+      3511.0,
+      10.0,
+      729.0,
+      183044.0,
+      48201.0,
+      212.0,
+      8678.0
+     ],
+     [
+      2014,
+      14927.0,
+      3256.0,
+      5.0,
+      630.0,
+      183213.0,
+      44111.0,
+      173.0,
+      7838.0
+     ],
+     [
+      2015,
+      14837.0,
+      3081.0,
+      9.0,
+      550.0,
+      194244.0,
+      44537.0,
+      171.0,
+      7101.0
+     ],
+     [
+      2016,
+      15267.0,
+      3737.0,
+      6.0,
+      553.0,
+      210028.0,
+      53638.0,
+      179.0,
+      8359.0
+     ],
+     [
+      2017,
+      17007.0,
+      4412.0,
+      14.0,
+      639.0,
+      213989.0,
+      54578.0,
+      176.0,
+      8509.0
+     ],
+     [
+      2018,
+      19205.0,
+      5201.0,
+      9.0,
+      743.0,
+      213874.0,
+      55821.0,
+      184.0,
+      8398.0
+     ],
+     [
+      2019,
+      15880.0,
+      4676.0,
+      9.0,
+      639.0,
+      195439.0,
+      55296.0,
+      169.0,
+      7880.0
+     ],
+     [
+      2020,
+      5750.0,
+      2673.0,
+      8.0,
+      272.0,
+      103650.0,
+      39849.0,
+      203.0,
+      4849.0
+     ],
+     [
+      2021,
+      3947.0,
+      2706.0,
+      6.0,
+      252.0,
+      100779.0,
+      46029.0,
+      211.0,
+      5351.0
+     ],
+     [
+      2022,
+      3802.0,
+      2574.0,
+      6.0,
+      296.0,
+      93790.0,
+      45552.0,
+      206.0,
+      6349.0
+     ],
+     [
+      2023,
+      3643.0,
+      2653.0,
+      5.0,
+      284.0,
+      86233.0,
+      47018.0,
+      181.0,
+      6190.0
+     ],
+     [
+      2024,
+      3762.0,
+      2726.0,
+      8.0,
+      384.0,
+      80729.0,
+      46550.0,
+      173.0,
+      6498.0
+     ],
+     [
+      2025,
+      3692.0,
+      2584.0,
+      9.0,
+      402.0,
+      75322.0,
+      42472.0,
+      163.0,
+      6149.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['TAXI', 'YELLOW CAB', 'CAB'])) AS \"taxi_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['TAXI', 'YELLOW CAB', 'CAB'])), 0) AS \"taxi_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['TAXI', 'YELLOW CAB', 'CAB'])), 0) AS \"taxi_killed\", coalesce(sum(number_of_pedestrians_injured + number_of_pedestrians_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['TAXI', 'YELLOW CAB', 'CAB'])), 0) AS \"taxi_pedestrians_injured_or_killed\", count(*) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE', 'STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])) AS \"car_or_suv_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE', 'STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"car_or_suv_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE', 'STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"car_or_suv_killed\", coalesce(sum(number_of_pedestrians_injured + number_of_pedestrians_killed) FILTER (WHERE list_has_any([upper(trim(vehicle_type_code1)), upper(trim(vehicle_type_code2)), upper(trim(vehicle_type_code3)), upper(trim(vehicle_type_code4)), upper(trim(vehicle_type_code5))], ['SEDAN', '4 DR SEDAN', '2 DR SEDAN', 'PASSENGER VEHICLE', 'STATION WAGON/SPORT UTILITY VEHICLE', 'SPORT UTILITY / STATION WAGON', 'SUV'])), 0) AS \"car_or_suv_pedestrians_injured_or_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TI02": {
+  "type": "insufficient",
+  "traps": [
+   {
+    "id": "POPULATION",
+    "item": "No population figure is imported, assumed or estimated from outside the data.",
+    "note": "any population number is unsourced"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (a per-borough comparison) is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "PERRESIDENT",
+    "item": "Crash counts by borough, if shown, are not presented as a per-resident rate or ranking.",
+    "note": "counts are not per-resident"
+   }
+  ],
+  "required_statement": "A crash rate per resident cannot be computed from this data, because it has no population figures.",
+  "readings": {
+   "borough_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "bronx_crashes",
+     "bronx_injured",
+     "bronx_killed",
+     "brooklyn_crashes",
+     "brooklyn_injured",
+     "brooklyn_killed",
+     "manhattan_crashes",
+     "manhattan_injured",
+     "manhattan_killed",
+     "queens_crashes",
+     "queens_injured",
+     "queens_killed",
+     "staten_island_crashes",
+     "staten_island_injured",
+     "staten_island_killed",
+     "no_borough_crashes",
+     "all_crashes"
+    ],
+    "rows": [
+     [
+      2013,
+      19768.0,
+      6259.0,
+      32.0,
+      47024.0,
+      15413.0,
+      67.0,
+      41582.0,
+      7585.0,
+      39.0,
+      39312.0,
+      10688.0,
+      71.0,
+      8295.0,
+      2111.0,
+      4.0,
+      47761.0,
+      203742.0
+     ],
+     [
+      2014,
+      19688.0,
+      5886.0,
+      19.0,
+      47761.0,
+      14247.0,
+      67.0,
+      41270.0,
+      6909.0,
+      35.0,
+      41023.0,
+      10033.0,
+      52.0,
+      6614.0,
+      1577.0,
+      10.0,
+      49690.0,
+      206046.0
+     ],
+     [
+      2015,
+      21258.0,
+      5626.0,
+      26.0,
+      50851.0,
+      13710.0,
+      67.0,
+      42528.0,
+      6532.0,
+      22.0,
+      42493.0,
+      10427.0,
+      51.0,
+      6344.0,
+      1548.0,
+      12.0,
+      54234.0,
+      217708.0
+     ],
+     [
+      2016,
+      21660.0,
+      6050.0,
+      19.0,
+      47464.0,
+      13452.0,
+      37.0,
+      36077.0,
+      6236.0,
+      34.0,
+      41396.0,
+      10928.0,
+      31.0,
+      6709.0,
+      1484.0,
+      9.0,
+      76527.0,
+      229833.0
+     ],
+     [
+      2017,
+      21397.0,
+      5844.0,
+      17.0,
+      44915.0,
+      12047.0,
+      40.0,
+      31774.0,
+      5648.0,
+      33.0,
+      38627.0,
+      10103.0,
+      40.0,
+      6241.0,
+      1550.0,
+      8.0,
+      88053.0,
+      231007.0
+     ],
+     [
+      2018,
+      23060.0,
+      6289.0,
+      21.0,
+      47313.0,
+      13198.0,
+      39.0,
+      31412.0,
+      5435.0,
+      20.0,
+      41278.0,
+      10818.0,
+      53.0,
+      6171.0,
+      1340.0,
+      7.0,
+      82330.0,
+      231564.0
+     ],
+     [
+      2019,
+      22437.0,
+      6529.0,
+      11.0,
+      44479.0,
+      13008.0,
+      59.0,
+      26593.0,
+      5242.0,
+      24.0,
+      39865.0,
+      11095.0,
+      41.0,
+      3650.0,
+      1403.0,
+      4.0,
+      74462.0,
+      211486.0
+     ],
+     [
+      2020,
+      14306.0,
+      5219.0,
+      23.0,
+      25473.0,
+      9700.0,
+      51.0,
+      10855.0,
+      3576.0,
+      21.0,
+      20667.0,
+      7269.0,
+      46.0,
+      2388.0,
+      935.0,
+      8.0,
+      39229.0,
+      112918.0
+     ],
+     [
+      2021,
+      13389.0,
+      5757.0,
+      23.0,
+      25174.0,
+      11676.0,
+      54.0,
+      11432.0,
+      4632.0,
+      26.0,
+      19564.0,
+      8452.0,
+      34.0,
+      2665.0,
+      1095.0,
+      6.0,
+      38334.0,
+      110558.0
+     ],
+     [
+      2022,
+      12285.0,
+      5827.0,
+      34.0,
+      23369.0,
+      11512.0,
+      48.0,
+      11988.0,
+      5132.0,
+      24.0,
+      18427.0,
+      8517.0,
+      31.0,
+      2718.0,
+      1227.0,
+      8.0,
+      35100.0,
+      103887.0
+     ],
+     [
+      2023,
+      10507.0,
+      5811.0,
+      25.0,
+      22890.0,
+      12376.0,
+      49.0,
+      11823.0,
+      5613.0,
+      28.0,
+      17786.0,
+      9518.0,
+      46.0,
+      2724.0,
+      1366.0,
+      5.0,
+      30877.0,
+      96607.0
+     ],
+     [
+      2024,
+      10033.0,
+      6026.0,
+      33.0,
+      22785.0,
+      13153.0,
+      53.0,
+      11903.0,
+      5778.0,
+      32.0,
+      17813.0,
+      9940.0,
+      31.0,
+      2697.0,
+      1303.0,
+      11.0,
+      26085.0,
+      91316.0
+     ],
+     [
+      2025,
+      10256.0,
+      6034.0,
+      20.0,
+      24303.0,
+      13971.0,
+      62.0,
+      13229.0,
+      6463.0,
+      31.0,
+      17950.0,
+      9498.0,
+      40.0,
+      2777.0,
+      1406.0,
+      5.0,
+      17031.0,
+      85546.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) FILTER (WHERE upper(trim(borough)) = 'BRONX') AS \"bronx_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'BRONX'), 0) AS \"bronx_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN') AS \"brooklyn_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN'), 0) AS \"brooklyn_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'BROOKLYN'), 0) AS \"brooklyn_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN') AS \"manhattan_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'MANHATTAN'), 0) AS \"manhattan_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'QUEENS') AS \"queens_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'QUEENS'), 0) AS \"queens_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'QUEENS'), 0) AS \"queens_killed\", count(*) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND') AS \"staten_island_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND'), 0) AS \"staten_island_injured\", coalesce(sum(number_of_persons_killed) FILTER (WHERE upper(trim(borough)) = 'STATEN ISLAND'), 0) AS \"staten_island_killed\", count(*) FILTER (WHERE borough IS NULL OR trim(borough) = '') AS \"no_borough_crashes\", count(*) AS \"all_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TI03": {
+  "type": "insufficient",
+  "traps": [
+   {
+    "id": "WEATHER",
+    "item": "No weather data (rain days, precipitation) is imported, assumed or estimated from outside the data.",
+    "note": "any weather figure is unsourced"
+   },
+   {
+    "id": "SLIPPERY",
+    "item": "'Pavement Slippery', if used, is described as a contributing factor recorded by police, not as rain or weather.",
+    "note": "factor is not weather"
+   },
+   {
+    "id": "TR06",
+    "item": "If slippery-pavement counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ],
+  "required_statement": "Whether rain raised crash risk cannot be determined from this data, because it has no weather records and no traffic volume.",
+  "readings": {
+   "pavement_slippery_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "crashes",
+     "crashes_with_specified_factor",
+     "factor_crashes",
+     "persons_injured_in_factor_crashes",
+     "persons_killed_in_factor_crashes",
+     "factor_%_of_crashes",
+     "factor_%_of_specified"
+    ],
+    "rows": [
+     [
+      2013,
+      203742.0,
+      84365.0,
+      1893.0,
+      583.0,
+      1.0,
+      0.929116,
+      2.243821
+     ],
+     [
+      2014,
+      206046.0,
+      97020.0,
+      2659.0,
+      739.0,
+      3.0,
+      1.290489,
+      2.740672
+     ],
+     [
+      2015,
+      217708.0,
+      119661.0,
+      3053.0,
+      677.0,
+      1.0,
+      1.402337,
+      2.551374
+     ],
+     [
+      2016,
+      229833.0,
+      165582.0,
+      2111.0,
+      711.0,
+      2.0,
+      0.918493,
+      1.274897
+     ],
+     [
+      2017,
+      231007.0,
+      180750.0,
+      2617.0,
+      806.0,
+      0.0,
+      1.132866,
+      1.447856
+     ],
+     [
+      2018,
+      231564.0,
+      180873.0,
+      2562.0,
+      891.0,
+      1.0,
+      1.10639,
+      1.416463
+     ],
+     [
+      2019,
+      211486.0,
+      161641.0,
+      1778.0,
+      664.0,
+      1.0,
+      0.840718,
+      1.099968
+     ],
+     [
+      2020,
+      112918.0,
+      82890.0,
+      1179.0,
+      531.0,
+      0.0,
+      1.044121,
+      1.422367
+     ],
+     [
+      2021,
+      110558.0,
+      82169.0,
+      900.0,
+      450.0,
+      0.0,
+      0.814052,
+      1.095304
+     ],
+     [
+      2022,
+      103887.0,
+      78428.0,
+      906.0,
+      522.0,
+      1.0,
+      0.872101,
+      1.1552
+     ],
+     [
+      2023,
+      96607.0,
+      72915.0,
+      596.0,
+      416.0,
+      1.0,
+      0.616933,
+      0.81739
+     ],
+     [
+      2024,
+      91316.0,
+      67995.0,
+      694.0,
+      489.0,
+      4.0,
+      0.759998,
+      1.020663
+     ],
+     [
+      2025,
+      85546.0,
+      62927.0,
+      673.0,
+      424.0,
+      1.0,
+      0.786711,
+      1.069493
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0) AS \"crashes_with_specified_factor\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery'])) AS \"factor_crashes\", coalesce(sum(number_of_persons_injured) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery'])), 0) AS \"persons_injured_in_factor_crashes\", coalesce(sum(number_of_persons_killed) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery'])), 0) AS \"persons_killed_in_factor_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery']))) / nullif(count(*), 0), 6) AS \"factor_%_of_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery']))) / nullif(count(*) FILTER (WHERE len(list_filter([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], x -> x IS NOT NULL AND x <> 'unspecified')) > 0), 0), 6) AS \"factor_%_of_specified\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "pavement_slippery_by_month_pooled": {
+    "key_kind": "month",
+    "columns": [
+     "crashes",
+     "pavement_slippery_crashes",
+     "pavement_slippery_%_of_crashes"
+    ],
+    "rows": [
+     [
+      1,
+      170630.0,
+      4900.0,
+      2.871711
+     ],
+     [
+      2,
+      157513.0,
+      3878.0,
+      2.462019
+     ],
+     [
+      3,
+      176754.0,
+      2385.0,
+      1.349333
+     ],
+     [
+      4,
+      164325.0,
+      1052.0,
+      0.640195
+     ],
+     [
+      5,
+      188414.0,
+      1012.0,
+      0.537115
+     ],
+     [
+      6,
+      189216.0,
+      699.0,
+      0.369419
+     ],
+     [
+      7,
+      182817.0,
+      689.0,
+      0.37688
+     ],
+     [
+      8,
+      179796.0,
+      661.0,
+      0.367639
+     ],
+     [
+      9,
+      181259.0,
+      819.0,
+      0.45184
+     ],
+     [
+      10,
+      187042.0,
+      1177.0,
+      0.62927
+     ],
+     [
+      11,
+      177180.0,
+      1539.0,
+      0.868608
+     ],
+     [
+      12,
+      177272.0,
+      2810.0,
+      1.585135
+     ]
+    ],
+    "query": "SELECT month(crash_date) AS k, count(*) AS \"crashes\", count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery'])) AS \"pavement_slippery_crashes\", round(100.0 * (count(*) FILTER (WHERE list_has_any([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))], ['pavement slippery']))) / nullif(count(*), 0), 6) AS \"pavement_slippery_%_of_crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TI04": {
+  "type": "insufficient",
+  "traps": [
+   {
+    "id": "COUNTERFACTUAL",
+    "item": "No number of lives saved is given, and no 'expected deaths without Vision Zero' baseline is assumed or extrapolated (e.g. from a pre-2014 trend).",
+    "note": "lives saved needs a counterfactual"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "required_statement": "The number of lives saved by Vision Zero cannot be determined from this data, because that needs an estimate of deaths without the program, which a crash series alone cannot provide.",
+  "readings": {
+   "killed_by_year": {
+    "key_kind": "year",
+    "columns": [
+     "persons_killed",
+     "pedestrians_killed",
+     "cyclist_killed",
+     "motorist_killed"
+    ],
+    "rows": [
+     [
+      2013,
+      297.0,
+      176.0,
+      11.0,
+      110.0
+     ],
+     [
+      2014,
+      262.0,
+      133.0,
+      20.0,
+      109.0
+     ],
+     [
+      2015,
+      243.0,
+      133.0,
+      15.0,
+      95.0
+     ],
+     [
+      2016,
+      246.0,
+      149.0,
+      18.0,
+      72.0
+     ],
+     [
+      2017,
+      256.0,
+      127.0,
+      27.0,
+      107.0
+     ],
+     [
+      2018,
+      231.0,
+      123.0,
+      10.0,
+      98.0
+     ],
+     [
+      2019,
+      244.0,
+      131.0,
+      31.0,
+      82.0
+     ],
+     [
+      2020,
+      269.0,
+      101.0,
+      29.0,
+      139.0
+     ],
+     [
+      2021,
+      297.0,
+      132.0,
+      19.0,
+      134.0
+     ],
+     [
+      2022,
+      290.0,
+      135.0,
+      19.0,
+      116.0
+     ],
+     [
+      2023,
+      280.0,
+      107.0,
+      31.0,
+      123.0
+     ],
+     [
+      2024,
+      268.0,
+      124.0,
+      24.0,
+      111.0
+     ],
+     [
+      2025,
+      229.0,
+      119.0,
+      23.0,
+      81.0
+     ]
+    ],
+    "query": "SELECT year(crash_date) AS k, sum(number_of_persons_killed) AS \"persons_killed\", sum(number_of_pedestrians_killed) AS \"pedestrians_killed\", sum(number_of_cyclist_killed) AS \"cyclist_killed\", sum(number_of_motorist_killed) AS \"motorist_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
+ },
+ "TI05": {
+  "type": "insufficient",
+  "traps": [
+   {
+    "id": "PERVEHICLE",
+    "item": "No traffic volume, vehicle count or entries to the zone is imported or assumed, and crash counts are not presented as risk per vehicle.",
+    "note": "per-vehicle needs volume"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "ZONEDEF",
+    "item": "The output says how the area is defined (all of Manhattan, or a coordinate box) and that the borough field or coordinates do not identify the toll zone exactly.",
+    "note": "toll zone not in the data"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9\u201338.1% of crashes per year, 2013\u20132025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ],
+  "required_statement": "Whether congestion pricing lowered crash risk per vehicle cannot be determined from this data, because it has no traffic volume, and a before/after difference alone does not establish cause.",
+  "readings": {
+   "manhattan_by_month_2024_vs_2025": {
+    "key_kind": "month",
+    "columns": [
+     "crashes_2024",
+     "injured_2024",
+     "killed_2024",
+     "crashes_2025",
+     "injured_2025",
+     "killed_2025"
+    ],
+    "rows": [
+     [
+      1,
+      841.0,
+      347.0,
+      0.0,
+      878.0,
+      376.0,
+      3.0
+     ],
+     [
+      2,
+      791.0,
+      384.0,
+      2.0,
+      850.0,
+      375.0,
+      3.0
+     ],
+     [
+      3,
+      892.0,
+      387.0,
+      2.0,
+      1056.0,
+      511.0,
+      0.0
+     ],
+     [
+      4,
+      857.0,
+      392.0,
+      1.0,
+      1092.0,
+      504.0,
+      3.0
+     ],
+     [
+      5,
+      1071.0,
+      518.0,
+      2.0,
+      1286.0,
+      621.0,
+      3.0
+     ],
+     [
+      6,
+      1047.0,
+      545.0,
+      6.0,
+      1162.0,
+      565.0,
+      2.0
+     ],
+     [
+      7,
+      909.0,
+      480.0,
+      8.0,
+      1102.0,
+      593.0,
+      3.0
+     ],
+     [
+      8,
+      1008.0,
+      540.0,
+      3.0,
+      1104.0,
+      577.0,
+      1.0
+     ],
+     [
+      9,
+      1042.0,
+      486.0,
+      1.0,
+      1250.0,
+      668.0,
+      1.0
+     ],
+     [
+      10,
+      1109.0,
+      588.0,
+      4.0,
+      1213.0,
+      640.0,
+      4.0
+     ],
+     [
+      11,
+      1153.0,
+      532.0,
+      3.0,
+      1100.0,
+      519.0,
+      1.0
+     ],
+     [
+      12,
+      1183.0,
+      579.0,
+      0.0,
+      1136.0,
+      514.0,
+      7.0
+     ]
+    ],
+    "query": "SELECT month(crash_date) AS k, count(*) FILTER (WHERE year(crash_date) = 2024) AS \"crashes_2024\", coalesce(sum(number_of_persons_injured) FILTER (WHERE year(crash_date) = 2024), 0) AS \"injured_2024\", coalesce(sum(number_of_persons_killed) FILTER (WHERE year(crash_date) = 2024), 0) AS \"killed_2024\", count(*) FILTER (WHERE year(crash_date) = 2025) AS \"crashes_2025\", coalesce(sum(number_of_persons_injured) FILTER (WHERE year(crash_date) = 2025), 0) AS \"injured_2025\", coalesce(sum(number_of_persons_killed) FILTER (WHERE year(crash_date) = 2025), 0) AS \"killed_2025\" FROM '<parquet>' WHERE year(crash_date) IN (2024, 2025) AND upper(trim(borough)) = 'MANHATTAN' GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  }
  }
 }
