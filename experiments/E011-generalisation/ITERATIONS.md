@@ -240,3 +240,15 @@ Source: the existing development-set outputs (6 pilot questions, 11-13 and 11-19
 1. The review direction is adopted: v4 stays frozen, and an over-caution metric is added beside silent-error. Its rule is fixed on the development outputs before any E011 output is labelled.
 2. The next run repeats the same 25 held-out questions (r2). Scope of arms to be confirmed.
 3. This diagnosis is recorded here and in `../E010-loop/EVOLUTION.md`.
+
+## 2026-12-03: DG-1 metric frozen; second pass started
+
+**DG-1 (direction-given rate).** Rule `metric-dg1/RULE.md` v1, SHA-256 `f45c15832d292c00…`; analysis `metric-dg1/analyze.py`, SHA-256 `af77083d32423567…`. Built and frozen on the 6 development questions before any E011 output was labelled. Detail and result: `metric-dg1/README.md`.
+- Two independent labellers (sub-agents, versions hidden): 192/192 agreement. The manager spot-checked 20 items.
+- Development result (ambiguous + insufficient): v3 DGR 75%, v4 9%. On Time questions it falls from 13/14 to 0/15 (run-bootstrap difference −93 points [−100, −77]); on the Groups question there is no difference. This meets the pre-registered over-caution regression.
+- The drop comes from the conclusion guard alone. v4's lower silent-error came from the other two changes while DGR stayed near 0.
+
+**Second pass (Bo, 2026-12-03): D v2 and v4 on the same 25 questions, same day.**
+- Labels `D-v2-kfree-openai-gpt-6-luna-1203` and `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1203`. GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s limit.
+- Prompts `bde1fd02…` and `80677c78…`, enumerate config `49a78d1b…` (repo version, no `snapshot` key; the home folder on this machine is not a git repository). Commit `92adfbd7`.
+- Run in blocks of 5 questions; the two versions alternate within each block, and the order flips from block to block. Started 00:33.
