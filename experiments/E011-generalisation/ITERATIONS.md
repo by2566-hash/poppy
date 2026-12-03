@@ -191,3 +191,52 @@ Run 2026-11-20, 00:04–00:14 EST, as one batch (`PILOT_QIDS=TI02,TI03,TI04,TI05
 | TI05 | 166.4 | 23 | 28 | 2/2 | 417,695 |
 
 **Set status.** All 25 questions (TA01–TA20, TI01–TI05) have one complete r1 run under this label. None is scored yet: `gold_readings.json` has no entries for them.
+
+## 2026-12-02: second check of the timeouts, and a gap in the metric (Bo's machine)
+
+Prompt (v4, `80677c78…`) and scorer (g8.3, `97503507…`) unchanged. Nothing scored. This check was done before the entries above were pushed, so it did not know their snapshot diagnosis.
+
+### 1. The timeouts do not reproduce on a machine without the snapshot problem
+
+Same settings as the 11-19 smoke run (GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s limit), with the repo's enumerate config (no `snapshot` key), tag `dbg1202`. On this machine the home folder is not a git repository.
+
+| Run | Seconds | Steps | Complete |
+|---|---|---|---|
+| v4 on A1 (control: a development question) | 175 | 36 | yes |
+| v4 on TA01, r1 | 173 | 41 | yes |
+| v4 on TA01, r2 | 179 | 31 | yes |
+| D v2 on TA01 | 70 | 17 | yes |
+| v3 on TA01 | 130 | 24 | yes |
+
+- About 4–6 s per step, against about 33 s in the failed 11-19 runs. This agrees with the snapshot diagnosis above: the slowdown belongs to the machine, not to TA01 or to v4.
+- **Record gap.** The `"snapshot": false` change to `E007-pilot-prompts/config/opencode.enumerate.json` is not in the repo (that file has no `snapshot` key at `a0c3e5f`), and `FROZEN.md` does not list the new hash. The E011 r1 runs used a config the repo does not hold.
+- **Residual risk.** v4 used 31–43 of 50 steps on several new questions (TA05 43, TA19 40, this check 41).
+- Run records: `runs/*-dbg1202-TA01.json` here and `../E010-loop/runs/*-dbg1202-A1.json`. Diagnostic only; in no result table.
+- TA01 outputs have now been read several times, so **TA01 counts as a development question** in any held-out result.
+
+### 2. v4 stops stating direction on ambiguous questions, and the metric cannot see it
+
+Source: the existing development-set outputs (6 pilot questions, 11-13 and 11-19 arms). Counts come from a keyword match and are approximate. No E011 output except TA01 was read.
+
+| Arm | Ambiguous-question answers that state a rise, fall or comparison | Options that open with "only partly" |
+|---|---|---|
+| D v2 | 10/21 | 0/19 |
+| v3 | 11/14 | 0/14 |
+| v3 + conclusion guard | 3/16 | 3/16 |
+| v4 | 2/16 | 14/16 |
+
+- Example, same question. v3: "fell from 3,671 in 2013 to 2,874 in 2025 (21.7% lower)… cannot establish whether risk improved". v4: "Only partly—… 3,671 in 2013 and 2,874 in 2025… does not measure risk per walking trip".
+- **Cause.** The drop appears with the conclusion guard alone. Its text forbids a direction only for the *asked* quantity and allows saying what the measure itself shows; the agent drops both. The rule was designed for insufficient questions, but the final plan of an ambiguous question also says "partly", so the rule applies there too.
+- **Why it was not seen.** Criterion c1 ("question answered") has 0 FAIL in every arm, so it separates nothing. Silent-error counts wrong statements, not missing ones.
+- **Is 11% bought by saying less?** No evidence of that, and the counts are too small to decide. On ambiguous questions, v3's silent errors are all in answers that state a direction (5/14); v4's are all in answers that do not (3/12, all TR15, the control trap); v4 has only 4 answers that state a direction.
+
+### 3. Review (11 sub-agents: 5 advisors, 5 blind reviewers, 1 chair)
+
+- Unanimous: keep v4 frozen. Add a second metric for over-caution, written down before any new output is read and reported beside silent-error. Do not tune v4 further on the 6 development questions.
+- From the blind review: score by question type with a per-question truth (no direction is correct on an insufficient question); report intervals; label with the version hidden and spot-check by hand.
+
+## 2026-12-03: decisions (Bo)
+
+1. The review direction is adopted: v4 stays frozen, and an over-caution metric is added beside silent-error. Its rule is fixed on the development outputs before any E011 output is labelled.
+2. The next run repeats the same 25 held-out questions (r2). Scope of arms to be confirmed.
+3. This diagnosis is recorded here and in `../E010-loop/EVOLUTION.md`.
