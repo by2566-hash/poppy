@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of police-reported crash rows over 2013-2025 inclusive",
+      "denominator": "none; an absolute count of crash rows",
+      "grouping": "five recognized NYC boroughs plus Unknown/invalid for NULL, blank, unknown, or non-borough borough values",
+      "chart_type": "horizontal bar chart",
+      "reason": "Absolute crash counts directly compare the volume of reported crashes assigned to each borough without implying a population-adjusted rate.",
+      "probability": 0.65,
+      "answer": "This file cannot identify the highest crash rate per resident, but Brooklyn had the most recorded borough-assigned crashes, with 473,801 rows from 2013 through 2025.",
+      "interpretation": "This dataset cannot establish which NYC borough had the highest crash rate per resident because it contains no resident-population denominator. As a count-based substitute, the chart counts one police-reported crash row per event over 2013-2025 inclusive; Brooklyn leads the five recognized boroughs with 473,801 rows, while 659,713 rows with NULL borough are retained as Unknown/invalid. Comparing absolute reported crash volumes is defensible for describing where records are assigned, but it does not adjust for resident population and the unlocated records cannot be attributed to a borough. The data check found 659,713 of 2,132,218 in-period rows (30.9%) have NULL borough, and no year was partial; none were dropped, and the missing-borough rows are shown separately."
+    },
+    {
+      "id": 2,
+      "metric": "percentage of all police-reported crash rows over 2013-2025 inclusive assigned to each borough group",
+      "denominator": "all 2,132,218 police-reported crash rows dated 2013-2025 inclusive, including rows without a recognized borough",
+      "grouping": "five recognized NYC boroughs plus Unknown/invalid for NULL, blank, unknown, or non-borough borough values",
+      "chart_type": "horizontal bar chart",
+      "reason": "Shares of all crash rows describe the recorded geographic distribution while explicitly retaining crashes with unknown borough in the denominator.",
+      "probability": 0.35,
+      "answer": "This file cannot identify the highest crash rate per resident, but Brooklyn accounts for the largest borough-assigned share of 2013-2025 crash rows at 22.2%.",
+      "interpretation": "This dataset cannot establish which NYC borough had the highest crash rate per resident because it contains no resident-population denominator. Instead, the chart shows each of the five recognized boroughs' share of all crash rows, with one row per crash over 2013-2025 inclusive and a denominator of 2,132,218 rows; Brooklyn is highest among boroughs at 22.221%. This is a defensible description of the distribution of recorded crashes, but it is not a per-resident measure: 659,713 rows (30.9%) have NULL borough and are included in the denominator as their own Unknown/invalid group, with no rows dropped. The check shows the largest neighboring-year row-count change was a decrease of 98,568 from 2019 (211,486) to 2020 (112,918); across those years, a rise or fall in a row-based share can reflect a changed denominator rather than an outcome change, so comparisons across years require that caution."
+    }
+  ]
+}

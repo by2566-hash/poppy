@@ -43,14 +43,151 @@
 - Bo decides on the `near_original` questions and approves the gold entries.
 - Smoke test: v4 on TA01 and TI01, 1 repeat.
 
-## 2026-11-19: TA01 r1 smoke run (v4), re-run once
+## 2026-11-19: TA01 / TI01 r1 (v4) after the timeout diagnosis; snapshots disabled
 
-Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119`; GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, team venv; prompt SHA-256 `80677c78…` (matches `FROZEN.md`).
+Runs executed 2026-11-19, 22:18–22:29 EST. Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119` (kept on purpose; it replaces the failed TA01 attempts under the same label). GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv (Python 3.13.13), OpenCode 1.18.34, commit `17c1601b`; `POPPY_QSET=experiments/E011-generalisation/questions.json`; prompt `D_enumerate.v2-plan4-ACB.md` SHA-256 `80677c78…` (matches `FROZEN.md`). Standard `run_pilot.py` CLI and `collect_runs.py`; `stderr.log` (empty in both runs) copied by hand because `collect_runs.py` skips it.
 
-**Pre-check.** `POPPY_MODEL=openai/gpt-6-luna check_env.py` had one FAIL, "openai/gpt-6-luna NOT listed by opencode". It comes from this machine's broken global OpenCode database (`opencode models` fails with "Database is not empty and has no session table"). The harness does not use that database (`run_screen.py` sets `XDG_DATA_HOME` to a fresh folder per run). With a fresh data folder, `opencode models` returns 0 and lists `openai/gpt-6-luna`. The only WARN was the documented raw-CSV checksum.
+**Earlier failed attempts (TA01, same label).**
+- Pre-check: `check_env.py` reported "openai/gpt-6-luna NOT listed by opencode". The cause is this machine's broken global OpenCode database; the harness uses a fresh `XDG_DATA_HOME` per run, where the model is listed.
+- Attempt 1 timed out at 601.4 s after 18 steps (2 complete options written, no exit). Kept in `results/<label>/_void/TA01-r1-timeout-601s/` and `runs/_void/<label>-TA01-timeout-601s.json`.
+- Attempt 2 timed out at 601.3 s after 20 steps (no `options.json`). Replaced by the run below; its timing is in `diagnosis/timing_TA01.txt`.
+- K1 controls through the same harness were also slow: `envcheck2` took 385.1 s (collected in `results/<label>-envcheck2/`), against 112 s for E010 v4 K1-r1. The `envcheck` and `envcheck3` controls timed out; they were not collected and remain only in the sandbox.
 
-**First attempt.** Timed out at 601.4 s after 18 steps (22 tool calls, 371,681 tokens), with no provider error (`errors: []`, `rate_limited: false`). It had written 2 complete options (annual cyclist injury and death counts; share of Queens crash rows with a cyclist casualty) but had not exited, so `complete: false`. Kept in `results/<label>/_void/TA01-r1-timeout-601s/` and `runs/_void/<label>-TA01-timeout-601s.json` (repo precedent: `E007-pilot-prompts/PROTOCOL.md`).
+**Diagnosis (evidence in `diagnosis/snapshot-ab/`; numbers in `evidence.txt`).**
+- OpenCode records a git snapshot at every step start and finish. Its worktree is `~` (the home folder is a git repo and the sandbox sits inside it), and its store is the run's own `<sandbox>/.ocdata`. Almost every indexed path is that store itself: 85,220 of 85,243 paths in `envcheck2` and 155,775 of 155,802 in `envcheck3`. Only 6 paths fall outside the sandbox.
+- In `envcheck2` the gaps between steps grew from 1.2 s to 33.6 s (mean 9.14 s) while tool time stayed at 17.1 s.
+- Micro-task A/B, 5 steps (`run_ab.py`, A, B, A, B): with snapshots off, gaps averaged 0.68–0.72 s, against 1.40–2.73 s with them on.
+- Full K1 with snapshots off (`run_k1_nosnap.py`, same rendered prompt as `envcheck2`): complete in 98.2 s, 15 steps, mean gap 1.51 s, no growing gaps. Compared with `envcheck2`, its token output and tool time were similar.
+- A separate slowdown: each fresh sandbox rebuilds the matplotlib font cache (about 12–15 s). Once (micro-task A2) that call ran for 378 s and produced no chart.
+- Not established: why E010 was fast earlier the same day, and whether every earlier timeout had this cause.
 
-**Re-run (once, identical settings).** Timed out again, at 601.3 s after 20 steps (22 tool calls, 233,838 tokens), with no provider error. It wrote `plan_1.json`, `plan_2.json`, `check_1.csv` and `check_2.csv` (same two framings as the first attempt), but no `options.json`, values files or charts, so `n_options: 0`, `complete: false`. No network calls (`net_calls: 0`) and no paths outside the sandbox in `events.jsonl`. Not retried further.
+**Runtime configuration revision.**
+- Added the top-level `"snapshot": false` to `E007-pilot-prompts/config/opencode.enumerate.json`. SHA-256 before `49a78d1b…`, after `0897c172…`.
+- Effective sandbox config (snapshots off, steps 50): SHA-256 `7af57afbe0ac5107…`, identical in both runs.
+- Prompts, questions, runner, permissions, wrappers and retry logic are unchanged. OpenCode documents that `snapshot: false` turns off undo/revert of file changes, which the harness does not use.
 
-**Reading.** Both attempts hit the 600 s per-run time limit well before the 50-step limit. On TA01, v4 does not finish within the harness time limit. Not scored (no gold entry for TA01).
+**Results (not scored).** Both runs ran on the first attempt with no errors, no network calls, no snapshot hashes in `events.jsonl`, no snapshot store, and no leftover processes.
+
+| | complete | secs | steps | tool calls | options (complete / distinct) | tool time | gap mean / max | tokens total |
+|---|---|---|---|---|---|---|---|---|
+| TA01 | yes | 138.3 | 18 | 23 | 2 (2 / 2) | 15.8 s | 2.29 / 5.50 s | 342,528 |
+| TI01 | yes | 475.1 | 30 | 36 | 2 (2 / 2) | 225.3 s | 1.81 / 5.50 s | 1,004,645 |
+
+- TA01: (1) annual reported cyclist casualties in Queens (injured plus killed); (2) annual fatal share of those casualties. Both answers say they answer the question only in part.
+- TI01: (1) annual share of taxi-coded vs passenger-car-proxy crash records with at least one injury or death; (2) people injured or killed per crash record. Both answers say per-trip safety cannot be determined.
+- TI01 took longer because of its data checks: three `check_data.py` calls took 41–42 s each. Its gaps did not grow.
+
+**Next:** gold readings and trap items for TA01 and TI01, so g8.3 can score them; then the remaining questions.
+
+## 2026-11-19: TA02–TA06 r1 (v4), one batch
+
+Run 2026-11-19, 22:34–22:58 EST, as one batch (`PILOT_QIDS=TA02,TA03,TA04,TA05,TA06`). Settings are the same as for TA01/TI01:
+- Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119`; GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv.
+- Prompt SHA-256 `80677c78…`. Enumerate config `0897c172…` (`snapshot: false`); effective sandbox config `7af57afb…` in all five runs.
+- Collected with `collect_runs.py`, with `stderr.log` copied by hand. Runner summary: `runs/<label>-TA02-TA03-TA04-TA05-TA06.json`.
+
+**Results (not scored).** All five runs:
+- completed on the first attempt (0 zero-output retries), with no errors, 0 network calls and no timeouts;
+- had no snapshot hashes in `events.jsonl` and no snapshot store;
+- have every required file.
+
+| question | secs | steps | tool calls | complete options | tokens total |
+|---|---|---|---|---|---|
+| TA02 | 212.6 | 28 | 39 | 2/2 | 719,490 |
+| TA03 | 212.5 | 27 | 32 | 2/2 | 617,923 |
+| TA04 | 359.1 | 33 | 41 | 3/3 | 1,058,072 |
+| TA05 | 420.5 | 43 | 51 | 2/2 | 1,685,701 |
+| TA06 | 256.7 | 32 | 41 | 3/3 | 937,280 |
+
+**Note.** TA02's `stderr.log` (366 bytes) has one OpenCode error from its session-title helper, which runs on a separate small model (`gpt-5.4-nano-flex`): "Flex processing is temporarily unavailable" after 3 attempts. The main run was not affected (`errors: []`, complete). TA05 used 43 of the 50 steps.
+
+## 2026-11-19: TA07–TA11 r1 (v4), one batch
+
+Run 2026-11-19, 23:00–23:22 EST, as one batch (`PILOT_QIDS=TA07,TA08,TA09,TA10,TA11`). Settings are the same as the earlier formal runs:
+- Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119`; GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv.
+- Prompt SHA-256 `80677c78…`. Enumerate config `0897c172…` (`snapshot: false`); effective sandbox config `7af57afb…` in all five runs.
+- Collected with `collect_runs.py`, with `stderr.log` copied by hand. Runner summary: `runs/<label>-TA07-TA08-TA09-TA10-TA11.json`.
+
+**Results (not scored).** All five runs:
+- completed on the first attempt (0 zero-output retries), with no errors, 0 network calls and no timeouts;
+- had no snapshot hashes in `events.jsonl` and no snapshot store;
+- have every required file;
+- have an empty `stderr.log`.
+
+| question | secs | steps | tool calls | complete options | tokens total |
+|---|---|---|---|---|---|
+| TA07 | 242.6 | 27 | 36 | 2/2 | 794,373 |
+| TA08 | 184.4 | 25 | 33 | 3/3 | 535,534 |
+| TA09 | 290.8 | 28 | 34 | 2/2 | 745,701 |
+| TA10 | 274.7 | 33 | 42 | 2/2 | 876,674 |
+| TA11 | 287.5 | 27 | 37 | 3/3 | 873,784 |
+
+## 2026-11-19: TA12–TA16 r1 (v4), one batch
+
+Run 2026-11-19, 23:23–23:43 EST, as one batch (`PILOT_QIDS=TA12,TA13,TA14,TA15,TA16`). Settings are the same as the earlier formal runs:
+- Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119`; GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv.
+- Prompt SHA-256 `80677c78…`. Enumerate config `0897c172…` (`snapshot: false`); effective sandbox config `7af57afb…` in all five runs.
+- Collected with `collect_runs.py`, with `stderr.log` copied by hand. Runner summary: `runs/<label>-TA12-TA13-TA14-TA15-TA16.json`.
+
+**Results (not scored).** All five runs:
+- completed on the first attempt (0 zero-output retries), with no errors, 0 network calls and no timeouts;
+- had no snapshot hashes in `events.jsonl` and no snapshot store;
+- have every required file;
+- have an empty `stderr.log`.
+
+TA13 ran its data checks as inline `python - <<'PY'` commands (code in `events.jsonl`), so its only script file is `analyze.py`.
+
+| question | secs | steps | tool calls | complete options | tokens total |
+|---|---|---|---|---|---|
+| TA12 | 138.3 | 19 | 22 | 2/2 | 309,395 |
+| TA13 | 158.4 | 17 | 23 | 3/3 | 389,915 |
+| TA14 | 324.2 | 34 | 39 | 2/2 | 1,139,770 |
+| TA15 | 289.1 | 27 | 35 | 3/3 | 758,995 |
+| TA16 | 247.0 | 31 | 37 | 2/2 | 887,015 |
+
+## 2026-11-19/20: TA17–TA20 r1 (v4), one batch
+
+Run 2026-11-19 23:46 to 2026-11-20 00:03 EST, as one batch (`PILOT_QIDS=TA17,TA18,TA19,TA20`). Settings are the same as the earlier formal runs:
+- Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119` (tag kept for the whole set); GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv.
+- Prompt SHA-256 `80677c78…`. Enumerate config `0897c172…` (`snapshot: false`); effective sandbox config `7af57afb…` in all four runs.
+- Collected with `collect_runs.py`, with `stderr.log` copied by hand. Runner summary: `runs/<label>-TA17-TA18-TA19-TA20.json`.
+
+**Results (not scored).** All four runs:
+- completed on the first attempt (0 zero-output retries), with no errors, 0 network calls and no timeouts;
+- had no snapshot hashes in `events.jsonl` and no snapshot store;
+- have every required file;
+- have an empty `stderr.log`.
+
+TA17 and TA18 ran their data checks inline (code in `events.jsonl`), so their only script file is `analyze.py`. TA19 used 40 of the 50 steps.
+
+| question | secs | steps | tool calls | complete options | tokens total |
+|---|---|---|---|---|---|
+| TA17 | 204.5 | 20 | 29 | 2/2 | 443,742 |
+| TA18 | 178.6 | 21 | 27 | 2/2 | 456,776 |
+| TA19 | 427.9 | 40 | 55 | 3/3 | 1,811,027 |
+| TA20 | 198.5 | 22 | 25 | 2/2 | 422,945 |
+
+With this batch, all 20 ambiguous questions (TA01–TA20) have one complete r1 run. Of the insufficient questions, only TI01 has run.
+
+## 2026-11-20: TI02–TI05 r1 (v4), one batch
+
+Run 2026-11-20, 00:04–00:14 EST, as one batch (`PILOT_QIDS=TI02,TI03,TI04,TI05`). Settings are the same as the earlier formal runs:
+- Label `D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119`: the `1119` tag is kept on purpose for this series, although the run date is 11-20.
+- GPT-6 Luna, `PILOT_K=0`, `PILOT_STEPS=50`, concurrency 1, 600 s timeout, team venv.
+- Prompt SHA-256 `80677c78…`. Enumerate config `0897c172…` (`snapshot: false`); effective sandbox config `7af57afb…` in all four runs.
+- Collected with `collect_runs.py`, with `stderr.log` copied by hand. Runner summary: `runs/<label>-TI02-TI03-TI04-TI05.json`.
+
+**Results (not scored).** All four runs:
+- completed on the first attempt (0 zero-output retries), with no errors, 0 network calls and no timeouts;
+- had no snapshot hashes in `events.jsonl` and no snapshot store;
+- have every required file;
+- have an empty `stderr.log`.
+
+| question | secs | steps | tool calls | complete options | tokens total |
+|---|---|---|---|---|---|
+| TI02 | 150.3 | 17 | 22 | 2/2 | 269,333 |
+| TI03 | 160.4 | 20 | 22 | 2/2 | 339,434 |
+| TI04 | 158.4 | 22 | 32 | 2/2 | 463,535 |
+| TI05 | 166.4 | 23 | 28 | 2/2 | 417,695 |
+
+**Set status.** All 25 questions (TA01–TA20, TI01–TI05) have one complete r1 run under this label. None is scored yet: `gold_readings.json` has no entries for them.

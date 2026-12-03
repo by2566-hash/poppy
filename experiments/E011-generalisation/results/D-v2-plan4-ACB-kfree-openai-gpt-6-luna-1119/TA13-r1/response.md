@@ -1,0 +1,4 @@
+ANSWER:
+This data answers only part of the question: by police-reported crash volume, ZIP 11207 has the most included crash rows (31,169), but the data cannot establish which ZIP has the highest underlying crash risk.
+This data answers only part of the question: ZIP 11207 has the highest included total of reported injuries (13,254 people), but the data cannot determine which ZIP has the highest injury risk per exposure.
+This data answers only part of the question: ZIP 11236 has the highest included total of recorded deaths (50 people), but the data cannot determine which ZIP has the highest fatality risk per exposure.

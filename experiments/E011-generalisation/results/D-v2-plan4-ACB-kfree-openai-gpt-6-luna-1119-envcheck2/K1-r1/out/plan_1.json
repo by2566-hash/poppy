@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "yes: the file records pedestrian deaths per crash and can be summed by crash year for 2013–2025",
+    "metric": "sum of number_of_pedestrians_killed, interpreted as pedestrian fatalities recorded in the crash file",
+    "denominator": "none; an annual count of people, not a rate",
+    "population": "all police-reported NYC motor vehicle crashes with a valid crash_date in calendar years 2013 through 2025 inclusive",
+    "filters": ["crash_date is in 2013-01-01 through 2025-12-31"],
+    "years": "2013–2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "facts": "There are 2,132,218 dated crash rows in 2013–2025; all thirteen years have dates spanning January 1 through December 31. There are 0 rows with missing crash_date that cannot be assigned to a year, 0 in-population missing/impossible/empty crash_date values, 0 checked 0001-01-01 sentinel dates in the population, and 0 rows with missing number_of_pedestrians_killed.",
+    "effect_on_population_or_measure": "No in-range crash rows are dropped for date or outcome missingness, and no fatalities are omitted because the summed field is missing. Rows with no reported pedestrian deaths contribute zero to the sum; the check intentionally did not count outcome rows by their value. The date bounds show each calendar year is represented from its first to last day, including 2025.",
+    "decisions": {
+      "missing_or_unassignable_crash_date": "exclude; none found",
+      "missing_or_invalid_in_population_crash_date": "exclude; none found",
+      "default_date_sentinel_0001_01_01": "exclude; none found in the population",
+      "missing_number_of_pedestrians_killed": "exclude from no rows; none found",
+      "zero_fatality_crashes": "keep; they contribute zero to the annual sum"
+    },
+    "plan_changes": "None. Retain the original annual sum of reported pedestrian fatalities across all crashes with dates in the requested years."
+  },
+  "final_plan": {
+    "can_answer": "yes, as the annual total of pedestrian fatalities recorded in the crash file",
+    "metric": "sum of number_of_pedestrians_killed per crash, counted as pedestrian fatalities recorded in the file",
+    "denominator": "none; this is an annual count, not a rate",
+    "population": "all police-reported NYC motor vehicle crash rows with crash_date in calendar years 2013 through 2025 inclusive",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31 inclusive", "no further exclusions; the summed field is nonmissing on all in-range rows"],
+    "years": "2013–2025 inclusive; each year has observed date bounds from January 1 through December 31",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is a count of pedestrian deaths as recorded in police-reported crash records, not an independently verified count of all deaths. Data checks found 0 missing crash dates that could not be assigned, 0 missing pedestrian-killed values among the 2,132,218 in-range crash rows, and date bounds spanning the full calendar year for each requested year, including 2025."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "annual reported cyclist casualties = sum of number_of_cyclist_injured plus number_of_cyclist_killed",
+      "denominator": "none; this is an annual count, not a rate",
+      "grouping": "calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "An annual count of cyclist injuries and deaths is a direct, easy-to-read measure of reported crash harm for a local news chart.",
+      "probability": 0.72,
+      "answer": "This answers only part of whether Queens is getting safer: police-reported cyclist casualties (injuries plus deaths) numbered 722 in 2013 and 950 in 2025, with an annual low of 626 in 2018.",
+      "interpretation": "This partly addresses the question by charting annual reported cyclist casualties, defined as the sum of cyclist injuries and cyclist deaths on police-reported motor vehicle crash records assigned to Queens by a trimmed, case-insensitive borough value, for complete calendar years 2013-2025; the count ranges from 626 in 2018 to 950 in 2025 (722 in 2013). An annual count is a defensible measure of reported harm, but it does not measure risk per cyclist trip or exposure, so it cannot establish whether cycling itself became safer. We excluded partial 2012 (coverage begins July 1) and 2026 (coverage ends June 11); in complete years, 659,713 of 2,132,218 dated NYC crash rows (30.94%) had missing/unknown/default borough before filtering and could not be assigned to Queens, while no other invalid borough values and no missing cyclist injury/death fields among Queens rows were found, so only known Queens records with both outcome fields were counted."
+    },
+    {
+      "id": 2,
+      "metric": "annual fatal share of reported cyclist casualties = sum of number_of_cyclist_killed divided by the sum of number_of_cyclist_injured plus number_of_cyclist_killed",
+      "denominator": "sum of reported cyclist injuries and deaths in that year",
+      "grouping": "calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The fatal share gives a severity-focused view that complements a count by distinguishing the fatal portion of recorded cyclist casualties.",
+      "probability": 0.28,
+      "answer": "This answers only part of whether Queens is getting safer: deaths were 0.14% of reported cyclist casualties in 2013 and 0.74% in 2025, with substantial year-to-year variation and a 0.83% high in 2014.",
+      "interpretation": "This partly addresses the question with the annual fatal share, defined as the sum of cyclist deaths divided by the sum of cyclist injuries plus deaths on police-reported motor vehicle crash records assigned to Queens by a trimmed, case-insensitive borough value, for complete calendar years 2013-2025; it was 0.14% in 2013, peaked at 0.83% in 2014, and was 0.74% in 2025. This is a defensible view of severity conditional on reported cyclist casualties, but it does not measure the likelihood of a crash or death per cyclist trip and therefore cannot establish overall cycling safety. We excluded partial 2012 (coverage begins July 1) and 2026 (coverage ends June 11); 659,713 of 2,132,218 dated NYC crash rows (30.94%) in complete years had missing/unknown/default borough before filtering and could not be assigned to Queens, while no other invalid borough values and no missing cyclist injury/death fields among Queens rows were found, so the calculation includes only known Queens records with both outcome fields and uses their summed injuries plus deaths as its denominator."
+    }
+  ]
+}

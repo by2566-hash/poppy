@@ -1,0 +1,32 @@
+{
+  "id": 3,
+  "stage": "final plan",
+  "initial_plan": {
+    "answerability": "partly: the file can compare the share of police-reported crashes with a recorded pedestrian injury or death across time groups, but it has no pedestrian exposure or travel-volume denominator and therefore cannot establish risk per pedestrian trip or hour of walking.",
+    "metric": "percentage of eligible police-reported crashes with at least one pedestrian injured or killed",
+    "denominator": "number of eligible police-reported crash rows in the time group",
+    "population": "crash rows with a usable crash date and time, and nonmissing pedestrian injured and pedestrian killed counts, in complete calendar years represented in the file",
+    "filters": ["complete calendar years only", "exclude missing or invalid crash dates and times", "exclude rows missing either pedestrian injury or death count"],
+    "years": "all calendar years in the file, with partial first or last years identified in the data check and excluded",
+    "grouping": "four mutually exclusive groups: weekend late-night, weekend other hours, weekday late-night, weekday other hours; weekend means Saturday/Sunday by calendar crash date, late-night means 22:00–05:59, and other hours means 06:00–21:59."
+  },
+  "answerability": "partly: the file can compare the share of police-reported crashes with a recorded pedestrian injury or death across time groups, but it has no pedestrian exposure or travel-volume denominator and therefore cannot establish risk per pedestrian trip or hour of walking.",
+  "metric": "percentage of eligible police-reported crashes with at least one pedestrian injured or killed",
+  "denominator": "number of eligible police-reported crash rows in the time group",
+  "population": "all police-reported crash rows from complete calendar years 2013–2025 with nonmissing crash date, crash time, pedestrian injured count, and pedestrian killed count",
+  "filters": ["include only complete calendar years 2013–2025", "exclude rows missing or invalid crash date or time", "exclude rows missing either pedestrian injury or pedestrian death count"],
+  "years": "2013–2025 inclusive; exclude partial 2012 and 2026",
+  "grouping": "six mutually exclusive groups crossing calendar weekend status and time: weekend midnight timestamp, weekend other late-night, weekend other hours, weekday midnight timestamp, weekday other late-night, weekday other hours. Weekend means Saturday or Sunday by crash_date. The exact 00:00:00 timestamp is separated as a possible default candidate; other late-night means hours 22, 23, and 00–05, excluding exactly 00:00:00, by crash_date; other hours means 06:00–21:59.",
+  "data_check": {
+    "file_years_and_rows": "The file has 2,269,187 rows with dates in 2012–2026; 2012 covers 2012-07-01 through 2012-12-31 (100,545 rows) and 2026 covers 2026-01-01 through 2026-06-11 (36,424 rows), so both partial years are excluded. Complete years 2013–2025 contain 2,132,218 rows.",
+    "date_time_quality": "No null crash dates, null crash times, default crash dates (1900-01-01 or 1970-01-01), or times outside the valid clock range were found. All 13 complete years span Jan 1 through Dec 31.",
+    "outcome_quality": "Among rows with a nonnull crash time, 0 rows per year are missing number_of_pedestrians_injured and 0 are missing number_of_pedestrians_killed.",
+    "midnight_quality": "The exact 00:00:00 value occurs 23,787 times across complete years 2013–2025 (about 1.1% of those crash rows), with a sharp rise from 24 in 2015 to 2,895 in 2016. It may be a valid time or a default; the data cannot distinguish these cases."
+  },
+  "decisions_after_check": {
+    "partial_years": "Exclude 2012 and 2026 because the observed date ranges cover only part of those years.",
+    "missing_or_invalid_date_time_or_outcome": "Keep all otherwise eligible complete-year rows; checks found no missing dates, times, pedestrian outcome values, or invalid time values.",
+    "possible_midnight_default": "Show exactly 00:00:00 in its own weekend/weekday category rather than combining it with other late-night hours, because a substantial increase from 2016 suggests possible default timestamps but true midnight crashes cannot be distinguished."
+  },
+  "limitations": "This describes the share of included police-reported crashes with a recorded pedestrian casualty, not danger per pedestrian trip or hour of walking because pedestrian exposure is unavailable. The exact midnight timestamp is shown separately because it may include defaults; partial 2012 and 2026 are excluded, and the other planned date, time, and outcome filters drop no rows in 2013–2025."
+}

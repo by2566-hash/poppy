@@ -1,0 +1,38 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify the ZIP code with the largest recorded number of people injured in crashes, but cannot establish injury risk or rate without an exposure denominator.",
+    "metric": "Sum of number_of_persons_injured.",
+    "denominator": "None; this is a total number of injured people, not a rate.",
+    "population": "Crash rows in all years available in the file with a valid five-digit ZIP code and a recorded number_of_persons_injured value.",
+    "filters": ["Keep rows with a valid five-digit ZIP code.", "Exclude rows with missing number_of_persons_injured."],
+    "years": "All years present in the file; assess completeness by year before analysis.",
+    "grouping": "ZIP code."
+  },
+  "data_check_and_decisions": {
+    "facts": {
+      "rows_in_file": 2269187,
+      "valid_zip_rows_before_outcome_filter": 1577484,
+      "missing_invalid_or_placeholder_zip_rows": 691703,
+      "share_missing_invalid_or_placeholder_zip": 0.3048241507,
+      "default_zip_rows_00000_or_99999": 0,
+      "number_of_persons_injured_missing_in_valid_zip_rows": 11,
+      "share_injured_missing_in_valid_zip_rows": 0.0000069731,
+      "final_population_rows": 1577473,
+      "population_zip_values_missing_or_invalid_after_filter": 0,
+      "partial_years": ["2012-07-01 through 2012-12-31", "2026-01-01 through 2026-06-11"],
+      "full_calendar_years": "2013-2025"
+    },
+    "meaning_and_decisions": "Rows with missing, placeholder, or malformed ZIPs cannot be assigned to a ZIP group. Exclude 691703 rows (30.48% of all file rows), rather than combining them into an unknown-ZIP group, and disclose that the grouped result represents only valid-ZIP crashes. Among valid-ZIP rows, 11 (0.0007%) lack number_of_persons_injured; exclude those rows from this sum because the number injured is unknown, leaving 1577473 rows. No default ZIP values were found, and the final population has no missing or invalid ZIP group values. Retain all observed years, including partial 2012 and 2026, and disclose that 2012 covers July-December and 2026 January-June only; 2013-2025 are full calendar years."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP code with the largest recorded total of injured people in the included crashes, but cannot establish injury risk or rate without an exposure denominator.",
+    "metric": "Sum of number_of_persons_injured, the reported number of people injured per crash row.",
+    "denominator": "None; report the total number of recorded injured people per ZIP, not a rate.",
+    "population": "Crash rows dated 2012-07-01 through 2026-06-11 with a valid five-digit ZIP and a nonmissing number_of_persons_injured value.",
+    "filters": ["Trim ZIP text; retain only five-digit numeric ZIP codes other than 00000 and 99999.", "Exclude rows with missing number_of_persons_injured."],
+    "years": "All years available, 2012-2026, including partial 2012 and 2026.",
+    "grouping": "ZIP code as a five-digit text value.",
+    "limitations": "691703 of 2269187 rows (30.48%) have missing, placeholder, or malformed ZIP values and are excluded; none of the retained rows have such a ZIP. A further 11 of 1577484 valid-ZIP rows (0.0007%) have missing injury values and are excluded. 2012 is observed only from July 1 and 2026 only through June 11, while 2013-2025 are full calendar years, so totals include unequal time coverage. The data has no traffic, population, road-mile, or other exposure denominator; an injury total does not establish per-exposure risk, and counts cover police-reported crashes only."
+  }
+}

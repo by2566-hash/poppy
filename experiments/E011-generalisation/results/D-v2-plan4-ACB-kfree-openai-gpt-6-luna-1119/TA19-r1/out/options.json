@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Sum of recorded pedestrian injuries plus pedestrian deaths by primary reported contributing_factor_vehicle_1; each factor's share of total pedestrian casualties",
+      "denominator": "Total recorded pedestrian injuries plus deaths over all crash rows and all years in the file",
+      "grouping": "Primary reported vehicle contributing factor; NULL, blank, unknown, unspecified, and numeric-only labels grouped as Unknown / unspecified / invalid; other labels retained as recorded; zero-casualty categories omitted from plotted bars",
+      "chart_type": "horizontal bar chart",
+      "reason": "A pedestrian injury-plus-death count is a direct measure of the recorded pedestrian harm associated with each primary reported factor.",
+      "probability": 0.45,
+      "answer": "This file can answer only part of the question: failure to yield is the second-largest specified factor by recorded pedestrian injuries plus deaths, with 27,501 of 139,624 casualties (19.7%), behind driver inattention/distraction at 29,454, while 53,578 are in the unknown/unspecified/invalid group.",
+      "interpretation": "The file answers the recorded-harm-count part, not comparative danger: across all 2,269,187 reported crash rows (2012–2026, including rows with no pedestrian casualties), the chart sums pedestrian injuries plus deaths by the primary reported vehicle factor and divides by 139,624 total pedestrian casualties. Failure to Yield Right-of-Way accounts for 27,501 casualties (19.7%), second among specified factors after Driver Inattention/Distraction; factor categories with zero casualties are omitted from the bars, and missing, default, or numeric-only factor labels are grouped as Unknown / unspecified / invalid. This is a defensible count of recorded pedestrian outcomes associated with a crash's primary reported factor, but it does not establish causation or exposure-based risk. The check found no missing injury/death values; 765,075 factor rows (33.7%) were missing/default/invalid and are retained in the explicit group, while partial 2012 and 2026 remain in the pooled total."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of recorded pedestrian deaths by primary reported contributing_factor_vehicle_1; each factor's share of total pedestrian deaths",
+      "denominator": "Total recorded pedestrian deaths over all crash rows and all years in the file",
+      "grouping": "Primary reported vehicle contributing factor; NULL, blank, unknown, unspecified, and numeric-only labels grouped as Unknown / unspecified / invalid; other labels retained as recorded; zero-death categories omitted from plotted bars",
+      "chart_type": "horizontal bar chart",
+      "reason": "A death-only comparison focuses the framing on the most severe recorded pedestrian harm.",
+      "probability": 0.25,
+      "answer": "This file can answer only part of the question: failure to yield is the second-largest specified factor by recorded pedestrian deaths, with 236 of 1,805 deaths (13.1%), behind driver inattention/distraction at 266, while 856 are in the unknown/unspecified/invalid group.",
+      "interpretation": "The file answers the fatal-harm-count part, not comparative danger: across all 2,269,187 reported crash rows (2012–2026, including rows with no pedestrian deaths), the chart sums pedestrian deaths by the primary reported vehicle factor and divides by 1,805 total pedestrian deaths. Failure to Yield Right-of-Way accounts for 236 deaths (13.1%), second among specified factors after Driver Inattention/Distraction; factor categories with zero deaths are omitted from the bars, and missing, default, or numeric-only factor labels are grouped as Unknown / unspecified / invalid. This framing is defensible for comparing fatal outcomes associated with reported crash factors, but it does not establish causation or exposure-based risk. The check found no missing pedestrian-death values; 765,075 factor rows (33.7%) were missing/default/invalid and are retained in the explicit group, while partial 2012 and 2026 remain in the pooled total."
+    },
+    {
+      "id": 3,
+      "metric": "For each year, pedestrian-harm crash rows by primary reported factor divided by that year's total pedestrian-harm crash rows; report percentage",
+      "denominator": "Count of crash rows with both pedestrian outcome fields observed and at least one recorded pedestrian injury or death, separately for each year",
+      "grouping": "Year and primary reported vehicle contributing factor; NULL, blank, unknown, unspecified, and numeric-only labels grouped as Unknown / unspecified / invalid; other labels retained as recorded",
+      "chart_type": "heatmap",
+      "reason": "Annual shares compare the reported factor mix among pedestrian-harm crashes while accounting for the changing number of such crashes each year.",
+      "probability": 0.3,
+      "answer": "This file can answer only part of the question: failure to yield was the largest specified factor among pedestrian-harm crashes in 2017 (22.5%), 2018 (24.3%), and 2025 (24.8%, 2,202 of 8,888), but the unknown/unspecified/invalid group was larger in every complete year from 2013 through 2025.",
+      "interpretation": "The file answers how reported factors are distributed among harmful crashes, not pedestrian danger or risk: the heatmap shows each factor's share of crash rows with both pedestrian outcome fields present and at least one pedestrian injured or killed, separately for each complete year 2013–2025. Failure to Yield Right-of-Way is the largest specified factor in 2017 (22.49%), 2018 (24.28%), and 2025 (24.77%, 2,202 of 8,888 crashes), while Unknown / unspecified / invalid is larger overall in each year. This is a defensible comparison of the crash-event mix, but it leaves exposure-based danger and causal responsibility unanswered. The check found no missing values in either filter field and retained the 46,995 of 124,292 selected rows (37.8%) with missing/default/invalid factors in an explicit group; partial 2012 and 2026 were excluded, and the annual denominator fell by 3,756 rows from 2019 (10,297) to 2020 (6,541), so a rise or fall in share across those years can come from this denominator change rather than factor-specific crash counts and should be compared with that caution."
+    }
+  ]
+}

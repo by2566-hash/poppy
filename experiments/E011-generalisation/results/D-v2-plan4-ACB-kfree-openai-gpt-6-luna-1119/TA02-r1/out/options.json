@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual share (%) of eligible crashes with at least one person injured or killed, where a serious crash means number_of_persons_injured > 0 OR number_of_persons_killed > 0",
+      "denominator": "Eligible police-reported crash rows in each calendar year and day-type group with both number_of_persons_injured and number_of_persons_killed nonmissing",
+      "grouping": "Calendar year of crash_date; weekend = Saturday or Sunday; weekday = Monday through Friday; complete calendar years 2013-2025",
+      "chart_type": "Line chart (annual series by weekend/weekday)",
+      "reason": "An analyst may use any reported injury or death as a broad crash-level measure of seriousness and compare within-day-type shares rather than raw counts.",
+      "probability": 0.55,
+      "answer": "This answers the question only partly: the share of eligible crashes with an injury or death was higher on weekends in 2013-2021, while the weekday share was higher in 2022-2025.",
+      "interpretation": "This answers only part of “worse”: among police-reported NYC crashes in complete calendar years 2013-2025, defining a serious crash as one with at least one person injured or killed, the annual share of rows with both outcome counts recorded that met that definition was higher on weekends in 2013-2021 and higher on weekdays in 2022-2025. This framing is defensible because it compares the proportion of crashes involving harm within each year and day type, but it describes harm conditional on a reported crash and leaves traffic or person exposure and causes unanswered; weekend means Saturday/Sunday and weekday means Monday-Friday. The check found no missing crash dates or rows on the checked 1900-01-01 and 1970-01-01 date sentinels; partial 2012 (100,545 dated crashes, beginning July 1) and 2026 (36,424, through June 11, including 8,877 with missing death counts) were excluded, as were 42 of 2,132,218 rows in 2013-2025 (about 0.002%) missing either outcome count. The eligible-row denominator fell by 98,569 from 211,486 in 2019 to 112,917 in 2020, so a share change across those years could come from the denominator change and not the outcome, and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual fatal-crash share (%): eligible crashes with number_of_persons_killed > 0",
+      "denominator": "Eligible police-reported crash rows in each calendar year and day-type group with number_of_persons_killed nonmissing",
+      "grouping": "Calendar year of crash_date; weekend = Saturday or Sunday; weekday = Monday through Friday; complete calendar years 2013-2025",
+      "chart_type": "Line chart (annual series by weekend/weekday)",
+      "reason": "An analyst may reserve “serious” for the clearest high-severity outcome recorded here: a crash with at least one death.",
+      "probability": 0.45,
+      "answer": "This answers the question only partly: the share of crashes with at least one death was higher on weekends in every included year, including 0.29% versus 0.24% in 2025.",
+      "interpretation": "This answers only part of “worse”: among police-reported NYC crashes in complete calendar years 2013-2025, defining a fatal crash as one with at least one person killed, the annual share of rows with a death count recorded that were fatal was higher on weekends in every year (0.293% versus 0.237% in 2025). This is a defensible stricter definition of seriousness and compares fatal-crash proportions within each year and day type, but it describes fatality conditional on a reported crash and leaves traffic or person exposure and causes unanswered; weekend means Saturday/Sunday and weekday means Monday-Friday. The check found no missing crash dates or rows on the checked 1900-01-01 and 1970-01-01 date sentinels; partial 2012 (100,545 dated crashes, beginning July 1) and 2026 (36,424, through June 11, including 8,877 with missing death counts) were excluded, as were 36 of 2,132,218 rows in 2013-2025 (about 0.002%) with a missing death count. The eligible-row denominator fell by 98,569 from 211,486 in 2019 to 112,917 in 2020, so a share change across those years could come from the denominator change and not the outcome, and should be compared with that caution."
+    }
+  ]
+}

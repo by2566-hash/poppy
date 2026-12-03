@@ -1,0 +1,3 @@
+ANSWER: This dataset answers only part of whether rush hour became more dangerous: reported persons injured or killed per 100 complete-count rush-hour crashes were 26.1 in 2013, peaked at 58.7 in 2024, and were 57.5 in 2025 (chart: `out/option_1.png`).
+
+This dataset answers only part of whether rush hour became more dangerous: the share of complete-count rush-hour crashes involving injury or death was 19.2% in 2013, peaked at 44.8% in 2024, and was 44.6% in 2025 (chart: `out/option_2.png`).

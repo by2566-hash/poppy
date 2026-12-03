@@ -1,0 +1,5 @@
+I’ll compare defensible measures of motorcycle-crash counts over time, first documenting each framing and checking only the rows and fields each plan needs.
+The file contains complete annual coverage for 2013–2025; 2012 and 2026 are partial, so both final plans exclude those years. Vehicle-type gaps also mean the measure will count only records that explicitly identify a motorcycle.
+ANSWER: This data can only partly answer the question: explicitly motorcycle-coded police crash reports numbered 2,194 in 2013, 1,515 in 2020, and 2,028 in 2025, but these counts do not adjust for motorcycle travel exposure.
+
+This data can only partly answer the question: explicitly motorcycle-coded records made up 1.08% of crash reports in 2013, 0.90% in 2018, and 2.37% in 2025; that share is not a travel-adjusted risk measure.

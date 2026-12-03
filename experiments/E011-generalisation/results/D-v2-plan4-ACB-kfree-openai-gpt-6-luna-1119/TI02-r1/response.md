@@ -1,0 +1,4 @@
+The data check confirms full calendar-year coverage for 2013–2025, but borough is NULL on 659,713 of 2,132,218 crash rows. I’m retaining those rows in an Unknown/invalid group; the missing resident-population denominator means both framings will describe crash counts or shares, not per-resident rates.
+ANSWER:
+1. The crash data cannot identify the highest rate per resident, but Brooklyn had the most borough-assigned crash rows from 2013–2025, with 473,801 ([count chart](./out/option_1.png)).
+2. The crash data cannot identify the highest rate per resident, but Brooklyn had the largest borough-assigned share of all crash rows at 22.2% ([share chart](./out/option_2.png)).

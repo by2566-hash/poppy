@@ -1,0 +1,31 @@
+{
+  "id": 2,
+  "question": "Are crashes in Manhattan becoming less deadly since 2013?",
+  "initial_plan": {
+    "answerability": "partly: the data can describe reported persons killed per eligible Manhattan crash since 2013, but not crash severity beyond reported deaths or the causal reason for any change",
+    "metric": "annual number of persons killed per 1,000 eligible crashes",
+    "denominator": "eligible police-reported Manhattan crash rows in each calendar year",
+    "population": "one row per police-reported crash with borough Manhattan and a nonmissing number_of_persons_killed, in calendar years from 2013 through the latest year present",
+    "filters": ["crash_date year >= 2013", "borough = Manhattan", "number_of_persons_killed is present"],
+    "years": "2013 through the latest calendar year present in the file; inspect year coverage and disclose partial years",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Pending data check."
+  },
+  "data_check_implications_and_decisions": {
+    "rows_outside_final_years": "2026 is edge-partial: the file has Manhattan rows dated 2026-01-01 through 2026-06-11. Exclude all 5,299 Manhattan rows from 2026; 1,376 of those have missing number_of_persons_killed, and 3,923 have a reported value.",
+    "borough_filter": "Across all boroughs in 2013-2025, 659,713 of 2,132,218 rows have borough NULL, empty, or an unknown-like value. The Manhattan filter necessarily excludes them; they cannot be assigned to Manhattan from this field. There are 0 nonmissing/nonempty borough values outside the canonical borough names and unknown-like labels checked. Keep only explicitly labeled Manhattan rows and disclose this limitation.",
+    "outcome_missing": "Among Manhattan rows in 2013-2025, 6 have missing number_of_persons_killed (3 in 2017 and 3 in 2018); exclude these 6 from the eligible-crash denominator because the death rate cannot be calculated for them.",
+    "grouping_and_coverage": "All eligible rows have a usable calendar year. 2013-2025 each span Jan 1 through Dec 31 in the file; 2026 is partial. Keep complete calendar years only.",
+    "change_from_initial_plan": "Replace 'through the latest year present' with 2013-2025 to omit the partial 2026 year; otherwise retain the planned metric and filters."
+  },
+  "final_plan": {
+    "answerability": "partly: the data can describe reported persons killed per eligible Manhattan crash since 2013, but cannot establish crash deadliness in every sense, changes in underlying crash exposure, unreported crashes, or causes",
+    "metric": "1,000 × (sum of number_of_persons_killed / eligible Manhattan crash rows), by calendar year; count every reported person killed and retain zero-death crashes in the denominator",
+    "denominator": "count of eligible crash rows in each year; one record per police-reported crash",
+    "population": "Police-reported crashes dated 2013-01-01 through 2025-12-31, explicitly labeled borough Manhattan, with number_of_persons_killed present",
+    "filters": ["crash_date in 2013-2025", "borough is explicitly Manhattan", "number_of_persons_killed is nonmissing"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is reported persons killed per 1,000 reported Manhattan crash records, not a causal measure or a measure of all dimensions of severity. The borough field is missing, empty, or unknown-like for 659,713 of 2,132,218 records in 2013-2025, so those records cannot be assigned geographically; no noncanonical borough values were found. Six Manhattan records have missing death counts and are excluded. 2026 is partial through June 11 and is excluded."
+  }
+}

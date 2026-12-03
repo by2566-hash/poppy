@@ -1,0 +1,4 @@
+ANSWER:
+- This addresses only the police-reported crash component: the exact label appears in 23,634 crashes in 2013, reaches an annual high of 60,304 in 2018, and appears in 22,353 in 2025; it cannot determine whether distracted driving itself is getting worse.
+- This addresses only the distribution of recorded crash labels: the exact label is present on 11.6% of crash rows in 2013, a high of 27.5% in 2019, and 26.1% in 2025, so it does not establish whether distracted driving itself is getting worse.
+- This addresses only injury burden in these labeled crashes: reported injured-person totals are 6,202 in 2013, a high of 17,569 in 2019, and 13,324 in 2025, without showing that distraction caused the injuries or itself got worse.

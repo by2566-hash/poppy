@@ -1,0 +1,3 @@
+ANSWER:
+Partly: in complete years 2013–2025, NYC police reports recorded 1,593 crash rows with an exact “Alcohol Involvement” contributing-factor label in 2013, a peak of 2,769 in 2016, and 1,705 in 2025; this count does not cover every alcohol-related crash.
+Partly: in complete years 2013–2025, the share of NYC crash rows with that exact recorded label was 0.78% in 2013, reached 2.03% in 2024, and was 1.99% in 2025; this reflects recorded labels, not every alcohol-related crash.

@@ -1,0 +1,5 @@
+I’ll compare weekend and weekday crashes using distinct, supportable definitions of “serious”—fatal crashes and crashes with at least one person injured or killed—then check coverage and missingness before computing results.
+The checks show 2012 and 2026 are partial years, and 2026 has substantial missing death reporting, so both final comparisons use complete calendar years 2013–2025. The included-year outcome fields are nearly complete; I’m calculating annual weekend/weekday shares now, keeping missing outcomes out of the denominator.
+ANSWER:
+1. This answers the question only partly: the share of eligible crashes with an injury or death was higher on weekends in 2013–2021, while the weekday share was higher in 2022–2025.
+2. This answers the question only partly: the share of crashes with at least one death was higher on weekends in every included year, including 0.29% versus 0.24% in 2025.

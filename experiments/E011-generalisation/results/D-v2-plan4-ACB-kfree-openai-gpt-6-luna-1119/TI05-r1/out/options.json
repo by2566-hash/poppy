@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows per calendar month",
+      "denominator": "One calendar month; an unadjusted crash count, not a per-vehicle or exposure-adjusted rate",
+      "grouping": "Each calendar month from January 2024 through December 2025 in chronological order",
+      "chart_type": "line chart",
+      "reason": "A monthly count is the most direct available description of recorded crash volume and makes the January 2025 timing visible.",
+      "probability": 0.65,
+      "answer": "This data cannot determine whether risk per vehicle in the toll zone fell; for Manhattan-borough crashes, monthly counts were 850–1,286 in 2025, versus 791–1,183 in 2024.",
+      "interpretation": "This framing only partly answers the question: it plots monthly counts of police-reported crash rows dated January 2024 through December 2025 whose borough, after trimming whitespace and ignoring case, is Manhattan, with January 2025 marked. The measure is a count per calendar month rather than a per-vehicle rate; monthly counts range from 791 to 1,183 in 2024 and 850 to 1,286 in 2025. This is a defensible descriptive comparison of recorded crash volume, but it cannot establish toll-zone crash risk per vehicle because the file supplies neither a toll-zone boundary nor vehicle exposure. The check found 43,116 of 176,862 dated rows (24.3783%) had missing or unknown borough and excluded them; there were zero other unrecognized nonmissing borough values, and normalization retained the 25,132 Manhattan rows whose strings varied in case/whitespace; the file dates span January 1–December 31 in each year, and no selected-population dates were missing."
+    },
+    {
+      "id": 2,
+      "metric": "Police-reported crash rows per calendar day in each calendar month",
+      "denominator": "Calendar days in the month; not vehicle counts, trips, or vehicle-miles",
+      "grouping": "Each calendar month from January 2024 through December 2025 in chronological order",
+      "chart_type": "line chart",
+      "reason": "Dividing monthly crash counts by calendar days accounts for the different lengths of months while retaining a readily interpretable frequency measure.",
+      "probability": 0.35,
+      "answer": "This data cannot determine whether risk per vehicle in the toll zone fell; Manhattan-borough crashes averaged 27.13–38.43 rows per calendar day by month in 2024 and 28.32–41.67 in 2025.",
+      "interpretation": "This framing only partly answers the question: it charts police-reported crash rows dated January 2024 through December 2025 whose borough, after trimming whitespace and ignoring case, is Manhattan, grouped by calendar month. Each plotted value is that month's crash-row count divided by the number of calendar days in that month, giving ranges of 27.13–38.43 rows per day across 2024 months and 28.32–41.67 across 2025 months. This is defensible for comparing monthly crash frequency while adjusting for month length, but calendar days are not a measure of vehicle exposure and the borough field cannot isolate the toll zone, so it does not establish vehicle-level risk or a pricing effect. The check found 43,116 of 176,862 dated rows (24.3783%) had missing or unknown borough and excluded them; there were zero other unrecognized nonmissing borough values, and normalization retained the 25,132 Manhattan rows whose strings varied in case/whitespace; the file dates span January 1–December 31 in each year, and no selected-population dates were missing."
+    }
+  ]
+}

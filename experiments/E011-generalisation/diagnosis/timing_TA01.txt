@@ -1,0 +1,21 @@
+TA01-r1      wall  583.3s  steps 20  tool calls 22  tool time    3.1s  model+harness  580.3s  model s/step  29.0
+    slowest tool    1.2s  bash: python out/check_data.py
+    slowest tool    0.5s  glob: glob
+    slowest tool    0.4s  bash: python out/check_data.py
+TA01-r1-timeout-601s wall  580.7s  steps 18  tool calls 22  tool time   19.0s  model+harness  561.7s  model s/step  31.2
+    slowest tool   14.0s  bash: python3 out/analyze.py
+    slowest tool    2.3s  bash: python3 out/analyze.py
+    slowest tool    1.1s  bash: python3 out/data_check.py
+A1-r3        wall  208.6s  steps 20  tool calls 25  tool time    9.4s  model+harness  199.2s  model s/step  10.0
+    slowest tool    7.6s  bash: python3 out/analyze.py
+    slowest tool    0.6s  bash: python3 -c "import json, pathlib, pandas as pd; out=pathlib.Path('out'); opts=json.loads((
+    slowest tool    0.5s  bash: python3 out/check_plans.py
+K1-r1        wall  109.8s  steps 20  tool calls 22  tool time    9.1s  model+harness  100.7s  model s/step   5.0
+    slowest tool    7.7s  bash: python3 out/analysis_1.py
+    slowest tool    0.6s  bash: python3 -c 'import duckdb; c=duckdb.connect(); print(c.execute("SELECT count(*) FILTER (WH
+    slowest tool    0.3s  bash: python3 -c 'import duckdb,csv; from pathlib import Path; p="data/crashes.parquet"; con=duc
+# K1 envcheck (label D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119-envcheck): NOT collected (no meta.json). Timed from the sandbox events.jsonl, which holds only the zero-output retry (attempt 2, cut off); attempt 1's events were overwritten.
+K1-envcheck-attempt2-partial wall  106.7s  steps  2  tool calls  3  tool time    0.2s  model+harness  106.5s  model s/step  53.3
+    slowest tool    0.2s  glob: glob
+    slowest tool    0.0s  read: /Users/chloehe/poppy-sandbox/E011/D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1119-envcheck/K1-
+    slowest tool    0.0s  todowrite: todowrite

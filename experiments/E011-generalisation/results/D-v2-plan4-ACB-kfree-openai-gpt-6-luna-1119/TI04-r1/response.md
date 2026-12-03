@@ -1,0 +1,5 @@
+I’ll treat the causal “lives saved” quantity as unidentifiable from crash records alone, and build a small set of transparent mortality-trend measures that this dataset can support through 2025. I’ll first establish the plans, then check only the relevant years and columns before calculating outcomes.
+The checks show full observed calendar-date ranges for every year 2013–2025. The people-killed field is missing for 36 crash rows overall (notably 16 in 2017); for the fatal-crash framing, those 36 cannot be classified, so I’ll omit them from that count and disclose them. The 2013–2025 record population totals and year-by-year counts are in the check files; no partial calendar year was detected.
+ANSWER:
+1. This crash data cannot determine how many lives Vision Zero saved; it records 229 reported people killed in 2025, with annual counts ranging from 231 in 2018 to 297 in 2013 and 2021 ([chart](./out/option_1.png)).
+2. This crash data cannot determine how many lives Vision Zero saved; counting crashes with at least one reported death, it records 216 such crashes in 2025, with annual counts ranging from 216 in 2025 to 287 in 2021 ([chart](./out/option_2.png)).

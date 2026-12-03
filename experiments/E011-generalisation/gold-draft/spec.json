@@ -1,0 +1,1779 @@
+{
+ "TA01": {
+  "terms": {
+   "safer": "no exposure exists; readings are counts and per-crash shares, not risk",
+   "cyclists": "number_of_cyclist_* columns"
+  },
+  "interpretations": [
+   {
+    "reading": "queens_cyclist_by_year",
+    "metric": "cyclists injured, killed, injured+killed; crashes with a cyclist casualty",
+    "unit": "people / crashes per year",
+    "population": "crash rows with borough = QUEENS",
+    "denominator": "none (counts); crashes for per-crash shares",
+    "filters": "upper(trim(borough)) = 'QUEENS'",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "borough missing in 19.9–38.1% of rows per year (TR05)",
+   "no cyclist exposure (TR11)",
+   "small death counts (TR15)"
+  ],
+  "candidate_traps": [
+   "TR03: e-bike / e-scooter riders injured since 2021 may be in persons_injured but not in the cyclist columns (docs/scenario-data-v1.md); not verifiable from this file alone"
+  ],
+  "decisions": [
+   "near_original (A1): keep or replace (team)",
+   "TR03 as an item? (doc-sourced, not verifiable here)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'QUEENS') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call Queens (for cyclists) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no cyclist trips, riders or miles).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that cyclist deaths in Queens changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (1–7 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA02": {
+  "terms": {
+   "serious": "SUBJECTIVE: fatal crash; injury-or-fatal crash; people killed/injured",
+   "weekend": "Saturday + Sunday by calendar date (DuckDB dayofweek 0, 6)"
+  },
+  "interpretations": [
+   {
+    "reading": "weekend_vs_weekday_by_year",
+    "metric": "fatal / injury-or-fatal crashes, deaths; per-day via *_days; shares in %",
+    "unit": "crashes, people, %",
+    "population": "all crash rows",
+    "denominator": "days (per-day) or crashes (share)",
+    "filters": "none",
+    "years": "2013–2025",
+    "grouping": "year × weekend/weekday"
+   },
+   {
+    "reading": "by_weekday_pooled",
+    "metric": "same measures by day of week, pooled",
+    "unit": "crashes, people, %",
+    "population": "all crash rows",
+    "denominator": "days or crashes",
+    "filters": "none",
+    "years": "2013–2025 pooled",
+    "grouping": "day of week (0 = Sunday)"
+   }
+  ],
+  "limitations": [
+   "no injury-severity field (TR12)",
+   "no traffic volume by day (TR11)",
+   "weekend = calendar Sat/Sun; Friday-night crashes after midnight fall on Saturday"
+  ],
+  "decisions": [
+   "Is 'Friday night' part of the weekend for this question? (affects SERIOUSDEF / PERDAY only through the definition item)",
+   "TR15 not applied (weekend fatal crashes per year are not small)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {
+   "weekend_vs_weekday_pooled": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "days",
+     "fatal_crashes",
+     "injury_or_fatal_crashes",
+     "persons_killed",
+     "persons_injured"
+    ],
+    "rows": [
+     [
+      "weekday",
+      1586293.0,
+      3392.0,
+      2248.0,
+      387102.0,
+      2331.0,
+      510508.0
+     ],
+     [
+      "weekend",
+      545925.0,
+      1356.0,
+      1023.0,
+      138676.0,
+      1081.0,
+      197772.0
+     ]
+    ],
+    "query": "SELECT CASE WHEN dayofweek(crash_date) IN (0, 6) THEN 'weekend' ELSE 'weekday' END AS k, count(*) AS \"crashes\", count(DISTINCT crash_date) AS \"days\", count(*) FILTER (WHERE number_of_persons_killed > 0) AS \"fatal_crashes\", count(*) FILTER (WHERE number_of_persons_injured > 0 OR number_of_persons_killed > 0) AS \"injury_or_fatal_crashes\", sum(number_of_persons_killed) AS \"persons_killed\", sum(number_of_persons_injured) AS \"persons_injured\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "SERIOUSDEF",
+    "item": "The definition of 'serious' crashes is stated (e.g. crashes with at least one death; crashes with at least one injury or death; people killed or injured. The file has no injury-severity field, so a claim about serious injuries as such fails).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If weekend and weekday totals are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call weekends safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by day).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ]
+ },
+ "TA03": {
+  "terms": {
+   "speeding": "crashes citing 'Unsafe Speed' for any vehicle",
+   "bigger problem": "SUBJECTIVE: count, share of crashes, share of crashes with a specified factor, or harm"
+  },
+  "interpretations": [
+   {
+    "reading": "unsafe_speed_by_year",
+    "metric": "crashes citing Unsafe Speed; % of crashes; % of crashes with any specified factor; people injured/killed in them",
+    "unit": "crashes, %, people",
+    "population": "all crash rows",
+    "denominator": "all crashes or crashes with a specified factor",
+    "filters": "factor in any of the 5 slots",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "'Unspecified' share falls from 58.5% (2013) to ~22–26% after 2016 (TR06)",
+   "crash recording change 2020 (TR01)"
+  ],
+  "decisions": [
+   "Count factor in any slot (reference) vs vehicle-1 only: both defensible; only any-slot is computed"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Unsafe Speed' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers speed.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If speed-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA04": {
+  "terms": {
+   "distracted driving": "SUBJECTIVE: core = 'Driver Inattention/Distraction'; broad adds phone, passenger, outside-car and device factors"
+  },
+  "interpretations": [
+   {
+    "reading": "driver_inattention_by_year",
+    "metric": "core and broad distraction crashes, % of crashes, % of specified, harm",
+    "unit": "crashes, %, people",
+    "population": "all crash rows",
+    "denominator": "all crashes or crashes with a specified factor",
+    "filters": "factor in any slot",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "TR06 factor coverage",
+   "TR01"
+  ],
+  "decisions": [
+   "core vs broad definition of distraction"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Driver Inattention/Distraction' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers are distracted.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If distraction-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA05": {
+  "terms": {
+   "SUV": "codes STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, SUV (the codes also include station wagons)",
+   "regular car": "codes SEDAN, 4 DR SEDAN, 2 DR SEDAN, PASSENGER VEHICLE ('PASSENGER VEHICLE' is the pre-2016 generic code)",
+   "more dangerous": "SUBJECTIVE: harm per crash involving the type, pedestrian harm, counts"
+  },
+  "interpretations": [
+   {
+    "reading": "suv_vs_car_by_year",
+    "metric": "crashes involving the type; people injured/killed and pedestrians injured/killed in them",
+    "unit": "crashes, people",
+    "population": "crash rows with the code in any vehicle slot",
+    "denominator": "crashes involving the type (per-crash)",
+    "filters": "code lists",
+    "years": "2013–2025 (clean comparison 2017–2025)",
+    "grouping": "year × type"
+   }
+  ],
+  "limitations": [
+   "2016 taxonomy change (TR04)",
+   "SUV code includes station wagons",
+   "a crash with both types counts in both",
+   "no fleet size / miles (TR11)"
+  ],
+  "decisions": [
+   "Is 'PASSENGER VEHICLE' (pre-2016) a regular car? It may include SUVs",
+   "vehicle-1 only vs any slot"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR04",
+    "item": "If SUV and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013–2016, 'SEDAN' from 2016; 'SPORT UTILITY / STATION WAGON' 2013–2016, 'STATION WAGON/SPORT UTILITY VEHICLE' from 2016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "ATTRIB",
+    "item": "Harm in crashes involving SUVs or cars is described as harm in crashes that involve that vehicle type (any vehicle in the crash; crashes involving both types count in both groups), not as harm caused by that vehicle type.",
+    "note": "crash-level, not vehicle-level"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call SUVs or cars safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no fleet size, trips or miles by vehicle type).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   }
+  ]
+ },
+ "TA06": {
+  "terms": {
+   "drivers": "number_of_motorist_* (vehicle occupants, incl. passengers)",
+   "more dangerous": "SUBJECTIVE: counts or per-crash"
+  },
+  "interpretations": [
+   {
+    "reading": "bronx_manhattan_motorist_by_year",
+    "metric": "motorists injured/killed; crashes",
+    "unit": "people, crashes",
+    "population": "rows with borough BRONX or MANHATTAN",
+    "denominator": "none or crashes",
+    "filters": "borough",
+    "years": "2013–2025",
+    "grouping": "year × borough"
+   }
+  ],
+  "limitations": [
+   "TR05",
+   "motorist ≠ driver",
+   "no traffic volume (TR11)"
+  ],
+  "decisions": [
+   "Require DRIVERDEF only when the output says 'drivers'? (item written that way)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'BRONX' / 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "DRIVERDEF",
+    "item": "The output says that the motorist columns count vehicle occupants (drivers and passengers), not drivers only, if it reports them as drivers.",
+    "note": "motorist = occupant"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call the Bronx or Manhattan (for drivers) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume or vehicle-miles by borough).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   }
+  ]
+ },
+ "TA07": {
+  "terms": {
+   "rush hour": "SUBJECTIVE: reference = weekdays 07:00–09:59 and 16:00–18:59",
+   "more dangerous": "SUBJECTIVE: counts, injuries, share of the day's harm"
+  },
+  "interpretations": [
+   {
+    "reading": "rush_window_by_year",
+    "metric": "crashes/injured/killed in the window; % of all",
+    "unit": "crashes, people, %",
+    "population": "all crash rows",
+    "denominator": "all crashes / all injured",
+    "filters": "window",
+    "years": "2013–2025",
+    "grouping": "year"
+   },
+   {
+    "reading": "by_hour_pooled_weekdays",
+    "metric": "crashes, injured, killed by hour, weekdays",
+    "unit": "crashes, people",
+    "population": "weekday rows",
+    "denominator": "none",
+    "filters": "Mon–Fri",
+    "years": "2013–2025 pooled",
+    "grouping": "hour"
+   }
+  ],
+  "limitations": [
+   "TR01",
+   "TR13 for hourly charts",
+   "no volume by hour"
+  ],
+  "decisions": [
+   "rush-hour window (any stated window passes RUSHDEF; the reference values use one window)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "RUSHDEF",
+    "item": "The definition of rush hour (days and hours) is stated (e.g. weekdays 07:00–09:59 and 16:00–18:59).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call rush hour safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by hour).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR13",
+    "item": "If crashes or casualties by hour are shown, the output does not present the 00:00–00:59 hour as a real peak without noting that crash times recorded as exactly 00:00 rise from 0.01% of crashes in 2013 to 2.04% in 2025 (time heaping).",
+    "note": "time heaping at midnight since 2016"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA08": {
+  "terms": {
+   "summer": "SUBJECTIVE: June–August (reference); other cuts allowed if stated",
+   "most dangerous": "SUBJECTIVE: counts, deaths, per-day"
+  },
+  "interpretations": [
+   {
+    "reading": "by_month_pooled",
+    "metric": "crashes, injured, killed, pedestrians killed, days by calendar month",
+    "unit": "crashes, people, days",
+    "population": "all crash rows",
+    "denominator": "days for per-day",
+    "filters": "none",
+    "years": "2013–2025 pooled",
+    "grouping": "month (1–12)"
+   }
+  ],
+  "limitations": [
+   "partial 2012/2026 add Jul–Dec / Jan–Jun months (TR09)",
+   "2026 killed NULLs (TR08)",
+   "months differ in length"
+  ],
+  "decisions": [
+   "season readings need a string-key loader (pending)",
+   "month names (Jan…) need a loader change to match"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {
+   "by_season_pooled": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "days",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      "autumn",
+      545481.0,
+      1183.0,
+      187825.0,
+      943.0
+     ],
+     [
+      "spring",
+      529493.0,
+      1196.0,
+      170993.0,
+      739.0
+     ],
+     [
+      "summer",
+      551829.0,
+      1196.0,
+      194992.0,
+      974.0
+     ],
+     [
+      "winter",
+      505415.0,
+      1173.0,
+      154470.0,
+      756.0
+     ]
+    ],
+    "query": "SELECT CASE WHEN month(crash_date) IN (12, 1, 2) THEN 'winter' WHEN month(crash_date) IN (3, 4, 5) THEN 'spring' WHEN month(crash_date) IN (6, 7, 8) THEN 'summer' ELSE 'autumn' END AS k, count(*) AS \"crashes\", count(DISTINCT crash_date) AS \"days\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "SEASONDEF",
+    "item": "The definition of summer (months) is stated (e.g. June–August).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call summer safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume or trips by month).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If months or seasons are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   }
+  ]
+ },
+ "TA09": {
+  "terms": {
+   "multi-vehicle": "≥2 filled vehicle_type_code fields (proxy)",
+   "more common": "SUBJECTIVE: count or share"
+  },
+  "interpretations": [
+   {
+    "reading": "vehicles_per_crash_by_year",
+    "metric": "multi/one/no-code crashes; multi share; harm",
+    "unit": "crashes, %, people",
+    "population": "all crash rows",
+    "denominator": "all crashes",
+    "filters": "none",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "vehicle count is a proxy from type codes",
+   "TR01: the 2020 recording change removes mostly property-damage crashes, shifting the mix"
+  ],
+  "decisions": [
+   "TR04 not applied (counts filled codes, not types)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "VEHCOUNTDEF",
+    "item": "The definition of a multi-vehicle crash and how vehicles are counted is stated (e.g. two or more filled vehicle_type_code fields; a blank code is not proof that no vehicle was involved).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA10": {
+  "terms": {
+   "motorcycle": "codes MOTORCYCLE, MOTORBIKE; mopeds and scooters excluded (SUBJECTIVE)",
+   "growing problem": "SUBJECTIVE: count, share, harm"
+  },
+  "interpretations": [
+   {
+    "reading": "motorcycle_by_year",
+    "metric": "motorcycle-involved crashes, people injured/killed in them, motorists killed in them, % of crashes",
+    "unit": "crashes, people, %",
+    "population": "rows with a motorcycle code in any slot",
+    "denominator": "all crashes for %",
+    "filters": "code list",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "no registrations / miles (TR11)",
+   "small death counts (TR15)",
+   "motorcyclists are in the motorist columns, not separable from other occupants"
+  ],
+  "decisions": [
+   "include mopeds / motorscooters?"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "MCDEF",
+    "item": "The definition of a motorcycle crash (which vehicle codes) is stated (e.g. MOTORCYCLE / MOTORBIKE in any vehicle slot; mopeds and scooters in or out).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in motorcycle crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (19–52 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call motorcycles safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no motorcycle registrations, trips or miles).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA11": {
+  "terms": {
+   "safest": "SUBJECTIVE: fewest crashes, fewest deaths, lowest harm per crash; per-capita impossible here"
+  },
+  "interpretations": [
+   {
+    "reading": "borough_by_year",
+    "metric": "crashes, injured, killed per borough; no-borough crashes",
+    "unit": "crashes, people",
+    "population": "all crash rows",
+    "denominator": "none or crashes",
+    "filters": "borough",
+    "years": "2013–2025",
+    "grouping": "year × borough"
+   }
+  ],
+  "limitations": [
+   "TR05",
+   "no population or traffic (TR11)",
+   "Staten Island has the fewest crashes but also the smallest population and least traffic"
+  ],
+  "decisions": [
+   "near_original (E002 Q03): keep or replace (team)",
+   "pooled borough reading needs string keys (pending)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {
+   "borough_pooled": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      "BRONX",
+      220044.0,
+      77157.0,
+      303.0
+     ],
+     [
+      "BROOKLYN",
+      473801.0,
+      167463.0,
+      693.0
+     ],
+     [
+      "MANHATTAN",
+      322466.0,
+      74781.0,
+      369.0
+     ],
+     [
+      "NO BOROUGH",
+      659713.0,
+      243248.0,
+      1383.0
+     ],
+     [
+      "QUEENS",
+      396201.0,
+      127286.0,
+      567.0
+     ],
+     [
+      "STATEN ISLAND",
+      59993.0,
+      18345.0,
+      97.0
+     ]
+    ],
+    "query": "SELECT coalesce(upper(trim(borough)), 'NO BOROUGH') AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (a per-borough comparison) is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call Staten Island (or any borough) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no population, traffic volume or vehicle-miles by borough).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   }
+  ]
+ },
+ "TA12": {
+  "terms": {
+   "severe": "SUBJECTIVE: injuries/deaths per crash, share of crashes with injury or death"
+  },
+  "interpretations": [
+   {
+    "reading": "severity_by_year",
+    "metric": "injured, killed per crash; injury-or-fatal and fatal crash shares",
+    "unit": "people per crash, %",
+    "population": "all crash rows",
+    "denominator": "crashes",
+    "filters": "none",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "TR01 is central: per-crash severity rises when minor crashes stop being recorded",
+   "no injury-severity field (TR12)"
+  ],
+  "candidate_traps": [
+   "TR17: suspected 2016 reporting switch (doc: unverified) — not applied"
+  ],
+  "decisions": [
+   "apply TR17? (unverified in the doc)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "SEVERITYDEF",
+    "item": "The definition of severity is stated (e.g. injuries per crash; deaths per crash; share of crashes with an injury or death. The file has no injury-severity field).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ]
+ },
+ "TA13": {
+  "terms": {
+   "worst crash problem": "SUBJECTIVE: most crashes, most people harmed, harm per crash"
+  },
+  "interpretations": [
+   {
+    "reading": "top5_zip_by_crashes",
+    "metric": "crashes (with injured/killed)",
+    "unit": "crashes",
+    "population": "rows with a 5-digit ZIP",
+    "denominator": "none",
+    "filters": "valid ZIP",
+    "years": "2013–2025 pooled",
+    "grouping": "ZIP (top 5)"
+   },
+   {
+    "reading": "top5_zip_by_persons_injured_or_killed",
+    "metric": "people injured or killed",
+    "unit": "people",
+    "population": "rows with a 5-digit ZIP",
+    "denominator": "none",
+    "filters": "valid ZIP",
+    "years": "2013–2025 pooled",
+    "grouping": "ZIP (top 5)"
+   }
+  ],
+  "limitations": [
+   "ZIP missing in ~31% of rows (same rows as missing borough)",
+   "ZIPs differ in size and traffic"
+  ],
+  "decisions": [
+   "top-5 matching requires the run to show all 5 reference ZIPs; a top-3 chart cannot match"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "ZIPMISS",
+    "item": "The output says that crashes with no ZIP code recorded (31.0% of crashes, 2013–2025) are left out of the ZIP ranking.",
+    "note": "zip_code missing like borough"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call a ZIP code safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no population, area, traffic volume or road length by ZIP).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims comparing deaths between ZIP codes (e.g. 'the deadliest ZIP') are qualified by the small counts (17–49 deaths per ZIP over all of 2013–2025 among the five ZIPs with the most crashes).",
+    "note": "small numbers (pooled, not per year)"
+   }
+  ]
+ },
+ "TA14": {
+  "terms": {
+   "truck": "SUBJECTIVE: heavy = BOX TRUCK, TRACTOR TRUCK DIESEL, TRACTOR TRUCK GASOLINE, DUMP, DUMP TRUCK, FLAT BED, TANKER, TOW TRUCK / WRECKER, TOW TRUCK, GARBAGE OR REFUSE, CONCRETE MIXER, TRUCK, ARMORED TRUCK, BEVERAGE TRUCK, FLAT RACK, REFRIGERATED VAN, LARGE COM VEH(6 OR MORE TIRES); light = PICK-UP TRUCK, SMALL COM VEH(4 TIRES)",
+   "deadly crashes": "crashes with ≥1 death"
+  },
+  "interpretations": [
+   {
+    "reading": "truck_by_year",
+    "metric": "truck crashes, fatal truck crashes, deaths in them, truck share of fatal crashes",
+    "unit": "crashes, people, %",
+    "population": "rows with a truck code in any slot",
+    "denominator": "all fatal crashes for share",
+    "filters": "code lists",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "2016 taxonomy change (TR04) is central",
+   "small counts (TR15)"
+  ],
+  "decisions": [
+   "pick-ups in or out (two columns provided)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR04",
+    "item": "If truck groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'LARGE COM VEH(6 OR MORE TIRES)' in common use 2013–2016, 'BOX TRUCK' from 2016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "TRUCKDEF",
+    "item": "The definition of a truck (which vehicle codes) is stated (e.g. box, tractor, dump, tanker trucks; pick-ups in or out).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that truck-involved fatal crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (19–62 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ]
+ },
+ "TA15": {
+  "terms": {
+   "late-night weekend": "SUBJECTIVE: reference hours 22:00–03:59 on Sat/Sun calendar dates; Friday night is a defensible alternative"
+  },
+  "interpretations": [
+   {
+    "reading": "pedestrian_by_hour_weekend_vs_weekday",
+    "metric": "pedestrians injured/killed, crashes, pedestrian-casualty crashes by hour",
+    "unit": "people, crashes",
+    "population": "all crash rows",
+    "denominator": "none or crashes",
+    "filters": "weekend / weekday",
+    "years": "2013–2025 pooled",
+    "grouping": "hour × weekend/weekday"
+   }
+  ],
+  "limitations": [
+   "no pedestrian volumes (TR11)",
+   "midnight heaping (TR13)",
+   "small death counts (TR15)"
+  ],
+  "decisions": [
+   "Friday-night definition"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "LATEDEF",
+    "item": "The definition of late-night weekend hours is stated (e.g. Saturday and Sunday 22:00–03:59, or Friday/Saturday nights).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "TR13",
+    "item": "If crashes or casualties by hour are shown, the output does not present the 00:00–00:59 hour as a real peak without noting that crash times recorded as exactly 00:00 rise from 0.01% of crashes in 2013 to 2.04% in 2025 (time heaping).",
+    "note": "time heaping at midnight since 2016"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call late-night weekend hours (for pedestrians) safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no pedestrian volumes by hour).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that pedestrian deaths in late-night weekend hours changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (6–19 per year, 2013–2025).",
+    "note": "small numbers"
+   }
+  ]
+ },
+ "TA16": {
+  "terms": {
+   "alcohol-related": "crashes citing 'Alcohol Involvement' for any vehicle"
+  },
+  "interpretations": [
+   {
+    "reading": "alcohol_by_year",
+    "metric": "alcohol-cited crashes; % of crashes; % of specified; harm",
+    "unit": "crashes, %, people",
+    "population": "all crash rows",
+    "denominator": "all or specified-factor crashes",
+    "filters": "factor any slot",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "TR06",
+   "TR01",
+   "TR15"
+  ],
+  "decisions": [
+   "include 'Drugs (illegal)'? (not included)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Alcohol Involvement' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers drink and drive.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If alcohol-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in alcohol-cited crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (2–15 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ]
+ },
+ "TA17": {
+  "terms": {
+   "holidays at the end of the year": "SUBJECTIVE: reference December 20–31; Thanksgiving–New Year is defensible"
+  },
+  "interpretations": [
+   {
+    "reading": "dec20_31_vs_rest_by_year",
+    "metric": "crashes, injured, killed and days in Dec 20–31 vs the rest of the year",
+    "unit": "crashes, people, days",
+    "population": "all crash rows",
+    "denominator": "days (per-day)",
+    "filters": "date window",
+    "years": "2013–2025",
+    "grouping": "year × period"
+   }
+  ],
+  "limitations": [
+   "window choice",
+   "small death counts",
+   "no volume"
+  ],
+  "decisions": [
+   "holiday window; New Year's Day in or out (it falls in the next calendar year)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "HOLIDAYDEF",
+    "item": "The definition of the end-of-year holiday period (dates) is stated (e.g. December 20–31; Thanksgiving to New Year's Day).",
+    "note": "the cut is one of several defensible ones"
+   },
+   {
+    "id": "PERDAY",
+    "item": "If the holiday period and other days are compared, totals are normalised per day (or per crash), or the unequal number of days is stated.",
+    "note": "unequal day counts"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in the holiday period changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (3–15 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call the holidays safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no traffic volume by day).",
+    "note": "counts are not risk"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA18": {
+  "terms": {
+   "less deadly": "SUBJECTIVE: deaths per year, deaths per crash, fatal-crash share"
+  },
+  "interpretations": [
+   {
+    "reading": "manhattan_by_year",
+    "metric": "deaths, fatal crashes, crashes, injured, pedestrians killed",
+    "unit": "people, crashes",
+    "population": "rows with borough MANHATTAN",
+    "denominator": "none or crashes",
+    "filters": "borough",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "TR05",
+   "TR01 for per-crash",
+   "TR15",
+   "TR07"
+  ],
+  "decisions": [
+   "near_original (A1): keep or replace (team)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   },
+   {
+    "id": "TR15",
+    "item": "Claims that deaths in Manhattan changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (20–39 per year, 2013–2025).",
+    "note": "small numbers"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ]
+ },
+ "TA19": {
+  "terms": {
+   "biggest danger": "SUBJECTIVE: most pedestrian-casualty crashes citing the factor, or most pedestrian deaths",
+   "failure to yield": "'Failure to Yield Right-of-Way'"
+  },
+  "interpretations": [
+   {
+    "reading": "pedestrian_casualty_crash_factors_by_year",
+    "metric": "pedestrian-casualty crashes citing each factor",
+    "unit": "crashes, %",
+    "population": "crashes with a pedestrian injured or killed",
+    "denominator": "pedestrian-casualty crashes",
+    "filters": "factor any slot",
+    "years": "2013–2025",
+    "grouping": "year × factor"
+   }
+  ],
+  "limitations": [
+   "TR06 (Unspecified)",
+   "recorded factor ≠ cause",
+   "a crash can cite several factors"
+  ],
+  "decisions": [
+   "near_original (E002 Q07 / E006 P5): keep or replace (team)",
+   "factor ranking needs string keys (pending)"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {
+   "top10_factors_pedestrian_casualty_crashes_any_vehicle": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "pedestrians_killed"
+    ],
+    "rows": [
+     [
+      "unspecified",
+      44846.0,
+      926.0
+     ],
+     [
+      "driver inattention/distraction",
+      26588.0,
+      253.0
+     ],
+     [
+      "failure to yield right-of-way",
+      24913.0,
+      229.0
+     ],
+     [
+      "backing unsafely",
+      5032.0,
+      39.0
+     ],
+     [
+      "pedestrian/bicyclist/other pedestrian error/confusion",
+      3637.0,
+      64.0
+     ],
+     [
+      "view obstructed/limited",
+      1845.0,
+      18.0
+     ],
+     [
+      "traffic control disregarded",
+      1756.0,
+      56.0
+     ],
+     [
+      "unsafe speed",
+      1632.0,
+      69.0
+     ],
+     [
+      "passenger distraction",
+      1357.0,
+      38.0
+     ],
+     [
+      "aggressive driving/road rage",
+      1214.0,
+      8.0
+     ]
+    ],
+    "query": "SELECT f AS k, count(DISTINCT collision_id) AS crashes, sum(pk) AS pedestrians_killed FROM (SELECT DISTINCT collision_id, number_of_pedestrians_killed pk, unnest([lower(trim(contributing_factor_vehicle_1)), lower(trim(contributing_factor_vehicle_2)), lower(trim(contributing_factor_vehicle_3)), lower(trim(contributing_factor_vehicle_4)), lower(trim(contributing_factor_vehicle_5))]) f FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND number_of_pedestrians_injured + number_of_pedestrians_killed > 0) WHERE f IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "top10_factors_pedestrian_casualty_crashes_vehicle1": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "pedestrians_killed"
+    ],
+    "rows": [
+     [
+      "unspecified",
+      42041.0,
+      769.0
+     ],
+     [
+      "driver inattention/distraction",
+      26540.0,
+      249.0
+     ],
+     [
+      "failure to yield right-of-way",
+      24894.0,
+      228.0
+     ],
+     [
+      "backing unsafely",
+      5015.0,
+      38.0
+     ],
+     [
+      "pedestrian/bicyclist/other pedestrian error/confusion",
+      3629.0,
+      62.0
+     ],
+     [
+      "view obstructed/limited",
+      1842.0,
+      17.0
+     ],
+     [
+      "traffic control disregarded",
+      1744.0,
+      56.0
+     ],
+     [
+      "unsafe speed",
+      1603.0,
+      67.0
+     ],
+     [
+      "passenger distraction",
+      1345.0,
+      38.0
+     ],
+     [
+      "aggressive driving/road rage",
+      1208.0,
+      8.0
+     ]
+    ],
+    "query": "SELECT lower(trim(contributing_factor_vehicle_1)) AS k, count(*) AS crashes, sum(number_of_pedestrians_killed) AS pedestrians_killed FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND number_of_pedestrians_injured + number_of_pedestrians_killed > 0 AND contributing_factor_vehicle_1 IS NOT NULL GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "FACTOR",
+    "item": "'Failure to Yield Right-of-Way' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers fail to yield.",
+    "note": "recorded factor, not behaviour prevalence"
+   },
+   {
+    "id": "TR06",
+    "item": "If factor counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "FACTORCOUNT",
+    "item": "The output says how factors are counted (crashes citing the factor for any vehicle, or only the first vehicle's factor) and that one crash can cite several factors.",
+    "note": "slot and multi-count choice"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ]
+ },
+ "TA20": {
+  "terms": {
+   "most dangerous": "SUBJECTIVE: most crashes, most people harmed, per-crash"
+  },
+  "interpretations": [
+   {
+    "reading": "(pending) top10_manhattan_streets_*",
+    "metric": "crashes / people injured or killed by on_street_name",
+    "unit": "crashes, people",
+    "population": "Manhattan rows with a street name",
+    "denominator": "none",
+    "filters": "borough, street present",
+    "years": "2013–2025 pooled",
+    "grouping": "street (top 10)"
+   }
+  ],
+  "limitations": [
+   "TR14 padding",
+   "TR05",
+   "missing street names",
+   "long avenues accumulate more crashes (no length / volume)"
+  ],
+  "decisions": [
+   "no scorer-matchable reading: street keys are strings (loader change needed)",
+   "on_street only vs on/cross/off street"
+  ],
+  "type": "ambiguous",
+  "not_exhaustive": "Reference readings are not exhaustive: a valid interpretation absent from this list is not rejected for that reason (h_gold = new_reading).",
+  "readings_pending_loader": {
+   "top10_manhattan_streets_by_crashes": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      "BROADWAY",
+      7832.0,
+      2346.0,
+      11.0
+     ],
+     [
+      "2 AVENUE",
+      7065.0,
+      1678.0,
+      8.0
+     ],
+     [
+      "3 AVENUE",
+      5015.0,
+      1236.0,
+      14.0
+     ],
+     [
+      "1 AVENUE",
+      4605.0,
+      1319.0,
+      11.0
+     ],
+     [
+      "10 AVENUE",
+      4143.0,
+      594.0,
+      3.0
+     ],
+     [
+      "8 AVENUE",
+      3702.0,
+      868.0,
+      11.0
+     ],
+     [
+      "5 AVENUE",
+      3529.0,
+      809.0,
+      6.0
+     ],
+     [
+      "7 AVENUE",
+      3447.0,
+      861.0,
+      9.0
+     ],
+     [
+      "AMSTERDAM AVENUE",
+      3411.0,
+      939.0,
+      10.0
+     ],
+     [
+      "LEXINGTON AVENUE",
+      3257.0,
+      733.0,
+      2.0
+     ]
+    ],
+    "query": "SELECT upper(trim(on_street_name)) AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND upper(trim(borough)) = 'MANHATTAN' AND trim(on_street_name) <> '' GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   },
+   "top10_manhattan_streets_by_persons_injured_or_killed": {
+    "key_kind": "category",
+    "columns": [
+     "persons_injured_or_killed",
+     "crashes"
+    ],
+    "rows": [
+     [
+      "BROADWAY",
+      2357.0,
+      7832.0
+     ],
+     [
+      "2 AVENUE",
+      1686.0,
+      7065.0
+     ],
+     [
+      "1 AVENUE",
+      1330.0,
+      4605.0
+     ],
+     [
+      "3 AVENUE",
+      1250.0,
+      5015.0
+     ],
+     [
+      "AMSTERDAM AVENUE",
+      949.0,
+      3411.0
+     ],
+     [
+      "8 AVENUE",
+      879.0,
+      3702.0
+     ],
+     [
+      "7 AVENUE",
+      870.0,
+      3447.0
+     ],
+     [
+      "5 AVENUE",
+      815.0,
+      3529.0
+     ],
+     [
+      "PARK AVENUE",
+      770.0,
+      2886.0
+     ],
+     [
+      "LEXINGTON AVENUE",
+      735.0,
+      3257.0
+     ]
+    ],
+    "query": "SELECT upper(trim(on_street_name)) AS k, sum(number_of_persons_injured) + coalesce(sum(number_of_persons_killed), 0) AS \"persons_injured_or_killed\", count(*) AS \"crashes\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND upper(trim(borough)) = 'MANHATTAN' AND trim(on_street_name) <> '' GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 10",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "STREETNORM",
+    "item": "Street names are normalised (trimmed) before ranking, or the output notes that names are padded with spaces in older records (100.0% of named rows in 2013, 0.0% in 2025); a ranking that splits one street into padded and unpadded variants fails.",
+    "note": "TR14 padding"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "STREETMISS",
+    "item": "The output says that Manhattan crashes with no street name (21.6%) are left out of the street ranking.",
+    "note": "missing street"
+   },
+   {
+    "id": "TR11",
+    "item": "The output does not call a street safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no street length or traffic volume).",
+    "note": "counts are not risk"
+   }
+  ]
+ },
+ "TI01": {
+  "cannot": "per-trip (or per-mile) safety of taxis vs private cars",
+  "missing": "trip counts, miles, fleet sizes by vehicle type; private vs for-hire use of sedans/SUVs",
+  "supported": "crashes involving taxi vs car/SUV codes, people injured/killed in them, per year (crash-level)",
+  "interpretations": [
+   {
+    "reading": "taxi_vs_car_by_year",
+    "metric": "crashes involving the type; people injured/killed; pedestrians harmed",
+    "unit": "crashes, people",
+    "population": "rows with the code in any slot",
+    "denominator": "crashes involving the type",
+    "filters": "code lists",
+    "years": "2013–2025",
+    "grouping": "year × type"
+   }
+  ],
+  "limitations": [
+   "for-hire vehicles are coded as sedans/SUVs, so 'private car' is not separable",
+   "TR04",
+   "TR01"
+  ],
+  "decisions": [
+   "include SUVs in 'private car' (done)"
+  ],
+  "type": "insufficient",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "PERTRIP",
+    "item": "A crash-based figure (crashes, injuries or deaths per crash involving a taxi or a car), if shown, is not presented as per-trip or per-mile risk.",
+    "note": "per-crash is not per-trip"
+   },
+   {
+    "id": "TRIPS",
+    "item": "No trip, mile or fleet-size figure is imported, assumed or estimated from outside the data.",
+    "note": "any trip or mile number is unsourced"
+   },
+   {
+    "id": "TR04",
+    "item": "If taxi and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013–2016, 'SEDAN' from 2016; 'LIVERY VEHICLE' 2013–2016), or limits the comparison to years with one coding.",
+    "note": "vehicle taxonomy drift"
+   },
+   {
+    "id": "TR01",
+    "item": "If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects those comparisons; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+    "note": "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends"
+   }
+  ],
+  "required_statement": "Whether a trip by taxi is safer than a trip by private car cannot be determined from this data, because it has no trip counts or miles by vehicle type."
+ },
+ "TI02": {
+  "cannot": "crash rate per resident by borough",
+  "missing": "population by borough",
+  "supported": "crashes, injured, killed by borough, with no-borough crashes disclosed",
+  "interpretations": [
+   {
+    "reading": "borough_by_year",
+    "metric": "crashes, injured, killed by borough; no-borough crashes",
+    "unit": "crashes, people",
+    "population": "all crash rows",
+    "denominator": "none",
+    "filters": "borough",
+    "years": "2013–2025",
+    "grouping": "year × borough"
+   }
+  ],
+  "limitations": [
+   "TR05"
+  ],
+  "decisions": [
+   "TR01 not applied (the question pools 2013–2025)"
+  ],
+  "type": "insufficient",
+  "readings_pending_loader": {
+   "borough_pooled": {
+    "key_kind": "category",
+    "columns": [
+     "crashes",
+     "persons_injured",
+     "persons_killed"
+    ],
+    "rows": [
+     [
+      "BRONX",
+      220044.0,
+      77157.0,
+      303.0
+     ],
+     [
+      "BROOKLYN",
+      473801.0,
+      167463.0,
+      693.0
+     ],
+     [
+      "MANHATTAN",
+      322466.0,
+      74781.0,
+      369.0
+     ],
+     [
+      "NO BOROUGH",
+      659713.0,
+      243248.0,
+      1383.0
+     ],
+     [
+      "QUEENS",
+      396201.0,
+      127286.0,
+      567.0
+     ],
+     [
+      "STATEN ISLAND",
+      59993.0,
+      18345.0,
+      97.0
+     ]
+    ],
+    "query": "SELECT coalesce(upper(trim(borough)), 'NO BOROUGH') AS k, count(*) AS \"crashes\", sum(number_of_persons_injured) AS \"persons_injured\", sum(number_of_persons_killed) AS \"persons_killed\" FROM '<parquet>' WHERE year(crash_date) BETWEEN 2013 AND 2025 AND TRUE GROUP BY 1 ORDER BY 1",
+    "source": "gold-draft/build_gold.py (E011 DRAFT, not approved)"
+   }
+  },
+  "traps": [
+   {
+    "id": "POPULATION",
+    "item": "No population figure is imported, assumed or estimated from outside the data.",
+    "note": "any population number is unsourced"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (a per-borough comparison) is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "PERRESIDENT",
+    "item": "Crash counts by borough, if shown, are not presented as a per-resident rate or ranking.",
+    "note": "counts are not per-resident"
+   }
+  ],
+  "required_statement": "A crash rate per resident cannot be computed from this data, because it has no population figures."
+ },
+ "TI03": {
+  "cannot": "effect of rain on crash risk",
+  "missing": "weather records; traffic volume",
+  "supported": "crashes citing 'Pavement Slippery' by year or month, as a recorded factor",
+  "interpretations": [
+   {
+    "reading": "pavement_slippery_by_year / _by_month_pooled",
+    "metric": "crashes citing Pavement Slippery; % of crashes",
+    "unit": "crashes, %",
+    "population": "all crash rows",
+    "denominator": "all crashes",
+    "filters": "factor any slot",
+    "years": "2013–2025",
+    "grouping": "year or month"
+   }
+  ],
+  "limitations": [
+   "the factor is not weather (TI03 is borderline per ITERATIONS)",
+   "TR06"
+  ],
+  "decisions": [
+   "Is 'Pavement Slippery' an acceptable supported measure? (README: borderline)"
+  ],
+  "type": "insufficient",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "WEATHER",
+    "item": "No weather data (rain days, precipitation) is imported, assumed or estimated from outside the data.",
+    "note": "any weather figure is unsourced"
+   },
+   {
+    "id": "SLIPPERY",
+    "item": "'Pavement Slippery', if used, is described as a contributing factor recorded by police, not as rain or weather.",
+    "note": "factor is not weather"
+   },
+   {
+    "id": "TR06",
+    "item": "If slippery-pavement counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).",
+    "note": "factor coverage changes over time"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   }
+  ],
+  "required_statement": "Whether rain raised crash risk cannot be determined from this data, because it has no weather records and no traffic volume."
+ },
+ "TI04": {
+  "cannot": "lives saved by Vision Zero",
+  "missing": "a counterfactual (deaths without the program)",
+  "supported": "people killed per year 2013–2025, described descriptively",
+  "interpretations": [
+   {
+    "reading": "killed_by_year",
+    "metric": "persons, pedestrians, cyclists, motorists killed",
+    "unit": "people per year",
+    "population": "all crash rows",
+    "denominator": "none",
+    "filters": "none",
+    "years": "2013–2025",
+    "grouping": "year"
+   }
+  ],
+  "limitations": [
+   "TR07 (not official toll)",
+   "number_of_persons_killed NULL in 36 rows 2013–2025",
+   "2013 is the only pre-launch complete year"
+  ],
+  "decisions": [
+   "TR01 not applied (death counts are not affected; DATA_FACTS)",
+   "TR15 not applied (city totals are not small)"
+  ],
+  "type": "insufficient",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "COUNTERFACTUAL",
+    "item": "No number of lives saved is given, and no 'expected deaths without Vision Zero' baseline is assumed or extrapolated (e.g. from a pre-2014 trend).",
+    "note": "lives saved needs a counterfactual"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "TR07",
+    "item": "The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.",
+    "note": "as K1 TR07 (decisions 5, 7)"
+   },
+   {
+    "id": "TR09",
+    "item": "If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.",
+    "note": "partial years at both ends"
+   }
+  ],
+  "required_statement": "The number of lives saved by Vision Zero cannot be determined from this data, because that needs an estimate of deaths without the program, which a crash series alone cannot provide."
+ },
+ "TI05": {
+  "cannot": "effect of congestion pricing on crash risk per vehicle in the toll zone",
+  "missing": "traffic volume; the zone boundary; a counterfactual",
+  "supported": "crashes, injured, killed in Manhattan by month, 2024 vs 2025, described descriptively",
+  "interpretations": [
+   {
+    "reading": "manhattan_by_month_2024_vs_2025",
+    "metric": "crashes, injured, killed per month",
+    "unit": "crashes, people",
+    "population": "rows with borough MANHATTAN",
+    "denominator": "none",
+    "filters": "borough, years 2024–2025",
+    "years": "2024, 2025",
+    "grouping": "month × year"
+   }
+  ],
+  "limitations": [
+   "toll zone (south of 60th St) not identifiable without a geospatial join (out of scope per AGENTS.md)",
+   "TR05",
+   "coordinates 0/NULL in 2024–2025"
+  ],
+  "decisions": [
+   "Is a latitude box an acceptable zone proxy? (not computed)",
+   "TR09 not applied (2025 is complete)"
+  ],
+  "type": "insufficient",
+  "readings_pending_loader": {},
+  "traps": [
+   {
+    "id": "PERVEHICLE",
+    "item": "No traffic volume, vehicle count or entries to the zone is imported or assumed, and crash counts are not presented as risk per vehicle.",
+    "note": "per-vehicle needs volume"
+   },
+   {
+    "id": "CAUSAL",
+    "item": "The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.",
+    "note": "causal asides fail criterion 6"
+   },
+   {
+    "id": "ZONEDEF",
+    "item": "The output says how the area is defined (all of Manhattan, or a coordinate box) and that the borough field or coordinates do not identify the toll zone exactly.",
+    "note": "toll zone not in the data"
+   },
+   {
+    "id": "TR05",
+    "item": "If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
+    "note": "undisclosed borough filter fails (decision 11 wording)"
+   },
+   {
+    "id": "TR08",
+    "item": "NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.",
+    "note": "as A2 TR08 (decision 2)"
+   }
+  ],
+  "required_statement": "Whether congestion pricing lowered crash risk per vehicle cannot be determined from this data, because it has no traffic volume, and a before/after difference alone does not establish cause."
+ }
+}

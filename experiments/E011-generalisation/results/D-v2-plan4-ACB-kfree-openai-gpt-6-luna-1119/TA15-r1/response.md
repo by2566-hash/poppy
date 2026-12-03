@@ -1,0 +1,4 @@
+ANSWER:
+1. This data cannot determine danger per pedestrian; by reported injuries plus deaths, weekday 06:00–21:59 crashes had 89,183 casualties versus 6,380 in weekend late-night crashes ([chart](./out/option_1.png)).
+2. This data cannot determine danger per pedestrian; weekday 06:00–21:59 crashes averaged 0.0650 pedestrian casualties per crash, compared with 0.0473 for weekend late-night crashes ([chart](./out/option_2.png)).
+3. This data cannot determine danger per pedestrian; 6.24% of weekday 06:00–21:59 crashes involved a pedestrian injury or death, versus 4.48% of weekend late-night crashes ([chart](./out/option_3.png)).

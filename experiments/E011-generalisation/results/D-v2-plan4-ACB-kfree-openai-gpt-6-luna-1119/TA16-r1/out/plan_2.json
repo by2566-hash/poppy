@@ -1,0 +1,20 @@
+{
+  "status": "final",
+  "can_answer": "partly: the data can show the annual share of police-reported crash rows with alcohol involvement recorded as a contributing factor, but cannot establish all crashes involving alcohol or explain causation",
+  "metric": "For each calendar year, the percentage of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Alcohol Involvement'.",
+  "denominator": "All police-reported crash rows with a valid crash_date in that calendar year; numerator is qualifying rows, denominator is all rows in the year.",
+  "population": "All police-reported NYC motor vehicle crash rows with a valid crash_date in complete calendar years 2013-2025.",
+  "filters": [
+    "Valid crash_date in complete calendar years 2013-2025.",
+    "A crash qualifies for the alcohol-related numerator if any of the five contributing-factor columns exactly equals 'Alcohol Involvement'."
+  ],
+  "years": "Complete calendar years 2013-2025; partial edge years 2012 and 2026 are excluded.",
+  "grouping": "Calendar year of crash_date.",
+  "limitations": "Only complete calendar years are compared: 2012 (2012-07-01 onward) and 2026 (through 2026-06-11) are partial and excluded. Contributing factors are police-recorded labels; missing, unknown, Unspecified, or suspicious factor entries can leave some alcohol involvement unobservable, and a recorded factor does not establish causation. The annual denominator is all valid-date crash rows, including rows without an informative factor label.",
+  "data_check": {
+    "check_file": "check_2.csv",
+    "interpretation": "The file begins on 2012-07-01 and ends on 2026-06-11, so the edge calendar years 2012 and 2026 are partial. The contributing-factor fields contain missing/unknown entries, the default 'Unspecified' label, and a small number of suspicious code/misspelling values. Alcohol labels are therefore recorded contributing factors, not a complete census of alcohol involvement. The check counts these conditions by factor column on the complete-year population before applying the alcohol-label filter.",
+    "decision": "Exclude the partial edge years 2012 and 2026 from the final year-to-year comparison; retain all valid-date rows in complete calendar years 2013-2025. Keep the full-year population and report the field-specific missing/unknown, Unspecified, and suspicious-code/misspelling counts; exact alcohol-label rows define the measured numerator, while other, placeholder, and suspicious values remain in the population but do not qualify.",
+    "change_from_initial_plan": "Limit years from every represented year to complete calendar years 2013-2025 because the data check shows the first and last represented years are partial."
+  }
+}

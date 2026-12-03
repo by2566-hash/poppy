@@ -1,0 +1,13 @@
+{
+  "status": "final",
+  "answerability": "partly: this data cannot measure crash risk per vehicle or isolate the toll zone; it can describe police-reported crash counts for the Manhattan borough as a broader-area proxy",
+  "metric": "number of police-reported crash rows per calendar month",
+  "denominator": "one calendar month; this is a count, not a per-vehicle or exposure-adjusted rate",
+  "population": "police-reported crash rows with nonmissing crash dates in calendar years 2024 and 2025 and borough values that normalize to Manhattan after trimming whitespace and ignoring case",
+  "filters": ["crash_date in calendar years 2024 and 2025", "upper(trim(borough)) = MANHATTAN"],
+  "years": [2024, 2025],
+  "grouping": "calendar month, ordered chronologically",
+  "data_check_columns": ["crash_date", "borough"],
+  "limitations": ["No vehicle count, vehicle-trip, or vehicle-mile denominator is provided, so crash risk per vehicle cannot be calculated.", "The borough field is broader than and does not identify the congestion-pricing toll-zone boundary; Manhattan is only a geographic proxy.", "The file's date range spans January 1 through December 31 in both years, although date endpoints alone do not independently verify reporting completeness."],
+  "data_check_interpretation": "Across the two planned years there are 176,862 dated crash rows, of which 43,116 (24.3783%) have borough missing or an unknown/unspecified placeholder and are excluded because they cannot be assigned to the Manhattan proxy population. There are no other unrecognized nonmissing borough values; all 25,132 Manhattan rows appear with case/whitespace variants, so the initial exact-text filter was changed to upper(trim(borough)) = MANHATTAN to retain them. The population contains 11,903 rows in 2024 and 13,229 in 2025; there are no missing dates within this date-filtered population, and both years' file dates span January 1 through December 31. No injury or death columns are used."
+}

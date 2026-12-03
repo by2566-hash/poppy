@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of crash rows, one per police-reported motor vehicle crash.",
+      "denominator": "None; report the total row count per ZIP as a count, not a rate.",
+      "grouping": "ZIP code as a five-digit text value.",
+      "chart_type": "Horizontal bar chart, top 15 ZIP codes by total crash-row count.",
+      "reason": "Crash counts are the most direct measure of where the largest volume of reported crashes occurred.",
+      "probability": 0.55,
+      "answer": "This data answers only part of the question: by police-reported crash volume, ZIP 11207 has the most included crash rows (31,169 from the available 2012–2026 records), while the data cannot establish which ZIP has the highest underlying crash risk.",
+      "interpretation": "This data answers the question only partly: it cannot identify the ZIP with the worst underlying crash risk, but it shows that ZIP 11207 has the most police-reported crash rows (31,169) among the included ZIP groups. The chart ranks the top 15 five-digit numeric ZIP groups by one row per crash from 2012-07-01 through 2026-06-11, using all available dates and no rate denominator. This is a defensible measure of recorded crash volume, while severity or per-resident, per-vehicle, or per-road-mile risk remains unanswered; 2012 (July–December) and 2026 (January–June 11) are partial, while 2013–2025 are full calendar years. The check found 691,703 of 2,269,187 rows (30.48%) had missing, placeholder, or malformed ZIPs and no default 00000/99999 ZIPs; those rows were excluded rather than combined as an unknown ZIP, leaving 1,577,484 rows grouped under five-digit ZIPs."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of number_of_persons_injured, the reported number of people injured per crash row.",
+      "denominator": "None; report the total number of recorded injured people per ZIP, not a rate.",
+      "grouping": "ZIP code as a five-digit text value.",
+      "chart_type": "Horizontal bar chart, top 15 ZIP codes by sum of reported people injured.",
+      "reason": "A total injury count emphasizes the human harm associated with the crash burden in each ZIP.",
+      "probability": 0.3,
+      "answer": "This data answers only part of the question: ZIP 11207 has the highest included total of reported injuries (13,254 people), while the data cannot determine which ZIP has the highest injury risk per exposure.",
+      "interpretation": "This data answers the question only partly: it cannot identify which ZIP has the worst injury risk, but the included crashes in ZIP 11207 have the largest recorded injury total, 13,254 people. The chart ranks the top 15 five-digit numeric ZIP groups by the sum of number_of_persons_injured from 2012-07-01 through 2026-06-11; rows with missing injury values are excluded, and the sum is not a rate. This is a defensible measure of total recorded human harm, but it does not adjust for residents, traffic, road miles, or other exposure; 2012 (July–December) and 2026 (January–June 11) are partial, while 2013–2025 are full calendar years. The check found 691,703 of 2,269,187 rows (30.48%) had missing, placeholder, or malformed ZIPs and no default ZIPs, so they were excluded; additionally, 11 of 1,577,484 valid-ZIP rows (0.0007%) lacked an injury value and were excluded, leaving 1,577,473 rows in the summed population."
+    },
+    {
+      "id": 3,
+      "metric": "Sum of number_of_persons_killed, the reported number of people killed per crash row.",
+      "denominator": "None; report the total number of recorded deaths per ZIP, not a rate.",
+      "grouping": "ZIP code as a five-digit text value.",
+      "chart_type": "Horizontal bar chart, top 15 ZIP codes by sum of reported people killed.",
+      "reason": "Fatality totals provide a severity-focused view of the crash problem distinct from crash frequency or injury totals.",
+      "probability": 0.15,
+      "answer": "This data answers only part of the question: ZIP 11236 has the highest included total of recorded deaths (50 people), while the data cannot determine which ZIP has the highest fatality risk per exposure.",
+      "interpretation": "This data answers the question only partly: it cannot establish which ZIP has the worst fatality risk, but it shows the largest included total of recorded people killed is 50 in ZIP 11236. The chart ranks the top 15 five-digit numeric ZIP groups by the sum of number_of_persons_killed from 2012-07-01 through 2026-06-11; rows with missing death values are excluded, and the sum is not a rate. A fatality total is a defensible severity-focused measure, but it does not adjust for traffic, population, road miles, or other exposure; 2012 (July–December) and 2026 (January–June 11) are partial, while 2013–2025 are full calendar years. The check found 691,703 of 2,269,187 rows (30.48%) had missing, placeholder, or malformed ZIPs and no default ZIPs, so they were excluded; 6,757 of 1,577,484 valid-ZIP rows (0.43%) also lacked a death value, including 6,729 in partial 2026, and were excluded, leaving 1,570,727 rows in the summed population."
+    }
+  ]
+}

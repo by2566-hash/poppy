@@ -1,0 +1,3 @@
+ANSWER:
+1. This data can only partly answer whether NYC crashes are getting more severe: reported injured-plus-killed people averaged 0.272 per eligible crash in 2013, reached 0.595 in 2024, and was 0.583 in 2025. [Chart](./out/option_1.png)
+2. This data can only partly answer the question: crashes with at least one reported injured or killed person were 19.8% of eligible crashes in 2013, 44.1% in 2024, and 43.7% in 2025. [Chart](./out/option_2.png)

@@ -1,0 +1,5 @@
+The data supports two complementary per-crash comparisons—combined motorist casualty burden and the share of crashes with any motorist casualty. I’m also including a fatality-focused rate as a distinct severity framing; all three remain partial answers because the file cannot isolate drivers or account for driving exposure. The checks show 2012 and 2026 are partial years, and roughly 31% of records in the intervening full years have no usable borough assignment.
+ANSWER:
+1. This dataset cannot establish whether the Bronx is more dangerous for drivers; in 2025 it recorded 0.383 motorist injuries and deaths per reported crash in the Bronx and 0.204 in Manhattan.
+2. This dataset cannot establish whether the Bronx is more dangerous for drivers; in 2025, 24.35% of Bronx crashes and 14.63% of Manhattan crashes recorded at least one motorist injury or death.
+3. This dataset cannot establish whether the Bronx is more dangerous for drivers; in 2025 it recorded 5.85 motorist deaths per 10,000 reported crashes in the Bronx and 3.02 in Manhattan.

@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "status": "final",
+  "answerability": "partly: the data can estimate the share of police-reported fatal crash rows with at least one vehicle type code containing 'truck' by year, but cannot establish a causal trend, include unreported crashes, or confirm trucks when no code positively identifies one.",
+  "metric": "For each year, the percentage of fatal crash rows (number_of_persons_killed >= 1) with at least one of vehicle_type_code1 through vehicle_type_code5 containing 'truck' (case-insensitive).",
+  "denominator": "All police-reported fatal crash rows in that year with number_of_persons_killed >= 1, including rows without a positive truck code (one row per crash).",
+  "population": "Police-reported crash rows in complete calendar years 2013-2025 with at least one recorded person killed.",
+  "filters": ["Keep complete calendar years 2013 through 2025.", "number_of_persons_killed >= 1; rows with missing values do not qualify."],
+  "years": "2013 through 2025 inclusive. Exclude 2012 (observed dates begin July 1) and 2026 (observed dates end June 11) as partial years.",
+  "grouping": "Calendar year, with fatal crash rows split into 'truck code recorded' when any vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively, and 'no truck code recorded' otherwise; the latter is not proof that the crash involved no truck.",
+  "data_check": {
+    "year_rows_in_population": "Fatal crash rows with nonnull crash_date and number_of_persons_killed >= 1; check_2.csv reports counts for every year.",
+    "coverage": "2012 is partial (2012-07-01 to 2012-12-31); 2026 is partial (2026-01-01 to 2026-06-11). Exclude both, retain 2013-2025.",
+    "death_filter": "Among 2013-2025 year rows, number_of_persons_killed is missing in 36 rows total and negative in 0; missing rows are excluded by the fatal-crash filter.",
+    "vehicle_code_group": "Within the 2013-2025 fatal-crash population, 60 rows have an explicit unknown/unspecified vehicle code in at least one slot. Vehicle-code fields in later slots are often empty because a crash can have fewer vehicles; unspecified defaults were not observed. Keep these rows in the denominator and group them as 'no truck code recorded' unless another slot positively identifies a truck.",
+    "decision_and_change": "Retain the initial share framing and all fatal crash rows in the denominator. Exclude missing death counts through the stated filter; keep unknown vehicle-code rows and disclose that the no-truck-code group is not a confirmed non-truck group."
+  },
+  "limitations": "This is the share of fatal crash records with a positive truck code, not a share of all actual truck-involved crashes or a truck-exposure-adjusted rate. Unknown/absent type codes without a positive truck match remain in the denominator as no truck code recorded. Results cover complete years 2013-2025 only."
+}

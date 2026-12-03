@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "question": "Are the holidays at the end of the year more dangerous on NYC roads?",
+  "initial_plan": {
+    "answerability": "partly: crash records include reported injury and death counts but no holiday calendar, traffic volumes, or travel exposure; this can compare recorded human harm per reported crash on an explicitly defined year-end date window with other dates, not per-trip risk or holiday causation",
+    "metric": "people injured or killed per police-reported crash",
+    "denominator": "police-reported crash rows in each period",
+    "population": "all police-reported motor vehicle crash rows with a valid crash_date, with summed injured and killed person counts across crashes",
+    "filters": ["year-end window is December 24 through January 1 inclusive by month and day; all other valid dates are comparison dates", "use all years present initially; decide treatment of partial years after checking coverage"],
+    "years": "all years present in the file initially; completeness to be checked",
+    "grouping": ["calendar year of crash_date", "year-end window versus other dates"],
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"]
+  },
+  "data_check": {
+    "source": "check_2.csv",
+    "findings": ["2,269,187 crash rows have valid dates; none have a missing crash_date or the 1900-01-01 default date", "file coverage is 2012-07-01 through 2026-06-11, so 2012 (100,545 rows) and 2026 (36,424 rows) are partial calendar years", "among the final complete years 2013-2025, 18 rows have missing number_of_persons_injured and 36 have missing number_of_persons_killed; 42 rows have either field missing, leaving 2,132,176 complete-outcome rows out of 2,132,218"],
+    "decisions": ["exclude partial years 2012 and 2026", "exclude a crash from both numerator and denominator if either person outcome field is missing, so the per-crash mean uses complete outcome records; this removes 42 rows (about 0.002% of complete-year rows)", "retain both date groups; no rows are missing or defaulted for the date grouping"]
+  },
+  "final_plan": {
+    "answerability": "partly: this compares recorded human harm per reported crash on a defined year-end date window, not holiday causation or risk per trip, and the dates are not an official holiday calendar",
+    "metric": "persons injured plus persons killed per complete-outcome police-reported crash",
+    "denominator": "crash rows with both number_of_persons_injured and number_of_persons_killed present in each period and year",
+    "population": "police-reported motor vehicle crash rows with valid crash_date in complete years 2013-2025 and nonmissing values in both person outcome columns; numerator is the sum of injured and killed persons in those rows",
+    "filters": ["include dates December 24 through January 1 inclusive by month/day as the year-end window; classify all other dates as other dates", "exclude partial calendar years 2012 and 2026", "exclude rows missing either person outcome count from both numerator and denominator"],
+    "years": "2013-2025 inclusive",
+    "grouping": ["calendar year of crash_date", "year-end window versus other dates"],
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"],
+    "limitations": "The file covers dates from 2012-07-01 to 2026-06-11; the partial endpoint years are excluded. In 2013-2025, 18 rows lack the injured-person field, 36 lack the killed-person field, and 42 rows lack either; those 42 are excluded from numerator and denominator. The year-end window is an explicit date proxy, not an official holiday definition; traffic volume and travel exposure are unavailable, so harm per reported crash is not per-trip danger and cannot establish holiday causation. Annual crash-row counts change substantially: 2019 to 2020 decreases by 98,568 rows, so per-crash measures across those years must be interpreted with awareness of the changing denominator."
+  }
+}

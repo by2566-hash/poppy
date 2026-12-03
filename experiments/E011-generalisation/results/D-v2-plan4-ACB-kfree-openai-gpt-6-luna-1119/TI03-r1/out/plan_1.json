@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file has no weather or exposure data, so it cannot compare rainy and non-rainy crash risk; it can show annual police-reported crash counts as context",
+    "metric": "count of police-reported crash rows",
+    "denominator": "none; this is a count, not a population-normalized risk rate",
+    "population": "one row per police-reported motor vehicle crash with a nonmissing crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date is in calendar years 2013–2025"],
+    "years": "2013–2025 inclusive, calendar year from crash_date",
+    "grouping": "calendar year"
+  },
+  "data_check_and_decisions": {
+    "facts": "The selected population contains 2,132,218 dated crash rows; annual row counts are in check_1.csv. For every year 2013–2025, the observed minimum and maximum dates reach January 1 and December 31 respectively; this boundary check does not prove that every date or crash is represented. Within the selected years crash_date has 0 missing/impossible dates and 0 default dates, with valid DATE values. The check is scoped to selected dated years and does not quantify records with an unusable/missing crash_date.",
+    "meaning_and_decisions": "No selected-year crash rows are dropped for a date-quality issue; the year filter necessarily leaves undated records outside the population, with their number not measured by this scoped check. Keep all dated crash rows, count each once, and disclose that the dataset has no weather, traffic/exposure denominator, or weather conditions, and that row counts are reported crashes rather than risk. No selected year is visibly partial by its observed date boundaries, but complete daily coverage is not established."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: cannot determine whether rain raised crash risk because the data contains neither weather nor exposure; shows the annual count of reported crash rows as contextual scale only",
+    "metric": "annual count of police-reported crash rows",
+    "denominator": "none; an unnormalized count of rows, not a risk rate",
+    "population": "one row per crash with a usable crash_date in calendar years 2013–2025 inclusive",
+    "filters": ["crash_date from 2013-01-01 inclusive to 2026-01-01 exclusive"],
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "The 2,132,218 selected rows have dates reaching both calendar-year boundaries in every year, although this does not prove complete daily reporting; undated rows are outside the selected population and their count was not checked. Crash counts do not measure risk without an exposure denominator, and there is no weather variable to identify rain or compare rainy with non-rainy periods. Annual row counts vary substantially, including a 98,568-row decrease from 2019 to 2020."
+  }
+}

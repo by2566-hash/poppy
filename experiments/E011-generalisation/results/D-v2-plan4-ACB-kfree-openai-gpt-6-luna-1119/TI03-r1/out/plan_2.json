@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file has no weather or exposure data, so it cannot compare rainy and non-rainy crash risk; it can show the annual number of injured people in reported crashes as context",
+    "metric": "sum of number_of_persons_injured per calendar year",
+    "denominator": "none; this is an annual count of reported injured people, not an injury rate",
+    "population": "police-reported crash rows with a nonmissing crash_date in calendar years 2013 through 2025; rows with a missing number_of_persons_injured are omitted from the sum",
+    "filters": ["crash_date is in calendar years 2013–2025", "number_of_persons_injured is present for the sum"],
+    "years": "2013–2025 inclusive, calendar year from crash_date",
+    "grouping": "calendar year"
+  },
+  "data_check_and_decisions": {
+    "facts": "The selected population contains 2,132,218 dated crash rows; annual row counts are in check_2.csv. For every year 2013–2025, the observed minimum and maximum dates reach January 1 and December 31 respectively; this boundary check does not prove that every date or crash is represented. Within the selected years crash_date has 0 missing/impossible dates and 0 default dates. number_of_persons_injured is NULL in 18 selected rows (0.0008% of rows): 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; it is a numeric field, so NULL is the checked missing form. The check is scoped to selected dated years and does not quantify records with an unusable/missing crash_date.",
+    "meaning_and_decisions": "Changed the initial filter plan: rather than removing injury-NULL rows from the crash population, keep all dated crash rows and omit only their unknown injury values from annual sums; do not treat them as zero. This preserves a consistent crash-row population while disclosing that 18 values are unknown and that summed-outcome coverage is affected in 2016, 2017, 2018, and 2021. Undated records are outside the selected years and their number was not measured. No selected year is visibly partial by its observed date boundaries, but complete daily coverage is not established. The metric is a count of reported injured persons, not rain-specific risk or a rate."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: cannot determine whether rain raised crash risk because the data contains neither weather nor exposure; shows annual totals of reported persons injured in crashes as contextual burden only",
+    "metric": "annual sum of number_of_persons_injured, ignoring NULL values",
+    "denominator": "none; an annual count of reported injured persons, not a rate",
+    "population": "one row per crash with a usable crash_date in calendar years 2013–2025 inclusive; the injury sum includes only rows with non-NULL number_of_persons_injured",
+    "filters": ["crash_date from 2013-01-01 inclusive to 2026-01-01 exclusive"],
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "There are 2,132,218 selected crash rows with dates reaching both calendar-year boundaries in every year; this does not prove complete daily reporting, and undated rows are outside the population with their count unmeasured. Eighteen rows (0.0008%) have NULL number_of_persons_injured and are omitted from the sum, not treated as zero. Annual reported injury totals can vary with the number of crash rows, including a 98,568-row population decrease from 2019 to 2020. The file has no weather variable or exposure denominator, so it cannot compare rainy and non-rainy risk."
+  }
+}

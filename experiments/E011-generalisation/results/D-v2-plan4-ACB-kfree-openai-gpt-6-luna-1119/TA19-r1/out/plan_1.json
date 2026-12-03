@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare recorded pedestrian injury and death counts associated with primary reported vehicle factors, but cannot measure danger or causal risk without pedestrian exposure or establish causation",
+    "metric": "sum of number_of_pedestrians_injured plus number_of_pedestrians_killed, grouped by contributing_factor_vehicle_1",
+    "denominator": "total recorded pedestrian injuries and deaths in the included crash rows; report each factor's share of this total",
+    "population": "all crash rows in all years present in the file",
+    "filters": "none",
+    "years": "all calendar years represented by crash_date in the file; identify partial years from observed coverage",
+    "grouping": "primary reported vehicle contributing factor (contributing_factor_vehicle_1); preserve unknown/missing/default labels as an explicit group"
+  },
+  "check_findings_and_decisions": {
+    "population_and_years": "2,269,187 crash rows across 2012-2026; 2012 is covered only 2012-07-01 through 2012-12-31 and 2026 only 2026-01-01 through 2026-06-11. Both partial years remain included because this is a pooled count over all file rows, not a year-to-year rate.",
+    "group_column": "contributing_factor_vehicle_1 is NULL in 8,202 rows, blank in 0, unknown/unspecified in 756,643, and numeric-only in 230. The 756,643 unspecified-type values pile up at a default. Retain missing/default values and numeric-only labels in an explicit Unknown / unspecified / invalid group rather than dropping them; other impossible labels cannot be independently identified without an allowed-value dictionary.",
+    "summed_columns": "number_of_pedestrians_injured and number_of_pedestrians_killed are each missing in 0 population rows; no rows are dropped for missing outcomes.",
+    "changes": "No population or year changes; missing/default factor labels are explicitly grouped to preserve those rows."
+  },
+  "final_plan": {
+    "answerability": "partly: compares recorded pedestrian injury-plus-death counts associated with primary reported vehicle factors; cannot establish danger/risk or causation because pedestrian exposure and causal attribution are not available",
+    "metric": "sum of recorded pedestrian injuries plus pedestrian deaths, grouped by primary reported contributing_factor_vehicle_1; show each factor's share of all recorded pedestrian casualties",
+    "denominator": "total recorded pedestrian injuries plus deaths over all crash rows and all years in the file",
+    "population": "all 2,269,187 crash rows in the file, including crashes with zero pedestrian casualties",
+    "filters": "none; missing and unspecified primary factors are combined into an explicit Unknown / unspecified group",
+    "years": "all observed crash_date years, 2012-2026; 2012 and 2026 are partial coverage years",
+    "grouping": "primary reported vehicle contributing factor; NULL, blank, unknown, unspecified, and numeric-only labels shown as Unknown / unspecified / invalid; other labels retained as recorded; categories with zero counted casualties are omitted from the plotted bars",
+    "limitations": "One crash-level primary factor is associated with all pedestrians harmed in that crash, not proven to have caused the harm; the file has no pedestrian exposure denominator. The Unknown / unspecified / invalid group covers 765,075 rows (33.7% of the population), and the two boundary years are partial. No outcome columns are missing."
+  }
+}

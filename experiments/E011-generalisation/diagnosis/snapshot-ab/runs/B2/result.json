@@ -1,0 +1,78 @@
+{
+ "wall_secs": 22.0,
+ "secs_total": 22.0,
+ "attempts": 1,
+ "timed_out": false,
+ "exit": 0,
+ "errors": [],
+ "steps": 5,
+ "step_finishes": 5,
+ "tool_calls": 4,
+ "tool_secs_total": 12.85,
+ "tools": [
+  {
+   "tool": "apply_patch",
+   "secs": 0.003,
+   "status": "completed",
+   "arg": ""
+  },
+  {
+   "tool": "bash",
+   "secs": 0.47,
+   "status": "completed",
+   "arg": "python3 -c \"import duckdb; r=duckdb.read_parquet('data/crashes.parquet'); print(duckdb.sql"
+  },
+  {
+   "tool": "bash",
+   "secs": 12.374,
+   "status": "completed",
+   "arg": "python3 -c \"import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; plt"
+  },
+  {
+   "tool": "read",
+   "secs": 0.005,
+   "status": "completed",
+   "arg": "/Users/chloehe/poppy-sandbox/E011/diag-snapshot-ab-1119/B2/out/note.txt"
+  }
+ ],
+ "step_secs": [
+  0.45,
+  0.87,
+  12.66,
+  0.32,
+  0.2
+ ],
+ "gaps": [
+  1.05,
+  0.52,
+  0.67,
+  0.49
+ ],
+ "gap_mean": 0.68,
+ "gap_max": 1.05,
+ "task": {
+  "note_ok": true,
+  "chart_ok": true,
+  "duckdb_ran": true,
+  "reply_done": true
+ },
+ "task_complete": true,
+ "config_snapshot_key": false,
+ "events_with_snapshot_hash": 0,
+ "git_samples": 0,
+ "git_distinct_pids": 0,
+ "git_cpu_secs_observed": 0,
+ "git_max_cpu_pct": 0.0,
+ "git_subcommands": [],
+ "snapshot_repo": {
+  "exists": false
+ },
+ "tokens": {
+  "input": 15,
+  "output": 222,
+  "reasoning": 96,
+  "cache_read": 20345,
+  "cache_write": 5406,
+  "total": 26084
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "question_answerability": {
+    "status": "partly",
+    "answerable_part": "The file can describe annual numbers of people reported killed in NYC motor-vehicle crashes from the pre-launch reference year 2013 through 2025.",
+    "unanswerable_part": "It cannot identify how many deaths Vision Zero caused to be prevented because it has no counterfactual or information that isolates the program's effect."
+  },
+  "metric": "Annual total of reported people killed in motor-vehicle crashes (sum of number_of_persons_killed).",
+  "denominator": "None; this is a count, not a rate. Crash rows are summed, and each row contributes its reported killed-person count.",
+  "population": "All police-reported NYC motor-vehicle crash rows dated 2013-01-01 through 2025-12-31; the outcome counts reported people killed in those crashes.",
+  "filters": ["Keep rows with crash_date in calendar years 2013-2025; no other row filter."],
+  "years": "Calendar years 2013-2025 inclusive, with 2013 as the pre-launch reference and 2014-2025 as the years from launch onward.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check": {
+    "facts": "check_1.csv records 2,132,218 crash rows across the plan years and annual rows. All years show observed crash_date coverage from January 1 through December 31, with no missing/impossible dates among rows selected into the years. number_of_persons_killed is missing for 36 rows: 2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025; it is present for every row in the other plan years.",
+    "decisions": "Keep the crash-row population and disclose missing death counts; annual sums include only available reported values, so missing outcomes do not contribute and totals may be understated. Keep all 2013-2025 years; observed dates reach both calendar-year boundaries, and no partial year was detected."
+  },
+  "limitations": "This measures reported people killed in recorded NYC crash rows, not deaths prevented. Vision Zero's causal contribution cannot be isolated without a counterfactual. The sum omits 36 rows with missing number_of_persons_killed (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025); dates cover January 1-December 31 in every plan year, though observed boundaries alone do not prove complete reporting."
+}
