@@ -24,4 +24,5 @@ These project rules override any global or user-level defaults for this reposito
 - Every number in a report must come from a query or script saved in the experiment folder.
 - Separate verified facts (backed by a query) from interpretation.
 - Never commit or print credentials. Never touch `~/.codex*` directories.
+- Jamie's Poppy-only API key is stored outside the repository in `~/.config/poppy/credentials.env`. Do not restore it to this repository's `.env` or modify the environment setup to store it here. Load it only into a single Poppy process and its children; never copy it to another project, shell startup file, global OpenCode credentials, or a persistent system environment.
 - Do not delete or overwrite files outside the experiment folder you were assigned.

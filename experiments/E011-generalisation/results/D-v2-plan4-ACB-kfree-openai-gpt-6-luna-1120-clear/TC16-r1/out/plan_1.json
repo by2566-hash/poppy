@@ -1,0 +1,41 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "yes — the file has crash dates, ZIP codes, and total persons injured, so it can identify the ten nonblank recorded ZIP values with the most crashes in which at least one person was injured during 2013–2025.",
+    "metric": "Number of police-reported crash rows with number_of_persons_injured >= 1, grouped by recorded nonblank zip_code.",
+    "denominator": "Count of qualifying crash rows; this is a count, not a rate or population-adjusted risk.",
+    "population": "One row per police-reported NYC motor vehicle crash dated 2013-01-01 through 2025-12-31, with at least one person injured and a nonblank recorded ZIP code.",
+    "filters": [
+      "crash_date from 2013-01-01 through 2025-12-31 inclusive",
+      "number_of_persons_injured >= 1",
+      "zip_code is not NULL and is not empty after trimming whitespace"
+    ],
+    "years": "Calendar years 2013 through 2025 inclusive; check coverage for partial first or last years.",
+    "grouping": "Recorded zip_code value, preserving its recorded representation; rank groups by qualifying crash-row count descending and break ties by ZIP value ascending. Display the ten highest-ranked groups."
+  },
+  "data_check": {
+    "file": "out/check_1.csv",
+    "findings_and_decisions": [
+      "The requested date span contains 2,132,218 rows. Its observed minimum and maximum dates are 2013-01-01 and 2025-12-31, so neither endpoint year is partial at the file's date bounds.",
+      "The initial qualifying population has 353,988 rows. number_of_persons_injured is missing on 18 date-range rows and negative on none; the >= 1 filter necessarily drops the 18 unknown-injury rows. There are 1,608,886 zero-injury rows, which do not meet the question's at-least-one-injured condition.",
+      "In the date span, zip_code is NULL on 659,992 rows and empty/whitespace on 34; the nonblank filter excludes these. There are no unknown-word placeholders, whitespace-padded nonblank ZIP values, default-like 0/00000/99999 values, or non-five-digit values. The grouping population has no missing ZIP values.",
+      "There are 645 five-digit ZIP values outside the broad numeric range 10001-11697, including 291 rows in the initial qualifying population. Keep all such values as recorded because the requested filter is nonblank ZIP and this broad-range diagnostic alone does not validate individual ZIP assignments; disclose that the result ranks recorded values and may include invalid or non-NYC ZIP entries."
+    ],
+    "plan_change": "Group by trimmed recorded ZIP value (no padded values were found); retain every nonblank ZIP value rather than filtering by a broad ZIP-range heuristic, to preserve the requested nonblank-only rule."
+  },
+  "final_plan": {
+    "can_answer": "yes — identifies the top ten recorded nonblank ZIP values by qualifying crash count; it does not measure risk per resident or distinguish where a crash occurred beyond the recorded zip_code.",
+    "metric": "Count of crash rows with number_of_persons_injured >= 1 for each trimmed, recorded nonblank zip_code, over calendar years 2013–2025 inclusive; show the ten largest counts, with ties ordered by ZIP value ascending.",
+    "denominator": "Number of qualifying crash rows (353,988 rows overall in the plan population); no population or exposure denominator, so the metric is a count, not a rate.",
+    "population": "Rows for police-reported NYC motor vehicle crashes dated 2013-01-01 through 2025-12-31 inclusive, with number_of_persons_injured >= 1 and zip_code non-NULL and nonempty after trimming. A missing injury count does not pass the >= 1 filter. All nonblank ZIP strings are retained as recorded after trimming, including the 291 qualifying rows whose five-digit values are outside the broad numeric range 10001-11697.",
+    "filters": [
+      "crash_date >= 2013-01-01 and < 2026-01-01",
+      "number_of_persons_injured >= 1",
+      "trimmed zip_code is non-NULL and nonempty"
+    ],
+    "years": "Calendar years 2013 through 2025 inclusive; file date bounds include both 2013-01-01 and 2025-12-31.",
+    "grouping": "Trimmed recorded zip_code; counts ranked descending, ties broken by ZIP string ascending; chart only the top ten.",
+    "chart_type": "Horizontal bar chart, ordered from largest to smallest count.",
+    "limitations": "The data counts police-reported crash rows, not individual injured people, and provides no population/exposure denominator. It excludes 659,992 rows with NULL ZIP and 34 with blank ZIP; 18 rows with missing injury count do not pass the injury filter, and 1,608,886 zero-injury rows do not meet the at-least-one-injured definition. It retains 291 qualifying rows with five-digit ZIP values outside a broad NYC ZIP numeric range. The eligible population is uneven by year: it falls by 7,659 rows from 28,284 in 2019 to 20,625 in 2020, so differences in ZIP crash counts across those adjacent years can reflect a change in the total qualifying-row count as well as crash occurrence."
+  }
+}

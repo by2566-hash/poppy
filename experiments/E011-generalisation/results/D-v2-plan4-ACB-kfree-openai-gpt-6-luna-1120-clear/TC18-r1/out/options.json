@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each borough, 100 times the sum of number_of_pedestrians_injured divided by the sum of number_of_persons_injured, over included crash rows dated 2013-01-01 through 2025-12-31 inclusive.",
+      "denominator": "Sum of number_of_persons_injured across included crash rows in the borough; rows where this field is NULL are excluded from both numerator and denominator.",
+      "grouping": "borough, with NULL borough displayed as Unknown; there were no blank values or noncanonical borough labels in the checked population.",
+      "chart_type": "Descending horizontal bar chart",
+      "reason": "A borough-wise percentage directly answers the requested comparison, and horizontal bars make the six group values easy to compare and label.",
+      "probability": 1.0,
+      "answer": "For 2013–2025, pedestrian injuries were 30.85% of all person injuries in Manhattan, 22.29% in the Bronx, 20.85% in Brooklyn, 19.41% in Queens, 15.24% in Staten Island, and 10.42% in Unknown.",
+      "interpretation": "This directly answers the requested aggregate share: for crashes dated 2013–2025, each borough's sum of pedestrian injuries is divided by its sum of all persons injured, yielding 30.85% for Manhattan, 22.29% for the Bronx, 20.85% for Brooklyn, 19.41% for Queens, 15.24% for Staten Island, and 10.42% for Unknown. This is a defensible comparison because the numerator is the pedestrian component of the denominator and both are summed over the same eligible crash rows; the data check found all 13 calendar years complete. The check found 18 of 2,132,218 date-bounded rows (0.00084%) missing number_of_persons_injured, so those rows are excluded from both sums; 659,713 date-bounded rows (30.94%) had NULL borough and are grouped as Unknown, while there were no blank or noncanonical borough values and no missing pedestrian-injury counts. No requested borough or period is left unanswered, but these crash-level counts do not identify unique injured individuals."
+    }
+  ]
+}

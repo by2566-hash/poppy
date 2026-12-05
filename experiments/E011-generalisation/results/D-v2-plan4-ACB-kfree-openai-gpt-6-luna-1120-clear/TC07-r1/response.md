@@ -1,0 +1,2 @@
+ANSWER: The pooled chart ([out/option_1.png](out/option_1.png)) shows crashes with at least one pedestrian injured were 7.47% in the Bronx, 7.06% in Brooklyn, 6.90% in Manhattan, 5.96% in Queens, 4.47% in Staten Island, and 3.68% for Unknown boroughs across 2013–2025.
+The annual chart ([out/option_2.png](out/option_2.png)) shows year-by-year percentages for 2013–2025; in 2025 they were 13.12% in Manhattan, 12.85% in the Bronx, 11.25% in Brooklyn, 10.97% in Queens, 7.92% in Staten Island, and 4.74% for Unknown boroughs.

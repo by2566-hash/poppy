@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after TRIM and case-insensitive comparison, equals Alcohol Involvement.",
+      "denominator": "Not applicable: this is a count, not a rate or share.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Bar chart",
+      "reason": "A yearly count directly answers how many distinct crash records contain the requested label, while the bars make each calendar year's total easy to compare.",
+      "probability": 0.8,
+      "answer": "The annual counts were 1,593 (2013), 1,931 (2014), 1,928 (2015), 2,769 (2016), 2,675 (2017), 2,419 (2018), 2,247 (2019), 1,627 (2020), 1,787 (2021), 1,857 (2022), 1,846 (2023), 1,854 (2024), and 1,705 (2025).",
+      "interpretation": "This framing answers the requested number: among NYC police-reported crashes dated in calendar years 2013–2025, each crash is counted once if any of its five contributing-factor fields equals Alcohol Involvement after trimming whitespace and ignoring case, and the bars group that count by crash_date year. A distinct-crash count is defensible because it measures records satisfying the stated label rule without counting multiple matching fields as multiple crashes. It does not establish actual alcohol involvement beyond the recorded contributing-factor labels, so crashes without that recorded label are not counted as matches. The data check covered 2,132,218 rows and found dates at both calendar boundaries in every year (internal gaps not assessed); per-slot NULL counts were 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441, blank counts were zero in all five slots, and Unspecified counts were 687,036, 1,495,174, 144,122, 33,484, and 9,198, respectively; these slot counts overlap, so we kept crashes with missing/Unspecified slots, treated those slots as non-matches while allowing another slot to match, and left crashes with no exact match out of the plotted qualifying counts; no external category vocabulary was available to classify other nonblank strings as impossible, so only an exact normalized target match qualifies."
+    },
+    {
+      "id": 2,
+      "metric": "For each calendar year, qualifying distinct crash rows divided by all police-reported crash rows in that year, expressed as a percentage.",
+      "denominator": "All crash rows with crash_date in the same calendar year, including rows with NULL, blank, or Unspecified factor slots.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A within-year share is a defensible complement because it places the recorded label count in the context of that year's overall police-reported crash volume.",
+      "probability": 0.2,
+      "answer": "This framing only partly answers how many: the share of each year's reported crashes listing the label was 0.78% (2013), 0.94% (2014), 0.89% (2015), 1.20% (2016), 1.16% (2017), 1.04% (2018), 1.06% (2019), 1.44% (2020), 1.62% (2021), 1.79% (2022), 1.91% (2023), 2.03% (2024), and 1.99% (2025).",
+      "interpretation": "This framing only partly answers how many: for each crash_date calendar year from 2013 through 2025, it measures the percentage of all NYC police-reported crash rows for which any of the five contributing-factor fields equals Alcohol Involvement after trimming whitespace and ignoring case, counting each crash once. The share is defensible as a within-year measure of how common the recorded label is among all reported crashes, with all rows—including rows with missing/default factor slots—in the denominator. It does not give the requested absolute number of crashes and does not establish actual alcohol involvement beyond the recorded label. The check covered 2,132,218 rows with both calendar boundary dates represented in each year (internal gaps not assessed); per-slot NULL counts were 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441, blank counts were zero, and Unspecified counts were 687,036, 1,495,174, 144,122, 33,484, and 9,198, respectively, with overlapping slot counts, so we kept these rows in the denominator and treated such slots as numerator non-matches unless another slot matched; other strings were not called impossible without a complete vocabulary; the denominator fell by 98,568 rows from 211,486 in 2019 to 112,918 in 2020, so a rise or fall in the share across those years can come from this denominator change and not from the numerator count, and the share is compared across them with that caution."
+    }
+  ]
+}

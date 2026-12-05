@@ -156,3 +156,55 @@ Copy entries into the team's Google Sheet when ready.
 - **Setup:** Jamie ran the six pilot questions (K1, K2, K3, A1, A2, I1), one run each, with `openai/gpt-6-luna`, frozen C v3, and concurrency 1 through `E007-pilot-prompts/run_pilot.py`. Team environment checks and the image-reading check passed before the batch. Runs were collected under `E008-model-contrast/results/C-v3-openai-gpt-6-luna/`; the batch summary is `runs/C-v3-openai-gpt-6-luna-K1-K2-K3-A1-A2-I1-r1.json`.
 - **Result:** 6/6 complete with chart, plotted values and written answer; 10–15 steps, 44.1–98.2 seconds per question, 370.8 seconds summed across runs. No run was flagged as rate-limited. Completion is the harness output check; numerical correctness and visualization quality have not yet been independently scored. This is a single repeat.
 - **Next:** blind scoring against the frozen Luna A/B outputs using `SCORING.md`; additional repeats when time allows.
+
+
+## 2026-11-05 — E009: selected D v2 repeat-1 charts, image-only question inference
+
+- **Setup:** Jamie selected the highest-probability option from repeat 1 of each of the six original D v2 pilot questions. Both A1 probability ties were retained. Each of the 7 unchanged images was anonymously attached to a fresh GPT-6 Luna context using the existing read-only OpenCode harness. The inference prompt was saved and SHA-256 frozen locally before calls. This is an exploratory chart-only check, not the full F3 protocol; no commit or push was made.
+- **Result:** 7/7 image-only inferences saved, 0 tool calls, 60.0 seconds summed across the inference calls. The separate known-image canary passed. Per Jamie's updated instruction, no original-question comparison was run. Reader prompts contained no original question, probability, generator answer, interpretation, or values file. Verbatim inferred questions are in `E009-enumerate/reverse-inference-top-r1/inferred_questions.md`; structured readings and raw calls are in its `results/`.
+- **Limits / next:** Same model family as generation, fresh contexts; image titles and captions remain visible. No claim of numerical correctness or validated question alignment. Any subsequent comparison or broader F3 validation remains separate work.
+
+
+## 2026-11-05 — E010: reverse inference filed as a separate experiment
+
+- **Setup:** At Jamie's request, moved the complete image-only reverse-inference folder from `E009-enumerate/reverse-inference-top-r1/` to `E010-reverse-inference/`. Updated controller repository resolution and reproduction commands for the new directory depth.
+- **Result:** All saved model responses and structured results were verified byte-for-byte unchanged. The earlier LOG entry records the original location; current outputs are `E010-reverse-inference/inferred_questions.md`, `inferred_questions.csv`, and `results/`. Source charts remain under E009. No new model calls or question comparisons were made.
+- **Next:** Use E010 for this experiment's further work.
+
+
+## 2026-11-12 — E011: paired original and reverse-inferred questions, embedding similarity only
+
+- **Setup:** Jamie requested steps 1 and 2 only: pair the original D v2 repeat-1 questions with the prior chart-only inferred questions, then compute embedding cosine similarity. Original questions were read from stored E009 prompts. The earlier reverse-inference folder is absent, so the exact inferred strings were restored from the 2026-11-05 conversation; this provenance is recorded, with no new image inference.
+- **Result:** 7 pairs across 6 questions saved in `E011-question-similarity/question_pairs.csv`; continuous similarity and distance scores saved in `results/similarity_results.csv`. Model `sentence-transformers/all-MiniLM-L6-v2`, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, normalized 384-dimensional vectors on CPU. Primary scores use the analytical question; full original inputs are also scored as a sensitivity check. No field-level verdicts, thresholds, or LLM judge calls.
+- **Environment:** Created an experiment-local `.venv` with system site packages to reuse the existing PyTorch. Installed pinned sentence-transformers, transformers, and huggingface_hub plus dependencies inside it; downloaded public MiniLM weights to the ignored experiment cache. Scoring ran offline. Exact versions and input hashes are saved.
+- **Limits / next:** Similarity is not correctness or alignment probability. The two A1 options share an original question. No further analysis beyond pairing and similarity was requested.
+
+
+## 2026-11-20 — E011 generalisation: 20 clear questions, v4 charts saved, paused before inverse
+
+- **Setup:** TC01–TC20 added to E011-generalisation, frozen before calls and independently SQL-validated on the fingerprint-matching team Parquet supplied in Downloads. Existing TA/TI questions preserved. Frozen E010-v4, GPT-6 Luna, free k, 50 steps, one repeat per question, concurrency 1; environment and image preflights passed.
+- **Result:** 20/20 runs complete, 27 saved options; 27 PNGs verified and each has plotted values. Every option's probability, reason, answer and interpretation is indexed in `E011-generalisation/clear-chart-roundtrip-2026-11-20/generation_manifest.csv`; source runs are under `E011-generalisation/results/D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1120-clear/`.
+- **Pause:** Jamie requested stopping after generation. No inverse-inference calls on these charts and no cosine similarities were performed. PAUSE_AFTER_GENERATION and pipeline_state.json record the checkpoint. No grading standard was changed and no g8.3 error rate is reported.
+
+
+## 2026-12-04 — E011 clear-question reverse inference completed
+
+Resumed the saved 2026-11-20 charts at Jamie's request; did not repeat generation. Selected 20 unique maximum-probability charts from 27 options. Read each chart in its own new GPT-6 Luna/OpenCode session, image and fixed prompt only, original question hidden; audited 20 distinct sessions and zero tool calls. One sandbox connection failure produced no answer, was archived, and was retried with approved permissions.
+
+Saved all inferred questions and original/inferred pairs. Local cached all-MiniLM-L6-v2 produced 384-dimensional unit-normalized embeddings; twenty analytical-question cosine scores: mean 0.9050, median 0.9121, range 0.7881–0.9811. Full-input scores and embeddings also saved; no truncation, package installation, new model training, g8.3 grading or correctness claim. Results and executable audit: experiments/E011-generalisation/clear-chart-roundtrip-2026-11-20/.
+
+Credential scope: at Jamie's request, restricted poppy/.env to mode 0600 and documented that its key is for Poppy processes only. No matching key was found in checked shell startup/global OpenCode configuration files. No key value was logged or copied.
+
+
+### 2026-12-04 — Credential relocated outside the repository
+
+At Jamie's request, moved the Poppy-only key from the ignored repository .env to ~/.config/poppy/credentials.env (directory 0700, file 0600), verified the copy, and removed the repository .env. No environment setup, loader, dependency or model configuration code changed. Git-visible tracked/untracked files were scanned for the exact key before relocation: no matches. The root .env was not tracked and has no entries in the available Git history. Future API commands must inject the external credential into one Poppy subprocess only; verified that the unchanged loader accepts this without copying the key into the repository or parent environment. No credential value was logged. See credential_relocation_receipt.json for the nonsecret receipt.
+
+
+## 2026-12-04 — Standalone final-code chart harness
+
+At Jamie's request, added final-code/ with its own CLI, execution engine, output validator/selector, README, settings, pinned requirements and frozen prompt/dictionary copies. Fixed remote model: openai/gpt-6-luna; E010-v4 plan4-ACB prompt copied byte-for-byte (80677c7899499bc1ad6cb42831fcb8d19958ea5a65741e7d300deab93d42beae); free k, 50 steps, 600 seconds. Runtime imports no experiment modules. One new session per question; all plots/values/code/plans/explanations retained; best.png exports the maximum probability, preserving exact ties. No automatic retries or reverse inference.
+
+Reads the Poppy-only credential from ~/.config/poppy/credentials.env, passes it only to the OpenCode child, removes it from model shell/Python tools, and denies tool access to the credential file/home/repo and network. New run outputs are Git-ignored. Original setup scripts, frozen experiment prompt, existing runner and data are unchanged; no packages installed.
+
+Validation: 7 offline unit tests passed; 20 E011 saved runs replayed with identical rendered prompts, correct maxima and 27 byte-identical PNG backups. Actual smoke question: How many pedestrians were killed in NYC each year from 2013 to 2025? Completed in 19 steps / 159.9 seconds, 1 option. All 13 annual counts match independent DuckDB SQL saved with the run. Local preflight passed after the initial nested sandbox restriction was resolved by approved execution. Key scan found 0 occurrences in final-code files. Evidence and reproducible scripts: final-code/VALIDATION.md, replay_validation.json, live_validation.json and tests/. No commit or push performed.

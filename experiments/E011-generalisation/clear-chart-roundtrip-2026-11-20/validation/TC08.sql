@@ -1,0 +1,1 @@
+SELECT coalesce(nullif(trim(borough),''),'Unknown') AS borough_group, count(*) AS crashes, count(*) FILTER(WHERE number_of_persons_killed>=1) AS fatal_crashes, 100.0*count(*) FILTER(WHERE number_of_persons_killed>=1)/count(*) AS fatal_crash_pct FROM crashes GROUP BY borough_group ORDER BY borough_group;

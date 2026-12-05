@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "can_answer": "yes",
+    "metric": "Number of crash rows by normalized vehicle_type_code1; report the ten highest counts, ordering equal counts alphabetically by normalized value.",
+    "denominator": "Crash rows (one row per police-reported crash); this is a count, not a rate.",
+    "population": "All NYC police-reported crash rows with crash_date from 2013-01-01 through 2025-12-31 inclusive.",
+    "filters": ["crash_date is in calendar years 2013 through 2025"],
+    "years": "2013-2025 inclusive",
+    "grouping": "vehicle_type_code1 after trimming leading/trailing whitespace; NULL or trim-empty values become Unknown; ties in the top-ten ordering use alphabetical normalized value.",
+    "chart_type": "Horizontal bar chart of the ten highest normalized values, ordered by count descending and then value ascending."
+  },
+  "data_check": {
+    "file": "out/check_1.csv",
+    "findings": "The plan covers 2,132,218 crash rows. The check records per-year row counts and observed date bounds for each year 2013-2025; each year's observed bounds span January 1 through December 31. In vehicle_type_code1, 16,393 rows are NULL, 0 are trim-empty, 16,963 have a common unknown-token string, and 1 has a zero-like value. No authoritative vehicle-type code list is supplied, so impossible values cannot be determined from this data description.",
+    "decisions": "Keep all rows. Normalize NULL and trim-empty values to Unknown as requested (the check found 16,393 NULL and no trim-empty rows). Keep existing unknown-token strings and the zero-like string as their literal trimmed values because the request only remaps NULL/blank; disclose that an authoritative code list is unavailable. Do not filter on vehicle_type_code1. The observed date bounds indicate all 13 plan years are represented through both endpoints."
+  },
+  "final_plan": {
+    "can_answer": "yes",
+    "metric": "Number of crash rows by normalized vehicle_type_code1; select the ten highest counts, with ties ordered alphabetically by normalized value.",
+    "denominator": "All crash rows in the population (2,132,218 rows); report absolute counts, not rates.",
+    "population": "All NYC police-reported crash rows with crash_date from 2013-01-01 through 2025-12-31 inclusive.",
+    "filters": ["crash_date is in calendar years 2013 through 2025"],
+    "years": "2013-2025 inclusive; the observed date bounds for each year span January 1 to December 31.",
+    "grouping": "Trim leading/trailing whitespace from vehicle_type_code1; replace NULL or trim-empty with Unknown. Preserve other strings as recorded after trimming (including textual unknown-like strings); order ties alphabetically by normalized value, case-insensitively, with original label as a secondary tie-breaker.",
+    "chart_type": "Horizontal bar chart of ten groups, sorted by count descending and then normalized value ascending.",
+    "limitations": "Counts describe the first vehicle_type_code1 field per crash row, not all vehicles involved, and are frequencies of recorded labels rather than validated vehicle classes. The check found 16,393 NULL values (mapped to Unknown), no trim-empty values, 16,963 common unknown-token strings and one zero-like value (the latter two kept as literal groups under the requested rule); no authoritative code list is available to assess impossible labels. Observed date bounds cover the first and last date of every plan year, but this check only establishes date-bound presence. Annual row counts changed most between 2019 and 2020, decreasing by 98,568; year-to-year frequency comparisons could reflect this change in row denominator, though the chart pools all plan years."
+  }
+}

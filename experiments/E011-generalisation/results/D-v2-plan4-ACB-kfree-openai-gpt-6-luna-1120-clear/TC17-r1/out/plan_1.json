@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "question": "How many NYC police-reported crashes in each year from 2013 to 2025 have both latitude and longitude present, and how many have at least one coordinate NULL?",
+  "initial_plan": {
+    "can_answer": "yes; the requested counts can be computed from the crash rows and the two coordinate columns",
+    "metric": "number of crash rows in each year by coordinate status: both latitude and longitude non-NULL, or at least one of latitude/longitude NULL",
+    "denominator": "all crash rows in the year (counts are reported, not rates)",
+    "population": "one row per police-reported NYC motor vehicle crash, dated in calendar years 2013 through 2025 inclusive",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "calendar years 2013–2025 inclusive, derived from crash_date",
+    "grouping": ["calendar year", "coordinate status, classified strictly by SQL NULL: both present vs at least one NULL"],
+    "columns_used": ["crash_date", "latitude", "longitude"],
+    "initial_limitations": "The file may not cover every date in its first or last year; non-NULL coordinates are counted as present even if a value is otherwise invalid or outside NYC."
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "population_facts": "2,132,218 plan rows across 2013–2025. Annual row counts are recorded in check_1.csv. Every year has observed dates from January 1 through December 31, including 2025, so none of these years is bounded to a partial calendar-year date span in the file.",
+    "coordinate_facts": "Within the plan rows, latitude is NULL in 225,391 rows and longitude is NULL in 225,391 rows; no empty or recognized textual missing markers occur in either coordinate column. There are 0 latitude values and 106 longitude values outside their physical numeric ranges. Latitude and longitude are each zero in 6,772 rows.",
+    "meaning_and_decisions": "NULL values identify the requested at-least-one-NULL group, and rows with both non-NULL values identify the requested both-present group. No rows are excluded. The 106 out-of-range longitude rows and the 6,772 zero values in each coordinate are retained and counted as present whenever both columns are non-NULL, because the requested definition is NULL-based; the chart does not claim those values are valid NYC locations. No text-missing coordinate rows need separate treatment.",
+    "plan_changes": "No change to the initial metric, population, years, filters, or grouping."
+  },
+  "final_plan": {
+    "can_answer": "yes",
+    "metric": "annual number of crash rows in each of two mutually exclusive coordinate-status groups: both latitude and longitude are non-NULL, or at least one is NULL",
+    "denominator": "all crash rows dated in that calendar year; the chart reports counts rather than rates",
+    "population": "all police-reported NYC motor vehicle crash rows with crash_date in calendar years 2013–2025 inclusive (2,132,218 rows total)",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01"],
+    "years": "calendar year of crash_date, 2013 through 2025 inclusive; each year has observed records from January 1 to December 31",
+    "grouping": ["calendar year", "both coordinate fields non-NULL", "at least one coordinate field NULL"],
+    "coordinate_definition": "presence means SQL non-NULL only; empty/unknown textual markers were absent. Non-NULL values are classified present even if zero or outside physical coordinate ranges.",
+    "chart_type": "grouped bar chart",
+    "limitations": "The file spans January 1 through December 31 in each selected year, including 2025, but boundary dates do not establish that every date is represented. Counts are not rates: the total number of crash rows changes substantially by year, with the largest neighboring-year change being a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918). Both-present counts include 6,772 zero values per coordinate field and 106 physically out-of-range longitude values; this framing measures NULL completeness, not geographic validity or correctness."
+  }
+}

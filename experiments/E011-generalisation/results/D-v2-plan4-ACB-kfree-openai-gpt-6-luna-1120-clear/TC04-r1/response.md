@@ -1,0 +1,2 @@
+ANSWER: Raw counts ([chart](out/option_1.png)): among 2,132,200 eligible crash records, 1,608,886 report zero people injured, 406,536 exactly one, 76,409 exactly two, and 40,369 three or more.
+As shares ([chart](out/option_2.png)): the four groups are 75.46%, 19.07%, 3.58%, and 1.89% of eligible records, respectively.

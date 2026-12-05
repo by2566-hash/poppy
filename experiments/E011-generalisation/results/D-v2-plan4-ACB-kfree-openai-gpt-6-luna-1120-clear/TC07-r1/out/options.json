@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each borough group, percentage = 100 × count of crash rows with number_of_pedestrians_injured >= 1 divided by all crash rows in that group over 2013-2025 inclusive.",
+      "denominator": "All police-reported crash rows in the borough group from 2013-01-01 through 2025-12-31.",
+      "grouping": "borough: Bronx, Brooklyn, Manhattan, Queens, Staten Island, and Unknown (NULL/blank/whitespace borough)",
+      "chart_type": "horizontal bar chart",
+      "reason": "It matches the question's single percentage per borough while honoring the all-crashes denominator and preserving unassigned borough rows as Unknown.",
+      "probability": 0.65,
+      "answer": "Across 2013–2025, the shares were Bronx 7.47%, Brooklyn 7.06%, Manhattan 6.90%, Queens 5.96%, Staten Island 4.47%, and Unknown 3.68%.",
+      "interpretation": "Yes—this directly answers the requested borough comparison: for all police-reported crash rows dated 2013–2025 pooled together, it plots 100 × crashes with number_of_pedestrians_injured >= 1 divided by all crash rows in the same borough group. NULL, empty, and whitespace borough values are retained as Unknown; checks found 659,713 of 2,132,218 rows (30.94%) in that group, no other borough labels, no missing or negative pedestrian-injury values, and full January–December coverage in every year, so no rows were dropped and no injury-status rows were counted differently. This pooled chart does not show annual rates or explain why borough rates differ; total crash rows changed most between 2019 and 2020, falling by 98,568 (the Unknown group denominator fell by 35,233), so any annual rise or fall across those years could reflect the denominator shift rather than outcome changes alone, and the plotted measure pools years rather than comparing annual rates."
+    },
+    {
+      "id": 2,
+      "metric": "For each calendar year and borough group, percentage = 100 × count of crash rows with number_of_pedestrians_injured >= 1 divided by all crash rows in that group and year.",
+      "denominator": "All police-reported crash rows in the borough group and calendar year.",
+      "grouping": "calendar year and borough: Bronx, Brooklyn, Manhattan, Queens, Staten Island, and Unknown (NULL/blank/whitespace borough)",
+      "chart_type": "multi-series line chart, one line per borough group",
+      "reason": "It provides year-specific borough percentages that reveal how the requested measure varies within the 2013–2025 period.",
+      "probability": 0.35,
+      "answer": "In 2025, the annual shares were Manhattan 13.12%, Bronx 12.85%, Brooklyn 11.25%, Queens 10.97%, Staten Island 7.92%, and Unknown 4.74%, with each year's percentages shown in the chart.",
+      "interpretation": "Yes—this gives the requested percentage at finer annual detail: for each calendar year 2013–2025 it computes 100 × crash rows with at least one pedestrian injured divided by all crash rows in the same borough-year, with NULL, empty, or whitespace borough grouped as Unknown. The line chart shows substantial annual variation; in 2025 the shares range from 4.74% for Unknown to 13.12% for Manhattan, but it does not replace the pooled 2013–2025 percentages or explain why rates changed. Checks found all 13 years complete, no missing or negative pedestrian-injury values, and 659,713 of 2,132,218 crashes (30.94%) with missing or blank borough; those rows were retained as Unknown, with none excluded or counted differently for injury status. From 2019 to 2020 total population rows fell by 98,568 and the Unknown denominator fell by 35,233, the largest change among plotted borough-year denominators, so annual rate rises or falls across those years may reflect denominator shifts as well as outcome changes and should be compared with that caution; the Unknown rows cannot be allocated to named boroughs."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of crash rows with number_of_persons_injured >= 1 for each trimmed, recorded nonblank zip_code, over calendar years 2013–2025 inclusive; show the ten largest counts, with ties ordered by ZIP value ascending.",
+      "denominator": "Number of qualifying crash rows (353,988 rows overall in the plan population); no population or exposure denominator, so the metric is a count, not a rate.",
+      "grouping": "Trimmed recorded zip_code; counts ranked descending, ties broken by ZIP string ascending; chart only the top ten.",
+      "chart_type": "Horizontal bar chart",
+      "reason": "A direct count of qualifying crash records by recorded ZIP code matches the requested ranking and avoids implying a rate the data cannot support.",
+      "probability": 1,
+      "answer": "The ten highest counts are ZIP 11207 (8,377), 11236 (6,270), 11203 (6,010), 11212 (5,627), 11226 (5,553), 11208 (5,184), 11234 (4,902), 11101 (4,361), 11233 (4,315), and 11385 (4,287).",
+      "interpretation": "Across the inclusive calendar years 2013–2025, the metric counts crash rows with number_of_persons_injured >= 1, groups by trimmed recorded nonblank ZIP string, and shows the ten largest counts with ties ordered by ZIP string ascending. Because each record represents one police-reported crash, this directly answers which recorded ZIPs have the most qualifying crashes, while measuring crash volume rather than injured-person totals. The requested ranking is answerable, but the data cannot show relative risk by ZIP or adjust for population or traffic exposure because it has no such denominator. The checks show 659,992 NULL-ZIP rows and 34 blank-ZIP rows excluded, along with 18 rows missing injury counts and 1,608,886 zero-injury rows that do not qualify (these diagnostic counts may overlap); all 291 qualifying rows with five-digit ZIP values outside the broad 10001–11697 range were retained, and qualifying rows fell by 7,659 from 28,284 in 2019 to 20,625 in 2020, so annual ZIP-count rises or falls across those years can reflect that denominator shift and warrant caution."
+    }
+  ]
+}

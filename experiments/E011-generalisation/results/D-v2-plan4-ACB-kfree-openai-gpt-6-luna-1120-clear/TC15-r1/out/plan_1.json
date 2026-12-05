@@ -1,0 +1,44 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "yes",
+    "answerable_part": "The requested annual number of crashes listing Alcohol Involvement in at least one contributing-factor field.",
+    "metric": "Number of distinct crash rows in which at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement after trimming leading/trailing whitespace and ignoring case.",
+    "denominator": "No rate denominator; count each qualifying crash row once.",
+    "population": "Police-reported motor vehicle crash rows with crash_date in calendar years 2013 through 2025 inclusive.",
+    "filters": [
+      "Keep crash_date years 2013 through 2025 inclusive.",
+      "Qualify a crash if any of the five contributing-factor fields matches Alcohol Involvement after trimming whitespace and ignoring case; count a qualifying crash only once."
+    ],
+    "years": "Calendar years 2013–2025 inclusive, derived from crash_date.",
+    "grouping": "Calendar year of crash_date.",
+    "columns_to_check": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"],
+    "outcome_columns_to_sum": []
+  },
+  "data_check_interpretation": {
+    "facts": "The plan population has 2,132,218 crash rows over 2013–2025. Every year has crash dates at both January 1 and December 31; internal date gaps were not assessed. Per-slot NULL counts are 7,966; 349,166; 1,977,334; 2,096,656; and 2,122,441 for contributing_factor_vehicle_1 through _5 respectively. Empty/whitespace-only counts are 0 in all five slots. The recognized unknown/default-like token is Unspecified, with counts 687,036; 1,495,174; 144,122; 33,484; and 9,198 respectively. Slot counts overlap and are not distinct-crash counts. The provided schema alone does not define a complete vocabulary for judging impossible factor strings.",
+    "meaning_for_plan": "A NULL, blank, or Unspecified slot cannot itself satisfy the target match, but it does not make the entire crash ineligible: another of the five slots may match. Nonmatching crash rows do not enter the requested count. Each qualifying crash will be counted once, even if multiple slots match. The check does not identify how many distinct crash rows have at least one missing slot because the required checks are per column.",
+    "decisions": {
+      "missing_or_unknown_factor_slots": "Keep crash rows in the annual population; disclose slot missing/default counts; count a crash if any other slot exactly matches the target after normalization.",
+      "impossible_factor_values": "Do not invent an external category vocabulary; keep nonblank values and let only the normalized exact target match qualify.",
+      "partial_years": "No year is partial at its calendar boundaries; include all years 2013–2025. Internal date gaps were not assessed."
+    },
+    "plan_changed": "No change to the metric or population; the check confirms that missing/default factor slots must be handled as non-matches at the slot level rather than dropping the whole crash."
+  },
+  "final_plan": {
+    "can_answer": "yes",
+    "answerable_part": "The annual number of police-reported crash rows with Alcohol Involvement in at least one of the five contributing-factor slots.",
+    "metric": "Annual count of distinct crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after TRIM and case-insensitive comparison, equals Alcohol Involvement.",
+    "denominator": "Not applicable: this is a count, not a rate or share.",
+    "population": "All police-reported crash rows dated in calendar years 2013–2025 inclusive; the plotted count includes only rows satisfying the target-factor condition, with each crash counted once.",
+    "filters": [
+      "Use crash_date from 2013-01-01 inclusive through 2026-01-01 exclusive.",
+      "A crash qualifies if any of the five contributing-factor slots equals Alcohol Involvement after trimming leading/trailing whitespace and ignoring case; a NULL/blank/Unspecified slot alone does not qualify, but does not disqualify a match in another slot.",
+      "Count distinct crash rows once even when more than one slot matches."
+    ],
+    "years": "Calendar years 2013–2025 inclusive, derived from crash_date.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The records are police-reported crashes and the factor fields are recorded labels, not an independent measure of alcohol use. Missing and Unspecified factor slots are common, particularly in slots 3–5, so crashes with no target label recorded cannot be counted as target matches. All years have dates at both calendar boundaries, but internal date gaps and reporting completeness are not assessed. Per-slot missing/default counts overlap and are not counts of distinct crashes.",
+    "data_check_decisions": "Keep all crash rows in the year population and apply the any-slot match; NULL/blank/Unspecified slots do not match by themselves and do not prevent another slot matching. Do not classify other strings as impossible without a complete vocabulary. Include all calendar years 2013–2025."
+  }
+}

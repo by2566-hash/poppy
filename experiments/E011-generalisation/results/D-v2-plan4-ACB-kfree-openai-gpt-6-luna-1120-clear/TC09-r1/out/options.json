@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each clock hour, 100 times crashes with a recorded number_of_persons_killed >= 1 divided by all crashes with a recorded crash_time.",
+      "denominator": "All crash rows dated 2013-2025 inclusive with a recorded crash_time, grouped by extracted clock hour; rows with a missing killed-person count stay in the denominator.",
+      "grouping": "Clock hour 0 through 23 extracted from crash_time; all years 2013-2025 are pooled.",
+      "chart_type": "Line chart",
+      "reason": "This directly answers the requested crash-level percentage by clock hour with all recorded-time crashes in that hour as the denominator.",
+      "probability": 1.0,
+      "answer": "This is a partial answer: the percentage with a recorded count of at least one person killed is highest at 4 a.m. (0.583%, 171 of 29,327 crashes) and lowest at 4 p.m. (0.082%, 125 of 151,868 crashes).",
+      "interpretation": "This is a partial answer: for NYC police-reported crash rows dated January 1, 2013 through December 31, 2025, each point gives 100 times crashes with a recorded number_of_persons_killed of at least 1 divided by all crashes with a recorded crash_time in that extracted clock hour (0-23), pooling all years rather than averaging yearly percentages; the observed share ranges from 0.583% at 4 a.m. to 0.082% at 4 p.m. This crash-level pooled percentage is defensible because each row is one crash and its denominator is all timed crashes in the hour, but it cannot identify whether any crash with a missing killed-person count involved a death. The largest neighboring-year change in the plan's population denominator is 2019 to 2020, from 211,486 to 112,918 rows (down 98,568); across those years a percentage change could come from the denominator change rather than an outcome change, so comparisons spanning them warrant caution. The check found 0 NULL dates and 0 missing times among the 2,132,218 in-window crashes, but 36 killed-person counts are missing (0.0017%) and remain in the denominator without being counted as known positives; 23,787 exact-midnight times are retained as valid hour 0, no extracted hours are invalid, and each year has observed date bounds from January 1 through December 31."
+    }
+  ]
+}

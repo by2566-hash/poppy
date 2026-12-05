@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of crash rows by normalized vehicle_type_code1; select the ten highest counts, with ties ordered alphabetically by normalized value.",
+      "denominator": "All crash rows dated 2013-01-01 through 2025-12-31 inclusive (2,132,218 rows); absolute counts, not rates.",
+      "grouping": "Trim leading/trailing whitespace; map NULL or trim-empty to Unknown; preserve other strings after trimming; sort ties alphabetically case-insensitively, with original label as secondary tie-breaker.",
+      "chart_type": "Horizontal bar chart",
+      "reason": "This directly ranks the recorded field and uses the crash-row denominator that corresponds to one observation per police-reported crash.",
+      "probability": 1.0,
+      "answer": "Sedan (647,498 crash rows) was the most frequent recorded vehicle_type_code1 value, followed by Station Wagon/Sport Utility Vehicle (506,778) and PASSENGER VEHICLE (358,399).",
+      "interpretation": "Yes: this directly answers which recorded vehicle_type_code1 labels were most frequent as crash-row counts for 2013–2025, led by Sedan (647,498), Station Wagon/Sport Utility Vehicle (506,778), and PASSENGER VEHICLE (358,399). Each crash row is counted once using only vehicle_type_code1, with surrounding whitespace trimmed, NULL or trim-empty mapped to Unknown, other strings preserved as recorded, and ties ordered alphabetically case-insensitively with the original label breaking case-only ties; this is a direct frequency measure of the requested field, but it does not count every vehicle involved or validate labels as vehicle classes. The plan retains all 2,132,218 rows: 16,393 NULL values are mapped to Unknown, there are 0 trim-empty values, 16,963 common unknown-token strings and one zero-like value are kept literally under the requested rule, no rows are excluded, and no supplied code list can establish which values are impossible; every plan year has observed date bounds from January 1 through December 31. Annual row counts changed most between 2019 (211,486) and 2020 (112,918), a decrease of 98,568, so annual frequency comparisons across those years could reflect the row-denominator change rather than the outcome; this chart pools the years and is not an annual trend comparison."
+    }
+  ]
+}

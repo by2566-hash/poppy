@@ -1,0 +1,1 @@
+ANSWER: The annual counts of NYC police-reported crashes with at least one person injured, from 2013 to 2025 respectively, are 40,062; 37,507; 37,868; 44,058; 44,500; 45,600; 45,255; 33,189; 38,590; 39,133; 40,264; 40,040; and 37,248 ([chart](out/option_1.png)).

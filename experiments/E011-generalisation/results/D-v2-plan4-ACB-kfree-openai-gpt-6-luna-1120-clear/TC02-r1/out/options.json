@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of crash rows with number_of_persons_killed >= 1",
+      "denominator": "none; an absolute count of qualifying crash rows, with each crash counted once",
+      "grouping": "calendar year of crash_date",
+      "chart_type": "vertical bar chart",
+      "reason": "A bar chart makes the discrete annual totals straightforward to compare.",
+      "probability": 0.6,
+      "answer": "Excluding crashes with missing killed-person counts, the annual qualifying-crash counts were 284 in 2013, 252 in 2014, 235 in 2015, 235 in 2016, 241 in 2017, 228 in 2018, 238 in 2019, 254 in 2020, 287 in 2021, 280 in 2022, 269 in 2023, 252 in 2024, and 216 in 2025.",
+      "interpretation": "This answers the question directly by counting each police-reported NYC crash once when its number_of_persons_killed is at least 1, grouping crash_date into calendar years from 2013 through 2025; the bar chart shows 287 qualifying crashes in 2021 and 216 in 2025, the highest and lowest annual counts. Bars are defensible for comparing totals across discrete calendar years, and no part of the requested annual crash count is left unanswered; the chart does not count people killed or adjust for exposure. The check found no missing crash dates and date coverage from January 1 through December 31 in every requested year. I exclude 36 crashes because number_of_persons_killed is missing and those records cannot be classified: 2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025."
+    },
+    {
+      "id": 2,
+      "metric": "number of crash rows with number_of_persons_killed >= 1",
+      "denominator": "none; an absolute count of qualifying crash rows, with each crash counted once",
+      "grouping": "calendar year of crash_date",
+      "chart_type": "line chart with points",
+      "reason": "A connected line emphasizes the sequence of annual counts and makes adjacent-year changes easy to follow.",
+      "probability": 0.4,
+      "answer": "Excluding crashes with missing killed-person counts, the annual qualifying-crash counts were 284 in 2013, 252 in 2014, 235 in 2015, 235 in 2016, 241 in 2017, 228 in 2018, 238 in 2019, 254 in 2020, 287 in 2021, 280 in 2022, 269 in 2023, 252 in 2024, and 216 in 2025.",
+      "interpretation": "This answers the question directly by counting each police-reported NYC crash once when its number_of_persons_killed is at least 1, grouping crash_date into calendar years from 2013 through 2025; the line chart connects the annual totals, which peak at 287 in 2021 and reach a low of 216 in 2025. A line with points is defensible for emphasizing the ordered year-to-year sequence, and no part of the requested annual crash count is left unanswered; the chart does not count people killed or adjust for exposure. The check found no missing crash dates and date coverage from January 1 through December 31 in every requested year. I exclude 36 crashes because number_of_persons_killed is missing and those records cannot be classified: 2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025."
+    }
+  ]
+}

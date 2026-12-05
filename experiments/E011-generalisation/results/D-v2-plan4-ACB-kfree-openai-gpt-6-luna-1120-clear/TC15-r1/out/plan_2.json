@@ -1,0 +1,46 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly",
+    "answerable_part": "The within-year share of police-reported crash rows listing Alcohol Involvement at least once; a share alone does not state the requested absolute number.",
+    "metric": "For each calendar year, qualifying crash rows divided by all crash rows in that year, expressed as a percentage.",
+    "denominator": "All police-reported crash rows with crash_date in the same calendar year (annual row count).",
+    "population": "All police-reported motor vehicle crash rows with crash_date in calendar years 2013 through 2025 inclusive; numerator is the subset matching the target label in at least one of five factor fields.",
+    "filters": [
+      "Keep crash_date years 2013 through 2025 inclusive.",
+      "A numerator crash qualifies if any of the five contributing-factor fields matches Alcohol Involvement after trimming whitespace and ignoring case; count a crash only once.",
+      "Use all rows in each year as the share denominator, including rows whose factor fields are NULL, blank, or Unspecified."
+    ],
+    "years": "Calendar years 2013–2025 inclusive, derived from crash_date.",
+    "grouping": "Calendar year of crash_date.",
+    "columns_to_check": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"],
+    "outcome_columns_to_sum": []
+  },
+  "data_check_interpretation": {
+    "facts": "The plan population has 2,132,218 crash rows over 2013–2025. Every year has dates at both calendar boundaries; internal gaps were not assessed. Annual denominator row counts are 203,742; 206,046; 217,708; 229,833; 231,007; 231,564; 211,486; 112,918; 110,558; 103,887; 96,607; 91,316; and 85,546 for 2013–2025, respectively. The largest absolute neighboring-year change is a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918). Per-slot NULL counts are 7,966; 349,166; 1,977,334; 2,096,656; and 2,122,441; empty/whitespace-only counts are 0 in all five fields; Unspecified counts are 687,036; 1,495,174; 144,122; 33,484; and 9,198. Slot counts overlap and do not represent distinct crashes. The provided schema does not define a complete vocabulary for impossible factor strings.",
+    "meaning_for_plan": "The annual crash-row denominator includes all rows, including rows with missing or Unspecified factor slots. A missing/Unspecified slot does not qualify the crash in the numerator but does not prevent another slot from matching. Only the qualifying crash rows form the numerator; multiple matches count once. The denominator changes sharply between 2019 and 2020, so the share can change because of its denominator as well as the numerator.",
+    "decisions": {
+      "missing_or_unknown_factor_slots": "Keep these rows in the annual denominator; disclose slot missing/default counts; for the numerator, a NULL/blank/Unspecified slot is a non-match, while another exact match qualifies the crash.",
+      "impossible_factor_values": "Do not invent an external category vocabulary; keep all rows in the denominator and let only the normalized exact target match qualify for the numerator.",
+      "partial_years": "No year is partial at its calendar boundaries; include all years 2013–2025. Internal date gaps were not assessed.",
+      "denominator_change": "Retain all yearly rows as the denominator and explicitly caution that the 98,568-row decrease from 2019 to 2020 may affect the share independently of the numerator count."
+    },
+    "plan_changed": "No change to the annual share framing; the data check supports using the entire yearly population as the denominator, including rows with missing/default factor slots."
+  },
+  "final_plan": {
+    "can_answer": "partly",
+    "answerable_part": "The within-year share of police-reported crash rows listing Alcohol Involvement in at least one factor field; this framing alone does not give the requested absolute number of crashes.",
+    "metric": "For each calendar year, qualifying distinct crash rows divided by all police-reported crash rows in that year, expressed as a percentage.",
+    "denominator": "All crash rows with crash_date in the same calendar year, including rows with NULL, blank, or Unspecified factor slots.",
+    "population": "All police-reported crash rows dated in calendar years 2013–2025 inclusive; numerator is the subset with the target label in at least one contributing-factor slot.",
+    "filters": [
+      "Use crash_date from 2013-01-01 inclusive through 2026-01-01 exclusive.",
+      "A numerator crash qualifies if any of the five contributing-factor slots equals Alcohol Involvement after trimming leading/trailing whitespace and ignoring case; count a crash only once.",
+      "Keep every row in its year's denominator; NULL/blank/Unspecified factor slots are non-matches in the numerator, but do not preclude a match in another slot."
+    ],
+    "years": "Calendar years 2013–2025 inclusive, derived from crash_date.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "This share gives a proportion, not the requested absolute number, and measures recorded factor labels rather than independently established alcohol involvement. Missing and Unspecified factor slots are common, especially in slots 3–5, so crashes without the label recorded are not numerator matches. Every year has dates at both calendar boundaries, but internal date gaps/reporting completeness are not assessed. Denominator row counts decrease by 98,568 between 2019 and 2020, so a change in share across those years may reflect the denominator change as well as numerator change; per-slot missing/default counts overlap.",
+    "data_check_decisions": "Keep all rows in the yearly denominator, including those with NULL/blank/Unspecified slots; count a row in the numerator only when at least one slot exactly matches after normalization. Do not classify other factor strings as impossible without a complete vocabulary. Include all calendar years 2013–2025."
+  }
+}

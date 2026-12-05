@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of NYC police-reported crash rows dated 2013–2025 with exactly one recorded person killed and number with two or more recorded people killed",
+      "denominator": "No denominator (absolute crash counts; one row per crash is the counting unit)",
+      "grouping": "Recorded people killed: exactly one versus two or more, pooled over 2013–2025 inclusive",
+      "chart_type": "Horizontal bar chart of two pooled crash counts",
+      "reason": "This framing directly matches the question's two requested fatal-crash categories and returns a single period total for each.",
+      "probability": 0.7,
+      "answer": "Among valid fatal crash records dated 2013–2025, 3,162 involved exactly one recorded death and 109 involved two or more.",
+      "interpretation": "This framing answers the pooled question for NYC police-reported crashes dated 2013-01-01 through 2025-12-31 inclusive, counting one row per crash with a valid recorded death count of at least one and splitting the population into exactly one versus two or more people killed; the counts are 3,162 and 109. These two bands directly match the question, and the chart reports absolute counts rather than a rate. It leaves the distribution across individual years unshown; the values are deaths as recorded in police reports, and each year spans January 1 through December 31 by observed minimum/maximum dates, though internal date gaps were not assessed. Checks found 36 rows with a missing death count, excluded as unclassifiable, 2,128,911 valid zero-death rows, excluded as nonfatal, no negative death counts, and no missing death counts in the eligible population; null crash dates cannot be assigned to the period, and their full-file count was not checked."
+    },
+    {
+      "id": 2,
+      "metric": "Annual number of NYC police-reported crash rows dated 2013–2025 with exactly one recorded person killed and with two or more recorded people killed",
+      "denominator": "No rate denominator; annual counts use one crash row per recorded crash",
+      "grouping": "Calendar year of crash_date and recorded people killed: exactly one versus two or more, 2013–2025 inclusive",
+      "chart_type": "Grouped annual bar chart with two fatal-crash categories",
+      "reason": "The annual grouping preserves the requested crash categories while showing how each category's absolute count is distributed across the requested years.",
+      "probability": 0.3,
+      "answer": "Across 2013–2025, the annual counts sum to 3,162 crashes with exactly one recorded death and 109 with two or more.",
+      "interpretation": "This framing answers the question by calendar year for NYC police-reported crashes dated 2013-01-01 through 2025-12-31 inclusive, counting one row per crash with a valid recorded number_of_persons_killed of at least one and grouping as exactly one versus two or more; summed across years, the counts are 3,162 and 109. The annual grouping is defensible for showing the distribution of those absolute counts over time, although it does not display a separate pooled-total bar. These are counts, not rates: the eligible fatal-crash row count changed most between neighboring years from 252 in 2024 to 216 in 2025, 36 fewer, so a rise or fall in a category count across those years can come from the changing row-count base rather than a change in outcomes and should be compared with caution; observed dates span January 1–December 31 in every year, but internal gaps were not assessed. Checks found 36 rows with a missing death count, excluded as unclassifiable, 2,128,911 valid zero-death rows, excluded as nonfatal, no negative death counts, and no missing grouping values in the eligible population; null crash dates cannot be assigned to these years, and their full-file count was not checked."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "stage": "final plan after data check",
+  "can_answer": "yes",
+  "answerable_part": "The file can support the count of police-reported crash rows from 2013 through 2025 with at least one cyclist injured, grouped by borough, including missing or blank borough records as Unknown.",
+  "metric": "Number of crash rows with number_of_cyclist_injured >= 1.",
+  "denominator": "Count of qualifying crash rows; one row per crash, so no separate exposure denominator.",
+  "population": "Police-reported NYC motor vehicle crashes dated 2013-01-01 through 2025-12-31 with at least one cyclist injured.",
+  "filters": [
+    "crash_date from 2013-01-01 through 2025-12-31 inclusive",
+    "number_of_cyclist_injured >= 1"
+  ],
+  "years": "Calendar years 2013 through 2025 inclusive.",
+  "grouping": "borough; NULL or blank borough values form an explicit Unknown group.",
+  "chart_type": "Horizontal bar chart of qualifying crash counts by borough.",
+  "data_check": {
+    "rows_in_period": 2132218,
+    "qualifying_population_rows": 62366,
+    "qualifying_rows_by_year": {
+      "2013": 4051,
+      "2014": 3980,
+      "2015": 4255,
+      "2016": 4927,
+      "2017": 4841,
+      "2018": 4684,
+      "2019": 4934,
+      "2020": 5453,
+      "2021": 4884,
+      "2022": 4940,
+      "2023": 5096,
+      "2024": 5064,
+      "2025": 5257
+    },
+    "filter_column_check": "number_of_cyclist_injured was nonmissing and nonnegative for all 2,132,218 in-period rows; 2,069,852 had zero and are excluded by the >=1 filter.",
+    "group_column_check": "Among 62,366 qualifying crashes, 13,405 boroughs (21.5%) were NULL or blank; no unknown-word markers or nonstandard borough values were found among the nonblank values.",
+    "coverage_check": "The earliest and latest recorded dates in the plan window are 2013-01-01 and 2025-12-31; each plan year has observations spanning January 1 through December 31.",
+    "decisions": "No change to the initial plan: keep all 62,366 qualifying crash rows. Map NULL, empty, and whitespace-only borough values to the requested Unknown group rather than excluding them. The filter excludes records with zero cyclist injuries; none were missing or negative."
+  },
+  "limitations": "This counts police-reported crash rows, not people, injury severity, or risk per cyclist/trip. Borough is unavailable (NULL/blank) for 13,405 qualifying rows (21.5%), retained as Unknown. Annual qualifying crash-row counts vary, with the largest adjacent-year change +519 from 2019 (4,934) to 2020 (5,453); comparisons of annual counts across those years can reflect the change in counted rows as well as changes in crashes and are interpreted with that caution."
+}

@@ -1,0 +1,18 @@
+{
+  "status": "final",
+  "can_answer": "yes, for the records in the requested date range that have a usable nonnegative injury count; the file cannot establish true injuries beyond police-reported crashes",
+  "metric": "Share of eligible crash records in each persons-injured bucket: 0, exactly 1, exactly 2, or 3 or more",
+  "denominator": "All records in the 2013–2025 period with a nonmissing, nonnegative number_of_persons_injured",
+  "population": "One row per police-reported NYC motor vehicle crash dated from 2013 through 2025, inclusive, with a nonmissing, nonnegative number_of_persons_injured that maps to one of the requested buckets",
+  "filters": ["crash_date year is 2013 through 2025 inclusive", "number_of_persons_injured is nonmissing", "number_of_persons_injured is nonnegative"],
+  "years": "2013–2025 inclusive",
+  "grouping": "Derived mutually exclusive injury-count buckets: 0, 1, 2, and 3+ persons injured",
+  "chart_type": "Bar chart of percentage of eligible records by injury bucket",
+  "initial_plan": "Report each bucket as a share of eligible records, alongside raw counts in the plotted data; retain only rows with nonmissing and nonnegative injury counts, subject to the data check.",
+  "data_check": {
+    "scope": "Check file out/check_2.csv covers crash_date years 2013–2025 and only the number_of_persons_injured field used for filtering and grouping.",
+    "findings": "There are 2,132,218 crash rows in the date range and 2,132,200 with nonmissing, nonnegative injury counts. Eighteen rows have a missing injury count; none have a negative injury count. The final grouped population has no missing or negative grouping values. Each year has date bounds from January 1 through December 31, so no year is partial by its observed bounds. Zero is a meaningful requested category, not a missing/default marker.",
+    "decisions": "Exclude the 18 rows with a missing injury count, as the question explicitly asks about nonmissing values. No nonmissing records are excluded for impossible values. Keep zero as its own requested group. The share denominator is the 2,132,200 eligible records."
+  },
+  "limitations": "Shares use 2,132,200 eligible police-reported NYC crashes dated 2013–2025; the 18 date-range rows with a missing persons-injured count are excluded. These are crash-record shares, not shares of all NYC crashes or all injured people. Observed date bounds cover all calendar years fully."
+}

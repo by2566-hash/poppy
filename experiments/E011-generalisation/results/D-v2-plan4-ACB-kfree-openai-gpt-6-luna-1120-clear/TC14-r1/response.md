@@ -1,0 +1,1 @@
+ANSWER: The percentages are 2013 58.47%, 2014 52.69%, 2015 44.67%, 2016 27.64%, 2017 21.46%, 2018 21.59%, 2019 23.22%, 2020 26.14%, 2021 25.20%, 2022 23.94%, 2023 23.84%, 2024 24.83%, and 2025 25.67%; the chart is saved at `out/option_1.png` and the plotted data at `out/values_1.csv`.

@@ -1,0 +1,83 @@
+{
+ "q": "TC11",
+ "rep": 1,
+ "label": "D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1120-clear",
+ "type": "clear",
+ "base": "TC11",
+ "question": "What were the ten most frequent recorded vehicle_type_code1 values in NYC police-reported crashes during 2013 to 2025, trimming whitespace and treating NULL or blank values as Unknown, with ties ordered alphabetically? Make a chart and answer based on this crash data.",
+ "k": 0,
+ "call_ok": true,
+ "timed_out": false,
+ "answered_no_exit": false,
+ "rate_limited": false,
+ "stalled": false,
+ "attempts": 1,
+ "secs": 112.3,
+ "zero_output_retries": 0,
+ "secs_total": 112.3,
+ "steps": 20,
+ "hit_step_limit": false,
+ "tool_calls": 19,
+ "tokens": {
+  "input": 60,
+  "output": 5053,
+  "reasoning": 5593,
+  "cache_read": 251579,
+  "cache_write": 21633,
+  "total": 283918
+ },
+ "net_calls": 0,
+ "options_parsed": true,
+ "options_reason": null,
+ "n_options": 1,
+ "n_complete_options": 1,
+ "n_distinct_framings": 1,
+ "n_distinct_analytic": 1,
+ "recommended": null,
+ "options": [
+  {
+   "id": 1,
+   "metric": "Number of crash rows by normalized vehicle_type_code1; select the ten highest counts, with ties ordered alphabetically by normalized value.",
+   "denominator": "All crash rows dated 2013-01-01 through 2025-12-31 inclusive (2,132,218 rows); absolute counts, not rates.",
+   "grouping": "Trim leading/trailing whitespace; map NULL or trim-empty to Unknown; preserve other strings after trimming; sort ties alphabetically case-insensitively, with original label as secondary tie-breaker.",
+   "chart_type": "Horizontal bar chart",
+   "reason": "This directly ranks the recorded field and uses the crash-row denominator that corresponds to one observation per police-reported crash.",
+   "probability": 1.0,
+   "answer": "Sedan (647,498 crash rows) was the most frequent recorded vehicle_type_code1 value, followed by Station Wagon/Sport Utility Vehicle (506,778) and PASSENGER VEHICLE (358,399).",
+   "interpretation": "Yes: this directly answers which recorded vehicle_type_code1 labels were most frequent as crash-row counts for 2013\u20132025, led by Sedan (647,498), Station Wagon/Sport Utility Vehicle (506,778), and PASSENGER VEHICLE (358,399). Each crash row is counted once using only vehicle_type_code1, with surrounding whitespace trimmed, NULL or trim-empty mapped to Unknown, other strings preserved as recorded, and ties ordered alphabetically case-insensitively with the original label breaking case-only ties; this is a direct frequency measure of the requested field, but it does not count every vehicle involved or validate labels as vehicle classes. The plan retains all 2,132,218 rows: 16,393 NULL values are mapped to Unknown, there are 0 trim-empty values, 16,963 common unknown-token strings and one zero-like value are kept literally under the requested rule, no rows are excluded, and no supplied code list can establish which values are impossible; every plan year has observed date bounds from January 1 through December 31. Annual row counts changed most between 2019 (211,486) and 2020 (112,918), a decrease of 98,568, so annual frequency comparisons across those years could reflect the row-denominator change rather than the outcome; this chart pools the years and is not an annual trend comparison.",
+   "png": true,
+   "values": true,
+   "fields_ok": true,
+   "duplicate_framing": false
+  }
+ ],
+ "answer": "Across 2013\u20132025, the ten most frequent trimmed `vehicle_type_code1` labels by crash-row count were Sedan (647,498), Station Wagon/Sport Utility Vehicle (506,778), PASSENGER VEHICLE (358,399), SPORT UTILITY / STATION WAGON (159,576), Taxi (56,247), 4 dr sedan (40,190), Pick-up Truck (38,555), TAXI (27,851), Box Truck (26,745), and Bus (24,550) ([chart](./out/option_1.png)).",
+ "answer_ok": true,
+ "errors": [],
+ "env": {
+  "model": "openai/gpt-6-luna",
+  "opencode": "1.18.34",
+  "python": "3.13.16",
+  "python_prefix": "/Users/jamie/.poppy/venv",
+  "python_executable": "/opt/homebrew/Cellar/python@3.13/3.13.16/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
+  "git_commit": "17c1601b",
+  "prompt_sha": {
+   "D_enumerate.v2-plan4-ACB.md": "80677c7899499bc1"
+  },
+  "config_sha": {
+   "opencode.analysis.json": "51a2bdaf303e06c4",
+   "opencode.review.json": "beba3f25da37e6af"
+  }
+ },
+ "profile": null,
+ "rendered_prompt_sha": "5ebc7fba52b1fe26",
+ "jit": null,
+ "first_step_prompt_tokens": 6164,
+ "opencode_env": {
+  "OPENCODE_DISABLE_EXTERNAL_SKILLS": "1",
+  "OPENCODE_DISABLE_CLAUDE_CODE": "1"
+ },
+ "step_cap": 50,
+ "complete": true,
+ "collected_by": "jamieli-ds"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "final",
+  "can_answer": "yes: the file records each police-reported crash and the number of persons killed, so crashes with at least one death can be counted by crash year",
+  "metric": "number of crash rows with number_of_persons_killed >= 1",
+  "denominator": "none; an absolute count of qualifying crash rows, with each crash counted once",
+  "population": "police-reported NYC motor vehicle crashes dated from 2013 through 2025, inclusive",
+  "filters": ["crash_date is in calendar years 2013–2025", "number_of_persons_killed >= 1"],
+  "years": "2013–2025 inclusive, calendar year derived from crash_date",
+  "grouping": "calendar year of crash_date",
+  "chart_type": "vertical bar chart",
+  "limitations": "The number_of_persons_killed field is missing on 36 in-year crash rows across the series; these records cannot be classified against the >= 1 criterion and are excluded. crash_date is not missing in the file, and each requested year has observed dates from January 1 through December 31.",
+  "data_check": {
+    "rows_checked": "all crashes dated in each requested calendar year, before applying the >= 1 killed-person filter",
+    "annual_base_population_rows": {"2013":203742,"2014":206046,"2015":217708,"2016":229833,"2017":231007,"2018":231564,"2019":211486,"2020":112918,"2021":110558,"2022":103887,"2023":96607,"2024":91316,"2025":85546},
+    "crash_date_missing_or_impossible": "0 missing dates across the file; observed coverage in every requested year runs January 1 to December 31",
+    "number_of_persons_killed_missing_by_year": {"2013":0,"2014":0,"2015":0,"2016":2,"2017":16,"2018":14,"2019":0,"2020":1,"2021":0,"2022":0,"2023":0,"2024":0,"2025":3},
+    "meaning_and_decision": "No dated in-period records are lost due to date missingness and all requested years have full endpoint coverage. Records with a missing number_of_persons_killed cannot be classified as having at least one person killed; exclude them from the qualifying crash count and disclose the year-specific omissions. No plan change."
+  }
+}

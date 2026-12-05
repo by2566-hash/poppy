@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percentage of all crash rows whose contributing_factor_vehicle_1, after trimming surrounding whitespace and comparing case-insensitively, equals 'Unspecified'.",
+      "denominator": "All crash rows with crash_date in each calendar year 2013 through 2025, including rows where contributing_factor_vehicle_1 is missing or otherwise not equal to Unspecified.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "This directly measures the requested share with the explicitly specified normalization and all-crash denominator across the requested years.",
+      "probability": 1.0,
+      "answer": "The annual percentages are 2013 58.47%, 2014 52.69%, 2015 44.67%, 2016 27.64%, 2017 21.46%, 2018 21.59%, 2019 23.22%, 2020 26.14%, 2021 25.20%, 2022 23.94%, 2023 23.84%, 2024 24.83%, and 2025 25.67%.",
+      "interpretation": "This answers the requested percentage directly: for each calendar year 2013 through 2025, the metric is crashes whose first-vehicle contributing factor equals Unspecified after trimming surrounding whitespace and ignoring case, divided by all police-reported crash rows in that year. The plotted share is highest in 2013 at 58.47%, lowest in 2017 at 21.46%, and is 25.67% in 2025; the requested quantity is answerable, while causes of annual differences are not established by this measure. The denominator fell by 98,568 rows from 2019 (211,486) to 2020 (112,918); across those years, a rise or fall in the percentage can come from this denominator change and not from the outcome, so compare the measure across them with that caution. The data check found 7,966 missing-like first-factor rows (252–805 per year), 2,074 nonempty values outside the recognized factor vocabulary, and zero missing crash dates; all crash rows remain in their year's denominator, factor issues do not qualify for the numerator unless they normalize to Unspecified, which is treated as a valid target category rather than missing, and observed dates span January 1 through December 31 in every year."
+    }
+  ]
+}

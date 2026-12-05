@@ -1,0 +1,1 @@
+SELECT CASE WHEN number_of_persons_injured>=1 THEN 'At least one injured' ELSE 'Zero injured' END AS injury_group, count(*) AS crashes FROM crashes WHERE lower(trim(coalesce(contributing_factor_vehicle_1,'')))='driver inattention/distraction' AND number_of_persons_injured IS NOT NULL GROUP BY injury_group ORDER BY injury_group;

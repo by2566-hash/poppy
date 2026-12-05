@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows in each persons-injured category: at least one (number_of_persons_injured >= 1) and zero (= 0).",
+      "denominator": "Eligible crash rows with a nonmissing persons-injured count; the requested quantities are absolute crash-row counts, not rates.",
+      "grouping": "Persons-injured count category: at least one versus zero",
+      "chart_type": "Bar chart of the two absolute crash-row counts",
+      "reason": "A two-category bar chart directly reports the two requested counts for the exact crash population and injury-count definitions in the question.",
+      "probability": 1.0,
+      "answer": "Among qualifying crashes, 118,842 involved at least one person injured and 324,360 reported zero persons injured, excluding one crash with a missing injury count.",
+      "interpretation": "For NYC police-reported crash rows dated 2013-2025 inclusive whose first-vehicle factor equals Driver Inattention/Distraction after trimming whitespace and ignoring case, the chart counts crashes with number_of_persons_injured >= 1 versus exactly 0; it shows 118,842 and 324,360, respectively. This is a direct answer because the metric is an absolute count of crash rows in the requested factor/date population, not a count of individual people. It does not describe crashes with other or missing first-vehicle factors, injury severity beyond the zero/at-least-one split, or injury risk; although each year is fully covered, eligible rows decreased by 26,560 from 55,186 in 2019 to 28,626 in 2020, so a change in either annual count across those years can come from the change in row denominator rather than the outcome. In the 2,132,218 date-window rows, 695,002 had a missing, blank, or unknown/unspecified first factor and were outside the requested factor group; 443,203 matched, and one (0.0002%) with a missing persons-injured count was excluded, leaving 443,202 counted rows, with no impossible negative counts."
+    }
+  ]
+}

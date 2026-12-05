@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of police-reported crash rows by coordinate status: both latitude and longitude non-NULL, or at least one coordinate NULL.",
+      "denominator": "All crash rows dated in that calendar year; counts, not rates.",
+      "grouping": "Calendar year (2013–2025 inclusive) and the two mutually exclusive coordinate-status groups, classified strictly by SQL NULL.",
+      "chart_type": "grouped bar chart",
+      "reason": "Side-by-side bars make the two requested annual counts easy to compare within each year.",
+      "probability": 0.6,
+      "answer": "In 2025, 84,618 crashes had both coordinates non-NULL and 928 had at least one coordinate NULL, with annual counts shown side-by-side for 2013–2025.",
+      "interpretation": "This grouped-bar framing answers the requested counts for all police-reported crash rows dated in calendar years 2013–2025, counting rows each year where both coordinate fields are SQL non-NULL versus at least one NULL; in 2025 the counts are 84,618 and 928, respectively. Side-by-side bars make the two requested counts directly comparable within each year, but this measure does not establish the geographic validity or accuracy of non-NULL coordinates. The check shows all 2,132,218 plan rows were retained; latitude and longitude each had 225,391 NULL values (fieldwise counts), neither had text-missing markers, each had 6,772 zero values, and longitude had 106 physically out-of-range values; zeros and out-of-range values remain counted as present whenever both fields are non-NULL, as required by the NULL-only definition. The file spans January 1 through December 31 in each year including 2025, though boundary dates do not establish that every date is represented; annual rows fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, so a change in either count across those years can come from this change in the denominator and not from coordinate status alone, and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual number of police-reported crash rows by coordinate status: both latitude and longitude non-NULL, or at least one coordinate NULL.",
+      "denominator": "All crash rows dated in that calendar year; counts, not rates.",
+      "grouping": "Calendar year (2013–2025 inclusive) and the two mutually exclusive coordinate-status groups, classified strictly by SQL NULL.",
+      "chart_type": "stacked bar chart",
+      "reason": "Stacked bars show the annual total crash-row count and how much of that total falls into each requested coordinate-status group.",
+      "probability": 0.4,
+      "answer": "In 2025, 84,618 crashes had both coordinates non-NULL and 928 had at least one coordinate NULL, with the two annual counts stacked for 2013–2025.",
+      "interpretation": "This stacked-bar framing answers the requested counts for all police-reported crash rows dated in calendar years 2013–2025, counting rows each year where both coordinate fields are SQL non-NULL versus at least one NULL; in 2025 the counts are 84,618 and 928, respectively. Stacking also makes each year's total crash-row count visible as the combined height, but this measure does not establish the geographic validity or accuracy of non-NULL coordinates. The check shows all 2,132,218 plan rows were retained; latitude and longitude each had 225,391 NULL values (fieldwise counts), neither had text-missing markers, each had 6,772 zero values, and longitude had 106 physically out-of-range values; zeros and out-of-range values remain counted as present whenever both fields are non-NULL, as required by the NULL-only definition. The file spans January 1 through December 31 in each year including 2025, though boundary dates do not establish that every date is represented; annual rows fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, so a change in either count across those years can come from this change in the denominator and not from coordinate status alone, and should be compared with that caution."
+    }
+  ]
+}

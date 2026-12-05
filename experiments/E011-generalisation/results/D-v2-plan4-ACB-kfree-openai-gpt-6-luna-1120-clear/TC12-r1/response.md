@@ -1,0 +1,2 @@
+The requested measure is directly supported by the file, so I’m using one framing: the annual share of all crash rows whose first vehicle-type code is NULL or whitespace-only. The check also separates literal unknown-marker values, since those are not part of the user’s specific NULL/blank definition.
+ANSWER: The share of all annual crash rows with `vehicle_type_code1` NULL or blank after trimming ranged from 0.0285% in 2015 to 1.7488% in 2025, with 2025 highest; [chart](out/option_1.png) · [plotted data](out/values_1.csv).

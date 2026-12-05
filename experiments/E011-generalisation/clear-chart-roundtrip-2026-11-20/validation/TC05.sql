@@ -1,0 +1,1 @@
+SELECT extract(isodow from crash_date)::INT AS weekday_iso, count(*) AS crashes, count(*) FILTER(WHERE number_of_persons_injured>=1) AS injury_crashes, 100.0*count(*) FILTER(WHERE number_of_persons_injured>=1)/count(*) AS injury_crash_pct FROM crashes GROUP BY weekday_iso ORDER BY weekday_iso;
