@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Police-reported crash records per calendar day",
+      "denominator": "182 calendar days per period (14 days in each of 13 years, 2013–2025)",
+      "grouping": "Before versus after fall-back; transition Sunday excluded",
+      "chart_type": "Bar chart",
+      "reason": "A pooled before-and-after daily rate directly answers whether the overall crash count rises in equal-length windows around fall-back.",
+      "probability": 0.7,
+      "answer": "Across 2013–2025, mean daily reported crashes fell from 474.2 in the 14 days before fall-back to 461.9 in the 14 days after, a 2.6% decrease.",
+      "interpretation": "This answers whether the total daily number of reported crashes is higher in the two weeks after the clock change; the chart shows it was lower on average. Equal-length windows across years make this a defensible descriptive comparison, but it cannot separate the clock change from other seasonal or traffic-exposure changes."
+    },
+    {
+      "id": 2,
+      "metric": "Crashes per calendar day within each recorded local clock hour",
+      "denominator": "182 calendar days per period; crashes with a recorded crash_time",
+      "grouping": "Before/after fall-back, by local clock hour (00–23)",
+      "chart_type": "Two-series line chart",
+      "reason": "A local-hour profile tests whether an overall comparison hides changes concentrated in particular hours.",
+      "probability": 0.3,
+      "answer": "The combined 17:00–18:59 bins rose from 56.8 to 63.2 reported crashes per day after fall-back (+11.2%), even though the full-day rate fell.",
+      "interpretation": "This addresses timing rather than the citywide total: the 17:00 and 18:00 hourly bins rise after fall-back, while most hours are lower or similar. Comparing equal-length windows is defensible for locating a time-of-day pattern, but the data cannot show that the clock change caused it or whether crash risk per trip increased."
+    }
+  ]
+}

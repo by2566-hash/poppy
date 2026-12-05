@@ -1,0 +1,11 @@
+{
+  "status": "partly; this can show whether the share of crashes involving a bus changed, but not whether a bus's exposure-adjusted crash risk changed",
+  "metric": "Annual percentage of crashes with at least one observed vehicle type whose text identifies a bus (case-insensitive substring match in any of fields 1–5)",
+  "denominator": "Crashes with at least one plausible vehicle_type_code1–5 value (not missing, unknown/default, or numeric-only); numerator is crashes in that denominator with a bus value in any of those fields",
+  "population": "One row per NYC police-reported motor vehicle crash with a valid crash_date in a complete calendar year and at least one plausible, nonmissing vehicle type; each crash is counted once",
+  "filters": ["Use complete calendar years 2013–2025; exclude a row from the share denominator only when all five vehicle type fields are missing, unknown/default, or numeric-only impossible values; identify bus involvement by a case-insensitive substring match for 'bus' in any field"],
+  "years": "2013–2025 (complete calendar years only; exclude partial 2012 and 2026)",
+  "grouping": "Calendar year",
+  "data_check_meaning_and_decisions": "The file has 25,879 crashes (1.14%) with all five vehicle type fields missing/unknown/invalid; exclude these from the known-type denominator and disclose their annual counts/shares. Numeric-only type values are treated as impossible (21 in vehicle_type_code1 and 30 in vehicle_type_code2; these may overlap by crash). vehicle_type_code1 missing/unknown/invalid share changes from 1.81% in 2016 to 0.58% in 2017, and vehicle_type_code2 changes from 21.03% in 2019 to 30.28% in 2020; disclose that type recording changes can affect the bus share. Exclude partial boundary years 2012 and 2026. A bus-label text match includes labels such as BUS, SCHOOL BUS, MTA BUS, and rare mixed labels containing 'bus'.",
+  "limitations": "This is a share among crashes with at least one plausible vehicle type, not a bus crash rate or exposure-adjusted risk; type-field recording changes may affect comparisons. 2012 and 2026 are partial and excluded."
+}

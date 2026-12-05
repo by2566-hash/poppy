@@ -1,0 +1,31 @@
+{
+  "framing": "2",
+  "initial_plan": {
+    "can_answer": "yes, as a count of fatal crash events recorded in police-reported NYC crashes; not as a count of all traffic deaths",
+    "metric": "number of police-reported crashes in which at least one person was recorded killed during January 1 through June 30 of each calendar year",
+    "denominator": "not applicable; this is a count of fatal crash records",
+    "population": "crash records dated January 1 through June 30 in a year represented in the file, with a known, nonnegative number_of_persons_killed value; count records with at least one death",
+    "filters": ["crash_date is January 1 through June 30", "number_of_persons_killed is known and nonnegative", "number_of_persons_killed is greater than zero for the fatal-crash count"],
+    "years": "all calendar years represented in the file; inspect coverage in data check, and flag partial file years",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts": [
+      "The file has 2,269,187 rows, 0 NULL crash_date values, and DATE-typed dates; the represented years are 2012–2026.",
+      "2012 coverage starts July 1, so there are 0 January–June rows; 2026 coverage ends June 11, so the first half is partial.",
+      "The first-half periods for 2013–2025 have complete file endpoints and contain 1,046,852 candidate crash rows; 21 have a missing killed count and 1,046,831 have a known count.",
+      "Across 2013–2025, none of the January–June records have a negative killed count; 1,045,364 records have zero recorded deaths (about 99.86% of candidate rows)."
+    ],
+    "meaning_and_decisions": "Exclude 2012 and 2026 because their January–June coverage is incomplete. Exclude 21 records with missing killed counts and exclude 1,045,364 zero-death records from the fatal-crash count because they do not meet the definition; do not count them as fatal events. No negative killed counts appear in the complete comparison periods. The candidate population before applying the fatal-crash condition is 1,046,831 records for 2013–2025."
+  },
+  "final_plan": {
+    "can_answer": "yes, as a count of fatal crash events recorded in police-reported NYC crashes; not as a count of all traffic deaths",
+    "metric": "count of crash records with number_of_persons_killed greater than zero during January 1 through June 30",
+    "denominator": "not applicable; annual count of fatal crash records",
+    "population": "crash records dated January 1 through June 30 in complete file years 2013–2025, with a known, nonnegative number_of_persons_killed value; count only records with at least one recorded death",
+    "filters": ["calendar years 2013–2025", "crash_date from January 1 through June 30 inclusive", "number_of_persons_killed is present and nonnegative", "number_of_persons_killed is greater than zero for the fatal-crash count"],
+    "years": "2013–2025; exclude 2012 because file coverage begins July 1, and 2026 because coverage ends June 11",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Counts fatal crash records, not the number of people killed; it includes only police-reported crashes. Twenty-one first-half records have missing killed counts and are excluded; 1,045,364 zero-death records do not qualify as fatal crashes."
+  }
+}

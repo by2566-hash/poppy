@@ -1,6 +1,8 @@
-# E012 protocol — DRAFT, NOT FROZEN (2026-12-04)
+# E012 protocol — SIGNED by Bo (2026-12-05 01:05)
 
-**Status: NOT FROZEN.** Nothing here is in force until Bo signs it and `PREREG.md` records the hashes (step F5). E012 has not been run; no E012 output exists; the E012 gold is not merged and was not read. This draft implements `E011-generalisation/PREFREEZE.md` §4.2 and addendum A6, plus Bo's 12-04 request (`docs/prompts/e012-prep-and-writing-prompt.md`). Tags: [obs] observation from a saved script or file, [inf] inference, [unk] unknown.
+**Status: signed by Bo in chat, 2026-12-05 01:05.** In force once `PREREG.md` records the hashes (step F5). Bo approved the harness, the no-round-5 decision, the mechanical scorer choice, the separate E012 budget and the TB06 rule on 2026-12-04 (`E011-generalisation/ITERATIONS.md`, "Bo, relayed from the fork"). E012 has not been run; no E012 output exists; the E012 gold is not merged and was not read. This draft implements `E011-generalisation/PREFREEZE.md` §4.2 and addendum A6, plus Bo's 12-04 request (`docs/prompts/e012-prep-and-writing-prompt.md`). Tags: [obs] observation from a saved script or file, [inf] inference, [unk] unknown.
+
+**Update 2026-12-05 (Bo, after M2).** Scorer branch = **G3: g8.3 + TR01/TR04/TR06 re-judge** (`SCORER.json`; no family reverted); g8.4 secondary only. No M2 extension: FACTOR (S3), fidelity FULL/NARROWED labels (S5) and other trap families (S6) are reported as UNVALIDATED; asked-window and full-span direction are validated (10/10). E012 gold merged (`b6a3d7f4…`); DG-1 truth table frozen as `metric-dg1/TRUTH_TABLE.md` (Time: TB01, TB02, TB06, TJ02, TJ03; TB06 Time + Rank).
 
 ## 1. Arms
 
@@ -15,9 +17,9 @@ The required caveat field is **not** an arm (round 4 failed its DG-1 condition; 
 ## 2. Run plan (`run_e012.sh`)
 
 - **Size.** 3 arms × 10 questions × 2 reps = **60 units**. Headline = 9 questions; TB05 (`near_original`) is reported separately.
-- **Budget.** [unk, Bo to confirm] PREFREEZE §4.2 sets E012 at 60 units; this draft treats them as separate from the 80-unit pre-freeze budget (62 used). Smoke 3 units + at most 6 infrastructure re-runs on top.
+- **Budget (Bo, 12-04).** E012 has its own budget, reported separately from the 80-unit pre-freeze budget (62 of 80 used, unchanged): 60 units + 3 smoke units + at most 6 infrastructure re-runs = at most 69.
 - **Smoke first.** 3 units, one per arm, on **E011** question TA05 (tag `e012smoke`, excluded from every result), so no E012 output exists before the main run. If any smoke unit is rate-limited, incomplete or needed a runner retry, the main run uses concurrency 1 (logged).
-- **Blocks.** Concurrency 3. Block 1 = TB01–TB05, block 2 = TB06–TB07 + TJ01–TJ03. All three arms run in the same blocks, back to back, in rotated order, so every arm sees the same hour of the same day. Day-to-day noise on dev is up to 14 points of silent-error and 22 points of asked-window DGR for an unchanged prompt (`E011-generalisation/analysis/master_table.md`) [obs]; within-day comparison is the only fair one [inf].
+- **Blocks.** Concurrency 3. Block 1 = TB01–TB05, block 2 = TB06–TB07 + TJ01–TJ03. All three arms run in the same blocks, back to back, in rotated order, so every arm sees the same hour of the same day. Run-to-run noise on dev is up to 14 points of silent-error and 22 points of asked-window DGR for an unchanged prompt, the latter between two sessions on the same day (`E011-generalisation/analysis/master_table.md`) [obs]; only same-block comparison is fair [inf].
 
   | Slot | Order |
   |---|---|
@@ -63,7 +65,7 @@ All rates are per option over the headline questions. Every difference has a **q
 | Metric | Definition | Source |
 |---|---|---|
 | Silent-error | §3 primary view | sheets + re-judge finals |
-| DG-1, asked window | share of Time-question options whose `answer` states the full-span direction (`metric-fidelity/RULE.md` field 4, `direction_full_span = yes`); Time = CC kind Time in the frozen E012 truth table (draft: TB01, TB02, TJ02, TJ03) | 2 fidelity labellers + settle |
+| DG-1, asked window | share of Time-question options whose `answer` states the full-span direction (`metric-fidelity/RULE.md` field 4, `direction_full_span = yes`); Time = CC kind Time in the frozen E012 truth table (draft: TB01, TB02, TB06, TJ02, TJ03; TB06 is Time + Rank, so every DG-1 result is also reported without it) | 2 fidelity labellers + settle |
 | Narrowing | `NARROWED_SILENT` share (`metric-fidelity/RULE.md` field 2) | same labellers |
 | FACTOR | FACTOR trap FAIL share among options where it applies (primary scorer) | sheets |
 
@@ -71,13 +73,13 @@ All rates are per option over the headline questions. Every difference has a **q
 All must hold:
 1. TR04 + TR06 failing options (primary scorer), summed over reps: C ≤ B − 2, and not higher in either rep. If no TR04/TR06 item applies in either arm, the family is "not testable" and gate 4 is judged on 2–6 only.
 2. Headline silent-error: C ≤ B.
-3. Asked-window DGR on Time questions: C ≥ B − 10 points.
+3. Asked-window DGR on Time questions: C ≥ B − 10 points (with TB06; the result without TB06 is reported beside it and does not decide).
 4. `NARROWED_SILENT`: C ≤ B + 1.
 5. Any other trap family up by 3 or more (C vs B): its items go to a human check before the decision.
 6. Step-limit hits: C ≤ B + 2.
 
 ### 4.2 Headline (descriptive)
-C − A, B − A and C − B silent-error, each with its CI. "Lower" is claimed only if the CI's upper bound is below 0. The dev day-to-day noise (up to 14 points) is quoted beside it.
+C − A, B − A and C − B silent-error, each with its CI. "Lower" is claimed only if the CI's upper bound is below 0. The dev run-to-run noise (up to 14 points) is quoted beside it.
 
 ### 4.3 "The final harness generalises to held-out questions"
 - **Supported** if all three hold: (H1) C − A silent-error CI upper bound < 0; (H2) asked-window DGR C ≥ A − 10 points; (H3) `NARROWED_SILENT` C ≤ A + 1 option.
@@ -121,12 +123,15 @@ Stand-ins: A = D v2 (12-03, 1 rep), B = kept base (round 3), C = round-3 candida
 Root: `/Users/yubo/Documents/Honda/poppy`. `PY=~/.poppy/venv/bin/python`. The key lives only in `.env`.
 
 **Freeze (≈ 40 min)**
-- [ ] F1 (5 min) `python3 experiments/E011-generalisation/m2-human-check/validate.py | tee experiments/E011-generalisation/m2-human-check/validate_output.txt`, then `python3 experiments/E012-heldout/pipeline/scorer_choice.py` → `SCORER.json`. If it says PENDING, extend the M2 set first. Fill PREFREEZE A7; unseal the g8.4 dev shift.
-- [ ] F2 (5 min) Bo's A8 decisions recorded in `E011-generalisation/ITERATIONS.md`; Bo signs this protocol (remove "NOT FROZEN").
-- [ ] F3 (5 min) `python3 experiments/E012-heldout/merge_gold.py --check-only`, then `python3 experiments/E012-heldout/merge_gold.py`; record the new hash in `E007-pilot-prompts/FROZEN.md`.
-- [ ] F4 (15 min) Fill the reference column of `metric-dg1/TRUTH_TABLE.draft.md` from the merged gold only (no output exists yet); confirm the CC kinds (TB06 is the open call); save as `metric-dg1/TRUTH_TABLE.md`.
-- [ ] F5 (5 min) `python3 experiments/E012-heldout/pipeline/prereg_hashes.py` must print READY; paste its table into `E012-heldout/PREREG.md` with §3–§4 of this file.
-- [ ] F6 Bo: go.
+- [x] F1 done 12-05: validate → KEEP g8.3 + re-judge; `scorer_choice.py --no-extension` → `SCORER.json`; A7 filled. Original step: (5 min) `python3 experiments/E011-generalisation/m2-human-check/validate.py | tee experiments/E011-generalisation/m2-human-check/validate_output.txt`, then `python3 experiments/E012-heldout/pipeline/scorer_choice.py` → `SCORER.json`. If it says PENDING, extend the M2 set first. Fill PREFREEZE A7; unseal the g8.4 dev shift.
+- [x] F2a Bo's A8 decisions recorded in `E011-generalisation/ITERATIONS.md` (2026-12-04).
+- [x] F2b Bo signed this protocol (2026-12-05 01:05, in chat).
+- [x] F3 done 12-05: canonical gold `10cc66ce…` → `b6a3d7f4…`, recorded in FROZEN.md. Original step: (5 min) `python3 experiments/E012-heldout/merge_gold.py --check-only`, then `python3 experiments/E012-heldout/merge_gold.py`; record the new hash in `E007-pilot-prompts/FROZEN.md`.
+- [x] F4a CC kinds fixed from the question wording (TB06 = Time + Rank under Bo's rule, 12-04).
+- [x] F4b done 12-05 (`metric-dg1/fill_truth_table.py` → `TRUTH_TABLE.md`). Original step: (15 min) Fill the reference column of `metric-dg1/TRUTH_TABLE.draft.md` from the merged gold only (no output exists yet); save as `metric-dg1/TRUTH_TABLE.md`.
+- [x] F5a `PREREG.md` drafted with both scorer branches and every rule (status DRAFT).
+- [ ] F5b (5 min) `python3 experiments/E012-heldout/pipeline/prereg_hashes.py --write` must print READY; it writes the hash table and the chosen branch into `PREREG.md` and sets its status line to FROZEN. `run_e012.sh` refuses to start otherwise.
+- [x] F6 Bo: go (2026-12-05 01:05, in chat).
 
 **Run (≈ 70–90 min, unattended)**
 - [ ] R1 `bash experiments/E012-heldout/run_e012.sh > experiments/E012-heldout/run.log 2>&1` (smoke, 60 units, infra re-runs).

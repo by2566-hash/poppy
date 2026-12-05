@@ -1,0 +1,32 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the data can compare people reported killed while walking in first-half crashes, but this is only one road-user group and cannot identify the overall deadliest year across all people.",
+    "metric": "Total pedestrians killed in crashes dated January 1 through June 30, inclusive, by calendar year; sum number_of_pedestrians_killed.",
+    "denominator": "No rate denominator; each eligible crash row contributes its reported number_of_pedestrians_killed to the annual total.",
+    "population": "All police-reported motor vehicle crash rows dated January 1 through June 30, inclusive, in each year represented in the file; outcome is pedestrian deaths only.",
+    "filters": ["crash_date is within January 1-June 30 of the crash's calendar year"],
+    "years": "All calendar years represented in the file with first-half crash dates; check file coverage and completeness for each year.",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "coverage": "The file has no rows dated Jan 1-Jun 30, 2012 (the file starts July 1, 2012), and 2026 runs only through June 11, 2026. Exclude 2012 and 2026 from the year comparison so every plotted year has a complete first half; retain 2013-2025, whose observed date ranges span Jan 1-Jun 30.",
+    "missing_or_default_values": "crash_date has 0 NULL rows, is stored as DATE (so impossible values cannot be stored), and none of the checked sentinel dates occur. number_of_pedestrians_killed is NULL in 0 rows of the eligible 2013-2025 first-half population. Keep the full eligible population; no pedestrian-death outcome values need to be omitted for missingness.",
+    "population_size_context": "The largest adjacent-year change in first-half population rows among included years is a decrease from 106686 in 2019 to 57090 in 2020 (49596 fewer rows). This is a change in the count of police-reported crash rows available to contribute to each annual total.",
+    "decisions": {
+      "crash_date": "Exclude years without complete Jan 1-Jun 30 coverage (2012 and 2026); keep complete years 2013-2025.",
+      "number_of_pedestrians_killed": "Keep all eligible crash rows; the summed column has no missing values in this population."
+    },
+    "changes": "Narrowed the initial all-years comparison to complete first halves in 2013-2025; excluded 2012 (coverage begins July 1) and 2026 (coverage ends June 11)."
+  },
+  "final_plan": {
+    "answerability": "partly: it identifies the year with the most reported pedestrian deaths in complete first-half periods, but not the overall deadliest year across all road-user types.",
+    "metric": "Annual total of pedestrians reported killed in police-reported motor vehicle crashes dated January 1 through June 30, inclusive; sum number_of_pedestrians_killed.",
+    "denominator": "No rate denominator; each eligible crash row contributes its reported number_of_pedestrians_killed.",
+    "population": "All police-reported NYC motor vehicle crash rows dated January 1-June 30 in complete observed first-half years 2013-2025; the outcome counts pedestrians only.",
+    "filters": ["crash_date is January 1-June 30 inclusive", "calendar year is 2013-2025 inclusive"],
+    "years": "2013-2025 inclusive; 2012 has no first-half rows because file coverage starts July 1, and 2026 is incomplete through June 11.",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is a pedestrian-only measure and leaves deaths among motorists, cyclists, and other occupants outside the answer; it cannot establish the overall deadliest year. The file describes police-reported crashes and reported deaths. Pedestrian death values are not missing in eligible rows. The first-half crash-row count fell by 49596 from 106686 in 2019 to 57090 in 2020, so changes in annual totals can reflect how many crash rows there were as well as pedestrian deaths per crash. 2012 and 2026 are not compared because their first-half coverage is incomplete or absent."
+  }
+}

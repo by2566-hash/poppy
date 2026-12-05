@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: compare police-reported crash counts by whether a cross street was recorded, but cannot establish danger per trip or prove that records without a cross street are midblock crashes",
+    "metric": "number of police-reported crashes",
+    "denominator": "no rate denominator; count of crash rows in each group",
+    "population": "all crash rows in all years present in the file",
+    "filters": [],
+    "years": "all calendar years present in the file",
+    "grouping": "cross_street_name recorded versus not recorded; unrecorded includes NULL, blank, and placeholder values and is not assumed to mean midblock"
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "meaning": "The file has full observed calendar spans for 2013-2025, but only July-December 2012 and January-June 11, 2026; crash counts for those edge years would not be comparable as annual totals. Within the final 2013-2025 population of 2,132,218 crashes, cross_street_name is NULL on 838,789 rows, blank on 17, and a recognized nonblank placeholder on 76; these 838,882 rows have no usable cross street. The missing-or-placeholder share changes sharply, from 15.4% in 2015 to 42.6% in 2016, indicating the location field was recorded differently. Annual population size changes most from 2019 to 2020, falling by 98,568 rows.",
+    "decisions": {
+      "crash_date": "exclude rows from partial years 2012 and 2026; keep all dated rows in full calendar years 2013-2025",
+      "cross_street_name": "show recorded and missing-or-placeholder values as separate groups; do not drop the latter or call it midblock",
+      "change_from_initial_plan": "revise the all-years period to full calendar years 2013-2025 to avoid comparing partial annual totals"
+    }
+  },
+  "final_plan": {
+    "can_answer": "partly: annual crash counts show reported crash burden for cross-street-recorded locations versus records without a usable cross street, but cannot establish per-trip danger or identify midblock crashes directly",
+    "metric": "annual number of police-reported crash rows",
+    "denominator": "raw row count within each group and year; no exposure denominator",
+    "population": "all police-reported crash rows dated 2013-2025",
+    "filters": ["retain only full calendar years 2013-2025", "classify NULL, blank, and placeholder cross_street_name values as no cross street recorded"],
+    "years": "2013-2025, inclusive",
+    "grouping": "cross street recorded (intersection proxy) versus no cross street recorded (unknown location; not assumed to be midblock)",
+    "limitations": "The data contain no traffic or pedestrian exposure denominator, so counts do not measure per-trip risk. A recorded cross street is only an intersection proxy, while no recorded cross street does not prove a midblock crash. The location field's missing-or-placeholder share rises from 15.4% in 2015 to 42.6% in 2016, and the yearly crash-row population falls by 98,568 from 2019 to 2020; these recording and row-volume changes caution comparisons across years. Partial 2012 and 2026 are excluded."
+  }
+}

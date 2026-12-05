@@ -1,0 +1,12 @@
+{
+  "stage": "final_plan",
+  "can_answer": "partly — the data can show crashes where a contributing-factor field identifies Aggressive Driving/Road Rage, but cannot establish drivers' intent or the full prevalence of road rage beyond police-reported crash records.",
+  "metric": "Annual count of distinct crash rows with an exact Aggressive Driving/Road Rage label in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+  "denominator": "No rate denominator; count of matching crash rows. The population for the annual count is all rows with a usable crash_date in the years retained.",
+  "population": "Police-reported NYC motor-vehicle crash rows, one row per crash.",
+  "filters": "Retain rows with usable crash_date; classify a crash as tagged if any of the five contributing-factor fields equals Aggressive Driving/Road Rage, ignoring case and surrounding whitespace. Missing/unknown factor fields do not by themselves remove a row.",
+  "years": "2013–2025 inclusive. Exclude 2012 (coverage begins July 1) and 2026 (coverage ends June 11), both partial calendar years.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_meaning_and_decisions": "The check found no rows missing crash_date; 2012 covers only 2012-07-01 through 2012-12-31 and 2026 only 2026-01-01 through 2026-06-11, so the plan changed from all covered years to complete calendar years 2013–2025. Keep all dated crash rows, including those with missing/unknown factor values, because excluding them would make this count track factor completeness; disclose that they cannot be identified as road-rage-tagged. The contributing_factor_vehicle_1 missing/unknown share fell from 58.6% of crashes in 2013 to 26.4% in 2025, and the other factor slots are also often missing; factor recording changed substantially, so differences in tagged counts may reflect reporting as well as behavior. Unknown/blank values are treated as missing, not as a road-rage label.",
+  "limitations": "Partial boundary years 2012 and 2026 are excluded. Road rage is only a police-reported contributing-factor label, not a direct measure of intent; crashes without a known factor remain in the population but cannot be counted as tagged, and factor completeness changed materially across years."
+}

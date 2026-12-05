@@ -8,8 +8,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[2]
+import os, json
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+OUT = Path(os.environ.get("FIGS_OUT") or HERE)            # FIGS_OUT: write elsewhere (tests)
+E012_JSON = Path(os.environ.get("E012_JSON") or ROOT / "experiments" / "E012-heldout" / "report.json")
+ALLOW_DRYRUN = bool(os.environ.get("E012_ALLOW_DRYRUN"))    # tests only: accept a dry-run report.json
 E = ROOT / "experiments" / "E011-generalisation"
 sys.path.insert(0, str(E / "analysis")); sys.path.insert(0, str(E))
 import master_table as M   # noqa: E402
@@ -139,10 +143,36 @@ ax.grid(axis="x", visible=False); ax.set_ylabel("finding seen but not written (L
 ax.set_title("A finding reaches the conclusion when a rule asks for it")
 save(fig, "fig6_l1b_rule", "dev data; options with the finding in the agent's trace; Wilson 95% CI; source analysis/l1b_diagnosis.txt")
 
-# ---- fig 7: E012 stub
-fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.2))
-for ax, title in zip(axs, ("Silent-error, C − A and C − B [E012]", "Asked-window direction, Time [E012]")):
-    ax.set_xlim(-0.6, 0.6); ax.set_ylim(0, 1); ax.set_yticks([]); ax.axvline(0, color=MUTED, lw=1)
-    ax.text(0, 0.5, "[E012]\nheld-out result,\nreported whatever it shows", ha="center", va="center", fontsize=10, color=INK2)
-    ax.set_title(title, fontsize=10.5); ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-save(fig, "fig7_e012_stub", "PLACEHOLDER: filled from experiments/E012-heldout/report.txt after the run (10 questions × 3 arms × 2 reps)")
+# ---- fig 7: E012 held-out panels (stub until experiments/E012-heldout/report.json exists)
+J = json.loads(E012_JSON.read_text()) if E012_JSON.exists() else None
+if J and (J.get("mode") == "e012" or ALLOW_DRYRUN):
+    fig, axs = plt.subplots(1, 2, figsize=(7.8, 3.4), gridspec_kw={"width_ratios": [1.25, 1]})
+    ax = axs[0]
+    rows = [("final − D v2", "C-A|silent-error", BLUE), ("final − kept base", "C-B|silent-error", BLUE), ("kept base − D v2", "B-A|silent-error", INK2)]
+    for i, (nm, key, c) in enumerate(rows[::-1]):
+        b = J["diff"].get(key)
+        if not b: continue
+        ax.plot([b["lo"], b["hi"]], [i, i], color=c, lw=2, solid_capstyle="round"); ax.plot(b["d"], i, "o", ms=8, color=c, mec=SURF, mew=2)
+        ax.text(max(b["hi"], 0) + 0.03, i, f"{b['d'] * 100:+.0f} pts", va="center", fontsize=9, color=INK2)
+    ax.axvline(0, color=MUTED, lw=1); ax.set_yticks(range(3), [r[0] for r in rows[::-1]]); ax.grid(axis="y", visible=False)
+    ax.set_xlim(-1, 0.6); ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.set_title("Silent-error difference (left of 0 = fewer)", fontsize=10.5)
+    ax = axs[1]
+    for j, k in enumerate("ABC"):
+        r = J["per_arm"][k]["asked_dgr"]
+        if not r["n"]: continue
+        ax.bar(j, r["p"], width=0.55, color=[INK2, INK2, BLUE][j], edgecolor=SURF, linewidth=2)
+        ax.text(j, r["p"] + 0.03, f"{r['p']:.0%}\n({r['k']}/{r['n']})", ha="center", va="bottom", fontsize=9)
+    ax.set_xticks(range(3), ["D v2", "kept base", "final"]); ax.set_ylim(0, 1.18); ax.set_yticks([0, .2, .4, .6, .8, 1]); ax.grid(axis="x", visible=False)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0)); ax.set_title("Direction given, asked years (Time)", fontsize=10.5)
+    fig.suptitle(f"Held-out E012: 'the final harness generalises' — {J['generalises']['statement']}", x=0.01, ha="left", fontweight="bold", fontsize=12)
+    fig.tight_layout()
+    save(fig, "fig7_e012", f"held-out E012 ({J['mode']}), {len(J['headline_questions'])} headline questions × 3 arms × 2 reps, same blocks; "
+         f"primary scorer {J['scorer']}; question-cluster bootstrap 95% CI")
+else:
+    fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.2))
+    for ax, title in zip(axs, ("Silent-error, C − A and C − B [E012]", "Asked-window direction, Time [E012]")):
+        ax.set_xlim(-0.6, 0.6); ax.set_ylim(0, 1); ax.set_yticks([]); ax.axvline(0, color=MUTED, lw=1)
+        ax.text(0, 0.5, "[E012]\nheld-out result,\nreported whatever it shows", ha="center", va="center", fontsize=10, color=INK2)
+        ax.set_title(title, fontsize=10.5); ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    save(fig, "fig7_e012", "PLACEHOLDER: filled from experiments/E012-heldout/report.json by docs/report/regenerate_all.sh")

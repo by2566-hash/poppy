@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of police-reported NYC crash rows per calendar date in the pre and post windows, pooled across included years",
+      "denominator": "392 calendar dates per period (28 dates × 14 years)",
+      "grouping": "Period (pre vs post), pooled across years",
+      "chart_type": "Two-bar comparison",
+      "reason": "A matched before/after mean directly answers whether recorded crash volume is higher in equal-length windows around the clock change.",
+      "probability": 0.75,
+      "answer": "Crashes did not go up in the matched post-fall-back window: the mean fell from 468.9 to 459.2 crashes per calendar date, a decline of 9.7 per day (2.1%).",
+      "interpretation": "This framing answers whether overall recorded crash volume rises around fall-back: across 2012–2025, mean daily rows were 468.9 in the 28 dates before versus 459.2 in the 28 dates after, a decline of 9.7 per date (2.1%). Fall-back is defined as the first Sunday in November, that Sunday is excluded, and the immediately adjacent 28-calendar-day windows are pooled across years (392 dates per phase); this is a direct equal-duration volume comparison but cannot isolate a clock effect from weather, holidays, traffic exposure, or other changes. The check found 0 NULL crash dates and 0 checked default dates in the included years, and all 14 years had complete 28-date windows with no window date lacking crash rows. The plan keeps all rows within those 2012–2025 windows, discloses that 2012 file coverage starts July 1 although its windows are complete, excludes the transition Sundays and other out-of-window rows, and excludes 2026 because coverage ends June 11 before its fall window."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of police-reported NYC crash rows per relative calendar day, averaged across included years",
+      "denominator": "14 calendar dates for each relative-day position (one date in each included year)",
+      "grouping": "Relative calendar day to fall-back (−28 to −1, and +1 to +28), pooled across years",
+      "chart_type": "Relative-day line chart",
+      "reason": "Aligning daily counts to the transition date shows whether any apparent change is sustained or just day-to-day variation.",
+      "probability": 0.25,
+      "answer": "The daily profile does not show a sustained rise after fall-back; the post-window average is 459.2 crashes per date versus 468.9 before, with substantial day-to-day fluctuation.",
+      "interpretation": "This framing answers whether daily crash counts show a local pattern after fall-back: the relative-day series fluctuates, with no sustained post-transition step-up, and the means across the two sets of relative days are 468.9 before versus 459.2 after. Each plotted point is the average crash-row count for that relative calendar date across 14 years; fall-back is the first Sunday in November, the transition Sunday is omitted, and this day-aligned view helps expose short-term variation but cannot show that the clock change caused it or control for seasonal factors. The check found 0 NULL crash dates and 0 checked default dates in the included years, with complete 28-date windows in all 14 years and no window date lacking crash rows. The plan keeps rows within the 2012–2025 windows, discloses partial full-year coverage in 2012 despite complete comparison windows, omits transition Sundays and out-of-window rows, and excludes 2026 because the file ends June 11 before its fall window."
+    }
+  ]
+}

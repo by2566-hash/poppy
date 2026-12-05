@@ -8,7 +8,8 @@ cd "$(dirname "$0")/../.." || exit 1
 PY=~/.poppy/venv/bin/python
 X() { if [ -n "$PRINT_ONLY" ]; then echo "+ $*"; else eval "$@" 2>&1 | grep -vE "sk-|OPENAI_API_KEY" | tail -8; fi; }
 if [ -z "$PRINT_ONLY" ]; then
-  [ -f experiments/E012-heldout/PREREG.md ] || { echo "STOP: experiments/E012-heldout/PREREG.md missing (freeze first)"; exit 2; }
+  grep -q "^STATUS: FROZEN$" experiments/E012-heldout/PREREG.md 2>/dev/null || { echo "STOP: PREREG.md is not FROZEN (run pipeline/prereg_hashes.py --write after Bo's go)"; exit 2; }
+  grep -q "\[fill" experiments/E012-heldout/PREREG.md && { echo "STOP: PREREG.md has [fill placeholders"; exit 2; }
   [ -f experiments/E012-heldout/metric-dg1/TRUTH_TABLE.md ] || { echo "STOP: frozen DG-1 truth table missing"; exit 2; }
   set -a; source .env; set +a
 fi

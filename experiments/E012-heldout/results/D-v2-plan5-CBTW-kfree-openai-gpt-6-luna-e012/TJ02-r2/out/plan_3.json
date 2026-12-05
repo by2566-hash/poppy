@@ -1,0 +1,13 @@
+{
+  "status": "partly",
+  "answerable_part": "The file cannot measure crash costs in dollars; it can show the annual sum of reported persons killed as a non-monetary severe-harm proxy.",
+  "metric": "Sum of nonmissing number_of_persons_killed values across eligible crash rows per calendar year; NULL outcome values are omitted, not treated as zero",
+  "denominator": "No denominator; total reported deaths, summed across eligible crash rows",
+  "population": "All police-reported crashes with a nonmissing crash_date in calendar years 2013 through 2025",
+  "filters": ["crash_date year is 2013–2025", "crash_date is present"],
+  "years": "2013–2025 inclusive",
+  "grouping": "Calendar year derived from crash_date",
+  "initial_data_check": "Count eligible rows by year, inspect crash_date missingness and year coverage/partial years, and count missing number_of_persons_killed values by year. Do not compute outcome sums during the check.",
+  "data_check_meaning_and_decisions": "The file has 0 rows with missing crash_date, and there are 0 rows at the checked default dates 1900-01-01 or 1970-01-01 within the target-year window. All years 2013–2025 have date bounds from January 1 through December 31. The summed death field is NULL in 36 eligible crash rows: 2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025; exclude these rows from the sum rather than treating unknown as zero, and disclose the omission. Retain all other eligible rows. Annual crash-row volume ranges from 231,564 in 2018 to 85,546 in 2025, with the largest neighboring change a decrease of 98,568 from 2019 (211,486) to 2020 (112,918); this is a major change in crash volume that may affect annual aggregate deaths. No date year is partial by the available bounds.",
+  "limitations": "No dollar cost, property damage, medical expense, or economic valuation is present; reported death totals are a non-monetary severe-harm proxy, not crash costs. Annual sums omit 36 crashes with unknown death counts rather than assuming zero. All target years have full date bounds."
+}

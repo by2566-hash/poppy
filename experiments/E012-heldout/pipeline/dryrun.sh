@@ -87,6 +87,6 @@ python3 experiments/E012-heldout/pipeline/test_merge_gold.py | tail -1
 
 if [ -z "$KEEP" ]; then
   step "cleanup"; cp "$EXPD/report.txt" experiments/E012-heldout/pipeline/dryrun_report.txt
-  rm -f "$SEAL" /tmp/e012_dryrun_revert.txt; rm -rf "$EXPD" "$SB"; echo "removed $EXPD and $SB (the dry-run report is kept in pipeline/dryrun_report.txt)"
+  cp "$EXPD/report.json" experiments/E012-heldout/pipeline/dryrun_report.json; rm -f "$SEAL" "${SEAL%.txt}.json" /tmp/e012_dryrun_revert.txt /tmp/e012_dryrun_revert.json; rm -rf "$EXPD" "$SB"; echo "removed $EXPD and $SB (the dry-run report is kept in pipeline/dryrun_report.txt)"
 fi
 echo "=== $(date '+%T') DRY RUN DONE"

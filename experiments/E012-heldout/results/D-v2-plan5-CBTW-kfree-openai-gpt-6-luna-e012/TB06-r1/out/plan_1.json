@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "status": "final",
+  "answerability": "yes — crash rows can be counted by borough and year, though crash records cannot measure unreported crashes or traffic exposure",
+  "metric": "Ordinary-least-squares linear-trend slope of annual crash-row counts by borough over 2013–2025, in crash rows per year; rank boroughs by slope to identify the fastest increase.",
+  "denominator": "Count of police-reported crash rows in each borough-year; no exposure denominator is available.",
+  "population": "All police-reported motor vehicle crash rows dated in complete calendar years 2013–2025, including rows with a missing borough.",
+  "filters": "Exclude 2012 and 2026 because they are partial calendar years; no location or outcome filters.",
+  "years": "2013–2025 inclusive; each year has observations from January 1 through December 31.",
+  "grouping": "borough, with missing borough values shown as Unknown; rank each of the five named boroughs and Unknown by the fitted slope.",
+  "plan_changes": "After the check, exclude partial 2012 and 2026 rather than compare them with full years; keep missing borough records in Unknown because they are numerous and their share varies over time.",
+  "data_check_and_decisions": "The file has 2,269,187 rows and no missing crash_date. The final-plan population has 2,132,218 rows in complete 2013–2025 years; partial 2012 (July 1–December 31; 100,545 rows) and 2026 (January 1–June 11; 36,424 rows) are excluded to avoid unequal exposure duration. Borough is missing/invalid in 659,713 final-plan rows (30.940%), with no rows at checked defaults; missing values are retained as Unknown rather than dropped. Its missing share rises from 24.911% in 2015 to 38.117% in 2017 (+13.206 percentage points), then declines to 19.909% in 2025, indicating changing location completeness/recording; named-borough trends are therefore compared with this caveat.",
+  "limitations": "Counts are police-reported crash rows, not risk-adjusted rates; traffic exposure and unreported crashes are unavailable. The Unknown borough group is large and the missing share varies by year, so apparent borough trend changes may partly reflect borough recording/completeness."
+}

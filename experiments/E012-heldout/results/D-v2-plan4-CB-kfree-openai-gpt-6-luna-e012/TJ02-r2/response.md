@@ -1,0 +1,5 @@
+The crash file has no dollar-cost or property-damage measure, so it cannot establish whether crashes became more costly in dollars. I’ll answer that limitation directly and produce a small set of clearly labeled crash/casualty trends as relevant non-dollar context.
+The checks show complete date coverage for every year from 2013 through 2025. For the casualty-per-crash framing, 42 of 2,132,218 in-range crash rows have at least one missing person-count field; I’ll exclude those rows from both the casualty numerator and its crash denominator, and disclose that exclusion.
+ANSWER:
+1. The crash-count chart shows reported crashes fell from 203,742 in 2013 to 85,546 in 2025, but crash counts cannot establish dollar costs ([chart](out/option_1.png)).
+2. The per-crash human-harm chart shows mean reported persons injured plus killed rose from 0.272 to 0.583 over 2013–2025, but this measure cannot establish dollar costs ([chart](out/option_2.png)).

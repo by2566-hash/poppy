@@ -1,0 +1,4 @@
+The crash file has no pedestrian age field, so it cannot compare older with younger pedestrians. I’ll create a small set of annual pedestrian-fatality summaries the available fields can support, and make that limitation explicit in each.
+The data check found 2,132,218 crash records across 2013–2025, with no missing crash dates or pedestrian-death counts; observed dates span each calendar year. These are crash-level records, not age-specific pedestrian records, so both charts will be explicitly framed as overall descriptive measures, not age comparisons.
+ANSWER: The file cannot compare older with younger pedestrians; annual reported pedestrian deaths ranged from 101 in 2020 to 176 in 2013 ([count chart](out/option_1.png)).
+Pedestrian deaths per 1,000 crash records rose from 0.86 in 2013 to 1.39 in 2025, but this is not an age-specific likelihood and should be compared cautiously given the 98,568-crash drop from 2019 to 2020 ([rate chart](out/option_2.png)).

@@ -156,3 +156,8 @@ Copy entries into the team's Google Sheet when ready.
 - **Setup:** Jamie ran the six pilot questions (K1, K2, K3, A1, A2, I1), one run each, with `openai/gpt-6-luna`, frozen C v3, and concurrency 1 through `E007-pilot-prompts/run_pilot.py`. Team environment checks and the image-reading check passed before the batch. Runs were collected under `E008-model-contrast/results/C-v3-openai-gpt-6-luna/`; the batch summary is `runs/C-v3-openai-gpt-6-luna-K1-K2-K3-A1-A2-I1-r1.json`.
 - **Result:** 6/6 complete with chart, plotted values and written answer; 10–15 steps, 44.1–98.2 seconds per question, 370.8 seconds summed across runs. No run was flagged as rate-limited. Completion is the harness output check; numerical correctness and visualization quality have not yet been independently scored. This is a single repeat.
 - **Next:** blind scoring against the frozen Luna A/B outputs using `SCORING.md`; additional repeats when time allows.
+
+## 2026-12-05 — E012 held-out test (pre-registered, PREREG c18a2646)
+- Setup: 10 held-out questions (9 headline) × 3 arms (D v2, kept base, final harness) × 2 reps, GPT-6 Luna, 50 steps; 60/60 units, 0 infrastructure re-runs. Primary scorer g8.3 + blind re-judge (TR01/TR04/TR06). Deviation D1 (NUL-byte launcher, infrastructure only) in `E012-heldout/DEVIATIONS.md`.
+- Result: silent-error D v2 63%, kept base 70%, final harness 38%; final − D v2 −25 points [−52, −1]; asked-window direction 77% vs 87%. Gate 4 PASS; "final harness generalises": SUPPORTED. Secondary scorers' CIs for final − D v2 cross 0 (plain g8.3 −15 [−39, +3], g8.4 −28 [−62, +3]).
+- Report: `experiments/E012-heldout/report.txt`. Next: Bo review; no re-run.

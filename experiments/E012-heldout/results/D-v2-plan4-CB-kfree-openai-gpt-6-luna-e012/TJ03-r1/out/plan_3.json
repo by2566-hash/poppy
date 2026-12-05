@@ -1,0 +1,25 @@
+{
+  "id": 3,
+  "stage": "final_plan",
+  "answerability": "no: the file contains NYC crashes only, so it cannot establish whether NYC deaths fell faster than deaths in other large US cities; it can show annual NYC deaths by three recorded road-user categories",
+  "metric": "Annual sums of recorded deaths in three road-user categories: pedestrians, cyclists, and motorists",
+  "denominator": "None; separate counts of recorded deaths by category",
+  "population": "NYC police-reported crashes dated 2013–2025 inclusive; all are usable for these three outcome columns because none is missing in the period",
+  "filters": ["crash_date year is 2013 through 2025 inclusive"],
+  "years": "2013–2025 inclusive; all 13 requested years have coverage from January 1 through December 31",
+  "grouping": "Calendar year of crash_date and road-user type (pedestrian, cyclist, motorist)",
+  "outcome_columns_to_sum": ["number_of_pedestrians_killed", "number_of_cyclist_killed", "number_of_motorist_killed"],
+  "data_check": {
+    "facts": "check_3.csv",
+    "date_missing": 0,
+    "exact_date_sentinels": 0,
+    "partial_requested_years": "none",
+    "missing_outcome_rows_by_column": {
+      "number_of_pedestrians_killed": 0,
+      "number_of_cyclist_killed": 0,
+      "number_of_motorist_killed": 0
+    },
+    "decision": "Keep all in-window crashes for all three categories; no outcome records are lost to missing category values."
+  },
+  "limitations": "NYC-only, so no comparison with other large US cities is possible; categories are limited to pedestrians, cyclists, and motorists, and do not provide a population- or exposure-adjusted comparison."
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of distinct police-reported crash rows with the exact factor label Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All distinct police-reported crash rows in each calendar year; the plotted measure is a raw count, not a fraction",
+      "grouping": "Calendar year of crash_date, 2013–2025; count each crash row once even if multiple factor slots match",
+      "chart_type": "Bar chart",
+      "reason": "A raw annual count directly shows the volume of crash records explicitly assigned the category.",
+      "probability": 0.4,
+      "answer": "Crash records explicitly tagged Aggressive Driving/Road Rage increased from 629 in 2013 to 945 in 2024 but fell to 763 in 2025, so the recorded count is higher than at the start but is not rising steadily.",
+      "interpretation": "This framing counts distinct NYC police-reported crash rows in calendar years 2013–2025 when any of the five contributing-factor fields exactly says Aggressive Driving/Road Rage, counting a row once; the count rose from 629 in 2013 to 945 in 2024, then fell to 763 in 2025. A raw count is a defensible measure of the volume of records carrying this label, but it leaves actual road-rage incidents and the accuracy of the attribution unanswered. The annual crash-row population fell most between 2019 (211,486 rows) and 2020 (112,918), down 98,568; a rise or fall in the tagged count can also reflect a change in total crash-record volume, not just the tagged-crash outcome, so compare across those years with caution. We excluded 100,545 rows from partial-year 2012 (observed July 1–December 31) and kept 2013–2025 rows as population context; missing or malformed factor slots were not treated as positive labels or proof that road rage was absent, and contributing_factor_vehicle_1 missing/unknown/impossible/misspelled values fell from 58.5922% in 2013 to 21.8625% in 2017, a recording change that can affect the trend independently of underlying road rage."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all police-reported crash rows with the exact factor label Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All distinct police-reported crash rows dated in each calendar year 2013–2025, including rows with missing, default, malformed or other factor values",
+      "grouping": "Calendar year of crash_date, 2013–2025; numerator includes a crash row once if any of the five factor slots exactly matches Aggressive Driving/Road Rage",
+      "chart_type": "Line chart",
+      "reason": "The annual share adjusts for changes in total crash-record volume and shows whether the label became more common among reported crashes.",
+      "probability": 0.6,
+      "answer": "The share of crash records explicitly tagged Aggressive Driving/Road Rage rose from 0.31% in 2013 to 0.89% in 2025, peaking at 1.03% in 2024, suggesting the label became more common in records but not proving real-world road rage increased.",
+      "interpretation": "This framing plots, for all NYC police-reported crash rows in each calendar year 2013–2025, the percentage whose any one of the five contributing-factor fields exactly says Aggressive Driving/Road Rage, with each crash counted once in both numerator and denominator; it rose from 0.31% in 2013 to 1.03% in 2024 and eased to 0.89% in 2025. This is a defensible way to compare how common the label is among crash records, but it does not measure all road rage or validate the recorded attribution. The denominator fell most between 2019 (211,486 crash rows) and 2020 (112,918), down 98,568, while tagged rows declined from 1,036 to 912; a share can rise because its denominator shrank rather than because the tagged-crash count rose, so compare across those years with caution. We excluded 100,545 rows from partial-year 2012 (observed July 1–December 31) but retained all 2013–2025 rows in the denominator, including missing or malformed factor slots that cannot supply a positive label; contributing_factor_vehicle_1 missing/unknown/impossible/misspelled values fell from 58.5922% in 2013 to 21.8625% in 2017, a recording change that can affect the share independently of underlying road rage."
+    }
+  ]
+}

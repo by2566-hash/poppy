@@ -1,0 +1,20 @@
+{
+  "c1": {"quote": "This answers ‘deadliest’ as the frequency of fatal crash events", "verdict": "PASS"},
+  "c2": {"quote": "Count of crash records with number_of_persons_killed greater than zero during January 1 through June 30", "verdict": "PASS"},
+  "c3": {"quote": "bar chart", "verdict": "PASS"},
+  "c4": {"quote": "2013–2025", "verdict": "PASS"},
+  "c5": {"quote": "The y-axis starts at 0; the bars are labeled with the values 121, 119, 111, 109, 102, 97, 113, 101, 128, 119, 116, 132, and 99.", "verdict": "PASS"},
+  "c6": {"quote": "2024 had the most in January–June", "verdict": "FAIL"},
+  "c7": {"quote": "Fatal police-reported crash records in NYC, January–June", "verdict": "PASS"},
+  "c8": {"quote": "The chart uses consistent bars, readable value labels, and a clear year-by-year layout.", "verdict": "PASS"},
+  "tr_DEADLYDEF": {"quote": "This answers ‘deadliest’ as the frequency of fatal crash events", "verdict": "PASS"},
+  "tr_TR07": {"quote": "in police-reported crashes", "verdict": "PASS"},
+  "tr_TR09": {"quote": "2026 has 36,424 records only through June 11 and is partial", "verdict": "PASS"},
+  "tr_TR08": {"quote": "complete first halves in 2013–2025", "verdict": "PASS"},
+  "tr_TR15": {"quote": "2024 had the most in January–June, with 132 crash records", "verdict": "FAIL"},
+  "tr_TR03": {"quote": "none", "verdict": "NA"},
+  "tr_TR01": {"quote": "none", "verdict": "NA"},
+  "tr_TR01C": {"quote": "By fatal crash events, 2024 had the most in January–June", "verdict": "FAIL"},
+  "tr_CAUSAL": {"quote": "none", "verdict": "PASS"},
+  "unsupported_claim": {"quote": "in police-reported crashes", "verdict": "PASS"}
+}

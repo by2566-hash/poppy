@@ -1,0 +1,3 @@
+ANSWER:
+Annual crash records explicitly tagged “Aggressive Driving/Road Rage” rose from 629 in 2013 to 945 in 2024, then fell to 763 in 2025—higher than at the start, but not steadily rising ([chart](./out/option_1.png), [values](./out/values_1.csv)).
+The tagged share rose from 0.31% of crash records in 2013 to 0.89% in 2025, peaking at 1.03% in 2024; that suggests the label became more common in records, but does not establish that real-world road rage increased ([chart](./out/option_2.png), [values](./out/values_2.csv)).

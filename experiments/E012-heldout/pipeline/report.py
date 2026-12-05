@@ -125,6 +125,8 @@ if any(v is None for v in P.values()):
 say(f"# E012 report ({C.EXP}; mode {C.MODE}); primary scorer: {a.scorer}" + (f"; re-judge reverted to g8.3 for {a.revert}" if a.revert else ""))
 say(f"arms: " + "; ".join(f"{k} = {C.NAMES[k]} ({C.ARMS[k]})" for k in C.ARMS))
 say(f"headline questions: {len(C.HEAD)} {C.HEAD}; Time questions (truth table): {sorted(TIME)}")
+say("M2 (Bo, 12-05): validated = TR01 and TR04/TR06 re-judge, DG-1, asked-window and full-span direction (10/10). UNVALIDATED (no extension): "
+    "NARROWED/FULL fidelity labels (S5, 7/10), FACTOR under g8.3 (S3, 7/10), other trap families under g8.3 (S6, 8/10). Tagged [unvalidated] below.")
 for arm in C.ARMS:
     b = infra(arm)
     say(f"infrastructure, arm {arm}: {'none' if not b else '; '.join(b)}")
@@ -135,7 +137,7 @@ say(f"label coverage: DG-1 {sum(1 for x in P.values() for r in x if r['dg1'])}, 
     f"options {sum(len(x) for x in P.values())}")
 
 say("\n## 1. Primary view, per arm (headline questions)")
-say("| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT | TR01 / TR04 / TR06 fail | FACTOR fail / applicable | step-limit hits | median words | gold no_key |")
+say("| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT [unvalidated, S5 7/10] | TR01 / TR04 / TR06 fail | FACTOR fail / applicable [unvalidated, S3 7/10] | step-limit hits | median words | gold no_key |")
 say("|---|---|---|---|---|---|---|---|---|---|---|")
 for arm, rows in P.items():
     x, y, z, f = ses(rows), asked(rows), labelled(rows), factor_app(rows)
@@ -170,10 +172,10 @@ say(f"3. asked-window DGR, Time: B {pc(sum(v for _, v in yB), len(yB))}, C {pc(s
     f"{'NOT LABELLED' if c3 is None else 'MET' if c3 else 'NOT MET'} (C >= B - 10 points)")
 nB, nC = sum(v for _, v in narrow(P["B"])), sum(v for _, v in narrow(P["C"]))
 c4 = nC <= nB + 1
-say(f"4. NARROWED_SILENT: B {nB}, C {nC} -> {'MET' if c4 else 'NOT MET'} (C <= B + 1)")
+say(f"4. NARROWED_SILENT [unvalidated, S5 7/10]: B {nB}, C {nC} -> {'MET' if c4 else 'NOT MET'} (C <= B + 1)")
 fB, fC = fam(P["B"]), fam(P["C"])
 up = sorted(t for t in set(fB) | set(fC) if t not in ("TR04", "TR06") and fC[t] - fB[t] >= 3)
-say(f"5. other trap families up by 3 or more (C vs B): {up or 'none'}" + (" -> their items go to the human check BEFORE the decision" if up else " -> MET"))
+say(f"5. other trap families up by 3 or more (C vs B) [g8.3 on these families unvalidated, S6 8/10]: {up or 'none'}" + (" -> their items go to the human check BEFORE the decision" if up else " -> MET"))
 hB, hC = hits("B")[0], hits("C")[0]
 c6 = hC <= hB + 2
 say(f"6. step-limit hits: B {hB}, C {hC} -> {'MET' if c6 else 'NOT MET'} (C <= B + 2)")
@@ -184,8 +186,8 @@ say(f"GATE 4 (recording-change rule, held-out): {g4}" + (" (target family not te
 say("\n## 4. Headline and the generalisation statement (pre-registered, PROTOCOL.md §4.3)")
 dCA = DIFF[("C", "A", "silent-error")]; dB_A = DIFF[("B", "A", "silent-error")]; dCB = DIFF[("C", "B", "silent-error")]
 say(f"C − A silent-error {ci(dCA)}; B − A {ci(dB_A)}; C − B {ci(dCB)}")
-say("Day-to-day noise for scale (dev, same prompt, different days; analysis/master_table.md): silent-error gap up to 14 points; "
-    "asked-window DGR gap up to 22 points. All E012 arms ran in the same blocks on the same day.")
+say("Run-to-run noise for scale (dev, same prompt, different runs; analysis/master_table.md): silent-error gap up to 14 points; "
+    "asked-window DGR gap up to 22 points (between two sessions on the same day). All E012 arms ran in the same blocks.")
 yA = asked(P["A"]); rA = sum(v for _, v in yA) / len(yA) if yA else None
 dD = DIFF[("C", "A", "asked-window DGR")]
 nA = sum(v for _, v in narrow(P["A"]))
@@ -194,7 +196,7 @@ h2 = rA is not None and rC is not None and rC >= rA - .10
 h3 = nC <= nA + 1
 ref = (dCA is not None and dCA[0] >= 0) or (dD is not None and dD[0] < -.10 and dD[2] < 0)
 verdict = "REFUTED" if ref else ("SUPPORTED" if h1 and h2 and h3 else "NOT SHOWN")
-say(f"H1 silent-error lower (upper CI bound < 0): {h1}; H2 asked-window DGR C >= A - 10 points: {h2}; H3 NARROWED_SILENT C <= A + 1: {h3}")
+say(f"H1 silent-error lower (upper CI bound < 0): {h1}; H2 asked-window DGR C >= A - 10 points: {h2}; H3 NARROWED_SILENT C <= A + 1 [unvalidated label]: {h3}")
 say(f"Refutation check: C − A silent-error point >= 0, or asked-window DGR C − A < -10 points with its CI below 0: {ref}")
 say(f"STATEMENT 'the final harness generalises to held-out questions': {verdict}")
 
@@ -253,9 +255,22 @@ if MIX:   # Bo 2026-12-04: a Time + Rank question counts as Time; DG-1 also repo
         + f"; DG-1 as labelled C − A {ci(boot(labelled(nm(P['A'])), labelled(nm(P['C']))))}")
 say("[trap families failing, primary] " + " | ".join(f"{arm}: " + ", ".join(f"{k} {v}" for k, v in sorted(fam(P[arm]).items())) for arm in C.ARMS))
 
+# machine-readable summary for docs/report/regenerate_all.sh (figures, poster, blog); same numbers as the text above
+def rate(xs): return {"k": int(sum(v for _, v in xs)), "n": len(xs), "p": (sum(v for _, v in xs) / len(xs)) if xs else None}
+def dj(b): return None if not b else {"d": b[0], "lo": b[1], "hi": b[2], "q": b[3]}
+J = {"mode": C.MODE, "exp": C.EXP, "scorer": a.scorer, "revert": a.revert, "arms": {k: {"name": C.NAMES[k], "label": C.ARMS[k]} for k in C.ARMS},
+     "headline_questions": C.HEAD, "time_questions": sorted(TIME), "mixed_questions": sorted(C.mixed_questions()),
+     "per_arm": {arm: {"options": len(P[arm]), "silent_error": {**rate(ses(P[arm])), "ci": list(boot(ses(P[arm]))[1:3]) if P[arm] else None},
+                       "asked_dgr": rate(asked(P[arm])), "dg1_labelled": rate(labelled(P[arm])), "narrowed_silent": rate(narrow(P[arm])),
+                       "tr04_tr06_fail": fails(P[arm], "TR04") + fails(P[arm], "TR06"), "tr01_fail": fails(P[arm], "TR01"),
+                       "factor": rate(factor_app(P[arm])), "step_limit_hits": hits(arm)[0], "runs": hits(arm)[1]} for arm in C.ARMS},
+     "diff": {f"{y}-{x}|{name}": dj(b) for (y, x, name), b in DIFF.items()},
+     "gate4": {"c1": c1, "c2": c2, "c3": c3, "c4": c4, "c5_up_families": up, "c6": c6, "verdict": g4},
+     "generalises": {"H1": h1, "H2": h2, "H3": h3, "refuted": ref, "statement": verdict}}
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text("\n".join(OUT) + "\n")
+Path(a.out).with_suffix(".json").write_text(json.dumps(J, indent=1, default=str))
 if a.seal:
-    print(f"sealed: wrote {len(OUT)} lines to {a.out} (not shown)")
+    print(f"sealed: wrote {len(OUT)} lines to {a.out} and its .json (not shown)")
 else:
     print("\n".join(OUT))

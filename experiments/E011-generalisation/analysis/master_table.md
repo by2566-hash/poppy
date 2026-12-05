@@ -5,7 +5,7 @@
 - **asked-window DGR** = question-fidelity `direction_full_span` = yes, over Time options (labelled for rounds 2–4 only). **DGR as labelled** = DG-1 `STATED` / (STATED + VALUES_ONLY + WITHHELD) on Time questions. Time questions = CC kind Time in `metric-dg1/e011/TRUTH_TABLE.md`: TA03, TA04, TA07, TA09, TA10, TA12, TA14, TA16, TI04, TI05.
 - **NARROWED_SILENT** from question fidelity (rounds 2–4 only). Step-limit hits count runs. Length = median words of answer + interpretation (the round-4 field adds a median of 327 words on top, not counted here).
 - Every row is **dev** data. E011 was the held-out set for v4 on 12-03, before it became development data. Held-out rows come from E012 only. [obs]
-- CIs: question-cluster bootstrap, 4,000 draws, seed 1. Within-day rows share blocks; rows from different days differ by day-to-day noise (last table).
+- CIs: question-cluster bootstrap, 4,000 draws, seed 1. Rows run in the same blocks are comparable; rows from different runs (another day or another session) differ by run-to-run noise (noise table).
 
 ## A. Each arm on its own headline questions
 
@@ -47,7 +47,9 @@ Rows with 21 questions and rows with 7 questions are not comparable in this tabl
 | round-3 candidate | dev (round 4) · 12-04 · 2 | 30 (14, 7) | 9/30 = 30% [7%, 60%] | pending M2 | 21/30 = 70% | 14/18 = 78% | 14/18 = 78% | 0/30 = 0% | 1 / 0 / 0 | 1 | 1/14 | 236 | 43/43 |
 | round-3 candidate + required caveat field | dev (round 4) · 12-04 · 2 | 28 (14, 7) | 6/28 = 21% [3%, 47%] | pending M2 | 15/28 = 54% | 11/18 = 61% | 12/18 = 67% | 0/28 = 0% | 0 / 1 / 0 | 1 | 1/14 | 242 | 40/40 |
 
-## Day-to-day noise: the same prompt on different days
+## Run-to-run noise: the same prompt in different runs
+
+Three of the five pairs ran on the same day in different sessions (1203 → 1203abl, 1204r2 → 1204r3, 1204r3 → 1204r4); two span days (1119 → 1203, 1203abl → 1204r2). So this is session-to-session noise, not only day-to-day.
 
 Each pair is compared on the questions both runs share: 21 headline questions when both are E011 full or ablation runs, else the 7 common questions.
 
@@ -64,5 +66,16 @@ Each pair is compared on the questions both runs share: 21 headline questions wh
 - **asked-window DGR**: largest same-prompt gap 22%, median 19% over 2 pairs. [obs]
 
 - **DGR as labelled**: largest same-prompt gap 18%, median 16% over 5 pairs. [obs]
+
+## C. Held-out: E012 (e012; primary scorer g83rj; 9 headline questions × 2 reps, same blocks)
+
+| arm | set | options | **silent-error, E012 primary** [95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT | TR01 fail | TR04 + TR06 fail | FACTOR fail / applicable | step-limit hits / runs |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A: D v2 | held-out | 43 | 27/43 = 63% [33%, 90%] | 20/26 = 77% | 26/26 = 100% | 0/43 = 0% | 4 | 13 | 5/5 = 100% | 0/18 |
+| B: kept base | held-out | 40 | 28/40 = 70% [46%, 90%] | 24/25 = 96% | 25/25 = 100% | 0/40 = 0% | 2 | 14 | 2/5 = 40% | 1/18 |
+| C: final candidate | held-out | 40 | 15/40 = 38% [11%, 67%] | 20/23 = 87% | 23/23 = 100% | 0/40 = 0% | 0 | 8 | 0/4 = 0% | 1/18 |
+
+- C − A silent-error -25 [-52, -1] points; C − B -32 [-55, -12]; B − A +7 [-3, +19]. Asked-window DGR C − A +10 [+0, +28]; C − B -9 [-36, +12]. [obs]
+- Gate 4 (recording-change rule): **PASS**. Statement 'the final harness generalises': **SUPPORTED** (pre-registered rules, `E012-heldout/PREREG.md`). [obs]
 
 E010 arms (pilot questions, earlier scorer versions) are not in this table: different questions and scorer. Their numbers stay in `experiments/E010-loop/SUMMARY.md`.

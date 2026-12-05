@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "answerability": "Partly: the file can compare reported injuries among crashes with a recorded ambulance/fire-truck vehicle type versus other crashes, but cannot establish whether the emergency vehicle was responding to an emergency or causing the crash.",
+    "metric": "Share of crashes with at least one person injured (number_of_persons_injured > 0).",
+    "denominator": "Crashes with a usable vehicle-involvement group and a nonmissing number_of_persons_injured value.",
+    "population": "Police-reported NYC motor-vehicle crashes in the file.",
+    "filters": ["Use all calendar years present in the file initially; review incomplete endpoint years in the data check.", "Keep only crashes assignable to emergency-involved or other-recorded-vehicle groups; exclude crashes with no usable vehicle type.", "Exclude rows with missing number_of_persons_injured."],
+    "years": "All calendar years covered by the file, subject to review of partial years.",
+    "grouping": "Emergency vehicle involved if any of vehicle_type_code1 through vehicle_type_code5 names an ambulance or fire truck; other recorded vehicles if at least one type is recorded and none names either; unknown vehicle types form no comparison group."
+  },
+  "data_check": {
+    "facts": "The file has 2,269,187 rows, with no missing crash_date values; dates run from 2012-07-01 through 2026-06-11, and the DATE type rules out impossible calendar dates. 2012 (100,545 crashes) and 2026 (36,424) are partial calendar years; full years 2013-2025 contain 2,132,218 crashes. Across those full years, 31,360 rows (1.47%) have no usable vehicle type under the grouping rule; groupable rows total 2,100,858. Of these, 17 have a missing number_of_persons_injured value (all in the other-recorded group; 0 in the emergency group). Vehicle-type columns frequently have blanks because fewer than five vehicles may be entered; for example vehicle_type_code5 is missing/blank/unknown/catch-all in 2,122,890 of the 2,132,218 rows. No closed vehicle-label codebook is supplied, so impossible free-text labels cannot be independently validated. See check_1.csv for year-by-year counts and column-specific missing/unusable counts.",
+    "meaning_and_decisions": "Exclude both partial endpoint years. Use any of the five vehicle-type fields to classify a crash, rather than dropping a row when an individual vehicle slot is blank. Exclude rows only when all five fields are missing, blank, a listed unknown/catch-all value, or the unqualified label FDNY; exclude the 17 groupable rows with missing injury counts. Explicit ambulance/fire labels include case-insensitive labels containing AMBUL, AMBU, FIRE, or FDNY TRUCK; other crashes require at least one other usable vehicle label and no such emergency label. This is a reported vehicle-type comparison, not proof of emergency response status or crash responsibility.",
+    "changes": "The initial plan's all-years scope is narrowed to complete years 2013-2025; the initial exclusion of crashes with no groupable vehicle type and missing injury outcome is retained and made explicit using the observed labels."
+  },
+  "final_plan": {
+    "answerability": "Partly: compare injury occurrence in crashes whose recorded vehicle type includes an ambulance/fire vehicle against crashes with other usable recorded vehicle types; the data cannot identify response status, emergency purpose, or fault.",
+    "metric": "For each calendar year, the percentage of crashes in the group with number_of_persons_injured greater than zero.",
+    "denominator": "For each year and group, count of crashes with a usable vehicle group and a nonmissing number_of_persons_injured value.",
+    "population": "Police-reported NYC motor-vehicle crashes dated in complete calendar years 2013-2025, with at least one usable vehicle type and an observed number_of_persons_injured count.",
+    "filters": ["Include only 2013-2025, the complete calendar years in the file.", "Exclude crashes where all five vehicle type fields are missing/blank, UNKNOWN/UNK/UNKNO, UN/C, N/A/NA, NONE, NOT REPORTED, NOT KNOWN, UNSPECIFIED, OTHER, or unqualified FDNY.", "Exclude 17 crashes with a missing number_of_persons_injured count; none are in the emergency group."],
+    "years": "Annual values for 2013 through 2025 inclusive.",
+    "grouping": "Emergency-involved if any of vehicle_type_code1-5 case-insensitively contains AMBUL, AMBU, FIRE, or FDNY TRUCK; other recorded vehicles if at least one usable nonplaceholder vehicle label is present and none matches the emergency rule. Rows with no usable label are excluded.",
+    "limitations": "The vehicle labels are free text and are not a closed codebook; counts reflect explicit type labels and can miss unrecognized abbreviations. Vehicle type alone does not say whether a vehicle was responding to an emergency or at fault. Partial 2012 and 2026 are omitted. 31,360 rows in complete years have no usable vehicle type, and 17 otherwise groupable rows have missing injury counts and are excluded. Individual vehicle slots are often blank (vehicle_type_code5 is unusable in 2,122,890 of 2,132,218 complete-year rows), so grouping uses all five fields rather than requiring each slot."
+  }
+}

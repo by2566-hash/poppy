@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer": "partly: compare reported persons killed per 1,000 NYC crash records during January through June of 2013-2025; this measures fatal severity per crash record, not which year had the most deaths overall",
+  "metric": "sum of number_of_persons_killed divided by count of eligible crash records, multiplied by 1,000",
+  "denominator": "number of January-June crash records with a non-missing number_of_persons_killed in that calendar year",
+  "population": "police-reported crashes dated January 1 through June 30, 2013-2025, with a non-missing number_of_persons_killed",
+  "filters": ["crash_date year is 2013-2025", "crash_date is within January 1-June 30", "number_of_persons_killed is not missing"],
+  "years": "2013-2025; exclude 2012 and 2026 because first-half date coverage is incomplete",
+  "grouping": "calendar year of crash_date",
+  "limitations": "This is reported persons killed per 1,000 crash records, not a traffic risk rate, because the file has no exposure measure. Crash-record denominators change substantially; the largest adjacent-year change in the final years is a decrease of 49,597 records from 2019 (106,686) to 2020 (57,089). Across those years a change in the ratio can come from this change in denominator and not from the outcome, so compare with that caution. The file starts on 2012-07-01 and ends on 2026-06-11: 2012 has no January-June rows and 2026 ends before June 30, so both are excluded. Across 2013-2025, number_of_persons_killed is missing for 0-11 January-June records per year; the largest first-half missing share is 11/112,935 = 0.009740% in 2017 (16/231,007 = 0.006926% missing across all dated rows that year). These records are excluded rather than imputed. The date bounds do not prove every date in 2013-2025 is fully represented.",
+  "data_check_decisions": "Keep rows with known killed counts, use the count of those crash records as the denominator, and disclose the small omissions; exclude rows with missing killed counts. Exclude 2012 and 2026 as incomplete first-half years, because 2012 begins July 1 and 2026 ends June 11 with 8,877/36,424 (24.371294%) killed counts missing. The initial all-file-years plan was changed to 2013-2025 for comparable January-June windows. crash_date has no NULL rows or rows at the checked possible default dates 1900-01-01, 1970-01-01, or 0001-01-01."
+}

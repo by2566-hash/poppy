@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "yes: the file can count crashes with a bus listed among involved vehicle types, but it cannot measure bus exposure such as trips or miles traveled",
+    "metric": "annual count of police-reported crashes with at least one vehicle type code identifying a bus",
+    "denominator": "not applicable; a count of crash rows",
+    "population": "one row per police-reported NYC crash with a usable crash_date; a row is bus-involved if any of vehicle_type_code1 through vehicle_type_code5 contains BUS after trimming and case normalization",
+    "filters": ["usable crash_date year; no borough filter"],
+    "years": "all calendar years represented by usable crash_date values; partial endpoints determined during data check",
+    "grouping": "calendar year of crash_date",
+    "chart_type": "line chart"
+  },
+  "data_check_interpretation_and_decisions": {
+    "facts": "All 2,269,187 file rows have a usable crash_date. Coverage runs from 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years. Across dated rows, 25,853 have all five vehicle-code slots blank or an unknown token, and another five have only no-letter values. Vehicle-code fields 3–5 are often blank because the row can list fewer than five vehicles; these per-slot blanks do not cause row exclusion.",
+    "meaning": "Rows with no informative vehicle code cannot be positively identified as bus crashes and are not included in the bus-positive count. Bus presence in a partially coded row is still recognized if any slot contains BUS. The count is therefore a count of recorded, positively bus-identified crashes, not a guarantee that every bus crash was identified.",
+    "decisions": "Exclude partial years 2012 and 2026 to compare full calendar years only. Keep the bus-identification rule (BUS substring in any trimmed, case-normalized code), and disclose that rows with all codes blank, unknown, or no-letter-only cannot be counted as bus-positive. Do not remove rows based on unused blank vehicle slots."
+  },
+  "final_plan": {
+    "answerability": "yes for the number of police-reported crashes positively identified as bus-involved; no for bus exposure-adjusted risk",
+    "metric": "annual count of police-reported crashes with at least one vehicle_type_code1–vehicle_type_code5 value containing BUS after trimming and case normalization",
+    "denominator": "not applicable; count of crash rows",
+    "population": "dated NYC crash rows from full calendar years 2013–2025; rows are counted when any of the five vehicle-type codes contains BUS; rows with no informative vehicle code are not bus-positive",
+    "filters": ["crash_date year 2013–2025 inclusive", "no borough filter"],
+    "years": "2013–2025 inclusive; complete calendar years only",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Vehicle-type fields do not identify buses in 25,858 dated rows with all five slots blank, unknown, or no-letter-only (about 1.1% of dated rows); these are not counted as bus-positive. The file records crashes, not bus trips, mileage, or fleet size, so the count is not an exposure-adjusted risk measure. Partial 2012 and 2026 are excluded.",
+    "chart_type": "line chart"
+  }
+}

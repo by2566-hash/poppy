@@ -1,0 +1,4 @@
+I’ll frame “deadliest” as (1) total people killed in crashes during January–June, and (2) deaths per 100 reported crashes in that period. I’ll first record those definitions, then check coverage and missing/default values before calculating results.
+The file covers 2013–2025 with observed January–June dates at both endpoints; 2012 starts in July, and 2026 ends June 11. I’ll compare only the complete first-half windows (2013–2025) and exclude rows with missing or negative fatality values; the check found no negative values, and only a small number of first-half rows have missing fatality counts in otherwise complete years.
+ANSWER: The highest complete January–June death total was 139 people in 2024 ([bar chart](out/option_1.png)).
+By deaths per 100 reported crashes, 2024 was also highest at 0.305 ([line chart](out/option_2.png)).

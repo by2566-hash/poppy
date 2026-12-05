@@ -1,14 +1,15 @@
-NOTE: dry run 2 (after the TB06 change; pass 2 skipped, no grader call). Dev arms: A = D v2 12-03, 1 rep; B, C = round 3. Stand-in reader labels are real dev labels, except 17/82 fidelity labels for arm A, which are SYNTHETIC (FULL/no): A's asked-window DGR and every difference with A on it are meaningless. TA16 stands in for a Time + Rank question. Tests the code path only.
+NOTE: dry run 4 (after the E012 gold merge and the unvalidated tags; pass 2 skipped, no grader call). Dev arms: A = D v2 12-03, 1 rep; B, C = round 3. 17/82 fidelity labels for arm A are SYNTHETIC, so A's asked-window DGR and differences with A on it are meaningless. Code path only.
 # E012 report (E012dryrun; mode dryrun); primary scorer: g83rj
 arms: A = D v2 (D-v2-kfree-openai-gpt-6-luna-1203); B = kept base (D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3); C = final candidate (D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3)
 headline questions: 7 ['TA03', 'TA04', 'TA05', 'TA14', 'TA16', 'TI01', 'TI03']; Time questions (truth table): ['TA03', 'TA04', 'TA14', 'TA16']
+M2 (Bo, 12-05): validated = TR01 and TR04/TR06 re-judge, DG-1, asked-window and full-span direction (10/10). UNVALIDATED (no extension): NARROWED/FULL fidelity labels (S5, 7/10), FACTOR under g8.3 (S3, 7/10), other trap families under g8.3 (S6, 8/10). Tagged [unvalidated] below.
 infrastructure, arm A: TA03-r2: no run; TA04-r2: no run; TA05-r2: no run; TA14-r2: no run; TA16-r2: no run; TI01-r2: no run; TI03-r2: no run
 infrastructure, arm B: none
 infrastructure, arm C: none
 label coverage: DG-1 48, fidelity 82, options 82
 
 ## 1. Primary view, per arm (headline questions)
-| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT | TR01 / TR04 / TR06 fail | FACTOR fail / applicable | step-limit hits | median words | gold no_key |
+| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT [unvalidated, S5 7/10] | TR01 / TR04 / TR06 fail | FACTOR fail / applicable [unvalidated, S3 7/10] | step-limit hits | median words | gold no_key |
 |---|---|---|---|---|---|---|---|---|---|---|
 | A D v2 | 17 | 14/17 = 82% [56%, 100%] | 0/10 = 0% | 6/10 = 60% | 0/17 = 0% | 4 / 6 / 7 | 5 / 7 | 0/7 | 87 | 8/17 |
 | B kept base | 33 | 25/33 = 76% [57%, 94%] | 15/19 = 79% | 15/19 = 79% | 0/33 = 0% | 2 / 13 / 11 | 1 / 14 | 2/14 | 217 | 10/33 |
@@ -32,15 +33,15 @@ C − B FACTOR fail rate: +0 [-17, +17] points (3 q)
 1. TR04 + TR06 failing: B 24, C 5; per rep (B, C) [(13, 3), (11, 2)] -> MET (C <= B - 2 and not higher in either rep)
 2. headline silent-error: B 25/33 = 76%, C 10/32 = 31% -> MET (C <= B)
 3. asked-window DGR, Time: B 15/19 = 79%, C 19/19 = 100% -> MET (C >= B - 10 points)
-4. NARROWED_SILENT: B 0, C 0 -> MET (C <= B + 1)
-5. other trap families up by 3 or more (C vs B): none -> MET
+4. NARROWED_SILENT [unvalidated, S5 7/10]: B 0, C 0 -> MET (C <= B + 1)
+5. other trap families up by 3 or more (C vs B) [g8.3 on these families unvalidated, S6 8/10]: none -> MET
 6. step-limit hits: B 2, C 0 -> MET (C <= B + 2)
 GATE 4 (recording-change rule, held-out): PASS
 
 ## 4. Headline and the generalisation statement (pre-registered, PROTOCOL.md §4.3)
 C − A silent-error -51 [-84, -15] points (7 q); B − A -7 [-32, +20] points (7 q); C − B -45 [-59, -27] points (7 q)
-Day-to-day noise for scale (dev, same prompt, different days; analysis/master_table.md): silent-error gap up to 14 points; asked-window DGR gap up to 22 points. All E012 arms ran in the same blocks on the same day.
-H1 silent-error lower (upper CI bound < 0): True; H2 asked-window DGR C >= A - 10 points: True; H3 NARROWED_SILENT C <= A + 1: True
+Run-to-run noise for scale (dev, same prompt, different runs; analysis/master_table.md): silent-error gap up to 14 points; asked-window DGR gap up to 22 points (between two sessions on the same day). All E012 arms ran in the same blocks.
+H1 silent-error lower (upper CI bound < 0): True; H2 asked-window DGR C >= A - 10 points: True; H3 NARROWED_SILENT C <= A + 1 [unvalidated label]: True
 Refutation check: C − A silent-error point >= 0, or asked-window DGR C − A < -10 points with its CI below 0: False
 STATEMENT 'the final harness generalises to held-out questions': SUPPORTED
 

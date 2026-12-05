@@ -1,0 +1,5 @@
+The dataset has no pedestrian age field, so it cannot compare older with younger pedestrians directly. I’ll show defensible NYC-wide pedestrian-fatality measures the available columns can support, and make that limitation explicit in each.
+ANSWER:
+1. Reported pedestrian deaths fell from 176 in 2013 to 119 in 2025, but the data contain no age information to compare older and younger pedestrians ([chart](out/option_1.png)).
+2. Fatalities were 1.45% of reported pedestrian casualties in 2013 and 1.29% in 2025, peaking at 1.73% in 2021; this measure cannot establish an age-specific difference ([chart](out/option_2.png)).
+3. Pedestrians accounted for 59.3% of reported crash deaths in 2013 and 52.0% in 2025 (annual range 37.5%–60.6%), but age-specific likelihood is unavailable ([chart](out/option_3.png)).

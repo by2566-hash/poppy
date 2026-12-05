@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of police-reported crashes per calendar day in the seven days before versus the seven days starting on the November clock-fallback date",
+      "denominator": "Calendar days pooled across eligible years; seven dates in each period for each eligible year",
+      "grouping": "Pre-fallback versus post-fallback period, pooling equal-length windows across eligible years",
+      "chart_type": "Two-bar comparison",
+      "reason": "A matched comparison of equal-length windows directly summarizes whether reported crash frequency is higher after the clock change.",
+      "probability": 0.6,
+      "answer": "Across 2012–2025, reported crashes averaged 469.4 per day in the seven days before fallback and 462.6 per day starting on fallback Sunday, so this comparison shows a small decline rather than an increase.",
+      "interpretation": "The bar chart answers the direct comparison: for 2012–2025, the mean is 469.4 reported crashes per calendar day in the seven dates before fallback Sunday and 462.6 in fallback Sunday through the next Saturday, down 6.7 per day rather than up. This is a defensible framing because each year contributes seven calendar days to each period, and it compares adjacent equal-length windows; it does not show whether the clock change caused any difference. The final population contains 91,336 crash records (45,998 before; 45,338 after): 2012 contributes 6,450 records in its window and is kept despite only July–December calendar coverage because both window dates are covered, while 2026 is excluded because the file ends June 11 (36,424 rows in 2026 overall) before the November window. Date checks found zero null, sentinel, pre-1900, or invalid typed dates; no unknown-date group was needed, and observed min/max spans cannot verify internal date-by-date completeness."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of police-reported crashes on each relative calendar day from seven days before through six days after fallback Sunday",
+      "denominator": "Comparable calendar dates: one occurrence of each relative day per eligible year",
+      "grouping": "Relative calendar day from fallback Sunday, with day 0 being fallback Sunday",
+      "chart_type": "Relative-day line chart",
+      "reason": "A day-by-day view can show whether any apparent increase is immediate or sustained across the transition week.",
+      "probability": 0.4,
+      "answer": "The daily profile does not show a steady post-fallback rise: the mean drops to 366.1 on fallback Sunday, then rebounds to 487.2 the next day amid substantial day-to-day variation.",
+      "interpretation": "The relative-day line covers the seven dates before fallback Sunday (days -7 through -1) and fallback Sunday through the following six days (days 0 through +6), with day 0 defined as fallback Sunday: mean crashes drop from 423.9 on day -1 to 366.1 on day 0, then rebound to 487.2 on day +1; the profile fluctuates rather than showing a steady post-fallback increase. This day-level framing is defensible because each point averages the same relative calendar day across 14 Novembers, but it does not estimate whether the clock change caused the pattern. It uses 91,336 records in 2012–2025; 6,450 2012 records are retained since its partial July–December coverage includes the full window, and the 2026 rows (36,424 annual rows through June 11) are excluded because no November window is covered. The check found zero NULL, sentinel, pre-1900, or invalid crash dates, so no missing-date group is needed; observed min/max coverage cannot confirm reporting completeness on each date."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "question_fit": "partly: the file can compare reported casualties per crash for records with a named cross street versus records whose cross-street field is missing or unknown, but it cannot confirm that the latter occurred mid-block",
+    "metric": "reported people injured plus people killed per crash",
+    "denominator": "crash records with nonmissing values for both number_of_persons_injured and number_of_persons_killed, within each year and cross-street status",
+    "population": "all police-reported crash rows in the file before excluding rows with a missing injury or death total",
+    "filters": "exclude a crash from both numerator and denominator if either number_of_persons_injured or number_of_persons_killed is missing",
+    "years": "all calendar years represented in the file; inspect edge years for partial coverage",
+    "grouping": "year and cross-street status: named cross street (intersection proxy) versus missing/unknown cross street (location not established)"
+  },
+  "data_check_and_decisions": {
+    "findings": "The file has 2,269,187 dated crash rows across 2012-2026. 2012 is partial (100,545 rows, July 1-December 31) and 2026 is partial (36,424 rows, January 1-June 11); the complete calendar years 2013-2025 contain 2,132,218 rows. In those complete years, 838,881 rows (39.343116%) have a null, blank, common unknown/placeholder, or default cross_street_name. Among complete-year rows, 18 are missing number_of_persons_injured, 36 are missing number_of_persons_killed, 12 are missing both, and 42 unique rows (0.001970%) are missing at least one of the two totals.",
+    "decisions": "Exclude the partial 2012 and 2026 years. Exclude the 42 complete-year rows missing either outcome total from both numerator and denominator; retain all other rows, including location-not-established rows in their own cross-street group. A recorded cross street remains only an intersection proxy, and missing cross-street information does not establish a mid-block location.",
+    "changes": "Restrict the planned years to complete calendar years 2013-2025 based on observed date endpoints, and explicitly exclude rows with either missing injury or death totals from the rate denominator and numerator. Keep missing/unknown cross-street rows as a separate group."
+  },
+  "final_plan": {
+    "question_fit": "partly: compare reported casualty burden per crash for records with a named cross street (intersection proxy) and records without usable cross-street information, but this data cannot identify confirmed mid-block crashes or compare risk per trip, person, or distance traveled",
+    "metric": "annual sum of number_of_persons_injured plus number_of_persons_killed divided by the number of eligible crash records, expressed as reported injured-or-killed people per crash",
+    "denominator": "crash rows in the same year and cross-street group with nonmissing values for both number_of_persons_injured and number_of_persons_killed",
+    "population": "dated police-reported crash rows from complete calendar years 2013-2025, excluding rows missing either outcome total (2,132,176 eligible rows in total)",
+    "filters": "exclude partial calendar years 2012 and 2026; exclude a row from both numerator and denominator if either outcome total is missing; retain rows with missing cross-street information in their own group",
+    "years": "2013-2025 inclusive, complete calendar years",
+    "grouping": "year and cross-street status. Named cross street means cross_street_name is not null, blank, or a recognized unknown/default token; this is an intersection proxy. Null, blank, unknown, or default values form a separate location-not-established group, not a mid-block classification.",
+    "limitations": "The data has no confirmed intersection-versus-mid-block flag and no exposure measure, so it cannot establish which location type is riskier per road user or trip. Cross-street status is missing/unknown/default for 838,881 of 2,132,218 complete-year rows (39.343116%), and its share jumps from 15.407335% in 2015 to 42.605718% in 2016; this limits the geographic interpretation and trend comparisons. Of complete-year rows, 42 (0.001970%) lack an injury or death total and are excluded. Partial 2012 and 2026 are excluded."
+  }
+}

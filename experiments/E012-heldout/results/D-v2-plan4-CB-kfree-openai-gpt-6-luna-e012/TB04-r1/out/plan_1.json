@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "stage": "final_plan",
+  "initial_plan": {
+    "years": "All calendar years represented in the file, subject to complete-window coverage check",
+    "filters": [
+      "Use the first Sunday in November as the fallback date",
+      "Pre period is the seven calendar dates immediately before fallback Sunday, excluding Sunday",
+      "Post period is fallback Sunday through the following Saturday, inclusive",
+      "Use years with complete observed coverage of all dates in both windows; determine edge-year completeness from date coverage"
+    ]
+  },
+  "answerability": "partly: the file can compare police-reported crash counts around the November clock change, but it cannot establish that the time change caused any difference",
+  "metric": "Mean number of police-reported crashes per calendar day in the seven days before versus the seven days starting on the November clock-fallback date",
+  "denominator": "Calendar days pooled across eligible years; seven dates in each period for each eligible year",
+  "population": "All crash records dated within the two seven-day windows around the US November daylight-saving-time fallback in each eligible year",
+  "filters": [
+    "Use the first Sunday in November as the fallback date",
+    "Pre period is the seven calendar dates immediately before fallback Sunday, excluding Sunday",
+    "Post period is fallback Sunday through the following Saturday, inclusive",
+    "Use years with complete observed coverage of all dates in both windows; determine edge-year completeness from date coverage"
+  ],
+  "years": "2012–2025 inclusive; 2012 is included because the observed July–December coverage contains its full comparison window; 2026 is excluded because the file ends June 11, before its November window",
+  "grouping": "Pre-fallback versus post-fallback period, pooling equal-length windows across eligible years",
+  "data_check": {
+    "rows_in_final_population": "91,336 crash records across 14 calendar dates per year in 2012–2025; period rows by year are recorded in check_1.csv",
+    "date_quality": "0 NULL dates, 0 sentinel dates among 0001-01-01/1900-01-01/1970-01-01, 0 dates before 1900, and 0 invalid typed dates",
+    "coverage": "2012 covers 2012-07-01 through 2012-12-31 and contains its entire window; 2026 covers only 2026-01-01 through 2026-06-11 and is excluded; 2013–2025 have full calendar-year min/max coverage",
+    "decision": "Keep all valid-dated records in complete 14-day windows; use both 2012 periods despite its partial calendar year; exclude 2026 due to incomplete window; no unknown/default-date group is needed. Min/max coverage cannot confirm whether every date has complete reporting internally."
+  },
+  "limitations": "This is a descriptive comparison of police-reported crash records, not a causal estimate of the clock change. The file's min/max date span cannot certify internal day-level completeness; only 2012–2025 are included, with 2012's study window covered despite a partial calendar year. Each period has equal seven-day exposure per year, but broader year-to-year changes in crashes and other factors may affect the pooled comparison."
+}

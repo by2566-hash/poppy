@@ -693,3 +693,55 @@ Bo accepted the proposal (pending item 1 above): the denominator caution's regis
 3. **TB06 kind.** Classify by the question's own wording, before any E012 output exists: Time if it asks about change across years, Rank if it asks which category is largest or smallest; one-line reason quoting the wording in the truth table. If genuinely mixed: Time as well as Rank, and DG-1 reported with and without TB06.
 4. **Commit a pre-freeze checkpoint now**, explicit pathspec, no `unblind/`, no `.env`, no key, no E012 gold contents; key scan first; no `git add -A`; no push.
 - Bo is labelling M2 now. Meanwhile: freeze checklist up to the label-dependent steps, A7 template, claim stress-test, limitations section, poster finalisation, one-command regeneration script. No model runs, no `unblind/`, no E012 gold or merge.
+
+## 2026-12-05 (night): checkpoint commit and pre-label preparation (Bo's 12-04 decisions)
+
+- **Checkpoint commit** `8f6991f0` on new branch `checkpoint/prefreeze-2026-12-04` (from `main`; not pushed): 1,820 files by explicit pathspec, key scan 0. Excluded: every `unblind/`, every g8.4 verdict file (`scores_g84*.csv`, `grader/g8.4*`) until M2, all of `E012-heldout/gold-draft/`, `questions.json`, `README.md`. The 748 files staged before this work (E011 12-03 results of D v2 and v4, and their run summaries) stay staged and uncommitted.
+- **Freeze checklist up to the label-dependent steps.**
+  - TB06 = Time + Rank by Bo's wording rule (DG-1 reported with and without it; `report.py` does both).
+  - `PREREG.md` drafted with both scorer branches (STATUS: DRAFT).
+  - `prereg_hashes.py --write --go` fills the hashes, the branch and the sign-off and sets FROZEN, only when READY. Tested on a copy, where it found and fixed a placeholder bug.
+  - `run_e012.sh` refuses to start unless PREREG says FROZEN.
+- **A7 template.** `m2-human-check/fill_a7.py` turns `validate_output.txt` into the A7 section. Tested on synthetic output only; `validate.py` was not run.
+- **Claim check.** An independent reader checked the writing package: `docs/report/claim_check_2026-12-05.md`. There were 18 groups of corrections, all applied. The main one: the 22-point asked-window swing was between two sessions on the same day (rounds 3 and 4), not between days. PREFREEZE A5 carries an erratum.
+- **New files.**
+  - Limitations section: `docs/report/limitations.md`.
+  - Poster: `docs/report/poster/build_poster.py` → `poster.pdf` (48 × 36 in). E012 panel and headline are filled from `report.json`; there are two pre-written headline versions.
+  - One-command regeneration after E012: `docs/report/regenerate_all.sh` (master table section C, figures, poster, filled text). Tested on dry-run data in a temp folder; test outputs are watermarked.
+- **Dry run 3** (no grader call): `report.py` now also writes `report.json`.
+- Run units still 62 of 80 (pre-freeze); E012 budget separate and unused. No model run. Nothing under `unblind/` was opened.
+
+## 2026-12-05: M2 result and Bo's decisions (Bo, relayed from the fork); freeze steps up to his signature
+
+- **M2** (`m2-human-check/validate_output.txt`, A7 in PREFREEZE): KEEP g8.3 + re-judge. g8.4 agreement with Bo 27/40 vs g8.3 21/40, but 9/13 PASS on Bo-FAIL items vs 0/13 → not adopted. Re-judge confirmed: TR01 10/10, TR04/TR06 9/10. DG-1 and both direction labels 10/10. S3 FACTOR 7/10, S5 fidelity qf 7/10, S6 other families 8/10 triggered "extend to 20".
+- **Bo's decisions.**
+  1. E012 scorer: g8.3 + TR01/TR04/TR06 re-judge; g8.4 secondary only.
+  2. No M2 extension: S3, S5, S6 reported UNVALIDATED (NARROWED counts tagged "unvalidated (7/10)"); asked-window and full-span direction (10/10) remain the DG guard.
+  3. FACTOR standard (owner): the source (police / crash report) must be stated. A new scorer version is decided after E012; E012 scoring is unchanged. PREFREEZE §1 erratum: the "(c) too literal" reading is superseded; "not caused by the rule" stands.
+  4. Do not tune g8.4 on these labels; "g8.4 minus the FACTOR rewrite" (g8.5) is future work needing fresh labels.
+- **Unsure flags.** 21/60 labels unsure (S1 5, S2 5, S3 7, S5 3, S6 1); 8 of g8.4's 9 loosening items unsure, including 7/7 in S3. One labeller; 10 items per set.
+- **Fixes.** `fill_a7.py` had two bugs (empty per-set table: the set-header regex did not match "S1 TR01 re-judge"; hence "no set needs extending"). Both fixed; A7 regenerated with the UNVALIDATED labels. `scorer_choice.py --no-extension` records Bo's decision → `E012-heldout/SCORER.json` (g83rj, no revert, unvalidated S3/S5/S6). `report.py` tags the unvalidated measures. `test_merge_gold.py` updated for the post-merge state.
+- **Freeze steps done.**
+  - Gold merged: `10cc66ce…` → `b6a3d7f404600725db5d99b73d4faff466a0d43155fe71fc27e73c19934dced3` (41 entries; FROZEN.md).
+  - DG-1 truth table filled from the merged gold only by `metric-dg1/fill_truth_table.py` → `E012-heldout/metric-dg1/TRUTH_TABLE.md`.
+  - PROTOCOL and PREREG updated for the G3 branch.
+  - Dry run 4 on the merged gold: pass-1 sheets still identical to E011's, 0 grader calls.
+- **Waiting for:** Bo's signature on PROTOCOL (F2b), then `prereg_hashes.py --write --go`, then his go for `run_e012.sh`. E012 not run.
+
+## 2026-12-05 01:05: E012 frozen and started (Bo signed and said go, in chat)
+
+- PROTOCOL signed; `PREREG.md` FROZEN, sha256 `c18a26464d918b9952895c4de3307863cb152a22ca514543a8c8b02f954f0769`. Branch G3 (g8.3 + re-judge). Gold `b6a3d7f4…`.
+- `run_e012.sh` started: smoke (3 units, E011 TA05) then 60 units. Log `E012-heldout/run.log`.
+
+## 2026-12-05 02:10: E012 run done; deviation D1 in scoring (infrastructure only)
+
+- **Run.** Smoke 3/3 OK. 60/60 units ran; 0 infrastructure re-runs (`run.log`, EXIT 0). Not complete, counted as results (not infrastructure, per PREREG): kept base TB02-r1 and final harness TB03-r1 hit the 50-step limit; kept base TB04-r2 stopped at step 11 with no options.json and no error. [obs]
+- **Deviation D1.** g8.3 pass 1 crashed before any sheet was written: `ValueError: embedded null byte`. Cause: two D v2 runs (TB01-r1, TB03-r1) wrote the escape `\u0000` in their own tool-call code; the captured code goes into the grader prompt, and a NUL cannot be a command-line argument. Logged in `E012-heldout/DEVIATIONS.md`. Fix: new launcher `E012-heldout/pipeline/nullsafe.py` replaces NUL in subprocess arguments with the six characters `\u0000` (as the raw record stores it) and runs the frozen script unchanged. No frozen file edited (29/29 PREREG hashes re-checked, 0 changed). Same for every arm; not outcome-dependent (no score existed). Pass 1, pass 2 and g8.4 all run through it. [obs]
+
+## 2026-12-05 ~03:00: E012 scored and reported (primary g83rj; no re-run)
+
+- Pass 1 (via nullsafe.py, D1), 8 blind readers (all four sets: readers agreed on every item; ALL SETTLED, no settlement needed), pass 2 (trap-item agreement with pass 1 94%), g8.4 secondary. `report.py --scorer g83rj` → `E012-heldout/report.txt/.json`; `regenerate_all.sh` → master table, fig1–7, poster, *_final.md. Key scan 0.
+- **Result [obs].** Silent-error A 27/43 = 63%, B 28/40 = 70%, C 15/40 = 38%. C − A −25 [−52, −1]; C − B −32 [−55, −12]; B − A +7 [−3, +19]. Asked-window DGR A 77%, B 96%, C 87% (all misses on TB06; without TB06 A 100%, B 95%, C 100%). Gate 4: PASS (6/6). Statement: **SUPPORTED**.
+- **Fragility [obs].** C − A upper bound −1. Secondary views: plain g8.3 C − A −15 [−39, +3]; g8.4 C − A −28 [−62, +3] (CIs cross 0). C − B holds under plain g8.3 (−25 [−42, −11]).
+- **Notes [obs].** TR04 fails unchanged across arms (A 8, B 9, C 8); gate-4 condition 1 met through TR06 (B 5 → C 0). DG-1 as labelled 100% in every arm and NARROWED_SILENT 0 everywhere (fidelity labels unvalidated). Median words A 81, B 182, C 204. B TB04-r2 produced no options: counted as a result.
+- Readers' shared low-confidence calls (same label from both): 8 TR04 items on vehicle-type missingness (FAIL), DG-1 Y018 (STATED).

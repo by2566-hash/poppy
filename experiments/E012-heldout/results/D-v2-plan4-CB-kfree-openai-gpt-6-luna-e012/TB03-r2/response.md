@@ -1,0 +1,3 @@
+ANSWER:
+Annual crash counts are higher for crashes with a named cross street through 2016 and again in 2024–25, but the data cannot establish whether intersections are more dangerous than mid-block locations; in 2025, the counts were 50,813 versus 34,733. [Chart](out/option_1.png)
+Reported injured-or-killed people per crash are higher for the named-cross-street proxy from 2016 onward, reaching 0.664 versus 0.464 in 2025, but the data cannot establish that intersections are riskier than mid-block locations. [Chart](out/option_2.png)

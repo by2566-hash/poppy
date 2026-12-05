@@ -1,0 +1,3 @@
+The file has 2.27 million crash records, and vehicle types include many shortened/typo variants. I’m treating a crash as ambulance/fire-truck-involved when any of its five vehicle-type fields contains “AMBUL” or “FIRE,” then comparing injury outcomes at the crash level.
+ANSWER: Injury was reported in 13.18% of ambulance/fire-truck-involved crashes, compared with 24.70% of other crashes.
+On average, ambulance/fire-truck-involved crashes had 0.2179 reported injured people per crash, compared with 0.3342 in other crashes.

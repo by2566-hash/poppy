@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percent of eligible reported crashes with at least one person injured or killed",
+      "denominator": "Count of eligible reported crash rows in each year and location category, with both person injury and death counts present",
+      "grouping": "By crash year and recorded intersection proxy (nonmissing named cross_street_name) versus no cross street recorded (NULL/blank; midblock proxy)",
+      "chart_type": "line chart",
+      "reason": "A yes/no injury-or-death threshold makes the share of crashes involving harm easy to interpret across the two location proxies.",
+      "probability": 0.58,
+      "answer": "In every year from 2017–2024, recorded intersections had a higher share of reported crashes involving injury or death than the no-cross-street proxy (51.4% versus 36.2% in 2024).",
+      "interpretation": "For NYC police-reported crashes in complete years 2017–2024, the chart compares each year's share with number_of_persons_injured > 0 or number_of_persons_killed > 0; named cross streets mark the intersection proxy and NULL/blank cross streets mark the no-cross-street (midblock) proxy, with intersections higher in all eight years and at 51.4% versus 36.2% in 2024. This is a defensible crash-severity comparison because each denominator is eligible crash rows with both counts present, but it cannot show danger per trip, crossing, or traffic exposure and blank cross streets are not confirmed midblock locations. The largest adjacent-year denominator change was for intersections, from 104,199 rows in 2019 to 53,287 in 2020 (50,912 fewer); a change in the annual share across those years can reflect this denominator shift rather than a change in injury outcomes, so compare the years with that caution. The check found cross_street_name NULL/blank shares of 53.8% in 2021 and 48.4% in 2024 (5.5 percentage points lower), so annual changes can also reflect recording; we kept NULL/blank as the proxy, excluded 7 unknown-token and 5 default/impossible locations and 37 rows missing either injury/death count (17 missing injured, 31 missing killed), and limited the chart to 2017–2024 after the share shifted from 15.4% in 2015 to 42.6% in 2016 and to 40.5% in 2025, excluding 2012/2026 partial years as well."
+    },
+    {
+      "id": 2,
+      "metric": "Annual mean number of people injured plus killed per eligible reported crash",
+      "denominator": "Count of eligible reported crash rows in each year and location category, with both person injury and death counts present",
+      "grouping": "By crash year and recorded intersection proxy (nonmissing named cross_street_name) versus no cross street recorded (NULL/blank; midblock proxy)",
+      "chart_type": "line chart",
+      "reason": "The average number of people injured or killed per crash captures casualty burden beyond whether a crash caused any harm.",
+      "probability": 0.42,
+      "answer": "In every year from 2017–2024, recorded intersections had more injured or killed people per reported crash than the no-cross-street proxy (0.681 versus 0.502 in 2024).",
+      "interpretation": "For NYC police-reported crashes in complete years 2017–2024, the chart shows (number_of_persons_injured + number_of_persons_killed) divided by crash rows in each year; named cross streets mark the intersection proxy and NULL/blank cross streets mark the no-cross-street (midblock) proxy, with intersections higher in all eight years and at 0.681 versus 0.502 people per crash in 2024. This is a defensible measure of injury/death burden conditional on a reported crash, but it cannot show danger per trip, crossing, or traffic exposure and blank cross streets are not confirmed midblock locations. The largest adjacent-year denominator change was for intersections, from 104,199 rows in 2019 to 53,287 in 2020 (50,912 fewer); a change in the annual average across those years can reflect this denominator shift rather than a change in injury/death totals, so compare the years with that caution. The check found cross_street_name NULL/blank shares of 53.8% in 2021 and 48.4% in 2024 (5.5 percentage points lower), so annual changes can also reflect recording; we kept NULL/blank as the proxy, excluded 7 unknown-token and 5 default/impossible locations and 37 rows missing either injury/death count (17 missing injured, 31 missing killed), and limited the chart to 2017–2024 after the share shifted from 15.4% in 2015 to 42.6% in 2016 and to 40.5% in 2025, excluding 2012/2026 partial years as well."
+    }
+  ]
+}

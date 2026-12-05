@@ -1,0 +1,31 @@
+{
+  "initial_plan": {
+    "answerability": "yes for borough-level proportional crash-count trends; it cannot establish why crashes changed",
+    "metric": "compound annual growth rate (CAGR) in annual crash counts from the first to last complete calendar year",
+    "denominator": "the first complete year's crash count for each borough; CAGR annualizes the first-to-last count change over the elapsed years",
+    "population": "all police-reported crash rows dated in complete calendar years; rows without a borough are retained in an Unknown group",
+    "filters": ["retain only complete calendar years represented in the file"],
+    "years": "all complete calendar years represented in the file, subject to verification of year coverage",
+    "grouping": "borough, with missing/blank/unknown borough values grouped as Unknown"
+  },
+  "data_check": {
+    "facts": {
+      "complete_years": "2013-2025; 2,132,218 rows total",
+      "partial_years": "2012 has 100,545 rows dated 2012-07-01 through 2012-12-31; 2026 has 36,424 rows dated 2026-01-01 through 2026-06-11; 136,969 partial-year rows excluded",
+      "missing_crash_dates": "0 rows",
+      "borough_missing_or_blank": "659,713 of 2,132,218 complete-year rows (30.9%); no additional unknown-word values",
+      "largest_adjacent_annual_row_change": "98,568 fewer rows from 2019 (211,486) to 2020 (112,918)"
+    },
+    "meaning_and_decisions": "Exclude the two boundary years because the file covers only part of each; retain the 659,713 complete-year rows with no borough in an Unknown group rather than discard them. The annual row volume changes sharply, especially from 2019 to 2020, so proportional trends in recorded crashes should be interpreted with caution."
+  },
+  "final_plan": {
+    "answerability": "yes for borough-level proportional trends in recorded crash counts; this does not identify causes or risk per resident, trip, or vehicle-mile",
+    "metric": "compound annual growth rate (CAGR) of annual crash-row counts between 2013 and 2025, annualized over 12 years; rank named boroughs by descending CAGR",
+    "denominator": "the borough's 2013 crash-row count is the base denominator for its 2013-2025 proportional change",
+    "population": "all police-reported crash rows dated in complete calendar years 2013-2025, including rows without borough in a separate Unknown group",
+    "filters": ["exclude partial calendar years 2012 and 2026", "exclude rows with missing crash_date (none found)"],
+    "years": "2013-2025 inclusive",
+    "grouping": "borough, with NULL/blank/unknown borough values assigned to Unknown; Unknown is retained in the plotted data but excluded from the named-location chart ranking",
+    "limitations": "The check found 659,713/2,132,218 (30.9%) complete-year rows without borough, retained as Unknown. It excluded 136,969 rows in the partial 2012 and 2026 calendar years. Total complete-year file rows fell by 98,568 between neighboring years 2019 and 2020; since the metric uses a base-year crash-row count and annual recorded counts, changes in row volume/recording may affect the trend."
+  }
+}

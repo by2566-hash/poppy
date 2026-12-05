@@ -17,13 +17,14 @@ ROOT = HERE.parents[2]
 ap = argparse.ArgumentParser()
 ap.add_argument("--m2", default=str(ROOT / "experiments" / "E011-generalisation" / "m2-human-check"))
 ap.add_argument("--out", default=str(HERE.parent / "SCORER.json"))
+ap.add_argument("--no-extension", default="", help="record of the owner's decision not to extend (sets then reported UNVALIDATED)")
 a = ap.parse_args()
 M2 = Path(a.m2)
 txt_p = M2 / "validate_output.txt"
 if not txt_p.exists():
     sys.exit(f"STOP: {txt_p} missing; run validate.py | tee validate_output.txt first")
 txt = txt_p.read_text()
-if "EXTEND this set to 20" in txt:
+if "EXTEND this set to 20" in txt and not a.no_extension:
     print("PENDING: validate.py asks to extend at least one M2 set to 20 items. Extend, label, re-run validate.py, then re-run this.")
     sys.exit(3)
 m = re.search(r"-> (ADOPT g8\.4 for E012|KEEP g8\.3 \+ re-judge for E012)", txt)
@@ -46,7 +47,8 @@ for fam, traps in (("TR01", ("TR01",)), ("TR04+TR06", ("TR04", "TR06"))):
     print(f"re-judge check {fam}: {len(rs)} items; Bo agrees with re-judge {arj}, with g8.3 {a83}")
     if rs and arj < a83:
         revert += list(traps)
-out = {"scorer": "g84" if adopt else "g83rj", "revert": revert,
+unval = [s for s, blk in re.findall(r"^(S[1-6])[^\n]*\n((?:  .*\n)+)", txt, flags=re.M) if "EXTEND this set to 20" in blk]
+out = {"scorer": "g84" if adopt else "g83rj", "revert": revert, "unvalidated_sets": unval, "no_extension": a.no_extension or None,
        "evidence": {"g83_agree": acc83, "g84_agree": acc84, "n": len(have), "g83_pass_on_bo_fail": l83, "g84_pass_on_bo_fail": l84}}
 Path(a.out).write_text(json.dumps(out, indent=1))
 print(json.dumps(out))
