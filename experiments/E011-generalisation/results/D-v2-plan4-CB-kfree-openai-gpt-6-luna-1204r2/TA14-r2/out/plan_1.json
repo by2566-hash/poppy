@@ -1,0 +1,33 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "yes, the data can show whether the annual count of police-reported crashes with a death and a truck-coded vehicle has risen or fallen; it cannot establish that trucks caused the deaths or adjust for traffic/exposure",
+    "metric": "Annual count of distinct police-reported crash rows with at least one person killed and at least one truck-coded vehicle",
+    "denominator": "No rate denominator; count each qualifying crash row once, regardless of how many truck codes or people killed it contains",
+    "population": "NYC police-reported motor vehicle crash rows in the selected years; counted rows must have number_of_persons_killed > 0 and at least one truck classification in vehicle_type_code1 through vehicle_type_code5",
+    "filters": [
+      "Include a crash as truck-involved if any vehicle_type_code1..5, after trimming and case normalization, contains TRUCK or starts with LARGE COM VEH (explicit truck / large commercial vehicle codes)",
+      "Require number_of_persons_killed > 0"
+    ],
+    "years": "Every calendar year represented in the file, as determined by the data check; report only complete years if the file's boundary year is partial, and document any omitted partial year",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_and_decisions": {
+    "facts": "The file covers 2012-2026. Observed date bounds are 2012-07-01 to 2012-12-31 and 2026-01-01 to 2026-06-11 for the boundary years; 2013-2025 have full-year bounds. In 2013-2025, 36 rows have a missing/unparseable number_of_persons_killed before its fatality filter, no negative values were found, and 98 fatal-candidate rows have all five vehicle type codes missing/blank/unknown. Missing codes in individual vehicle slots are common because a crash need not have five vehicles; per-slot blanks do not cause a row to be dropped if another slot identifies a truck.",
+    "decisions": "Use only complete years 2013-2025, excluding partial 2012 and 2026. Exclude the 36 rows with missing/unparseable death counts because fatal status cannot be determined. Apply the truck criterion across all five vehicle slots and keep partially coded rows if any slot identifies a truck. The 98 fatal rows with all five codes unknown cannot be identified as truck-involved and are omitted from the truck count; disclose this potential underclassification."
+  },
+  "final_plan": {
+    "can_answer": "yes, for the annual count of police-reported fatal crashes that have a truck classification; no, for truck causation or exposure-adjusted risk",
+    "metric": "Annual count of distinct police-reported crash rows with number_of_persons_killed > 0 and at least one vehicle_type_code1..5 value that, after trimming and uppercasing, contains TRUCK or starts with LARGE COM VEH",
+    "denominator": "No rate denominator; one count per qualifying crash row",
+    "population": "NYC police-reported crash rows dated 2013-2025 with a parseable nonnegative number_of_persons_killed and at least one truck-coded vehicle type; 2013-2025 are complete by observed date bounds",
+    "filters": [
+      "Keep only complete calendar years 2013 through 2025; exclude partial 2012 and 2026",
+      "Exclude missing/unparseable death counts; require number_of_persons_killed > 0",
+      "Truck-coded means any of vehicle_type_code1..5 contains TRUCK or starts with LARGE COM VEH after trim/uppercase; each crash row is counted once"
+    ],
+    "years": "2013-2025 inclusive",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Vehicle type coding indicates involvement, not cause. In 2013-2025, 36 rows have unknown death counts and are excluded; 98 fatal-candidate rows have all five vehicle type codes missing/blank/unknown and are not classifiable as truck-involved, so the plotted count may understate truck involvement. Boundary years 2012 and 2026 are partial and excluded. No exposure measure is available."
+  }
+}

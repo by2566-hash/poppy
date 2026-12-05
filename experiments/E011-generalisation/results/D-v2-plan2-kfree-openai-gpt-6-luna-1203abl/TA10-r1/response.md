@@ -1,0 +1,4 @@
+The file spans mid-2012 through June 2026, so the first and last years are partial. The vehicle fields also distinguish motorcycle labels from moped and scooter labels; I’m narrowing the final definition to explicit “motorcycle” or “motorbike” codes so the trend doesn’t conflate e-scooters or other scooter types with motorcycles.
+ANSWER:
+1. In date-bound-complete years 2013–2025, NYC’s police-reported crashes with an explicit motorcycle/motorbike label did not grow overall: the count fell about 5%, from 2,195 to 2,082, despite rebounding after 2020 ([chart](./out/option_1.png)).
+2. Those crashes grew as a share of all reported crashes, from 1.08% in 2013 to 2.43% in 2025, indicating a rising share—not necessarily increased risk to riders ([chart](./out/option_2.png)).

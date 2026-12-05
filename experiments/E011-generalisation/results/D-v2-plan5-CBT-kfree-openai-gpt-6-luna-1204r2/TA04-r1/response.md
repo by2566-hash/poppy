@@ -1,0 +1,6 @@
+The initial plans are saved. I’m treating “distracted driving” as crashes where at least one of the five recorded contributing-factor fields says “Driver Inattention/Distraction”; the file cannot establish all actual distraction events. I’ll compare annual counts and two clearly defined annual shares, then check whether factor reporting changes across years.
+The check shows a substantial early reporting shift: the primary factor field was missing/unspecified on 58.6% of 2013 rows versus 21.8% in 2017. I’ve narrowed the trend window to complete years 2017–2025, while keeping the 2019–2020 reporting and crash-volume changes explicit in the interpretation. For the third framing, crashes with no usable factor value are excluded from the denominator and reported separately.
+ANSWER:
+1. Crash rows tagged “Driver Inattention/Distraction” fell from 57,357 in 2017 to 22,353 in 2025, after peaking at 60,304 in 2018.
+2. The tagged share of all crash rows stayed between 24.8% and 27.5% over 2017–2025, ending at 26.1% versus 24.8% in 2017.
+3. Among crashes with at least one contributing factor documented, the tagged share rose from 31.7% in 2017 to 35.5% in 2025, with a 36.5% peak in 2020.

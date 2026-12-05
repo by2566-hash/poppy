@@ -1,0 +1,3 @@
+ANSWER:
+1. Only partly: in 2025, 41.37% of SUV-involvement crash rows and 40.55% of regular-car-involvement crash rows included at least one injured person; this compares injury occurrence among reported crashes, not per-mile or per-trip danger ([chart](out/option_1.png)).
+2. Only partly: in 2025, 0.255% of SUV-involvement crash rows and 0.149% of regular-car-involvement crash rows included at least one death; this compares fatal-crash occurrence, not per-mile or per-trip danger ([chart](out/option_2.png)).

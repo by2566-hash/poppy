@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the file can compare reported crash counts by borough, but it has no resident-population denominator and cannot determine crashes per resident",
+    "metric": "number of crash rows",
+    "denominator": "no exposure denominator; this is a count of crash records, not a resident-normalized rate",
+    "population": "all police-reported crash rows dated 2013-01-01 through 2025-12-31, grouped by reported borough; retain missing or unrecognized boroughs as a separate Borough not reported/unrecognized group",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "grouping": "borough over the entire selected period, with missing/unrecognized borough as Borough not reported/unrecognized",
+    "chart_type": "horizontal bar chart"
+  },
+  "data_check": {
+    "facts": "check_1.csv",
+    "meaning": "The selected window contains 2,132,218 rows; all 13 years have records spanning January 1 through December 31. Borough is NULL on 659,713 rows (30.95%); there are no blank, unknown-word, or unrecognized nonempty borough values. The 659,713 rows cannot be attributed to a borough.",
+    "decisions": "Keep all date-qualified rows and show the NULL borough records as Borough not reported/unrecognized, rather than excluding them; the other borough groups are the five recognized boroughs. No year is excluded for partial date-span coverage."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data cannot answer which borough had the highest crash rate per resident because no resident counts or population denominator are supplied; it can identify which borough had the most police-reported crash records",
+    "metric": "count of police-reported crash records per borough over 2013-01-01 through 2025-12-31 inclusive",
+    "denominator": "none; this is an unnormalized event count, not a rate per resident",
+    "population": "all 2,132,218 police-reported crash rows dated in the inclusive 2013-2025 window, with rows whose borough is missing or unrecognized grouped as Borough not reported/unrecognized",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013 through 2025; each year has rows spanning January 1 to December 31",
+    "grouping": "the five recognized NYC boroughs and a separate Borough not reported/unrecognized group",
+    "chart_type": "horizontal bar chart",
+    "limitations": "A borough population denominator is absent, so results are crash-record counts and cannot establish per-resident crash rates. Borough is NULL on 659,713 of 2,132,218 rows (30.95%); these are kept in their own group and cannot be allocated among boroughs. Each year has observed records at both calendar endpoints, but endpoint coverage does not independently establish complete reporting."
+  }
+}

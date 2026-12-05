@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Share of associated crash records in each reported severity category",
+      "denominator": "Crash records with at least one TAXI label, or at least one private-car proxy label: SEDAN, 4 DR SEDAN, 2 DR SEDAN, PASSENGER VEHICLE, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, CONVERTIBLE, or 3-DOOR; groups may overlap",
+      "grouping": "Taxi versus private-car proxy, with severity (no injury/death reported, injury without fatality, fatality, missing outcome)",
+      "chart_type": "100% stacked horizontal bar chart",
+      "reason": "Crash-severity shares provide a direct comparison of how often reported crashes involving each vehicle group resulted in injury or death.",
+      "probability": 0.6,
+      "answer": "The share of crashes with an injury or fatality was 23.1% for taxi-involved crashes and 23.3% for private-car-proxy crashes, but these crash-based shares do not establish which is safer per trip.",
+      "interpretation": "This framing compares how often a reported crash involving either vehicle group had an injury or fatality, which is a defensible severity measure available in the records. The chart shows whole-crash outcomes, not casualties assigned to the taxi or car, and it leaves safety per trip unanswered because trip exposure is absent."
+    },
+    {
+      "id": 2,
+      "metric": "Number of people reported injured or killed per 1,000 crash records with complete injury and death totals",
+      "denominator": "Associated crash records with non-missing person-injured and person-killed totals (136,652 taxi-involved; 1,937,024 private-car-proxy-involved); numerator includes all reported casualties in those crashes",
+      "grouping": "Taxi versus private-car proxy",
+      "chart_type": "Vertical bar chart",
+      "reason": "A casualty-per-crash-record measure reflects the number of reported people harmed, rather than only whether a crash had any injury.",
+      "probability": 0.4,
+      "answer": "There were 321.2 reported casualties per 1,000 complete-outcome taxi-involved crash records and 323.6 per 1,000 complete-outcome private-car-proxy crash records; this does not measure safety per trip.",
+      "interpretation": "This framing compares total reported injuries and deaths normalized by crash records with complete outcome totals, capturing casualty burden where crashes involve each group. Since casualties may be occupants of other vehicles, pedestrians, or cyclists, it does not estimate harm to a taxi or private-car traveler; it also leaves per-trip safety unanswered without trip counts."
+    }
+  ]
+}

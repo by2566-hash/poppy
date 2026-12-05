@@ -1,0 +1,17 @@
+{
+  "can_answer": "partly — the data compare primary reported factors among pedestrian-fatal crashes, but cannot establish causal responsibility or danger per pedestrian exposure",
+  "metric": "Annual share of police-reported crashes with at least one pedestrian death, grouped by primary reported factor",
+  "denominator": "For each year, all eligible police-reported crash records with at least one pedestrian death; one record per crash",
+  "population": "Police-reported crash records in complete calendar years 2013–2025 with an observed pedestrian-death field greater than zero",
+  "filters": ["Use crash_date years 2013–2025", "Exclude records with a missing pedestrian-death field; the check found none in these years", "Include records with number_of_pedestrians_killed greater than zero"],
+  "years": "Annual values for 2013–2025 inclusive; exclude partial 2012 and 2026",
+  "grouping": "Year and primary contributing_factor_vehicle_1 label; map null, blank, and unknown/unspecified/not-reported sentinel labels to Not reported; show the 6 most frequent named factors among fatal crashes plus Failure to Yield Right-of-Way if not in those 6, combine remaining named labels as Other reported factors, and keep Not reported separate; include a pooled 2013–2025 bar",
+  "data_check": {
+    "year_coverage": "2012 spans 2012-07-01 through 2012-12-31 and 2026 spans 2026-01-01 through 2026-06-11; both partial years are excluded, leaving complete years 2013–2025.",
+    "outcome_completeness": "There are 0 missing pedestrian-death fields among records in 2013–2025, so the missing-value filter excludes no rows. The annual fatal-crash denominators range from 100 to 173 records in the included years.",
+    "factor_grouping": "Among fatal-crash records in the final years, 25 have a null primary factor, 0 have a blank factor, and 760 use unknown/not-reported/unspecified sentinel labels. Retain these as Not reported; retain other factor labels and combine lower-ranked named factors as Other reported factors. The schema supplies no allowed-label codebook for judging other strings impossible, so all other values are kept as reported.",
+    "denominator_change": "The largest absolute year-to-year change in fatal-crash denominator rows is a decrease of 40, from 173 in 2013 to 133 in 2014."
+  },
+  "plan_change_after_check": "Changed the initial all-years scope to complete calendar years 2013–2025 after the check showed 2012 and 2026 were partial; this avoids mixing partial-year fatal-crash distributions with full-year distributions. The death field is complete in final years. Missing and unknown primary-factor rows are retained as Not reported.",
+  "limitations": "This is a distribution among fatal pedestrian-crash records, not the risk of a pedestrian death per trip, pedestrian, or vehicle-mile. Primary factor is only contributing_factor_vehicle_1 and is not verified causal attribution. The denominator changes annually; 2012 (partial) and 2026 (partial) are excluded. Missing death fields remove 0 final-year records; 25 null and 760 unknown/unspecified primary-factor records are retained as Not reported."
+}

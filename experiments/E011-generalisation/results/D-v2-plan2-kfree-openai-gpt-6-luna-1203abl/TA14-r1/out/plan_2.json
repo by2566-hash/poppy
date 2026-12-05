@@ -1,0 +1,16 @@
+{
+  "status": "final",
+  "initial_plan": "Compare annual sums across all represented years.",
+  "can_answer": "partly: this compares reported deaths in crashes with truck involvement explicitly identified in the vehicle-type fields, but cannot attribute each death to a particular vehicle or measure truck travel exposure",
+  "metric": "annual sum of number_of_persons_killed across police-reported crashes with at least one of vehicle_type_code1 through vehicle_type_code5 containing 'truck' case-insensitively",
+  "denominator": "none; an annual count of reported people killed",
+  "population": "dated police-reported NYC crashes in complete calendar years 2013–2025 that have a nonmissing number_of_persons_killed and at least one vehicle type code containing the word truck; each reported death in an included crash contributes to that year's sum",
+  "filters": ["crash_date in calendar years 2013–2025", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively", "number_of_persons_killed is nonmissing"],
+  "years": "complete calendar years 2013–2025 only",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "facts": "No crash_date values are missing. The file's observed date range is 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years. In 2013–2025, 181,516 crash rows have a vehicle type code containing 'truck'; 3 of those have number_of_persons_killed missing (2 in 2018 and 1 in 2025). Across the candidate crashes in these years, vehicle-type fields contain many NULL/blank/unknown or Other/default entries, especially later vehicle slots; among truck-keyword rows, missing/unknown counts by slots 1–5 are 127, 15,919, 166,290, 177,554, and 180,270.",
+    "meaning_and_decisions": "Exclude partial years 2012 and 2026 for comparability, and exclude the 3 rows with missing killed counts because their contribution to a death sum is unknowable. Keep otherwise qualifying rows when other slots are empty or unknown because a match in any one of five slots establishes the planned truck identification; do not impute Other/unknown types."
+  },
+  "limitations": "Deaths in a crash involving a truck are not necessarily occupants of the truck, and this is a count rather than a rate per truck trip/mile. Truck involvement is limited to type codes explicitly containing 'truck'; generic or unrecognized codes may be missed."
+}

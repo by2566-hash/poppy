@@ -1,0 +1,4 @@
+The two crash-level comparisons are ready: the injury/fatality share is nearly the same for both groups, while the mean victim count is slightly higher for sedan-proxy crashes. I’m checking the final JSON and traceability against the saved plans, checks, values, and charts now.
+ANSWER:
+Among eligible 2017–2025 crashes, 27.7% of SUV/station-wagon-proxy crashes and 27.5% of sedan-proxy crashes involved an injured or killed person.
+Mean injured-plus-killed count was 0.360 per SUV/station-wagon-proxy crash versus 0.365 per sedan-proxy crash; these are crash-level comparisons, not vehicle-specific risk estimates.

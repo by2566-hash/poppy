@@ -1,0 +1,3 @@
+ANSWER:
+- This data answers only part of whether weekend late nights are most dangerous: weekday other hours had the largest cumulative recorded pedestrian-casualty count from 2013–2025 (90,908, versus 7,897 during weekend late nights); see `out/option_1.png`.
+- This data answers only part of the question: pedestrian injury or death occurred in 6.21% of weekday-other crash rows, the highest share, compared with 4.80% during weekend late nights; see `out/option_2.png`.

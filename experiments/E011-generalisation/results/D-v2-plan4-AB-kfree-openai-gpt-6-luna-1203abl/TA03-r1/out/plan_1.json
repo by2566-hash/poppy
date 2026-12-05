@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "status": "final",
+  "initial_plan": {
+    "years": "Calendar years 2013-2026 inclusive",
+    "data_handling": "Keep all crash rows; count rows citing Unsafe Speed in any of the five contributing-factor fields."
+  },
+  "can_answer": "partly: the data can show annual police-reported crashes that cite Unsafe Speed, but cannot establish how often speeding occurred when it was not reported as a contributing factor, nor a speeding exposure or causal trend",
+  "metric": "Annual count of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Unsafe Speed after trimming and case normalization",
+  "denominator": "All police-reported crash rows per year in the selected date range; this is the population base for the count, not a rate denominator",
+  "population": "One row per police-reported motor vehicle crash, dated by crash_date; all rows in calendar years 2013-2025 are retained",
+  "filters": ["crash_date calendar year from 2013 through 2025 inclusive"],
+  "years": "Complete calendar years 2013-2025; 2026 is excluded because the file covers only 2026-01-01 through 2026-06-11 (36,424 rows)",
+  "grouping": "Calendar year derived from crash_date",
+  "data_check": {
+    "population": "2,132,218 crash rows across 2013-2025; each included year has dates from January 1 through December 31",
+    "factor_quality": "Within these rows, contributing_factor_vehicle_1 is missing, empty, or an unknown/default placeholder in 695,002 rows, and all five factor fields are unusable in the same 695,002 rows (32.6% of the population). The other factor fields are frequently absent because they are additional factor slots: vehicle_2 is missing in 1,844,340 rows; vehicle_3 in 2,121,456; vehicle_4 in 2,130,140; and vehicle_5 in 2,131,639.",
+    "decision": "Keep all rows in the population and denominator. Missing, empty, or unknown/default factor values do not count as Unsafe Speed; rows with no usable factor are retained as no recorded Unsafe Speed, not interpreted as evidence that speeding was absent. Exclude partial 2026 from the comparison."
+  },
+  "change_from_initial_plan": "Narrowed the planned years from 2013-2026 to 2013-2025 because 2026 is only partially covered; the annual counts are not directly comparable for a partial year.",
+  "limitations": "This measures recorded Unsafe Speed contributing factors among police-reported crashes, not all speeding or speeding exposure. In 32.6% of included crash rows all factor fields are unusable and are retained as no recorded Unsafe Speed. Crash-row volume varies sharply, particularly from 2019 to 2020, so the count is not a risk-adjusted trend."
+}

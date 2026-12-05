@@ -1,0 +1,23 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "years": "2013 through latest year in file",
+    "metric": "annual sum of number_of_persons_injured on crash rows with Unsafe Speed in any of five contributing-factor fields"
+  },
+  "data_check": {
+    "factor_recording_change": "Unsafe Speed rows across any of the five fields rose from 338 in 2015 to 3,803 in 2016; contributing_factor_vehicle_1 was missing or Unspecified for 45.04% of 2015 rows and 27.96% of 2016 rows.",
+    "injury_missingness": "Among the selected Unsafe Speed crash rows in every year, number_of_persons_injured was missing in 0 rows.",
+    "factor_coverage_in_final_years": "Rows with no usable factor entry were 50,257 of 231,007 (21.76%) in 2017 and 22,619 of 85,546 (26.44%) in 2025.",
+    "year_coverage": "2013-2025 are full calendar years; 2026 only runs 2026-01-01 through 2026-06-11."
+  },
+  "decision": "Exclude 2013-2016 because of the factor-label discontinuity and exclude partial 2026; sum number_of_persons_injured for the 2017-2025 crash rows with an exact Unsafe Speed value in any factor field. Keep the selected rows because the injury field has no missing values in that population.",
+  "status": "final",
+  "can_answer": "partly: compares reported injury burden in crashes explicitly listing Unsafe Speed during 2017-2025, but the crash records do not attribute each injury to speeding or provide exposure-adjusted risk, and the factor-label discontinuity prevents reliable comparison back to 2013",
+  "metric": "annual sum of number_of_persons_injured on crash rows with an exact Unsafe Speed value in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "none; sum of reported injured persons across qualifying crash rows",
+  "population": "police-reported NYC crash rows dated 2017-2025 with Unsafe Speed in any of the five contributing-factor fields; sum all reported persons injured in those crashes, regardless of which road user was injured",
+  "filters": ["crash_date year from 2017 through 2025 inclusive", "at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Unsafe Speed"],
+  "years": "complete calendar years 2017-2025",
+  "grouping": "crash_date calendar year",
+  "limitations": "The contributing-factor fields have a strong recording discontinuity in 2015-2016; those years and earlier are excluded. In 2017-2025, 21.76%-26.44% of annual crash rows have no usable factor entry and cannot be identified as or ruled out as speeding-related. The persons-injured total covers all reported injuries in these crashes and does not attribute them to speeding; the 2026 file coverage is partial and excluded."
+}

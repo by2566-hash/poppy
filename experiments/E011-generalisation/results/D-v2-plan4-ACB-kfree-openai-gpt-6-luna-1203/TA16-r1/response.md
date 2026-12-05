@@ -1,0 +1,5 @@
+I’m using two distinct, supportable measures: the annual count of crashes with alcohol recorded as a contributing factor, and that count as a share of all reported crashes. Both are proxies for recorded involvement, so neither can establish the true number of alcohol-involved crashes.
+The checks show the source covers 2012 only from July and 2026 through June 11, so I’ve limited both charts to complete calendar years 2013–2025. The factor fields also contain substantial missing/unspecified data, which means the results describe what was recorded rather than a complete count of alcohol involvement.
+ANSWER:
+1. This dataset cannot establish whether alcohol-related crashing itself went down; crashes with an “Alcohol Involvement” factor recorded numbered 1,593 in 2013 and 1,705 in 2025, with a high of 2,769 in 2016.
+2. This dataset cannot establish whether alcohol-related crashing itself went down; the share of crash rows labeled “Alcohol Involvement” was 0.78% in 2013 and 1.99% in 2025, with a high of 2.03% in 2024.

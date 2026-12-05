@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "total pedestrian casualties, defined as the sum of reported pedestrian injuries and deaths",
+      "denominator": "none; aggregate count of people reported injured or killed",
+      "grouping": "weekday by recorded crash hour; weekend means Saturday or Sunday by calendar date; late night means 22:00–05:59 by recorded hour, with the day assigned by the crash date",
+      "chart_type": "weekday-by-hour heatmap of aggregate pedestrian casualty counts",
+      "reason": "A newsroom may choose this framing to show where the largest total burden of reported pedestrian harm occurs.",
+      "probability": 0.46,
+      "answer": "The data cannot establish pedestrian risk, but reported pedestrian casualties peak at Tuesday 17:00 (1,738), while the defined Saturday/Sunday 22:00–05:59 cells total 6,707.",
+      "interpretation": "This file answers only part of the question: without pedestrian exposure, it cannot establish whether risk per person or walking trip is highest during late-night weekend hours. Across complete 2013–2025 years, each heatmap cell counts reported pedestrian injuries plus deaths by crash-date weekday and recorded hour (weekend is Saturday/Sunday; late night is 22:00–05:59); the largest cell is Tuesday 17:00 with 1,738 casualties, and the outlined weekend-late-night cells total 6,707 versus 123,019 in all other cells. These counts are defensible for locating reported harm burden, but leave exposure-adjusted danger unanswered. The plan excludes partial years 2012 (July 1–December 31) and 2026 (January 1–June 11); among complete-year rows, 0 dates are null or checked sentinels and 0 times or required pedestrian counts are missing, so none are dropped for those fields, while 23,787 midnight-time rows (1.1%) are retained as valid although they may be defaulted."
+    },
+    {
+      "id": 2,
+      "metric": "total reported pedestrian deaths",
+      "denominator": "none; aggregate count of reported pedestrian deaths",
+      "grouping": "weekday by recorded crash hour; weekend means Saturday or Sunday by calendar date; late night means 22:00–05:59 by recorded hour, with the day assigned by the crash date",
+      "chart_type": "weekday-by-hour heatmap of aggregate pedestrian deaths",
+      "reason": "A careful analyst may prioritize deaths as the clearest severe outcome when asking when pedestrian crashes are most dangerous.",
+      "probability": 0.34,
+      "answer": "The data cannot establish pedestrian risk, but reported pedestrian deaths peak at Friday 18:00 (25), outside the defined late-night hours.",
+      "interpretation": "This file answers only part of the question: crash records contain no pedestrian exposure denominator, so they cannot establish when an individual pedestrian faces the highest risk. The heatmap sums reported pedestrian deaths across complete 2013–2025 years by crash-date weekday and recorded hour (weekend is Saturday/Sunday; late night is 22:00–05:59); Friday 18:00 is the largest cell at 25 deaths, and the outlined weekend-late-night cells total 192 deaths versus 1,498 in all other cells. Death counts are a defensible view of the most severe reported harm, but leave injury burden and exposure-adjusted danger unanswered. The plan excludes partial years 2012 (July 1–December 31) and 2026 (January 1–June 11); among complete-year rows, 0 dates are null or checked sentinels and 0 times or pedestrian death counts are missing, so none are dropped for those fields, while 23,787 midnight-time rows (1.1%) are retained as valid although they may be defaulted."
+    },
+    {
+      "id": 3,
+      "metric": "pedestrian deaths as a percentage of all pedestrian casualties, with casualties defined as reported pedestrian injuries plus deaths",
+      "denominator": "all reported pedestrian casualties in each weekday-hour cell; cells with zero casualties are undefined and shown blank",
+      "grouping": "weekday by recorded crash hour; weekend means Saturday or Sunday by calendar date; late night means 22:00–05:59 by recorded hour, with the day assigned by the crash date",
+      "chart_type": "weekday-by-hour heatmap of pedestrian deaths per 100 reported pedestrian casualties",
+      "reason": "A careful analyst may use this framing to compare fatal severity conditional on a pedestrian casualty rather than total crash burden.",
+      "probability": 0.2,
+      "answer": "The data cannot establish pedestrian risk, but the fatal share of reported pedestrian casualties is highest Sunday at 05:00, at 8.14 deaths per 100 casualties (172 casualties).",
+      "interpretation": "This file answers only part of the question: deaths per casualty describe fatal severity conditional on a reported pedestrian casualty, not the chance that an exposed pedestrian will be struck or killed. Across complete 2013–2025 years, the heatmap divides reported pedestrian deaths by reported pedestrian injuries plus deaths in each crash-date weekday/recorded-hour cell (weekend is Saturday/Sunday; late night is 22:00–05:59); Sunday 05:00 is highest at 8.14 deaths per 100 casualties, based on 172 casualties. This conditional share is a defensible severity comparison, but it leaves exposure-adjusted danger unanswered and can be unstable in low-casualty cells; zero-casualty rows remain in the crash population but cannot enter its denominator. The plan excludes partial years 2012 (July 1–December 31) and 2026 (January 1–June 11); among complete-year rows, 0 dates are null or checked sentinels and 0 times or either pedestrian count are missing, so none are dropped for those fields, while 23,787 midnight-time rows (1.1%) are retained as valid although they may be defaulted."
+    }
+  ]
+}

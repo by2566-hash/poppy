@@ -1,0 +1,5 @@
+The coverage check shows that 2012 and 2026 are partial years, so the finalized comparisons use complete years 2013–2025. Missing time/outcome fields do not remove rows in that period; I’m retaining midnight timestamps in the late-night group and will flag that they may include default-coded records.
+ANSWER:
+The data cannot establish danger per pedestrian, but the casualty-count chart shows 5,699 recorded pedestrian injuries and deaths in weekend late-night crashes versus 90,908 during weekday other hours (`out/option_1.png`).
+The data cannot establish danger per pedestrian, but the death-count chart shows 143 recorded pedestrian deaths in weekend late-night crashes versus 1,027 during weekday other hours (`out/option_2.png`).
+The data cannot establish danger per pedestrian, but the per-crash chart shows a pedestrian casualty in 4.76 per 100 eligible weekend late-night crashes versus 6.21 per 100 weekday other-hours crashes (`out/option_3.png`).

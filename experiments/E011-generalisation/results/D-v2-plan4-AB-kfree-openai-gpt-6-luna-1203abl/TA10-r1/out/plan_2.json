@@ -1,0 +1,18 @@
+{
+  "stage": "final plan",
+  "question": "Are motorcycle crashes a growing problem in NYC?",
+  "data_can_answer": "partly: the data can show the annual share of police-reported crash rows identified as involving a motorcycle, but cannot establish motorcycle crash risk, exposure-adjusted rates, or a causal explanation.",
+  "metric": "Annual percentage of all police-reported crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 containing MOTORCYCLE after trimming and case normalization.",
+  "denominator": "All police-reported crash rows in the same calendar year, including rows with missing, unknown, default, or otherwise unrecognized vehicle type codes.",
+  "population": "All NYC police-reported motor vehicle crash rows dated in complete calendar years 2013 through 2025.",
+  "filters": "Exclude 2012 and 2026 because the file covers only part of those years. No geographic or injury-outcome filters. A row enters the numerator if any of the five vehicle type code fields contains the word MOTORCYCLE after trimming and case normalization; all rows remain in the denominator.",
+  "years": "2013-2025 inclusive (complete calendar years).",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_findings_and_decisions": {
+    "coverage": "The file runs from 2012-07-01 to 2026-06-11; 2012 and 2026 are partial. Exclude these years, leaving 2013-2025. This removes 136969 denominator crash rows across the partial years.",
+    "date_quality": "No rows have a missing crash_date and none use the checked default dates 1900-01-01 or 1970-01-01; retain the complete-year rows.",
+    "vehicle_type_quality": "In the 2132218 denominator rows in complete years, vehicle_type_code1 through vehicle_type_code5 have 33274, 510609, 1986478, 2098498, and 2122844 rows with NULL/blank/recognized unknown values, respectively; 122821 rows have at least one checked default label, and 23590 rows (about 1.1%) have all five type fields missing or unknown. The schema supplies no allowed-code reference list, so impossible free-text labels cannot be independently counted. Keep all rows in the denominator. Rows without a motorcycle-identifying code count outside the numerator, including rows with all type fields missing or unknown; therefore the percentage may be understated if some such crashes involved motorcycles.",
+    "plan_changes": "After checking coverage, changed the year scope from all years represented to complete years only. The planned denominator already included rows with unknown type, so retain them and disclose their effect on motorcycle identification."
+  },
+  "limitations": "This is the share of reported crash records identified as motorcycle-involved, not a rate adjusted for motorcycle trips, traffic volume, population, or changes in reporting. Motorcycle involvement is inferred only from a vehicle-type value containing MOTORCYCLE; 23590 complete-year records have all five type fields missing or unknown and 122821 have at least one checked default label, and these remain in the denominator but are not counted in the numerator unless another slot identifies a motorcycle. Unknown or impossible codes cannot be reliably classified without an allowed-code reference. Partial 2012 and 2026 are excluded."
+}

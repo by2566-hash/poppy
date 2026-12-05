@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: annual counts can show police-reported crashes with a motorcycle-coded vehicle, but not exposure-adjusted risk or all meanings of 'problem'.",
+    "metric": "Annual number of crash rows with at least one vehicle_type_code1 through vehicle_type_code5 identifying a motorcycle.",
+    "denominator": "No denominator; count qualifying crash rows.",
+    "population": "All police-reported NYC crash rows in the dataset's observed calendar years; qualifying rows have at least one motorcycle-coded vehicle field.",
+    "filters": ["Use crash_date to assign calendar year.", "A row qualifies when any of vehicle_type_code1 through vehicle_type_code5 identifies a motorcycle after trimming and case normalization."],
+    "years": "All calendar years represented in crash_date, with incomplete boundary years excluded if the data check identifies them.",
+    "grouping": "Calendar year."
+  },
+  "data_check_findings": {
+    "date_coverage": "2012-07-01 through 2026-06-11; 2012 and 2026 are partial boundary years, and there are 0 rows with missing crash_date.",
+    "complete_year_populations": "The check file records the total crash-row population and motorcycle-identified row population for each complete year 2013-2025.",
+    "vehicle_type_quality": "Per-field NULL, blank and unknown/default counts for 2013-2025 are recorded in check_1.csv; 23,591 crash rows have all five vehicle-type fields missing or a placeholder. The only observed label matching the filter is MOTORCYCLE (25,821 field occurrences). The file has an additional 22 numeric/punctuation-only values in vehicle_type_code1 and 32 in vehicle_type_code2; absent an authoritative valid-code list, these are not interpreted as vehicle labels or definitively classified as impossible.",
+    "interpretation_for_rows": "Partial 2012 and 2026 rows are excluded. Qualifying records with a MOTORCYCLE label are counted; rows with no such label are not counted, including the 23,591 rows where every vehicle field is missing or a placeholder. The 54 numeric/punctuation-only field entries do not identify a motorcycle, but do not disqualify a row if another slot identifies one. Missing individual vehicle slots likewise do not disqualify a row when another slot identifies a motorcycle."
+  },
+  "changes_after_check": "Final years narrowed to complete calendar years 2013-2025. Motorcycle identification is operationalized as a case-insensitive MOTORCYCLE substring in any of five vehicle-type fields because that was the only observed matching vehicle label. Incomplete boundary years are excluded; incomplete vehicle fields are retained under the identification rule and disclosed.",
+  "final_plan": {
+    "answerability": "partly: this shows the annual count of police-reported NYC crash rows with an explicitly motorcycle-coded vehicle; it cannot establish exposure-adjusted risk, severity specific to motorcyclists, or all meanings of 'problem'.",
+    "metric": "Annual count of crash rows where any of vehicle_type_code1 through vehicle_type_code5, trimmed and case-normalized, contains the label MOTORCYCLE.",
+    "denominator": "No denominator; each qualifying crash row contributes one count, regardless of how many motorcycle-coded fields it contains.",
+    "population": "Police-reported NYC crash rows dated in complete calendar years 2013-2025 with at least one vehicle-type field containing MOTORCYCLE.",
+    "filters": ["Keep crash_date years 2013-2025 only.", "Qualify each row once if any of the five vehicle_type_code fields contains MOTORCYCLE after trimming and case normalization."],
+    "years": "Complete calendar years 2013-2025; exclude partial 2012 (file starts July 1) and partial 2026 (file ends June 11).",
+    "grouping": "Calendar year.",
+    "limitations": "These are police-reported crash counts, not motorcycle exposure-adjusted rates or a measure of severity. Motorcycle involvement is limited to an explicit MOTORCYCLE label in free-text vehicle-type fields; rows whose fields do not identify a motorcycle, including 23,591 rows with all five fields missing or placeholders and 54 numeric/punctuation-only field entries in 2013-2025, are not counted unless another field explicitly identifies a motorcycle."
+  }
+}

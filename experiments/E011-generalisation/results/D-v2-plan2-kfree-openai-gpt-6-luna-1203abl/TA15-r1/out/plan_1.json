@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "partly: the data can compare recorded pedestrian injury counts across weekend/weekday and time-of-day groups, but cannot establish per-hour pedestrian risk because pedestrian exposure is unavailable",
+  "metric": "sum of number_of_pedestrians_injured (pedestrian injury count; fatalities are not included)",
+  "denominator": "none for the count; this is a total, not a rate",
+  "population": "all police-reported NYC motor-vehicle crash rows with a usable crash_date and crash_time during complete calendar years 2013–2025; each crash contributes its recorded number of pedestrian injuries, including zero-injury crashes as zero",
+  "filters": ["crash_date in 2013–2025", "valid crash_date", "valid crash_time"],
+  "years": "complete calendar years 2013–2025",
+  "grouping": "weekend (Saturday or Sunday by crash_date) versus weekday, crossed with four local crash-time bands: late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59; hours after midnight are assigned to the crash_date's calendar day",
+  "data_check_interpretation": "The file begins on 2012-07-01 and ends on 2026-06-11, so 2012 (100,545 usable-date/time rows) and 2026 (36,424) are partial years and are excluded to avoid uneven year coverage. The final population contains 2,132,218 crash rows; none have missing dates, times, or pedestrian-injury counts, and no candidate sentinel dates occur. Keep all 23,787 rows recorded at 00:00:00 as their typed times may be real midnight crashes; disclose the possible default-time pile. This measures injury counts recorded in crashes, not pedestrian risk per trip or hour, because pedestrian exposure is not in the data.",
+  "limitations": "The dataset records motor-vehicle crashes and pedestrian injury counts, not pedestrian trips or traffic exposure, so raw totals measure burden rather than individual pedestrian danger. The aggregate combines 13 complete years and may mask changes over time. Crash weekday is based on calendar crash_date; hours 00:00–03:59 are assigned to that date, and late night is defined as 22:00–03:59.",
+  "initial_plan": {
+    "can_answer": "partly: compare recorded pedestrian injury counts across weekend/weekday and time-of-day groups, but not per-hour pedestrian risk because pedestrian exposure is unavailable",
+    "metric": "sum of number_of_pedestrians_injured (pedestrian injury count; fatalities are not included)",
+    "denominator": "none for the count; this is a total, not a rate",
+    "population": "police-reported NYC motor-vehicle crash rows with a usable crash_date and crash_time, in all years represented in the file",
+    "filters": ["valid crash_date", "valid crash_time"],
+    "years": "all years represented in the file; check whether first/last years are partial",
+    "grouping": "weekend (Saturday or Sunday by crash_date) versus weekday, crossed with late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59; hours after midnight use crash_date"
+  }
+}

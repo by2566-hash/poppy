@@ -1,0 +1,2 @@
+ANSWER: The data cannot determine whether rain raised crash risk; reported crashes peaked at 231,564 in 2018 and declined to 85,546 in 2025.
+The data cannot determine whether rain raised crash risk; recorded injury totals peaked at 61,940 in 2018, fell to 44,615 in 2020, and were 49,634 in 2025.

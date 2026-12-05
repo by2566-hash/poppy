@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crashes with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "Not applicable; count of qualifying crash rows",
+      "grouping": "Calendar year of crash_date, 2013–2025",
+      "chart_type": "Line chart",
+      "reason": "A direct count is a defensible way to describe the yearly volume of crashes explicitly tagged with the distraction-related contributing factor.",
+      "probability": 0.45,
+      "answer": "This data can answer only partly: NYC police-reported crash rows explicitly coded Driver Inattention/Distraction numbered 23,634 in 2013, peaked at 60,304 in 2018, and numbered 22,353 in 2025.",
+      "interpretation": "This data can answer only partly: for each calendar year, the chart counts police-reported crash rows with Driver Inattention/Distraction in any of the five contributing-factor slots, a defensible direct-code measure, but it cannot show actual distraction prevalence or causation. The count goes from 23,634 in 2013 to a 60,304 peak in 2018 and 22,353 in 2025; total crash rows fell by 98,568 between 2019 (211,486) and 2020 (112,918), so a fall in coded counts across those years may reflect fewer crash rows rather than a change in the per-crash outcome. The final series excludes partial-date years 2012 (100,545 rows, July–December) and 2026 (36,424 rows, January–June); among the initial 2012–2026 check, missing/unknown/default-unspecified factor slots 1–5 affected 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582 rows, respectively. I retained rows with uninformative factor slots and counted only explicit codes; 764,845 of 2,269,187 dated rows (33.7%) had no informative factor slot, so they are not treated as evidence of no distraction, the schema lacks a codebook to classify other labels as impossible, and full-year date extents do not ensure complete reporting."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all dated police-reported crash rows with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All crash rows with a non-NULL crash_date in that calendar year, including rows whose contributing-factor fields are uninformative",
+      "grouping": "Calendar year of crash_date, 2013–2025",
+      "chart_type": "Line chart",
+      "reason": "The share adjusts the explicitly coded crash count for changes in the total number of police-reported crashes each year.",
+      "probability": 0.55,
+      "answer": "This data can answer only partly: crashes coded Driver Inattention/Distraction were 11.60% of dated NYC crash rows in 2013, peaked at 27.54% in 2019, and were 26.13% in 2025.",
+      "interpretation": "This data can answer only partly: for each calendar year, the chart shows the percentage of all dated police-reported NYC crash rows with Driver Inattention/Distraction in any of the five contributing-factor slots, a defensible measure of recorded coding share, not actual distracted-driving prevalence, exposure-adjusted risk, or causation. The share was 11.60% in 2013, peaked at 27.54% in 2019, and was 26.13% in 2025. The 2019–2020 denominator fell by 98,568 crash rows (211,486 to 112,918), the largest neighboring-year change in 2013–2025; across those years a rise or fall in the share can come from this denominator change and not from the outcome, so compare them with caution. The final series excludes partial-date years 2012 (100,545 rows, July–December) and 2026 (36,424 rows, January–June); in the initial 2012–2026 check, 764,845 of 2,269,187 dated rows (33.7%) had no informative factor slot, while missing/unknown/default-unspecified counts for slots 1–5 were 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582, respectively; those rows stay in the denominator but cannot qualify for the numerator without an explicit code, no rows are excluded as impossible labels because the schema provides no allowed-value codebook, and full-year date extents do not guarantee complete reporting."
+    }
+  ]
+}

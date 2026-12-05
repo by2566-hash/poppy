@@ -1,0 +1,4 @@
+The crash file can show recorded fatality counts, but it cannot identify a causal number of “lives saved.” The planned checks cover complete observed calendar years 2014–2025; 36 crash rows have a missing total-deaths field, while the three road-user death fields have no missing values.
+ANSWER:
+1. This file cannot estimate how many lives Vision Zero saved; it records 262 people killed in crashes in 2014, 297 in 2021, and 229 in 2025 ([chart](out/option_1.png)).
+2. This file cannot estimate lives saved; its available categories record 133 pedestrian, 20 cyclist, and 109 motorist deaths in 2014, versus 119, 23, and 81 in 2025 ([chart](out/option_2.png)).

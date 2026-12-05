@@ -1,0 +1,5 @@
+I’ll compare crash-involvement injury severity for SUVs and regular cars, while keeping the crash-level limits explicit. I’ll first define defensible comparison metrics and their populations, then run the required data checks before calculating any outcomes.
+The data check supports two distinct crash-level framings: average people injured per matching crash, and the share of crashes with any injury or death. I’ve kept partial boundary years in the pooled period and will disclose them; missing outcome counts are excluded only where needed for the metric.
+ANSWER:
+1. SUV-involved crashes averaged 0.337 people injured per crash, compared with 0.324 for regular-car-involved crashes.
+2. Among crashes with complete injury and death counts, 23.4% of SUV-involved crashes and 22.7% of regular-car-involved crashes had at least one person injured or killed.

@@ -1,0 +1,4 @@
+The data check found 2012 is a half-year, 2013–2025 are full calendar years, and 2026 ends June 11 with 8,877 rows missing the killed-person count. I’m excluding 2026 from both comparisons and retaining 2012 with its actual July–December day denominator; the other years have only 42 outcome-unknown rows combined.
+ANSWER:  
+1. This data can only partly answer the question: using Monday–Friday as weekdays, Saturday–Sunday as weekends, and a reported crash with at least one person injured or killed as the proxy, crashes per calendar day were higher on weekdays in every included year (2025: 105.9 vs. 93.9).  
+2. This data can only partly answer the question: among eligible police-reported crashes with known, nonnegative person counts, the share involving at least one person injured or killed was higher on weekends in 2012–2021 and higher on weekdays in 2022–2025 (2025: 44.3% vs. 42.1%).

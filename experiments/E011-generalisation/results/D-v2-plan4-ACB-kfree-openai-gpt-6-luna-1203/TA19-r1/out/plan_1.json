@@ -1,0 +1,16 @@
+{
+  "can_answer": "partly — the data compare reported pedestrian casualty totals associated with primary reported contributing factors, but cannot establish causal responsibility or danger per pedestrian exposure",
+  "metric": "Total reported pedestrian casualties, defined as number_of_pedestrians_injured plus number_of_pedestrians_killed, summed by primary reported factor",
+  "denominator": "No rate denominator; absolute count of reported pedestrian injuries plus deaths",
+  "population": "Police-reported crash records dated in the complete calendar years 2013–2025 with observed values for both pedestrian-injury and pedestrian-death fields; zero values are retained",
+  "filters": ["Use crash_date years 2013–2025", "Exclude a record only if either pedestrian outcome field is missing; the check found none in these years"],
+  "years": "2013–2025 inclusive; exclude partial 2012 and 2026",
+  "grouping": "Primary contributing_factor_vehicle_1 label; map null, blank, and unknown/unspecified/not-reported sentinel labels to Not reported; show the 10 highest-casualty named labels plus Failure to Yield Right-of-Way if it is not in those 10, combine remaining named labels as Other reported factors, and keep Not reported separate",
+  "data_check": {
+    "year_coverage": "2012 spans 2012-07-01 through 2012-12-31 (100,545 records) and 2026 spans 2026-01-01 through 2026-06-11 (36,424 records); both partial years are excluded, leaving complete years 2013–2025.",
+    "outcome_completeness": "In 2013–2025, 0 crash records have a missing pedestrian-injury field and 0 have a missing pedestrian-death field, so the planned completeness filter excludes no records.",
+    "factor_grouping": "Among complete-outcome records in the final years, 7,966 have a null primary factor, 0 have a blank factor, and 687,036 use unknown/not-reported/unspecified sentinel labels. Retain these records and count them in a separate Not reported group; retain other labels as reported and combine lower-ranked named labels only for chart readability. The schema supplies no allowed-label codebook for judging other strings impossible, so all other values are kept as reported."
+  },
+  "plan_change_after_check": "Changed the initial all-years scope to complete calendar years 2013–2025 after the check showed 2012 and 2026 were partial; this avoids comparing partial-year totals with full-year totals. The outcome fields are complete, so no further population change was needed. Missing and unknown primary-factor rows are retained as Not reported rather than excluded.",
+  "limitations": "Primary factor is only contributing_factor_vehicle_1, not all vehicle-factor slots or verified causal attribution; the data have no pedestrian exposure denominator. The metric is reported injury-plus-death counts, so it measures recorded burden, not risk. Partial 2012 (100,545 records) and 2026 (36,424 records) are excluded. Missing outcomes do not remove any final-year rows; 7,966 null and 687,036 unknown/unspecified primary-factor records are retained as Not reported."
+}

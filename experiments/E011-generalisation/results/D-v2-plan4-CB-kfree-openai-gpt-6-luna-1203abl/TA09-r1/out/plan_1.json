@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the dataset can show annual counts of crashes with a recorded additional vehicle, but unrecorded vehicle fields do not establish that no additional vehicle was involved",
+    "metric": "Annual count of crash rows with at least one recorded vehicle_type_code2 through vehicle_type_code5",
+    "denominator": "All crash rows in each calendar year, used as the population context for the count",
+    "population": "One police-reported motor vehicle crash row per crash in New York City, across all boroughs and locations",
+    "filters": "No borough, location, injury, death, or vehicle-type filter; identify a multi-vehicle crash when any code in vehicle_type_code2 through vehicle_type_code5 is populated",
+    "years": "Every calendar year represented by crash_date",
+    "grouping": "Calendar year derived from crash_date"
+  },
+  "data_check": {
+    "file": "check_1.csv",
+    "population_and_years": "The initial check counted every crash row by nonmissing crash_date year. There are 0 rows with missing crash_date. 2012 has 100,545 rows from 2012-07-01 through 2012-12-31, and 2026 has 36,424 rows from 2026-01-01 through 2026-06-11; both are partial calendar years. All years 2013-2025 have observed dates from January 1 through December 31, although completeness of the underlying extract cannot be verified. Within final years 2013-2025, the largest neighboring-year change is a decrease of 98,568 rows from 2019 to 2020.",
+    "field_quality": "Vehicle-type code missing counts are in check_1.csv for each year and each of vehicle_type_code2 through vehicle_type_code5; missing means NULL, blank, or a common unknown token. In 2025 the missing counts are 29,469, 79,053, 83,866, and 85,058 respectively; these per-column counts overlap and are not counts of unique crashes. Possible default codes 0 or -1 occur only in vehicle_type_code2 in 2017 (1 row), 2021 (2), 2022 (1), and 2024 (1); none occur in the other checked slots or years. No outcome totals were calculated during this check.",
+    "implications_and_decisions": "Missing or unknown vehicle slots can conceal whether another vehicle was involved, but excluding those rows would also change the crash population and denominator. Retain every row with crash_date in the final years; count as multi-vehicle only when at least one additional-vehicle slot contains a recorded value other than the checked unknown tokens or possible defaults 0/-1, and disclose that other rows are not positively identified as multi-vehicle. Change the initial all-years comparison to 2013-2025: exclude 2012 and 2026 because their partial calendar-year row counts and measures are not comparable to full years."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures crashes with a recorded additional vehicle and cannot distinguish true single-vehicle crashes from rows with incomplete additional-vehicle reporting",
+    "metric": "Annual number of crash rows with at least one recorded non-missing, non-default value in vehicle_type_code2 through vehicle_type_code5",
+    "denominator": "All crash rows with crash_date in each full calendar year 2013-2025; the plotted value is a count and this denominator provides yearly row-volume context",
+    "population": "One police-reported motor vehicle crash row per crash in New York City, across all boroughs and locations, for calendar years 2013-2025",
+    "filters": "Include all boroughs and crash types; exclude only rows outside 2013-2025. A row is counted as multi-vehicle if any of vehicle_type_code2 through vehicle_type_code5 is not NULL, blank, 0, -1, or a case/space-normalized token among UNKNOWN, UNK, UNSPECIFIED, N/A, NA, NONE, NULL, NOT REPORTED, NOT PROVIDED, UNAVAILABLE, NO DATA, ?, or -. Retain crashes without such a code in the denominator.",
+    "years": "2013-2025 inclusive; these years have observed crash dates from January 1 to December 31. Exclude the partial 2012 and 2026 calendar years.",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "The dataset identifies recorded additional vehicle types, not an independent vehicle count or explicit multi-vehicle flag. Missing/unknown additional vehicle codes mean some crashes not counted in the metric may nevertheless have involved multiple vehicles. Date coverage spans each full calendar year, but source extract completeness is not verifiable."
+  }
+}

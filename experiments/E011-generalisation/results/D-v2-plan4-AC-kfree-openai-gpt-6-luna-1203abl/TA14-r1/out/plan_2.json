@@ -1,0 +1,12 @@
+{
+  "status": "final",
+  "can_answer": "partly: annual deaths recorded in crashes with an explicitly truck-labeled vehicle are observable, but the data does not identify which vehicle caused a death or adjust for exposure.",
+  "metric": "Annual sum of number_of_persons_killed in crashes with at least one vehicle_type_code1-5 containing the literal word TRUCK (case-insensitive).",
+  "denominator": "No denominator; this is a count of reported deaths, not a rate.",
+  "population": "Police-reported NYC crashes in calendar years 2013-2025 with at least one vehicle type explicitly labeled by the literal word TRUCK and a nonmissing number_of_persons_killed value; each crash contributes its recorded persons-killed count.",
+  "filters": ["Crash date is in calendar years 2013-2025.", "At least one of vehicle_type_code1-5 contains TRUCK, case-insensitive.", "number_of_persons_killed is nonmissing."],
+  "years": "Complete calendar years 2013-2025, derived from crash_date.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_decisions": "The file spans 2012-07-01 through 2026-06-11, so exclude partial boundary years 2012 and 2026 and use 2013-2025. Before the truck filter, NULL/blank/unknown-style entries occurred in vehicle_type_code1-5 respectively in 33,275, 510,611, 1,986,478, 2,098,498, and 2,122,844 rows; keep crashes with any positive TRUCK label even when another position is missing, but do not count crashes with no positive label, so unknown labels can hide truck involvement. Three of 181,516 truck-labeled crashes in 2013-2025 had missing number_of_persons_killed; exclude those three because their death counts cannot be summed.",
+  "limitations": "This is the total recorded persons killed in crashes with a literal TRUCK vehicle-type label, not deaths caused by trucks or deaths per trip/mile; unreported/unknown vehicle labels may omit truck involvement. Observed full-year bounds do not prove source completeness."
+}

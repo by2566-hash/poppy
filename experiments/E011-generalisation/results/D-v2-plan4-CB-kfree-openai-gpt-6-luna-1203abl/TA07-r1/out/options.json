@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual total of reported persons injured plus reported persons killed in qualifying rush-hour crashes",
+      "denominator": "No denominator; sum number_of_persons_injured and number_of_persons_killed for each qualifying crash with both fields present",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "bar chart",
+      "reason": "An absolute count is a defensible framing when the news question is about the yearly human toll of rush-hour crashes.",
+      "probability": 0.35,
+      "answer": "Reported rush-hour harm peaked at 16,330 people in 2018, fell to 10,324 in 2020, and was 12,409 in 2025, below 2013's 14,807.",
+      "interpretation": "Summing reported people injured plus people killed for Monday-Friday NYC crashes at 07:00-09:59 or 16:00-18:59 in each complete year from 2013 through 2025, the total peaked at 16,330 in 2018 and was 12,409 in 2025 versus 14,807 in 2013. This is a defensible measure of the absolute human toll, but it leaves risk per trip, mile, traveler, and the share of crashes with harm unanswered; yearly totals can also move with crash volume. The data check found 2012 and 2026 are partial years (100,545 and 36,424 file rows) and excluded them, and 11 of 583,257 weekday rush-hour rows with incomplete injury/death counts were excluded rather than imputed (5 rows have injury missing and 9 have death missing; the categories can overlap). No crash dates or times were missing; 23,787 rows were at 00:00, outside the rush-hour definition, and the typed date/time fields prevent impossible or text placeholder values."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of qualifying rush-hour crashes with at least one reported person injured or killed",
+      "denominator": "Number of qualifying rush-hour crash rows with both number_of_persons_injured and number_of_persons_killed present; numerator is those rows where either count is greater than zero",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A percentage of crashes involving injury or death is a defensible way to track severity conditional on a reported crash, independent of the yearly crash count itself.",
+      "probability": 0.65,
+      "answer": "The share of weekday rush-hour crashes with at least one person injured or killed rose from 19.3% in 2013 to 45.1% in 2025, peaking at 45.3% in 2024.",
+      "interpretation": "For Monday-Friday NYC crashes at 07:00-09:59 or 16:00-18:59 in each complete year from 2013 through 2025, the percentage with either reported injured persons or killed persons above zero rose from 19.26% in 2013 to 45.13% in 2025, peaking at 45.35% in 2024. This is a defensible measure of severity among police-reported rush-hour crashes, but it does not show risk per trip, mile, traveler, or traffic volume. The denominator had its largest neighboring-year change from 2019 to 2020, falling by 30,817 qualifying crash rows (59,334 to 28,517), so a rise or fall across those years can come from this change in denominator as well as the outcome and should be compared with that caution. The data check found 2012 and 2026 are partial years (100,545 and 36,424 file rows) and excluded them, and 11 of 583,257 rush-hour rows with incomplete injury/death counts were excluded; no crash dates or times were missing, and 23,787 rows at 00:00 fall outside the chosen rush-hour windows."
+    }
+  ]
+}

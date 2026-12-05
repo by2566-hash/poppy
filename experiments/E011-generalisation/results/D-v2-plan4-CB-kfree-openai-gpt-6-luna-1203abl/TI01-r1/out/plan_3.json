@@ -1,0 +1,43 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare the percentage of reported crashes involving taxi-coded and passenger-car-coded vehicles that had at least one death in the whole crash, but cannot estimate fatality risk per trip or attribute a death to a particular vehicle.",
+    "metric": "For each year and vehicle group, percentage of group-involving crash rows with number_of_persons_killed > 0.",
+    "denominator": "Group-involving crash rows with number_of_persons_killed observed; not trips, occupants, or vehicle-miles. A crash can belong to both groups.",
+    "population": "NYC police-reported motor-vehicle crash rows dated 2013-01-01 through 2025-12-31 with at least one taxi-coded or passenger-car-coded vehicle and a nonmissing number_of_persons_killed value.",
+    "filters": ["crash_date year in 2013-2025", "at least one vehicle_type_code1..vehicle_type_code5 explicitly maps to taxi or passenger-car group", "number_of_persons_killed is nonmissing"],
+    "years": "Calendar years 2013 through 2025 inclusive, grouped by crash_date year.",
+    "grouping": "Year and vehicle group (taxi vs passenger-car-coded); a crash can count in both groups."
+  },
+  "data_check": {
+    "file": "check_3.csv",
+    "facts_and_meaning": [
+      "There are 2,132,218 crash rows in 2013-2025; 1,990,425 (93.35%) have a recognized taxi or passenger-car code in any of five slots, leaving 141,793 (6.65%) outside the comparison population.",
+      "The target group union has 28 rows with number_of_persons_killed missing (0.0014%); the death-share denominator therefore excludes them instead of treating missing deaths as zero.",
+      "Code slots are sparse: NULL counts in slots1-5 are 16,393; 439,278; 1,983,647; 2,097,997; and 2,122,762. Blank/unknown-token counts are 17,062; 72,292; 2,846; 504; and 83; Other-default counts are 20,258; 19,141; 915; 172; and 45; numeric-only suspicious code rows are 21; 30; 0; 0; and 0. A missing code cell is not a reason to drop a row if another slot matches.",
+      "The passenger-car denominator decreases from 195,441 rows in 2019 to 103,653 in 2020, a change of -91,788, the largest between adjacent years among the two group denominators. This may influence a yearly fatal-crash share as well as changes in the numerator.",
+      "Observed date minima/maxima span Jan 1-Dec 31 in all years 2013-2025, including 2025; endpoint coverage does not establish uninterrupted reporting."
+    ],
+    "decisions": [
+      "Keep a crash when any of its five vehicle-type slots matches a target group, despite missing or unknown values in other slots; unmatched/default/unknown labels are not imputed.",
+      "Exclude the 141,793 rows without a recognized target group code; they cannot be assigned to taxi or passenger-car groups from the available codes.",
+      "Exclude the 28 target-group rows missing number_of_persons_killed from both numerator and denominator, rather than treating them as nonfatal.",
+      "Count a crash in both groups if both are coded and disclose that the death indicator is whole-crash, not vehicle- or occupant-specific."
+    ],
+    "changes": "Changed the initial vehicle comparison from private-passenger-car-coded to passenger-car-coded because the data has no ownership/private-use field; final groups use explicit type labels only."
+  },
+  "final_plan": {
+    "answerability": "partly: it compares fatal-crash occurrence conditional on a taxi or passenger-car code in a reported crash, not fatality safety per trip or risk to the coded vehicle's occupants.",
+    "metric": "For each year and group, 100 times the number of group-involving crash rows with at least one person killed divided by group-involving rows with number_of_persons_killed observed.",
+    "denominator": "Distinct group-involving crash rows with nonmissing number_of_persons_killed, not trips, occupants, or vehicle-miles; overlapping crashes count in each matched group.",
+    "population": "NYC police-reported crashes dated 2013-01-01 through 2025-12-31 with a recognized taxi or passenger-car code in vehicle_type_code1..5 and a nonmissing number_of_persons_killed value.",
+    "filters": [
+      "crash_date year is 2013-2025",
+      "taxi group: any of vehicle_type_code1..5, after trimming, uppercasing, and collapsing internal whitespace, contains the token TAXI or equals YELLOW CAB",
+      "passenger-car group: any of vehicle_type_code1..5, after trimming, uppercasing, and collapsing internal whitespace, exactly matches one of CAR, CAR/SUV, PASS, PASSENGER, PASSENGER VEHICLE, PASSENGER VEH, PASSANGER, SEDAN, 2 DR SEDAN, 2-DOOR SEDAN, 2 DOOR SEDAN, 4 DR SEDAN, 4-DOOR SEDAN, 4 DOOR SEDAN, 2DR SEDAN, 4DR SEDAN, 2DR, 4DR, 2 DOOR, 4 DOOR, SUV, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WAGON, STATION WAGON/SUV, SUBURBAN, SUBN, SUBN WHI, WAGON, SW, SW/SUV, 4D, 4DS, 4DSD, 4SEDN, 2D, 2DS, SUDAN, SUDN, or P/V",
+      "number_of_persons_killed is nonmissing; a fatal-crash row has number_of_persons_killed > 0"
+    ],
+    "years": "Calendar years 2013-2025 inclusive, grouped by crash_date year; observed date endpoints cover the start and end of each year.",
+    "grouping": "Calendar year and nonexclusive explicit vehicle-code group: taxi labels vs passenger-car/body-style labels. Unmatched/default/unknown codes are not assigned to either group.",
+    "limitations": "The measure is the share of crashes involving each code group in which someone was killed somewhere in the crash, not deaths per trip or vehicle-specific fatality. Ownership is not recorded, so passenger-car codes cannot be equated with private cars. Only explicit normalized labels are classified; 141,793 of 2,132,218 rows (6.65%) without a matching code are excluded, while missing cells in unused slots are retained when another slot matches. Twenty-eight target-group rows (0.0014%) with missing death counts are excluded rather than treated as nonfatal. Groups overlap when both types appear. The largest adjacent-year denominator change is -91,788 passenger-car-coded rows from 2019 to 2020; comparisons across those years should account for that change in population. Endpoint dates cover all years but do not prove continuous reporting."
+  }
+}

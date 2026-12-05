@@ -1,0 +1,32 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the data can compare crash-level injury/fatality severity for crashes with SUV-classified versus regular-car-classified vehicles, but cannot establish vehicle-specific causal danger or exposure-adjusted risk",
+    "metric": "share of eligible crashes with at least one person injured or killed",
+    "denominator": "eligible police-reported crashes in the vehicle-presence group with nonmissing injury and death counts",
+    "population": "crashes involving an SUV-classified vehicle but no regular-car-classified vehicle versus crashes involving a regular-car-classified vehicle but no SUV-classified vehicle; crashes involving both or neither group are outside this comparison",
+    "filters": "all years in the file; require at least one recognized target vehicle code and no missing overall injury/death count; classify type codes across vehicle_type_code1 through vehicle_type_code5",
+    "years": "all calendar years covered by crash_date in the file; inspect year coverage and partial years in the data check",
+    "grouping": "exclusive crash-level vehicle presence: SUV-classified only among the target groups versus regular-car-classified only among the target groups; vehicle labels to be verified in the data check",
+    "check_requirements": "check row counts overall and by year; inspect missing/default/impossible values in each vehicle_type_code field on all rows of the planned years before vehicle filters, per year for selected type labels; count missing overall injury/death values only; identify partial years"
+  },
+  "data_check_interpretation": {
+    "findings": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years, and 2026 has 8,877/36,424 rows missing number_of_persons_killed. Type labels changed materially around 2016: early values include SPORT UTILITY / STATION WAGON while later values include Station Wagon/Sport Utility Vehicle, and sedan labels shift from 2 dr sedan/4 dr sedan to Sedan; 2012-2016 are therefore not pooled with later years. The SUV code is not isolated from station wagons, so the group is an SUV/station-wagon proxy; sedan is the regular-car proxy. In the final comparison population, vehicle_type_code1 was missing/unclassified in 25/361,817 SUV-only and 37/526,605 sedan-only crashes; vehicle_type_code2 was missing/unclassified in 31.36% and 30.38%, respectively, and slots 3-5 are sparser still. In all crashes vehicle_type_code2 missingness changes from 20.04% in 2017 to 34.45% in 2025; because the comparison spans years, such empty slots can conceal a vehicle type. The outcome columns have some missing rows, including 17 injured-count and 34 killed-count values among 1,274,889 crashes in 2017-2025.",
+    "decisions": {
+      "crash_date": "exclude partial years 2012 and 2026; also exclude 2013-2016 because vehicle type labels changed, and use only complete 2017-2025",
+      "vehicle_type_code1_through_5": "show only crashes with a recognized SUV/station-wagon proxy or sedan code and no code from the opposing target group; retain a target classification found in any of the five slots, but disclose blank/unclassified slots and that they can conceal an unrecorded vehicle",
+      "number_of_persons_injured_and_killed": "exclude rows missing either count; the 2026 concentration of missing deaths is avoided by excluding that partial year",
+      "both_target_groups_and_neither": "exclude as they cannot be assigned to a single comparison group under the exclusive grouping"
+    },
+    "change_from_initial_plan": "Replaced all-file years with complete, consistently labeled 2017-2025; operationalized SUV as the combined station-wagon/sport-utility vehicle class and regular cars as sedans; explicitly excluded crashes containing both target groups or neither."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares crash-level injury/fatality occurrence in crashes classified as SUV/station-wagon proxy versus sedan, not vehicle-specific danger, causal risk, or exposure-adjusted risk",
+    "metric": "percentage of eligible crashes with at least one person injured or killed (number_of_persons_injured > 0 or number_of_persons_killed > 0)",
+    "denominator": "count of eligible police-reported crashes in each group with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "population": "2017-2025 NYC police-reported crashes containing at least one recognized target vehicle type in vehicle_type_code1 through vehicle_type_code5; one crash is counted once regardless of the number of matching vehicles",
+    "filters": "crash_date in complete calendar years 2017-2025; at least one SUV/station-wagon-proxy or sedan type code; both overall person injury and death counts nonmissing; exclude rows with both target groups or neither",
+    "years": "2017-2025 inclusive; complete calendar years",
+    "grouping": "exclusive crash-level groups: at least one code containing SUV or sport utility and no sedan code (SUV/station-wagon proxy), versus at least one sedan code and no SUV/sport-utility code (sedan proxy); values are searched across all five vehicle type columns",
+    "limitations": "The source's Station Wagon/Sport Utility Vehicle labels combine SUVs and station wagons; sedan is only a proxy for regular cars. Outcomes are totals for the whole crash and cannot be attributed to the SUV or sedan, and crashes with both groups or neither are excluded. No vehicle-mileage, vehicle-count exposure denominator, or occupant-specific outcomes are available. Unfilled type slots can conceal vehicle types; year-to-year row counts also vary substantially, so the pooled estimate is not a trend or per-vehicle risk."
+  }
+}

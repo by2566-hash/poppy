@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer": "partly: the file can compare fatal-crash occurrence among reported crashes involving each vehicle class, but cannot establish per-trip or per-mile danger or attribute deaths to the vehicle class that caused them",
+  "metric": "share of classified vehicle-involvement crash rows with at least one person killed",
+  "denominator": "classified crash rows involving the named class in the given calendar year",
+  "population": "one police-reported NYC crash row per collision; include a row in the SUV group if any of vehicle_type_code1 through vehicle_type_code5 identifies an SUV, and in the regular-car group if any identifies a regular passenger car; a row may belong to both groups",
+  "filters": "use complete calendar years 2013-2025 inclusive, excluding partial 2012 and 2026; include a crash group only when at least one of the five vehicle-type codes identifies that class; exclude rows missing number_of_persons_killed from that class-year rate",
+  "years": "2013-2025 inclusive (the first and last file years are partial and excluded)",
+  "grouping": "calendar year and vehicle class (SUV or regular passenger car); case-insensitive labels containing SUV or sport utility are SUV, and labels containing sedan, passenger car, or passenger vehicle are regular passenger car; one crash can appear in both groups",
+  "data_check_decisions": "The data check shows 2012 covers only 2012-07-01 to 2012-12-31 and 2026 only 2026-01-01 to 2026-06-11, so exclude both partial years (SUV group rows 31,938 and 15,544; regular-car group rows 74,240 and 21,085, respectively, before outcome-missingness filtering). Exclude 13 SUV-group and 13 regular-car-group rows with missing death counts within 2013-2025; these are 0.001342% and 0.000925% of their respective group rows. Of 1,934,337 unique classified crash rows in 2013-2025, 197,881 (9.280524% of all dated crash rows in those years) have no matching SUV or regular-car code and are excluded as other, unknown, or missing vehicle descriptions. Vehicle-code NULL/unknown/default sentinels occur in 7,229, 409,713, 1,790,133, 1,900,760, and 1,924,985 classified rows for code slots 1-5, respectively; slots 3-5 are frequently unused, so retain rows when any other slot identifies a group. Keep 439,505 rows in both groups when they identify both classes; the group populations overlap. In yearly denominators the largest adjacent-year change is regular-car crash rows falling from 133,178 in 2019 to 71,143 in 2020, a decrease of 62,035; report annual-rate comparisons with this denominator shift in mind.",
+  "initial_plan": {
+    "years": "all years represented in the file, with partial years to be checked",
+    "filters": "complete available years, classified SUV and/or regular-car involvement, and nonmissing death outcome",
+    "grouping": "year and SUV versus regular passenger car, with a crash eligible for both groups"
+  },
+  "plan_changes": "After the data check, restricted the initially contemplated all-file-years period to complete calendar years 2013-2025 because 2012 and 2026 were partial; retained the planned class-grouping and nonmissing-outcome filter, and made the five-code-slot classification and overlapping membership explicit.",
+  "limitations": "This is the share of police-reported crash rows involving a coded class that include at least one death, not a per-mile/per-trip vehicle risk or a causal estimate. Deaths are not attributed to the class of the responsible vehicle or to its occupants, crashes involving both groups appear in both, 9.280524% of dated crashes in 2013-2025 are unclassified for these two groups, and 26 class-group outcome rows with missing death counts are excluded."
+}

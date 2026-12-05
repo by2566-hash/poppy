@@ -1,0 +1,12 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the file can compare police-reported crash frequency on a defined year-end holiday window with other dates, but it has no traffic-volume or travel-exposure denominator and cannot establish individual road-user risk or causation",
+  "metric": "police-reported crashes per calendar day, pooled across the included years",
+  "denominator": "calendar days in the holiday window or the rest of the calendar year, including days with no recorded crashes",
+  "population": "all police-reported motor vehicle crashes dated in complete calendar years 2013–2025",
+  "filters": ["include calendar years 2013–2025, whose observed crash dates span January 1 through December 31", "classify December 24–31 and January 1 in each calendar year as the year-end holiday window; classify all remaining calendar dates as other dates", "retain all rows with a usable crash_date"],
+  "years": "2013–2025 inclusive",
+  "grouping": ["year-end holiday window (December 24–January 1, inclusive, within each calendar year) versus other dates, pooled over 2013–2025"],
+  "data_check_decisions": "Exclude 2012 and 2026 because their observed crash-date ranges cover only part of each calendar year; keep all dated crash rows in 2013–2025. No crash_date values are missing, and none are at the checked sentinels, so no retained rows are dropped or separated for date quality.",
+  "limitations": "This is a comparison of police-reported crash counts per calendar day, not individual risk or exposure-adjusted danger: the file has no traffic volume, trips, or vehicle miles, and does not identify official holidays. The 2012 data begin July 1 (100,545 dated crash rows) and 2026 data end June 11 (36,424 dated crash rows), so both partial years are excluded. There are no missing crash dates and no rows at the checked date sentinels 0001-01-01, 1900-01-01, or 1970-01-01."
+}

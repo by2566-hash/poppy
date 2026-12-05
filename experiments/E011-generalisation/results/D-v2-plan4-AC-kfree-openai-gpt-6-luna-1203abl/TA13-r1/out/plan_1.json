@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: identifies the ZIP code with the most police-reported crash records, but not the highest crash risk because population, traffic volume, and road exposure are unavailable",
+    "metric": "Count of police-reported motor vehicle crash records",
+    "denominator": "No rate denominator; absolute record count among crashes assigned a usable ZIP code",
+    "population": "All police-reported NYC motor vehicle crashes in the file",
+    "filters": ["Use a ZIP code suitable for grouping; missing or invalid ZIP handling to be decided after the data check"],
+    "years": "All calendar years represented by crash_date in the file; determine exact range and partial years during data check",
+    "grouping": "ZIP code"
+  },
+  "data_check_decisions": {
+    "date_and_years": "All 2,269,187 rows have a date. 2012 covers only 2012-07-01 through 2012-12-31, and 2026 covers only 2026-01-01 through 2026-06-11; exclude both partial calendar years to compare ZIP counts over the same complete years, retaining 2013-2025 inclusive.",
+    "zip_code": "In 2013-2025, 660,027 of 2,132,218 crash rows (30.95%) have a missing/unknown or impossible/out-of-broad-NYC-range ZIP (660,026 missing/unknown, zero default, one impossible). Exclude these rows because they cannot be assigned to a ZIP; the final population is crashes with a usable five-digit ZIP in the broad 10000-11699 range. Disclose the excluded share.",
+    "change_from_initial_plan": "Narrow the all-available-years period to complete calendar years 2013-2025 based on partial coverage at both file endpoints; operationalize usable ZIPs as five-digit codes in the broad NYC range."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP with the greatest police-reported crash volume in the included period, but cannot identify the highest crash risk because population, traffic volume, and road exposure denominators are unavailable",
+    "metric": "Count of police-reported motor vehicle crash records",
+    "denominator": "No rate denominator; absolute count of records with usable ZIP codes",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-01-01 through 2025-12-31, with a five-digit ZIP code from 10000 through 11699",
+    "filters": ["Keep crash_date years 2013-2025 inclusive", "Keep ZIP codes that are five digits and in the broad range 10000-11699; exclude missing, unknown, default, and impossible/out-of-range ZIPs"],
+    "years": "2013-2025 inclusive; complete calendar years",
+    "grouping": "Normalized five-digit ZIP code",
+    "limitations": "This is absolute recorded crash volume, not risk per resident, trip, vehicle-mile, or road exposure. The included years omit partial 2012 and 2026. In the included years, 660,027 of 2,132,218 (30.95%) rows lack a usable ZIP and are excluded, so the ranking represents only assignable crashes."
+  }
+}

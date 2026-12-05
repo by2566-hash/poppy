@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of police-reported crash rows in 2013–2025 by recorded borough",
+      "denominator": "none; raw crash-row count",
+      "grouping": "recorded borough, with the five recognized NYC borough names kept separately and missing/unrecognized values grouped as Borough not recorded / other",
+      "chart_type": "horizontal bar chart",
+      "reason": "A period-wide count is the most direct alternative for identifying which recorded borough accounts for the most crash reports when resident denominators are absent.",
+      "probability": 0.65,
+      "answer": "The file cannot establish a per-resident crash-rate leader; among crashes assigned to one of the five named boroughs, Brooklyn has the most 2013–2025 reports (473,801).",
+      "interpretation": "For 2013–2025 inclusive, this counts each police-reported crash row once and groups it by its recorded borough, showing Brooklyn with the largest count among the five named boroughs (473,801). This is a defensible comparison of recorded crash volumes, but it does not answer the requested per-resident rate because no resident-population denominator is present. All 2,132,218 rows dated in the period are included; 659,713 (30.9%) have NULL borough and are kept in a separate Borough not recorded / other group rather than assigned to a borough, while no empty, unknown-label, or unrecognized borough values were found. The check found 0 NULL crash dates and observed date endpoints spanning every calendar year in the period."
+    },
+    {
+      "id": 2,
+      "metric": "annual share of police-reported crash rows by recorded borough, calculated as borough-group crash rows divided by all crash rows in that calendar year, multiplied by 100",
+      "denominator": "all crash rows with crash_date in that calendar year, including rows with missing borough",
+      "grouping": "calendar year and recorded borough, with the five recognized NYC borough names kept separately and missing/unrecognized values grouped as Borough not recorded / other",
+      "chart_type": "multi-line chart",
+      "reason": "Annual shares show how crash reports are distributed among recorded borough groups within each year, which is a useful composition view when resident denominators are unavailable.",
+      "probability": 0.35,
+      "answer": "A per-resident leader cannot be determined, but Brooklyn has the largest share among named boroughs in every 2013–2025 year when each year's borough counts are divided by that year's total crash records.",
+      "interpretation": "For each calendar year from 2013 through 2025, the plotted value is a borough-group crash-row count divided by all crash rows in that year, including rows with no borough; Brooklyn has the largest share among named boroughs in every year. This within-year distribution is a defensible view of where recorded crashes are concentrated, but it is not a crash rate per resident and cannot identify a resident-adjusted leader because no population denominator is included. All 2,132,218 dated records are included; 659,713 (30.9%) have NULL borough and are retained as a separate Borough not recorded / other group, while 0 NULL crash dates were found and observed date endpoints span each full calendar year. The denominator has its largest neighboring-year change from 211,486 records in 2019 to 112,918 in 2020, a decrease of 98,568; across those years a shift in a plotted share can reflect the changed denominator even without a change in that borough's crash count, so compare with that caution."
+    }
+  ]
+}

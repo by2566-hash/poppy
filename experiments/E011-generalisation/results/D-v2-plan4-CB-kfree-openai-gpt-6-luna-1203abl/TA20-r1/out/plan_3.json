@@ -1,0 +1,16 @@
+{
+  "answerability": "Partly: the data ranks Manhattan streets by the reported number of persons killed in crashes, but cannot establish per-trip, per-mile, or comparative street-user fatality risk because exposure is not recorded.",
+  "metric": "Sum of reported number_of_persons_killed by recorded on_street_name",
+  "denominator": "No exposure denominator; sum of the reported killed-person counts across eligible crash rows",
+  "population": "Police-reported crashes in Manhattan with a usable recorded on_street_name and reported number_of_persons_killed during complete calendar years 2013–2025",
+  "filters": ["crash_date is in 2013–2025", "borough is Manhattan", "on_street_name is not NULL, blank, unknown, or a placeholder", "number_of_persons_killed is not NULL"],
+  "years": "Complete calendar years 2013–2025; exclude partial 2012 (file starts 2012-07-01) and partial 2026 (file ends 2026-06-11)",
+  "grouping": "Recorded on_street_name; one group per street name",
+  "data_check_decisions": [
+    "Exclude rows missing or having an unknown/invalid borough; 659,713 rows in the plan years had missing, unknown, or invalid borough values before applying the Manhattan filter.",
+    "Exclude rows without a usable street name rather than treating missing labels as streets; 69,575 of 322,466 Manhattan candidate rows in the plan years (21.6%) were missing, blank, unknown, or placeholders.",
+    "Exclude partial calendar years 2012 and 2026 to avoid mixing partial-year totals with full-year totals.",
+    "Exclude 1 Manhattan row with a usable street name but missing number_of_persons_killed; sum reported values only and retain reported zero-fatality crashes."
+  ],
+  "limitations": "This is cumulative reported fatality burden for complete years 2013–2025, not an exposure-adjusted fatality rate. It excludes 69,575 Manhattan candidate rows (21.6%) with unusable street names and 1 otherwise eligible row with a missing fatality count, and omits partial 2012 and 2026. The recorded on-street name aggregates locations along a street and does not distinguish segments or quantify traffic and street-user exposure."
+}

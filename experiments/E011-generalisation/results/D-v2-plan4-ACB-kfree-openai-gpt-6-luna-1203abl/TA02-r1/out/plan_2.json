@@ -1,0 +1,22 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer": "partly: can compare the share of eligible reported crashes with an injury or fatality, but cannot compare risk per trip or vehicle-mile or establish clinical serious-injury severity",
+  "metric": "share of eligible police-reported crashes with at least one person injured or killed",
+  "denominator": "count of eligible police-reported crash rows with known, nonnegative person counts, in the same year and day type",
+  "population": "police-reported crash rows dated 2012-01-01 through 2025-12-31 with nonmissing date and known, nonnegative person-injured and person-killed counts",
+  "filters": [
+    "include only years 2012-2025; exclude all 2026 rows because 2026 is partial and has substantial missing killed-person counts",
+    "exclude rows with missing crash_date",
+    "exclude rows with missing or negative number_of_persons_injured or number_of_persons_killed so injury-or-fatality status is classifiable",
+    "classify a row as an injury-or-fatality crash if either person count is greater than zero"
+  ],
+  "years": "2012-2025; 2012 is a partial July-December year",
+  "grouping": "year and day type, with Saturday/Sunday as weekend and Monday-Friday as weekday",
+  "data_check_and_decisions": {
+    "initial_plan_change": "Narrowed the years to 2012-2025: exclude all 36,424 records in partial 2026, where 8,877 (24.37%) have missing number_of_persons_killed; retain 2012 but identify it as a July-December period.",
+    "outcome_missingness": "Across 2012-2025, 42 of 2,232,763 valid-date rows (0.0019%) have one or both person counts missing; column-specific missing counts are 18 for number_of_persons_injured and 36 for number_of_persons_killed. No negative counts and no missing crash dates were found.",
+    "decisions": "Exclude 2026 entirely; exclude the 42 rows with unknown injury-or-fatality status; retain all other rows. Every calendar date in the retained date intervals has at least one crash row, although source completeness cannot be independently verified from this file."
+  },
+  "limitations": "This is an injury-or-fatality share conditional on an eligible police-reported crash, not a risk per trip, vehicle-mile, or traffic exposure; person counts do not identify a clinical serious-injury level. 2012 covers July-December only, 2026 is omitted as partial and highly incomplete for deaths, and 42 otherwise in-scope rows are excluded for missing person counts. Annual denominator size also varies, and the file cannot verify reporting completeness."
+}

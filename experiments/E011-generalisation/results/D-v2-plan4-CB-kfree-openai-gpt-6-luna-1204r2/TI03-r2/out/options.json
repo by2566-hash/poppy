@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows per calendar year, 2013-2025",
+      "denominator": "Count of qualifying crash rows per calendar year; no population-at-risk or traffic-exposure denominator",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "Line chart",
+      "reason": "Annual reported-crash counts are the most direct trend the crash-only file can provide, even though they do not measure weather-specific risk.",
+      "probability": 0.6,
+      "answer": "The data cannot determine whether rain raised crash risk; annual reported crashes peaked at 231,564 in 2018 and declined to 85,546 in 2025.",
+      "interpretation": "This framing counts all police-reported crash rows dated in each calendar year from 2013 through 2025, with no weather or severity filter, so it describes reported crash volume rather than rain-related risk. Counts rise from 203,742 in 2013 to a peak of 231,564 in 2018, then decline to 85,546 in 2025. The largest neighboring-year row-count change is a decrease of 98,568 from 2019 to 2020; since the plotted metric is the row count itself and there is no exposure denominator, this change cannot distinguish changing risk from changing crash/report volume. The check found zero missing crash dates and observed dates spanning January 1 through December 31 in all 13 years, so no planned rows were removed; full boundary coverage does not establish complete reporting."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of recorded number_of_persons_injured values on crash rows per calendar year, 2013-2025",
+      "denominator": "No rate denominator; annual sum across crash rows with a recorded number_of_persons_injured value",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "Line chart",
+      "reason": "Annual injury totals add a related measure of crash burden and show whether the number of people injured moved with the crash counts.",
+      "probability": 0.4,
+      "answer": "The data cannot determine whether rain raised crash risk; recorded injury totals peaked at 61,940 in 2018, fell to 44,615 in 2020, and were 49,634 in 2025.",
+      "interpretation": "This framing sums the recorded number_of_persons_injured values for crash rows in each calendar year from 2013 through 2025, excluding rows missing that value and applying no weather or severity filter; it measures annual injury burden, not rain-related risk. The total is 55,128 in 2013, peaks at 61,940 in 2018, drops to 44,615 in 2020, and is 49,634 in 2025. Crash rows fell by 98,568 between 2019 and 2020, the largest neighboring-year change in the check file, so the annual sum may change with the number of crashes rather than the injury outcome per crash and should be compared with that caution. The check found 18 missing injury values among 2,132,218 planned-year rows, which were excluded from the sums, and observed dates spanning January 1 through December 31 in all 13 years; full boundary coverage does not establish complete reporting."
+    }
+  ]
+}

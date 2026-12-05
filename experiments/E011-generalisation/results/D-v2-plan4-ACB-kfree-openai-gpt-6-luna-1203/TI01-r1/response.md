@@ -1,0 +1,6 @@
+The file covers complete calendar years 2013–2025. The exact `Sedan` code is sparse in 2013–2015 (29, 85, and 79 crash rows) and jumps to 75,061 in 2016, so I’m narrowing the comparison to exact Taxi-coded versus exact Sedan-coded crash groups; these codes cannot stand in for all taxi or private-car trips. The two groups overlap in 30,539 crashes, and neither group covers 1,149,569 rows.
+ANSWER:
+
+1. This data cannot establish per-trip safety; in 2025, 52.0% of exact Taxi-coded crash rows and 40.6% of exact Sedan-coded crash rows had at least one reported injury ([chart](out/option_1.png); [values](out/values_1.csv)).
+2. This data cannot establish per-trip safety; in 2025, the mean was 0.700 reported injured persons per Taxi-coded crash row and 0.571 per Sedan-coded crash row ([chart](out/option_2.png); [values](out/values_2.csv)).
+3. This data cannot establish per-trip safety; in 2025, 0.190% of Taxi-coded crash rows and 0.149% of Sedan-coded crash rows had at least one reported death ([chart](out/option_3.png); [values](out/values_3.csv)).

@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer_question": "No. The file has no weather or traffic-exposure field, so it cannot test whether rain raised crash risk; this framing shows only the time pattern in reported crash counts.",
+  "metric": "Number of police-reported crash records per calendar year",
+  "denominator": "Not applicable; this is a count, not a rate.",
+  "population": "All crash records with a nonmissing crash_date in calendar years 2013 through 2025, one row per reported crash.",
+  "filters": ["crash_date is from 2013-01-01 through 2025-12-31"],
+  "years": "2013-2025 inclusive. All 13 years have observed dates on January 1 and December 31; this does not establish day-level reporting completeness.",
+  "grouping": "Calendar year extracted from crash_date",
+  "limitations": "The file has no weather or traffic-exposure data, so counts cannot estimate rainy-weather risk or a weather effect. The date check found 2,132,218 dated records across all 13 requested years, zero missing crash dates within this date-filtered population, and observed Jan 1/Dec 31 dates in every year; observed boundaries do not prove reporting completeness. Rows without a date or outside 2013-2025 cannot be assigned to these annual counts and are excluded by the date filter; the check was restricted to the planned population, so their count is not reported.",
+  "data_check_decisions": {
+    "population_rows": 2132218,
+    "population_years_with_rows": 13,
+    "crash_date_missing_within_population": 0,
+    "decision": "Keep all dated rows in the requested years; no planned-population rows are dropped for missing dates."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare injury burden recorded in police-reported crash records listing a taxi or a private-passenger-car type, but it has no trip, mileage, or vehicle-exposure denominator and cannot establish which type is safer per trip.",
+    "metric": "annual count of persons injured or killed per 100 eligible crash records",
+    "denominator": "number of eligible crash records listing the relevant vehicle class in any of vehicle_type_code1 through vehicle_type_code5; a crash may enter both classes",
+    "population": "one row per police-reported NYC crash dated 2013 through 2025, retained for a class when any of its five vehicle type fields matches that class",
+    "filters": [
+      "crash_date from 2013-01-01 through 2025-12-31",
+      "Taxi: a nonmissing vehicle type code containing TAXI, case-insensitively",
+      "Private-car proxy: a nonmissing vehicle type code containing SEDAN, PASSENGER VEHICLE, or SPORT UTILITY VEHICLE, case-insensitively; a taxi code value itself is not mapped to this class, but a crash with separate taxi and car codes can enter both classes"
+    ],
+    "years": "calendar years 2013-2025 inclusive; check whether the first or last year is only partly covered",
+    "grouping": "calendar year and operational vehicle class (taxi vs. private-car proxy)"
+  },
+  "data_check": {
+    "file": "check_2.csv",
+    "facts_and_decisions": [
+      "All 13 years have rows and observed dates from January 1 through December 31, including 2025; retain all requested years.",
+      "The private-car proxy type labels show a coding change: vehicle_type_code1 values containing PASSENGER VEHICLE number 112,947 in 2015, 20,889 in 2016, and 0 in 2017; values containing SEDAN or SPORT UTILITY VEHICLE number 136 in 2015, 154,666 in 2016, and 190,659 in 2017. Keep the planned broad label mapping and all years, but disclose that annual comparisons spanning this change may reflect vehicle-type recording rather than outcomes.",
+      "vehicle_type_code1 missing/default share falls from 2.660904% in 2015 to 0.583532% in 2017. Keep rows that match from any of the five code fields; disclose the changing first-slot completeness rather than dropping otherwise eligible crashes. Missing shares in later code slots are high because many crashes have fewer recorded vehicles, but matching across all five slots retains rows with a usable match.",
+      "For eligible taxi crashes, 5 rows in total have either summed outcome missing (1 in 2017 and 4 in 2018); for eligible private-car proxy crashes, 29 rows total have either summed outcome missing (2 in 2016, 13 in 2017, 10 in 2018, 1 in 2021, and 3 in 2025). Exclude only those class-year records from the relevant measure denominator because both component outcomes are needed; all other eligible records remain.",
+      "Eligible crash-record denominators change most from 2019 to 2020: taxi records fall from 15,879 to 5,749 (down 10,130), and private-car proxy records fall from 195,438 to 103,649 (down 91,789). Retain both years and interpret annual measure changes with this denominator change in mind."
+    ]
+  },
+  "final_plan": {
+    "answerability": "partly: compares the total number of people injured or killed recorded per 100 police-reported crash records listing these vehicle types; cannot compare safety per trip because trip counts, mileage, vehicle-specific injury attribution, and unreported crashes are not available.",
+    "metric": "annual number of persons injured plus persons killed per 100 eligible crash records",
+    "denominator": "eligible class crash records with nonmissing number_of_persons_injured and number_of_persons_killed; the same crash row may be in both classes",
+    "population": "one row per police-reported NYC crash, calendar years 2013-2025 inclusive; taxi or private-car proxy class membership is determined if any of vehicle_type_code1 through vehicle_type_code5 matches the class",
+    "filters": [
+      "crash_date from 2013-01-01 through 2025-12-31",
+      "Taxi: any of the five vehicle type values contains TAXI, case-insensitively",
+      "Private-car proxy: any of the five vehicle type values contains SEDAN, PASSENGER VEHICLE, or SPORT UTILITY VEHICLE, case-insensitively; taxi code values are not mapped to this class, but a crash with separate taxi and car codes can enter both classes; this proxy includes the recorded PASSENGER VEHICLE label and is not a verified private-use designation",
+      "exclude a class-year record only if either summed outcome field is missing; separate matching code values can place one crash in both classes"
+    ],
+    "years": "calendar years 2013 through 2025; all 13 years have full observed calendar-date coverage",
+    "grouping": "calendar year and operational vehicle class (taxi vs. private-car proxy)",
+    "limitations": "These are total people injured or killed per 100 police-reported crash records, not injury risk per trip, mile, or vehicle. Crash rows do not attribute all people harmed to the listed taxi or car, and a crash may count in both classes. The private-car proxy labels shift from mostly PASSENGER VEHICLE through 2015 to mostly Sedan and Station Wagon/Sport Utility Vehicle from 2016-2017; vehicle_type_code1 missing/default share also falls from 2.660904% in 2015 to 0.583532% in 2017. The 2019-2020 denominator drops sharply for both classes, and annual changes over that interval can partly reflect fewer recorded crashes rather than a change in risk."
+  }
+}

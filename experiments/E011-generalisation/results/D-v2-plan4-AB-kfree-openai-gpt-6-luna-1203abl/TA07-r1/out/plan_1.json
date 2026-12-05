@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show reported crash-related harm among weekday rush-hour crash records, but it cannot establish danger per trip or traffic exposure",
+    "metric": "reported persons injured plus reported persons killed per eligible crash record, by crash year",
+    "denominator": "eligible weekday rush-hour crash records with nonmissing values for both summed harm columns",
+    "population": "one row per police-reported NYC motor-vehicle crash on Monday-Friday, at 07:00-09:59 or 16:00-18:59, within a represented crash_date year",
+    "filters": ["crash_date is a valid date", "weekday Monday-Friday", "crash_time in [07:00,10:00) or [16:00,19:00)"],
+    "years": "all calendar years represented by crash_date; report coverage dates and flag partial years",
+    "grouping": "calendar year of crash_date",
+    "outcome_columns_to_sum": ["number_of_persons_injured", "number_of_persons_killed"]
+  },
+  "data_check": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11. 2012 has only 2012-07-01 through 2012-12-31 (27,296 eligible records); 2026 has only 2026-01-01 through 2026-06-11 (9,235 eligible records), and 2,233 of those eligible records have a missing killed count. In complete calendar years, eligible rows with either harm field missing are: 5/65,197 in 2017, 4/66,037 in 2018, and 2/21,524 in 2025; every other 2013-2025 year has zero. Within eligible rows, crash_date and crash_time are never missing, the checked default dates and midnight do not occur, and midnight is outside the rush-hour filter.",
+    "decisions": "Exclude the partial calendar years 2012 and 2026 to avoid comparing partial-year counts with full years. Exclude eligible rows missing either summed harm field: 5 in 2017, 4 in 2018, and 2 in 2025; this defines the actual denominator as complete-harm weekday rush-hour crash records. Keep all other eligible records. The check established no missing date/time or checked default date/time within the eligible population."
+  },
+  "final_plan": {
+    "answerability": "partly: describes reported injured and killed persons per weekday rush-hour crash record, not danger per trip or traffic exposure",
+    "metric": "(sum of number_of_persons_injured + sum of number_of_persons_killed) divided by complete-harm weekday rush-hour crash records, by calendar year; reported harmed persons per crash record",
+    "denominator": "eligible crash records with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "population": "one row per police-reported NYC motor-vehicle crash Monday-Friday, 07:00-09:59 or 16:00-18:59, in a complete file-covered calendar year from 2013 through 2025, and with both harm counts present",
+    "filters": ["crash_date year 2013-2025", "weekday Monday-Friday", "crash_time in [07:00,10:00) or [16:00,19:00)", "both person-harm fields nonmissing"],
+    "years": "2013-2025 inclusive; complete calendar years only",
+    "grouping": "calendar year of crash_date",
+    "outcome_columns_to_sum": ["number_of_persons_injured", "number_of_persons_killed"],
+    "data_check_limitations_and_decisions": "Exclude 2012 (file coverage begins July 1; 27,296 eligible rows) and 2026 (file coverage ends June 11; 9,235 eligible rows, including 2,233 with a missing killed count). Exclude 11 complete-year eligible rows with either harm field missing: 5 in 2017, 4 in 2018, and 2 in 2025. Date/time and checked default date/time issues were not observed within the eligible population. Because the denominator is crash records, it is not exposure-adjusted and can change with the volume of recorded crashes."
+  }
+}

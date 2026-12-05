@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "question": "Are multi-vehicle crashes becoming more common in NYC?",
+  "initial_plan": "All years with a usable date; annual percent with at least two non-placeholder vehicle type entries, using all dated crashes as the denominator.",
+  "data_check_facts_and_decisions": [
+    "The file has 2,269,187 crashes and all have a usable crash_date. The initial range includes partial 2012 (100,545 rows, July 1 through December 31) and partial 2026 (36,424 rows, January 1 through June 11); exclude both partial years to compare complete calendar years, retaining 2013-2025 (2,132,218 rows).",
+    "Among 2013-2025 rows, missing/placeholder counts are 33,454 in vehicle_type_code1, 511,559 in vehicle_type_code2, 1,986,493 in vehicle_type_code3, 2,098,501 in vehicle_type_code4, and 2,122,845 in vehicle_type_code5. These include NULL, blank, unknown/unk-prefixed, unspecified, not specified, not known, n/a, na, none, null, missing, other (unknown), and not applicable values; the checks also found misspellings such as 'unkno' and 'unkown'. No authoritative codebook was supplied to validate impossible codes.",
+    "Keep all 2013-2025 dated crashes in the denominator; count a crash only when at least two slots have non-placeholder text, and treat all others as not recorded as 2+ (not as verified single-vehicle crashes). Preserve other non-placeholder strings as reported. The slot missingness therefore limits interpretation to reported entries and can obscure actual vehicle counts."
+  ],
+  "can_answer": "partly: there is no explicit vehicle-count field, so this measures crashes with at least two reported vehicle-type entries, not verified vehicles involved",
+  "metric": "Annual percentage of crashes with at least two non-placeholder reported vehicle-type entries among vehicle_type_code1 through vehicle_type_code5",
+  "denominator": "All crashes with a usable crash_date in the calendar year (annual row count)",
+  "population": "One row per police-reported NYC motor vehicle crash in the file",
+  "filters": "Use complete calendar years 2013-2025 only; exclude partial 2012 and 2026. No geographic filters. A vehicle-type entry is non-placeholder when its trimmed lowercase value is not NULL, blank, unknown or unk-prefixed, unspecified, not specified, not known, n/a, na, none, null, missing, other (unknown), or not applicable.",
+  "years": "2013-2025 inclusive (complete calendar years); partial 2012 and 2026 are excluded",
+  "grouping": "Calendar year of crash_date",
+  "chart_type": "line chart of annual percentage",
+  "limitations": "Vehicle-type slots are only a proxy for vehicles involved. In 2013-2025, missing/placeholder counts are 33,454 in slot 1, 511,559 in slot 2, 1,986,493 in slot 3, 2,098,501 in slot 4, and 2,122,845 in slot 5; checks found misspellings of unknown values, and no codebook was available to validate impossible codes. Thus this is a lower-bound-style measure of reported 2+ entries, not the verified share of multi-vehicle crashes. Partial 2012 (100,545 rows) and 2026 (36,424 rows through June 11) are excluded; no crash dates are missing."
+}

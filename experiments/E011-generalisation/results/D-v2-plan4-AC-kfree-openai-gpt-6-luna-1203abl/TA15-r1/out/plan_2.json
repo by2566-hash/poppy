@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: compare recorded pedestrian fatality counts by time category, but not pedestrian risk per trip or exposure",
+    "metric": "sum of recorded pedestrian deaths in reported crashes",
+    "denominator": "none; absolute count of recorded pedestrian deaths",
+    "population": "pedestrians reported killed in NYC police-reported motor vehicle crashes with usable crash date, crash time, and nonmissing pedestrian death counts",
+    "filters": ["nonmissing and valid crash_date", "nonmissing and valid crash_time", "nonmissing number_of_pedestrians_killed"],
+    "years": "all calendar years represented by crash_date; check will identify any partial endpoint years",
+    "grouping": "four mutually exclusive groups: Saturday/Sunday 22:00–03:59 (weekend late night); Saturday/Sunday at other times; Monday–Friday 22:00–03:59 (weekday late night); Monday–Friday at other times. Weekend is defined by the calendar date of the crash, so Friday late evening is weekday."
+  },
+  "data_check": {
+    "facts_meaning": "The file spans 2012-07-01 through 2026-06-11, making 2012 and 2026 partial endpoint years. The initial year-by-year check found 100,545 eligible crash rows in 2012 and 36,424 in 2026; the 13 intervening complete years (2013–2025) contain 2,132,218 eligible rows. Within those complete years, crash_date, crash_time, and pedestrian death counts have zero missing/non-finite values; 23,787 eligible rows have crash_time 00:00, which could be a default but is also a valid time. No 1900-01-01 or 1970-01-01 dates were found.",
+    "decisions": "Changed the year scope from all observed years to complete calendar years 2013–2025 to avoid unequal endpoint coverage; this excludes all dated rows in 2012 and 2026. Keep all other valid rows, including the 23,787 midnight records, and classify midnight as late night while disclosing that it may include default-coded times. No rows are dropped for missing date, time, or pedestrian deaths within 2013–2025."
+  },
+  "final_plan": {
+    "can_answer": "partly: compare recorded pedestrian death counts by time category, but cannot measure pedestrian risk per trip or exposure",
+    "metric": "sum of number_of_pedestrians_killed",
+    "denominator": "none; absolute count of recorded pedestrian deaths",
+    "population": "pedestrians reported killed in NYC police-reported motor vehicle crashes with valid date/time and nonmissing pedestrian death counts",
+    "filters": ["crash_date in complete calendar years 2013–2025", "valid, nonmissing crash_time", "nonmissing number_of_pedestrians_killed"],
+    "years": "2013–2025 inclusive",
+    "grouping": "four mutually exclusive categories: Saturday/Sunday 22:00–03:59 (weekend late night); Saturday/Sunday at all other times; Monday–Friday 22:00–03:59 (weekday late night); Monday–Friday at all other times. Weekend follows the calendar date, so Friday late evening is classified as weekday.",
+    "limitations": "Crash records do not include pedestrian trips or time-specific pedestrian exposure, so counts cannot establish relative risk or whether these hours are most dangerous per pedestrian. 2012 (July 1 onward) and 2026 (through June 11) are partial and excluded. Midnight values are retained in late night despite 23,787 eligible rows having 00:00, a possible default."
+  }
+}

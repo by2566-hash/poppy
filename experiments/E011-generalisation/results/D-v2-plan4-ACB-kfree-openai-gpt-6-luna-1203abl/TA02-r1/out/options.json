@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "eligible police-reported crashes with at least one person injured or killed per calendar day",
+      "denominator": "number of calendar weekdays or weekend dates in each year's observed date interval, inclusive of the first and last crash_date",
+      "grouping": "year and day type, with Saturday/Sunday as weekend and Monday-Friday as weekday",
+      "chart_type": "line chart",
+      "reason": "A per-calendar-day count compares daily reported burden while accounting for the different numbers of weekdays and weekend days.",
+      "probability": 0.5,
+      "answer": "This data can only partly answer the question: using an injury-or-fatality crash proxy, eligible reported crashes per calendar day were higher on weekdays than weekends in every included year, including 2025 (105.9 vs 93.9).",
+      "interpretation": "This data can only partly answer the question: defining an injury-or-fatality crash as a police-reported crash with at least one person injured or killed, and weekends as Saturday-Sunday versus Monday-Friday weekdays, the annual eligible-crash frequency per matching calendar day is higher on weekdays in each included year (2025: 105.9 vs 93.9). The per-calendar-day count is a defensible measure of daily reported burden, but it does not adjust for trips or traffic exposure and person counts do not establish a clinical serious-injury level. The final population is records with nonmissing dates and known, nonnegative injury and killed counts in 2012-2025, with each year's rate divided by matching day-type calendar dates from its first through last recorded date; 2012 is July-December, while 2013-2025 are full years, and every date in these intervals has at least one row. The check found 2026 is partial through June 11 and excluded in full (36,424 rows, including 8,877/36,424 or 24.4% with missing killed counts), and 42 of 2,232,763 otherwise in-scope 2012-2025 rows (0.0019%) were excluded for missing person counts; reporting completeness cannot be verified from this file."
+    },
+    {
+      "id": 2,
+      "metric": "share of eligible police-reported crashes with at least one person injured or killed",
+      "denominator": "count of eligible police-reported crash rows with known, nonnegative person counts, in the same year and day type",
+      "grouping": "year and day type, with Saturday/Sunday as weekend and Monday-Friday as weekday",
+      "chart_type": "line chart",
+      "reason": "A within-crash share compares how often a reported crash involved injury or death, independent of the different numbers of weekdays and weekend days.",
+      "probability": 0.5,
+      "answer": "This data can only partly answer the question: weekend crashes had a higher injury-or-fatality share in 2012-2021, while weekdays had a higher share in 2022-2025 (2025: 44.3% vs 42.1%).",
+      "interpretation": "This data can only partly answer the question: among police-reported crashes with known, nonnegative injured and killed counts, a crash is counted as injury-or-fatality if either count is greater than zero, and weekends (Saturday-Sunday) have the larger share in 2012-2021 while weekdays (Monday-Friday) have the larger share in 2022-2025 (2025: 44.3% vs 42.1%). This conditional share is a defensible comparison of reported human harm per reported crash, but it is not a traffic-exposure risk and cannot distinguish clinical serious-injury severity. The denominator is the count of eligible crash rows in each year and day type; total eligible rows changed most between neighboring plan years 2012 and 2013, rising by 103,197 (100,545 to 203,742), while the weekday-share denominator rose by 77,171 (74,732 to 151,903), so a rise or fall in the share across those years can come from this denominator change and not from outcome counts alone, and the comparison warrants caution. The check found no missing dates or negative counts; 2012 covers July-December, 2013-2025 are full years, all 36,424 partial-2026 rows were excluded (8,877, or 24.4%, have missing killed counts), and 42 of 2,232,763 in-scope 2012-2025 rows (0.0019%) were excluded for missing person counts; completeness cannot be verified from the file."
+    }
+  ]
+}

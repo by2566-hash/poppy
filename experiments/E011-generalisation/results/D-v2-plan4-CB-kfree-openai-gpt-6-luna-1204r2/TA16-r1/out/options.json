@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows with a case-insensitive exact 'Alcohol Involvement' match (after trimming) in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows with non-NULL crash_date in each complete calendar year; the plotted metric is a count, not a rate",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may want the absolute annual number of police-reported crashes explicitly coded with alcohol involvement.",
+      "probability": 0.43,
+      "answer": "Explicitly alcohol-coded crashes fell 38.4% from their 2016 peak of 2,769 to 1,705 in 2025, but 2025 was 7.0% above 2013's 1,593, so the count was not lower than at the start of the complete-year series.",
+      "interpretation": "This count framing shows a decline from 2,769 explicitly alcohol-coded crash rows in 2016 to 1,705 in 2025, but the 2025 count is above 2013's 1,593, so there is no decline across the full 2013–2025 endpoints. Each police-reported crash with a non-NULL date in complete calendar years 2013–2025 is grouped by calendar year and counted once when any of the five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals 'Alcohol Involvement'; all crash rows that year are the reference denominator, so this measures recorded count rather than risk, causation, or alcohol involvement omitted from the record, and there is no exposure denominator. The all-crash denominator changed most between neighboring years from 211,486 in 2019 to 112,918 in 2020, a decrease of 98,568; count changes across those years merit caution because a rise or fall can partly reflect the changing denominator population rather than a change in underlying alcohol-involvement propensity. The check excluded 136,969 records from partial 2012 and 2026 (100,545 and 36,424); among 2013–2025 records, missing/unknown factor entries by slots 1–5 were 697,076, 1,844,417, 2,121,461, 2,130,140, and 2,131,639 respectively (counts overlap; this includes Unspecified defaults and 2,074, 77, and 5 invalid entries in the first three slots), so unknown slots were retained in the reference population but were not treated as alcohol-negative—only an explicit match entered the count."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows with a case-insensitive exact 'Alcohol Involvement' match (after trimming) in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows with non-NULL crash_date in the same complete calendar year, including rows with missing, Unspecified, or invalid contributing-factor entries",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may prefer the within-year share to distinguish changes in alcohol-coded crashes from changes in the total number of reported crashes.",
+      "probability": 0.57,
+      "answer": "No: the share of crashes explicitly coded with alcohol involvement rose from 0.78% in 2013 to 1.99% in 2025, although it eased from 2.03% in 2024.",
+      "interpretation": "This share framing shows that explicitly alcohol-coded crashes increased from 0.78% of all crash rows in 2013 to 1.99% in 2025, despite a slight dip from 2.03% in 2024, so the recorded share did not go down across the full 2013–2025 endpoints. For police-reported crashes with a non-NULL date in complete calendar years 2013–2025, the numerator counts a crash once when any of the five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals 'Alcohol Involvement'; the denominator is every crash row in that same year, grouped by calendar year, so this measures recorded share rather than causal risk or unrecorded alcohol involvement, and there is no exposure denominator. The denominator changed most between neighboring years from 211,486 in 2019 to 112,918 in 2020, a decrease of 98,568; therefore a rise or fall in the share across those years could partly reflect the denominator change rather than a change in underlying alcohol-involvement propensity, and should be compared with that caution. The check excluded 136,969 records from partial 2012 and 2026 (100,545 and 36,424); among 2013–2025 records, missing/unknown factor entries by slots 1–5 were 697,076, 1,844,417, 2,121,461, 2,130,140, and 2,131,639 respectively (counts overlap; this includes Unspecified defaults and 2,074, 77, and 5 invalid entries in the first three slots), so all such crash rows stayed in the denominator while only an explicit alcohol match entered the numerator."
+    }
+  ]
+}

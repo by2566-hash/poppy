@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "stage": "final",
+  "can_answer": "partly: can show annual counts of police-reported crashes with a coded Driver Inattention/Distraction factor, but not the true prevalence of distracted driving or whether drivers' behavior changed",
+  "metric": "Number of crashes in which any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is Driver Inattention/Distraction",
+  "denominator": "No denominator; annual count",
+  "population": "All rows with a usable crash_date, one row per police-reported crash",
+  "filters": ["crash_date is a usable date", "at least one contributing factor exactly matches Driver Inattention/Distraction after trimming and case-folding for the numerator"],
+  "years": "2013 through 2025, complete calendar years only; exclude partial 2012 (file dates begin July 1) and partial 2026 (file dates end June 11)",
+  "grouping": "Calendar year of crash_date",
+  "data_check_meaning_and_decisions": "Among 2,269,187 dated crashes, 764,845 (33.7%) have all five contributing-factor fields NULL, blank, Unspecified, Unknown, Not Reported, Not Applicable, or N/A. Unknown/default counts by fields 1-5 are 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582, respectively (overlapping rows, not additive); these rows stay in the all-crash population and are not counted as distraction-coded, so this count measures documented factor coding rather than all distracted driving. Keep these rows and disclose the limitation. Crash_date is DATE-typed, so impossible dates are not representable; the factor columns are VARCHAR, and impossible labels cannot be checked without an allowed-category dictionary, so only the listed missing/default sentinels are treated specially. The file's 2012 coverage is partial (2012-07-01 to 2012-12-31) and 2026 is partial (2026-01-01 to 2026-06-11), so change the original all-years plan to compare only full years 2013-2025.",
+  "limitations": "A police-reported crash is counted only when at least one of the five vehicle-factor fields explicitly says Driver Inattention/Distraction; unspecified or absent codes are not treated as positive. Police coding and crash reporting may change over time, so this is not a direct measure of distracted-driving prevalence or behavior; arbitrary factor labels cannot be validated against a codebook that was not supplied. Only complete calendar years 2013-2025 are compared; 2012 and 2026 are partial in the file."
+}

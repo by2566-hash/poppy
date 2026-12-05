@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the file can show whether the share of crash reports with at least two distinct vehicle-type slots recorded changes over time, but it does not contain an authoritative vehicle count and cannot establish the true prevalence of multi-vehicle crashes.",
+    "metric": "Annual percentage of eligible crash reports with at least two recorded vehicle-type entries among vehicle_type_code1 through vehicle_type_code5.",
+    "denominator": "Crash reports in that year with at least one usable vehicle-type entry in those five fields.",
+    "population": "One row per police-reported NYC crash, restricted to reports with at least one usable vehicle-type entry.",
+    "filters": ["All calendar years represented in the file; exclude rows without a usable crash_date year", "Exclude reports with zero usable vehicle-type entries from the denominator"],
+    "years": "Every calendar year present in the file; check whether the first and last years are partial.",
+    "grouping": "Calendar year of crash_date.",
+    "definition": "A usable vehicle-type entry is a non-NULL, non-empty, non-placeholder value in a vehicle_type_code1-5 field. A crash report is a proxy multi-vehicle report if at least two of the five fields have usable entries."
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "findings": "No crash_date values are missing. The initial all-years check found 2012 covers only 2012-07-01 through 2012-12-31 and 2026 only 2026-01-01 through 2026-06-11; I changed the analysis years to the complete observed calendar years 2013-2025. Among those full years, 1,079-3,425 reports per year (about 0.6%-1.8% of yearly reports, depending on year) have no usable code in any of the five slots and cannot be classified; exclude them from this option's denominator. Slot values are often NULL or placeholder-like, especially slots 3-5 (e.g., slot 5 has 2,122,844 unusable entries). Slot 2 is unusable in 44,458 of 211,486 reports in 2019 (21.0%) and 34,169 of 112,918 in 2020 (30.3%); this could reflect either crash composition or recording and cannot be separated here. Empty strings are absent, and literal zero occurs only 1 row in slot 1 and 5 rows in slot 2; treat zero and the declared placeholder strings as unusable. No supplied category dictionary supports a broader impossible-code test.",
+    "decisions": [
+      "Exclude the partial endpoint years 2012 and 2026 so every plotted year is a complete calendar year.",
+      "Exclude reports with no usable vehicle-type entry from the conditional share denominator; retain reports with one or more usable entries and treat unfilled additional slots as no additional recorded vehicle entry, while disclosing that incomplete recording can understate the proxy.",
+      "Count NULL, blank, the declared unknown/placeholder strings, and literal 0 as unusable; keep other recorded strings because no full validity dictionary is provided."
+    ],
+    "change_from_initial_plan": "The data check found partial first and last calendar years, so the final analysis narrows the period from all observed years to complete years 2013-2025."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data supports a time series for the share of crash reports with at least two recorded vehicle-type entries, not the true share of crashes involving two or more vehicles.",
+    "metric": "Annual percentage of eligible crash reports with at least two usable vehicle-type entries among vehicle_type_code1 through vehicle_type_code5.",
+    "denominator": "Crash reports in that year with at least one usable vehicle-type entry in those five fields.",
+    "population": "Police-reported NYC crash rows dated in complete calendar years 2013-2025 with at least one usable vehicle-type entry.",
+    "filters": ["Crash date is in 2013-2025, inclusive", "Exclude reports with zero usable vehicle-type entries from the denominator"],
+    "years": "Complete calendar years 2013 through 2025; exclude 2012 and 2026 because observed dates show those years are partial.",
+    "grouping": "Calendar year of crash_date.",
+    "definition": "A usable entry is non-NULL, non-empty, not one of unknown, unspecified, not reported, n/a, na, null, none, no data, or '-', and not the literal '0'. The proxy numerator is eligible reports with usable entries in at least two of the five vehicle-type slots; it does not assert an authoritative vehicle count.",
+    "limitations": "Vehicle-type slots are a proxy rather than an explicit vehicle count, so missing or unfilled slots can misclassify multi-vehicle crashes. 1,079-3,425 reports per year (about 0.6%-1.8%) in 2013-2025 have no usable entry and are excluded; missing/placeholder entries are common in later slots, and slot 2's unusable share differs notably between 2019 (21.0%) and 2020 (30.3%). This can reflect either crash composition or recording; the file does not distinguish them. Only complete observed calendar years 2013-2025 are compared, and the source's coverage completeness within those dates is not otherwise established."
+  }
+}

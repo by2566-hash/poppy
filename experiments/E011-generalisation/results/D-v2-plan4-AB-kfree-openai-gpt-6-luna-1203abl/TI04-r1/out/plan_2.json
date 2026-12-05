@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can show annual deaths recorded in police-reported crashes by the road-user categories available, but cannot estimate how many deaths Vision Zero saved or establish a causal effect",
+    "metric": "Annual sums of number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed, grouped as pedestrian, cyclist, and motorist deaths",
+    "denominator": "No rate denominator; sum reported deaths in each available road-user category across qualifying crash rows. The annual population consists of reported crash rows.",
+    "population": "All police-reported motor vehicle crashes with crash_date in calendar years 2014 through 2025, inclusive",
+    "filters": "None beyond calendar-year inclusion; retain rows with missing dates only if they can be assigned a year (otherwise impossible)",
+    "years": "2014-2025 inclusive",
+    "grouping": "Calendar year of crash_date, with separate series for pedestrian, cyclist, and motorist deaths"
+  },
+  "data_check": {
+    "population_and_years": "1,928,476 crash rows across 2014-2025; each year has recorded dates from January 1 through December 31, so no year is partial by the observed date range.",
+    "field_quality": "Within the planned population, crash_date has 0 missing values and 0 values at the checked epoch-default date 1970-01-01. There are 4,151 January 1 dates overall (188-485 per year); this is not a large pile-up relative to the annual population and is retained as legitimate dates. Each of number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed has 0 NULL rows.",
+    "decisions": "Keep all crash rows with dates in 2014-2025. All three death fields are present for every row, so no rows need to be excluded or treated differently for missing outcomes. No date-based rows are excluded within the planned years."
+  },
+  "final_plan": {
+    "can_answer": "partly: annual deaths in the three road-user categories can be counted, but this observational crash file has no counterfactual and cannot establish how many deaths Vision Zero saved",
+    "metric": "Annual sums of number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed, representing recorded deaths in each of these available road-user categories",
+    "denominator": "No rate denominator; sum reported category deaths over crash rows. Annual crash-row count is reported as the population size, not as an exposure-adjusted denominator.",
+    "population": "All police-reported motor vehicle crash rows with non-NULL crash_date in calendar years 2014 through 2025, inclusive",
+    "filters": "crash_date from 2014-01-01 through 2025-12-31; no other row filters",
+    "years": "Calendar years 2014-2025 inclusive; observed date range covers January 1-December 31 in each year",
+    "grouping": "Calendar year of crash_date, with separate series for pedestrian, cyclist, and motorist deaths",
+    "chart_type": "Multi-series line chart, one annual series per available road-user category",
+    "limitations": "The measure is annual recorded deaths in the three available road-user categories, not an estimate of lives saved or a causal Vision Zero effect. These three fields need not represent all persons killed, and the file does not adjust for traffic exposure. Crash-row volume changes sharply between 2019 and 2020, so raw annual category counts are sensitive to changes in the number of reported crashes."
+  }
+}

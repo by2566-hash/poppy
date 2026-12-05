@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: this dataset can compare reported casualties per crash over time, but has no direct measure of crash force, vehicle damage, traffic exposure, or changes in reporting, so it cannot establish overall crash severity on its own",
+    "metric": "annual number of reported persons injured plus persons killed per eligible crash row (mean casualties per crash)",
+    "denominator": "crash rows with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "population": "police-reported NYC motor vehicle crash rows with both person outcome counts present",
+    "filters": "all locations and all available dates; use outcome-complete rows and sum reported person injuries and deaths",
+    "years": "each calendar year represented by crash_date in the file, including any partial first or last year",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "findings": "crash_date has no missing rows or checked default sentinels; 2012 covers only July-December and 2026 only January 1-June 11; 2013-2025 are complete calendar years. Within 2013-2025, 42 of 2,132,218 rows (0.002%) lack at least one of the two outcome counts. Zero is a valid observed count; outcome value frequencies were not checked.",
+    "decisions": "Exclude partial years 2012 and 2026 so annual comparisons use complete calendar years. Exclude rows missing either person outcome count because casualties per crash cannot be computed; retain valid zero counts. This change narrows the planned period from all available years to 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "partly: reported casualties per police-reported crash are measurable, but this is not a direct measure of collision force, vehicle damage, traffic exposure, or stable reporting and therefore cannot establish overall crash severity",
+    "metric": "annual mean reported casualties per eligible crash: (number_of_persons_injured + number_of_persons_killed) summed across eligible rows and divided by eligible crash rows",
+    "denominator": "police-reported crash rows in the year with both number_of_persons_injured and number_of_persons_killed present",
+    "population": "all locations in NYC, complete calendar years 2013-2025, among rows with both person outcome counts present",
+    "filters": "exclude partial years 2012 and 2026 and rows missing either person outcome count; count each reported injured or killed person once in the combined casualty total; treat zero as observed",
+    "years": "2013 through 2025 inclusive; each is a complete calendar year according to the date coverage check",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This measures reported injured and killed people per eligible crash, not crash force, damage, or risk per trip; police-reported crashes may not represent all collisions or a consistent reporting process. The 2012 and 2026 partial years are omitted; 42 of 2,132,218 rows in 2013-2025 (0.002%) have missing outcome counts and are excluded."
+  }
+}

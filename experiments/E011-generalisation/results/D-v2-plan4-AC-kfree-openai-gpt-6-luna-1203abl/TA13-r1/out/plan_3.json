@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: identifies the ZIP code associated with the largest reported number of people killed in crashes, but not the highest fatality risk because population, traffic volume, and road exposure are unavailable",
+    "metric": "Sum of number_of_persons_killed across crash records",
+    "denominator": "No rate denominator; summed reported killed-person count among crashes assigned a usable ZIP code",
+    "population": "All police-reported NYC motor vehicle crashes in the file, with their reported persons-killed counts",
+    "filters": ["Use a ZIP code suitable for grouping; missing or invalid ZIP handling to be decided after the data check"],
+    "years": "All calendar years represented by crash_date in the file; determine exact range and partial years during data check",
+    "grouping": "ZIP code"
+  },
+  "initial_check_decisions": {
+    "number_of_persons_killed": "Check missingness only; determine from the data check whether affected crash records are excluded or retained with missing outcome counts disclosed. Do not treat unknown outcomes as zero without disclosure."
+  },
+  "data_check_decisions": {
+    "date_and_years": "All 2,269,187 rows have a date. 2012 covers only 2012-07-01 through 2012-12-31, and 2026 covers only 2026-01-01 through 2026-06-11; exclude both partial calendar years to compare ZIP totals over the same complete years, retaining 2013-2025 inclusive.",
+    "zip_code": "In 2013-2025, 660,027 of 2,132,218 crash rows (30.95%) have a missing/unknown or impossible/out-of-broad-NYC-range ZIP (660,026 missing/unknown, zero default, one impossible). Exclude these rows because they cannot be assigned to a ZIP; disclose the excluded share.",
+    "number_of_persons_killed": "Among final-period crashes with usable ZIPs, 28 outcome entries are missing. Retain these crash records in the crash population but sum only nonmissing reported killed-person values; missing entries are not assumed to be zero and are disclosed.",
+    "change_from_initial_plan": "Narrow the all-available-years period to complete calendar years 2013-2025 based on partial coverage at both file endpoints; operationalize usable ZIPs as five-digit codes in the broad 10000-11699 range."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP associated with the greatest reported killed-person total in the included period, but cannot identify the highest fatality risk because population, traffic volume, and road exposure denominators are unavailable",
+    "metric": "Sum of reported number_of_persons_killed across crash records with a nonmissing killed-person count",
+    "denominator": "No rate denominator; absolute sum of nonmissing killed-person counts on crashes with usable ZIPs",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-01-01 through 2025-12-31, with a five-digit ZIP code from 10000 through 11699; the fatality sum uses nonmissing number_of_persons_killed entries",
+    "filters": ["Keep crash_date years 2013-2025 inclusive", "Keep ZIP codes that are five digits and in the broad range 10000-11699; exclude missing, unknown, default, and impossible/out-of-range ZIPs", "For the fatality sum, include only nonmissing number_of_persons_killed entries; retain but do not impute missing entries"],
+    "years": "2013-2025 inclusive; complete calendar years",
+    "grouping": "Normalized five-digit ZIP code",
+    "limitations": "This is the sum of reported killed persons, not a fatality risk rate per resident, trip, vehicle-mile, or road exposure. The included years omit partial 2012 and 2026. In the included years, 660,027 of 2,132,218 (30.95%) crash rows lack a usable ZIP and are excluded; 28 of 1,472,191 usable-ZIP rows (0.0019%) also lack a killed-person count and do not contribute to the sum."
+  }
+}

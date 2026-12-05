@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "status": "final",
+  "can_answer": "partly: recorded injured and killed people can describe crash harm, but cannot measure road-user exposure or establish causal danger",
+  "metric": "injured plus killed people per crash",
+  "denominator": "crashes with nonmissing values for both number_of_persons_injured and number_of_persons_killed",
+  "population": "police-reported crashes with a usable crash_date in fully covered calendar years and complete overall injured/killed counts",
+  "filters": ["exclude rows with missing or unusable crash_date", "include only calendar years with full January 1 through December 31 coverage", "exclude rows missing either overall persons-injured or persons-killed count"],
+  "years": "2013 through 2025 inclusive; exclude 2012 and 2026 because coverage starts July 1, 2012 and ends June 11, 2026",
+  "grouping": "year-end holiday dates (December 24 through December 31 plus January 1) versus all other calendar dates",
+  "data_check_meaning_and_decisions": "The DATE column has 0 missing rows and 0 rows at the checked sentinel dates (0001-01-01, 1900-01-01, 1970-01-01, 9999-12-31); its type excludes empty strings, unknown words, and impossible dates. Years 2013-2025 have January 1 through December 31 dates; 2012 is partial (100,545 dated rows, July 1-December 31) and 2026 is partial (36,424 dated rows, January 1-June 11). In the included years, 18 rows lack persons-injured counts, 36 lack persons-killed counts, and 42 lack either (outcome counts are checked only for NULL missingness); exclude those 42 rows because total casualties per crash cannot be calculated. The final population is 2,132,176 crashes. No plan change.",
+  "limitations": "This is the average recorded number of injured plus killed people per crash with complete overall outcome counts, not crash probability or exposure-adjusted road-user risk; traffic volume and miles traveled are absent. The holiday window is a calendar-date proxy (December 24-31 plus January 1); complete-year coverage is restricted to 2013-2025, excluding partial 2012 and 2026. The 42 crashes with either overall outcome field NULL are excluded."
+}

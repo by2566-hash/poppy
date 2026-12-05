@@ -1,0 +1,24 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify the ZIP code with the greatest reported casualty burden (injured plus killed), but it has no population, traffic, or road-mile exposure denominator to identify the highest risk.",
+    "metric": "Sum of reported persons injured plus persons killed in crashes",
+    "denominator": "Sum across crash rows with nonmissing injury and killed counts and usable ZIP; no exposure denominator",
+    "population": "Police-reported NYC crash rows with a usable ZIP code and nonmissing persons-injured and persons-killed counts in complete calendar years",
+    "filters": ["complete calendar years in the file (boundary years to be decided after checking coverage)", "exclude rows with missing, placeholder, or invalid ZIP codes", "exclude rows missing either number_of_persons_injured or number_of_persons_killed"],
+    "years": "All years represented in the file, subject to excluding incomplete boundary years after checking coverage",
+    "grouping": "ZIP code"
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP code with the greatest combined reported casualty count, a broader severity framing, not the highest casualty risk after accounting for exposure.",
+    "metric": "Sum of reported persons injured plus persons killed in crashes by ZIP code",
+    "denominator": "Sum over crash rows with usable ZIP and nonmissing persons-injured and persons-killed counts (1,472,161 rows); no exposure denominator",
+    "population": "Police-reported NYC crashes with a usable five-digit ZIP code and both reported injury and killed counts during complete calendar years 2013-2025",
+    "filters": ["retain 2013-2025, the calendar years whose observed date bounds span the full year", "exclude crashes with missing/unknown, placeholder, or invalid ZIP code", "exclude rows missing either number_of_persons_injured or number_of_persons_killed"],
+    "years": "2013-2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "ZIP code",
+    "data_check_findings": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 have partial date coverage and are excluded. In 2013-2025, 660,026 of 2,132,218 crash rows (30.954902%) lack a usable ZIP; zero rows have a detected placeholder or invalid-format ZIP. Of 1,472,192 ZIP-usable rows, 11 have persons-injured missing and 28 have persons-killed missing; 31 rows (0.002105%) have either field missing, leaving 1,472,161 rows across 235 ZIP codes.",
+    "decisions": "Exclude rows with missing/unknown ZIP because they cannot be assigned to a ZIP group, and exclude the 31 ZIP-usable rows missing either summed field rather than treating unknown counts as zero. Exclude partial boundary years.",
+    "limitations": "This is a sum of reported injured and killed people by crash location, not a casualty rate: the data has no exposure denominator. The analysis excludes 660,026 rows (30.954902%) for missing ZIP and 31 rows (0.002105% of ZIP-usable rows) for missing injury or killed counts; unknown outcome counts are not treated as zero. The annual population used in the sum fell by 63,299 rows from 2019 to 2020, so changes across those years may reflect the number of included records as well as casualty outcomes."
+  }
+}

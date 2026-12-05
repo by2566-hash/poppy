@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported crashes with number_of_persons_killed greater than zero and at least one of the five vehicle-type codes containing 'truck' case-insensitively.",
+      "denominator": "None; an annual count of crash rows.",
+      "grouping": "Calendar year of crash_date; complete years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "A fatal-crash count directly addresses whether the number of deadly truck-involved crash events has increased.",
+      "probability": 0.4,
+      "answer": "Truck-identified fatal crashes rose from 5 in 2013 to 26 in 2025, reaching a high of 48 in 2024, so the count is higher than at the start but not steadily increasing.",
+      "interpretation": "By crash_date year for complete 2013–2025, this counts dated police-reported NYC crash rows with number_of_persons_killed greater than zero and a case-insensitive 'truck' match in any of the five vehicle-type fields; the count was 5 in 2013, 48 in 2024, and 26 in 2025. This is a defensible event-count reading of 'more deadly crashes,' but it is not normalized by truck trips, miles, or total crashes. The file cannot establish whether a killed person was in the truck, and a generic or unrecognized vehicle code may hide truck involvement. Checks found no missing crash dates, but 2012 (July–December) and 2026 (January–June 11) were partial and excluded; 3 of 181,516 truck-keyword rows had a missing killed count (2 in 2018 and 1 in 2025) and were excluded, while blank/unknown unused vehicle slots were retained when another slot matched; missing/unknown type codes occurred in 33,356 candidate rows in slot 1 and 511,067 in slot 2, so no truck status was inferred from unknown or Other values."
+    },
+    {
+      "id": 2,
+      "metric": "Annual sum of number_of_persons_killed across police-reported crashes with at least one of the five vehicle-type codes containing 'truck' case-insensitively.",
+      "denominator": "None; an annual count of reported people killed.",
+      "grouping": "Calendar year of crash_date; complete years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "Counting people killed captures the death toll, including multiple deaths from a single crash.",
+      "probability": 0.3,
+      "answer": "Reported deaths in truck-identified crashes rose from 5 in 2013 to 26 in 2025, with a high of 52 in 2024, so the latest complete year remains above the start despite a recent drop.",
+      "interpretation": "By crash_date year for complete 2013–2025, this sums number_of_persons_killed over dated police-reported NYC crash rows with a case-insensitive 'truck' match in any of the five vehicle-type fields; the sum was 5 in 2013, 52 in 2024, and 26 in 2025. This is a defensible measure of the number of reported deaths in truck-involved crashes and counts multiple deaths from one crash separately. It cannot attribute each death to a particular vehicle or measure deaths per truck trip or mile, and generic or unrecognized vehicle codes may hide truck involvement. Checks found no missing crash dates, but 2012 (July–December) and 2026 (January–June 11) were partial and excluded; 3 of 181,516 truck-keyword rows had a missing killed count (2 in 2018 and 1 in 2025) and were excluded because their death contribution was unknown, while blank/unknown unused vehicle slots were retained if another slot matched; missing/unknown type codes occurred in 33,356 candidate rows in slot 1 and 511,067 in slot 2, so no truck status was inferred from unknown or Other values."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of truck-identified police-reported crashes with number_of_persons_killed greater than zero.",
+      "denominator": "All truck-identified police-reported crashes in that complete calendar year with nonmissing number_of_persons_killed.",
+      "grouping": "Calendar year of crash_date; complete years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "The fatal-crash share compares severity conditional on a reported truck-involved crash rather than only comparing raw totals.",
+      "probability": 0.3,
+      "answer": "The fatal-crash share increased from 0.080% (5 of 6,225) in 2013 to 0.293% (26 of 8,859) in 2025, peaking at 0.518% in 2024, though it is not a per-mile or per-trip risk.",
+      "interpretation": "For complete 2013–2025 calendar years grouped by crash_date year, this divides truck-identified crash rows with number_of_persons_killed greater than zero by all truck-identified rows with a nonmissing killed count, using a case-insensitive 'truck' match in any of the five vehicle-type fields; the share was 0.080% in 2013, peaked at 0.518% in 2024, and was 0.293% in 2025. This is a defensible comparison of fatal severity conditional on a police-reported truck-identified crash, and controls for the changing count of such crashes in the denominator. It leaves unanswered whether truck crash risk per trip or mile increased because exposure is unavailable, and generic or unrecognized vehicle codes may hide truck involvement. Checks found no missing crash dates, but 2012 (July–December) and 2026 (January–June 11) were partial and excluded; 3 of 181,516 truck-keyword rows had a missing killed count (2 in 2018 and 1 in 2025) and were excluded from both numerator and denominator, while blank/unknown unused vehicle slots were retained if another slot matched; missing/unknown type codes occurred in 33,356 candidate rows in slot 1 and 511,067 in slot 2, so no truck status was inferred from unknown or Other values."
+    }
+  ]
+}

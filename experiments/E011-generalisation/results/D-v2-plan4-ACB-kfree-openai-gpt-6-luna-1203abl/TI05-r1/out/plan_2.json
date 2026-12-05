@@ -1,0 +1,16 @@
+{
+  "status": "partly",
+  "answerable_part": "The file can show Manhattan-assigned crash records as a share of all dated NYC crash records by year, but it cannot establish vehicle-level crash risk, identify crashes inside the toll zone, or estimate a causal effect of pricing.",
+  "metric": "Annual percentage of dated NYC police-reported crash-record rows assigned to Manhattan.",
+  "denominator": "All dated crash-record rows in NYC for that calendar year, including rows with NULL, blank, unknown-word, or unrecognized borough; one row per crash.",
+  "population": "All police-reported crashes with crash_date in calendar years 2013 through 2025 inclusive; numerator is the subset whose trimmed, case-insensitive borough is Manhattan.",
+  "filters": ["crash_date in 2013-2025 inclusive"],
+  "years": "2013-2025 inclusive; 2012 and 2026 are omitted because their observed date spans cover only part of those calendar years.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_implications_and_decisions": {
+    "date_coverage": "There are 0 rows missing crash_date; valid dates range from 2012-07-01 through 2026-06-11. Use complete date-span years 2013-2025 and exclude all dated rows from partial 2012 (100,545 rows) and 2026 (36,424 rows). This changes the initial all-years plan to avoid comparing partial calendar years.",
+    "borough_column": "On 2013-2025 dated rows, 659,713 of 2,132,218 rows (30.9%) have NULL borough; empty, recognized unknown-word, and unrecognized borough values each occur on 0 rows. Keep NULL borough and any other unknown values in the denominator but not the Manhattan numerator; match Manhattan after trimming whitespace and ignoring case.",
+    "population_after_decisions": "The denominator is all 2,132,218 dated NYC crash-record rows; 322,466 rows qualify for the Manhattan numerator."
+  },
+  "limitations": ["The share is relative to all NYC crash records, not a vehicle-exposure risk measure; no vehicle count, vehicle miles, traffic volume, or other exposure denominator is provided.", "The file has no toll-zone boundary or zone membership field; Manhattan borough includes places outside the toll zone and cannot isolate its crashes.", "The file is observational and has no counterfactual design, so a before/after pattern cannot establish that congestion pricing caused a change.", "NULL borough values are kept in the denominator and excluded from the numerator: 659,713 of 2,132,218 dated 2013-2025 rows (30.9%).", "Partial date-span years 2012 and 2026 are excluded; the full calendar date span observed for 2025 does not independently verify reporting completeness."]
+}

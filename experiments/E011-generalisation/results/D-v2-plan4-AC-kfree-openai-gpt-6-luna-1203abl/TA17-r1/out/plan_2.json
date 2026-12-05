@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "status": "final plan",
+  "can_answer": "partly: the data can compare recorded injury-and-death casualty burden per police-reported crash on year-end holiday dates with other dates, but it has no traffic-volume or travel-exposure denominator and cannot establish individual road-user risk or overall danger causally",
+  "metric": "mean reported persons injured or killed per police-reported crash (sum of number_of_persons_injured and number_of_persons_killed, divided by crash records)",
+  "denominator": "police-reported crash records with nonmissing values in both number_of_persons_injured and number_of_persons_killed, separately for each date group",
+  "population": "police-reported crash records dated in 2013–2025 inclusive, restricted to records with both outcome counts available",
+  "filters": ["Keep complete calendar years determined from crash_date coverage; exclude rows with missing or unusable crash_date.", "Exclude crash records missing either number_of_persons_injured or number_of_persons_killed from the casualty-per-crash calculation."],
+  "years": "2013–2025 inclusive; exclude partial years 2012 and 2026",
+  "grouping": "year-end holiday dates (December 24 through January 1 inclusive, by month and day) versus all other dates",
+  "date_definition": "A date is in the year-end holiday group if it is December 24–31 or January 1.",
+  "data_check_meaning_and_decisions": "Resolved the initial complete-year specification to 2013–2025 after the coverage check found the file spans 2012-07-01 through 2026-06-11. Keep records dated in 2013–2025 with both casualty counts present. Of the 2,132,218 records in these years, 18 have missing number_of_persons_injured and 36 have missing number_of_persons_killed; 42 unique records (0.002%) have at least one missing count and are excluded from the per-crash calculation. Keep zero counts as meaningful values. crash_date has no missing rows or checked sentinel dates. Exclude 2012 (100,545 records) and 2026 (36,424 records) because they are partial years. The data does not measure traffic or travel exposure, so this compares casualty burden conditional on a reported crash, not individual road-user risk."
+}

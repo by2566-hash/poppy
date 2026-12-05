@@ -1,0 +1,3 @@
+I’ll check the dataset’s date coverage, then create charts of what crash records can support. Since the listed columns contain no weather or traffic-exposure measure, they cannot establish whether rain raised crash risk.
+ANSWER: Rain-related crash risk cannot be determined from these fields; annual crash records declined from 203,742 in 2013 to 85,546 in 2025, about 58% lower.  
+Rain-related crash risk cannot be determined from these fields; pooled daily crash counts were highest in June at 485.2 per day and lowest in April at 421.3 per day.

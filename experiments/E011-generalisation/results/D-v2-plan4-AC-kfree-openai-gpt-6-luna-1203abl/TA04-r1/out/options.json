@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each complete calendar year, count crashes with the exact label 'Driver Inattention/Distraction' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5; count each crash once.",
+      "denominator": "No denominator; annual count of qualifying crashes.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "A direct annual count is a defensible way to track how many police-reported crashes had distraction recorded as a contributing factor.",
+      "probability": 0.45,
+      "answer": "This data answers only part of the question: crashes with the exact recorded factor label numbered 23,634 in 2013, peaked at 60,304 in 2018, and numbered 22,353 in 2025, which does not establish the trend in distracted driving itself.",
+      "interpretation": "The chart counts each NYC police-reported crash once if any of its five vehicle-factor fields exactly records 'Driver Inattention/Distraction', grouped by complete calendar years 2013-2025; partial 2012 and 2026 are excluded. The recorded-label count rose from 23,634 in 2013 to a peak of 60,304 in 2018 and was 22,353 in 2025, so this is a defensible measure of reported attribution volume. It cannot determine distracted-driving prevalence or exposure-adjusted risk. The check found 100,545 crashes in partial 2012 and 36,424 in partial 2026, which are excluded; among retained years, missing/unknown factor entries in slots 1-5 were respectively 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 (slot counts overlap), and these crashes remain but are unclassified unless another slot has the exact label; impossible labels could not be independently tested because no allowed-value list is supplied."
+    },
+    {
+      "id": 2,
+      "metric": "For each complete calendar year, count crashes with the exact label 'Driver Inattention/Distraction' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, counting each crash once, divided by all police-reported crashes that year.",
+      "denominator": "All crashes with a nonmissing crash_date in 2013-2025, including crashes with missing or Unspecified factor entries.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "The annual share is a defensible way to compare distraction-attributed crashes relative to the total number of reported crashes in each year.",
+      "probability": 0.55,
+      "answer": "This data answers only part of the question: the share of crashes with the exact recorded factor label was 11.6% in 2013, peaked at 27.5% in 2019, and was 26.1% in 2025, which does not establish the trend in distracted driving itself.",
+      "interpretation": "The chart divides the number of NYC police-reported crashes with the exact 'Driver Inattention/Distraction' label in any of five vehicle-factor fields (each crash once) by all crashes in that year, for complete calendar years 2013-2025; partial 2012 and 2026 are excluded. The share was 11.6% in 2013, peaked at 27.5% in 2019, and was 26.1% in 2025, making it a defensible comparison of how much reported crash volume had this attribution. It cannot establish distracted-driving prevalence or exposure-adjusted risk, and the denominator is crashes rather than trips or miles driven. The check found 100,545 crashes in partial 2012 and 36,424 in partial 2026, which are excluded; missing/unknown factor entries in retained years totaled 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 in slots 1-5 respectively (overlapping counts), and remain in the denominator but are unclassified unless another slot has the exact label; impossible labels could not be independently tested because no allowed-value list is supplied."
+    }
+  ]
+}

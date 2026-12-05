@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: compare calendar-day frequency of police-reported crashes with at least one person injured or killed on weekends versus weekdays; the file cannot establish risk per trip, vehicle-mile, or traffic exposure",
+    "metric": "Mean number of serious crashes per observed calendar day, where serious means at least one person injured or killed in that crash",
+    "denominator": "Observed calendar days in the relevant day-type group (weekend = Saturday and Sunday; weekday = Monday through Friday)",
+    "population": "Police-reported NYC motor vehicle crashes with usable crash_date and both person injury/death fields present",
+    "filters": ["Exclude rows without usable crash_date", "Exclude rows missing number_of_persons_injured or number_of_persons_killed", "Exclude partial first and last calendar years"],
+    "years": "All represented years, provisionally excluding partial endpoint years",
+    "grouping": "Weekend versus weekday, derived from crash_date"
+  },
+  "data_check": {
+    "facts": [
+      "crash_date is missing in 0 rows; tested default dates 0001-01-01, 1900-01-01, and 1970-01-01 each occur 0 times.",
+      "The file's first observed date is 2012-07-01 and its last observed date is 2026-06-11; 2012 (100,545 rows) and 2026 (36,424 rows) are partial endpoint years and are excluded.",
+      "Years 2013-2025 are retained; they contain 2,132,218 rows with usable dates. Of these, 18 have number_of_persons_injured missing, 36 have number_of_persons_killed missing, and 42 have either field missing; 2,132,176 rows remain classifiable."
+    ],
+    "decisions": "Exclude the two partial endpoint years. Exclude the 42 retained-year rows missing either seriousness field, rather than treating missing as zero. Keep all other retained-year rows; no crash-date missing or tested default-date rows are present."
+  },
+  "final_plan": {
+    "answerability": "partly: answers whether weekend days have a higher calendar-day frequency of reported serious crashes than weekdays; does not measure exposure-adjusted risk",
+    "metric": "Mean number of serious crashes per calendar day in each day-type group; serious means number_of_persons_injured > 0 or number_of_persons_killed > 0 for a crash",
+    "denominator": "Count of calendar Saturdays and Sundays combined for the weekend rate, or calendar Mondays through Fridays combined for the weekday rate, across 2013-2025",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-2025 with nonmissing number_of_persons_injured and number_of_persons_killed; each crash counted once",
+    "filters": ["Keep crash_date years 2013 through 2025", "Exclude rows with either seriousness field missing"],
+    "years": "2013-2025 inclusive; partial 2012 and 2026 excluded",
+    "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday-Friday), based on crash_date",
+    "limitations": "This is an unadjusted count per calendar day, not risk per trip, vehicle-mile, or traffic volume. It covers only police-reported crashes and excludes 42 of 2,132,218 retained-year dated rows (about 0.002%) because a seriousness field is missing; 2012 and 2026 are excluded as partial years."
+  }
+}

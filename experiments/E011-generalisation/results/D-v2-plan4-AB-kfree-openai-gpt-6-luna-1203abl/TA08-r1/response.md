@@ -1,0 +1,5 @@
+I’ll compare defensible crash-based measures of “danger” by season, check the relevant row coverage and data quality before calculating outcomes, then save and review the charts and options.
+The date checks support using 13 complete years (2013–2025); the partial edge years are excluded. For the casualty framing, 42 complete-year crash rows have at least one missing injury/death field, so I’ll exclude those rather than count unknown values as zero.
+ANSWER:
+1. This data cannot establish whether summer is most dangerous per trip or mile; it shows summer had the highest mean police-reported crash count, 42,448.4 crashes per year, across 2013–2025.
+2. This data cannot establish whether summer is most dangerous per trip or mile; among crashes with both outcome fields reported, summer had the highest mean injured-plus-killed count, 15,073.8 people per year.

@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "sum of number_of_pedestrians_injured and number_of_pedestrians_killed",
+      "denominator": "none; absolute count of recorded pedestrian casualties",
+      "grouping": "Saturday/Sunday 22:00–03:59; Saturday/Sunday at all other times; Monday–Friday 22:00–03:59; Monday–Friday at all other times, with weekend assigned by calendar date",
+      "chart_type": "horizontal bar chart",
+      "reason": "A total-casualty count is a direct, understandable measure of the recorded harm burden across time categories.",
+      "probability": 0.35,
+      "answer": "This dataset cannot establish whether weekend late nights are NYC pedestrians’ most dangerous hours per pedestrian; it recorded 5,699 pedestrian casualties in weekend late-night crashes during 2013–2025, compared with 90,908 during weekday other hours.",
+      "interpretation": "Because the data include no pedestrian-trip or exposure denominator, this chart cannot establish which period is most dangerous per pedestrian; it shows 5,699 recorded pedestrian injuries plus deaths in weekend late-night crashes versus 90,908 during weekday other hours. It sums the reported pedestrian injury and death fields across NYC police-reported crashes in complete years 2013–2025, using four groups: Saturday/Sunday 22:00–03:59, Saturday/Sunday at other times, Monday–Friday 22:00–03:59, and Monday–Friday at other times; weekend follows crash calendar date, so Friday late evening is weekday. It leaves unanswered the risk to an individual pedestrian because the number of people walking at each time is unknown. The check found 2012 (100,545 eligible rows) and 2026 (36,424) were partial and excluded; 2,132,218 eligible complete-year rows remain with no missing date, time, injury, or death values, and 23,787 midnight records were retained in late night despite possible default coding."
+    },
+    {
+      "id": 2,
+      "metric": "sum of number_of_pedestrians_killed",
+      "denominator": "none; absolute count of recorded pedestrian deaths",
+      "grouping": "Saturday/Sunday 22:00–03:59; Saturday/Sunday at all other times; Monday–Friday 22:00–03:59; Monday–Friday at all other times, with weekend assigned by calendar date",
+      "chart_type": "horizontal bar chart",
+      "reason": "Fatalities are a clear measure of the most severe pedestrian outcome and can reveal whether the timing pattern differs for deaths.",
+      "probability": 0.25,
+      "answer": "This dataset cannot establish whether weekend late nights are NYC pedestrians’ most dangerous hours per pedestrian; it recorded 143 pedestrian deaths in weekend late-night crashes during 2013–2025, compared with 1,027 during weekday other hours.",
+      "interpretation": "Because the data include no pedestrian-trip or exposure denominator, this chart cannot establish which period is most dangerous per pedestrian; it shows 143 recorded pedestrian deaths in weekend late-night crashes versus 1,027 during weekday other hours. It sums recorded pedestrian deaths in NYC police-reported crashes in complete years 2013–2025, using four groups: Saturday/Sunday 22:00–03:59, Saturday/Sunday at other times, Monday–Friday 22:00–03:59, and Monday–Friday at other times; weekend follows crash calendar date, so Friday late evening is weekday. Fatality count is a defensible severe-harm measure, but the chart leaves individual pedestrian risk unanswered because the number of people walking at each time is unknown. The check found 2012 (100,545 eligible rows) and 2026 (36,424) were partial and excluded; 2,132,218 eligible complete-year rows remain with no missing date, time, or death values, and 23,787 midnight records were retained in late night despite possible default coding."
+    },
+    {
+      "id": 3,
+      "metric": "eligible crashes with number_of_pedestrians_injured + number_of_pedestrians_killed greater than zero per 100 eligible crashes",
+      "denominator": "all NYC police-reported crashes in each time category with valid date/time and nonmissing pedestrian injury and death counts",
+      "grouping": "Saturday/Sunday 22:00–03:59; Saturday/Sunday at all other times; Monday–Friday 22:00–03:59; Monday–Friday at all other times, with weekend assigned by calendar date",
+      "chart_type": "horizontal bar chart",
+      "reason": "A per-crash share controls for the differing number of reported crashes in each time category while keeping the outcome at the crash level.",
+      "probability": 0.4,
+      "answer": "This dataset cannot establish whether weekend late nights are NYC pedestrians’ most dangerous hours per pedestrian; 4.76 of every 100 eligible weekend late-night crashes had a recorded pedestrian casualty, compared with 6.21 per 100 weekday other-hours crashes.",
+      "interpretation": "Because pedestrian trips or exposure are unavailable, this chart cannot establish individual pedestrian risk; it shows that 4.76 per 100 eligible weekend late-night crashes had a recorded pedestrian injury or death, versus 6.21 per 100 weekday other-hours crashes. The numerator is eligible police-reported crashes with at least one recorded pedestrian injury or death and the denominator is all eligible crashes in that category, for complete years 2013–2025; the four groups are Saturday/Sunday 22:00–03:59, Saturday/Sunday at other times, Monday–Friday 22:00–03:59, and Monday–Friday at other times, with weekend assigned by crash calendar date so Friday late evening is weekday. This crash-level proportion is defensible because it adjusts the observed casualty-crash count for the number of reported crashes in each category, but it does not adjust for pedestrian volume or risk per trip. The check found 2012 (100,545 eligible rows) and 2026 (36,424) were partial and excluded; 2,132,218 eligible complete-year rows remain with no missing date, time, injury, or death values, and 23,787 midnight records were retained in late night despite possible default coding."
+    }
+  ]
+}

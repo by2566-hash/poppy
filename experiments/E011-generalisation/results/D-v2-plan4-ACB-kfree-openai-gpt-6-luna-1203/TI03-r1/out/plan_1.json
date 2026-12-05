@@ -1,0 +1,33 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer_question": "partly: the file has crash dates but no weather, rainfall, traffic exposure, or non-crash travel records, so it cannot estimate whether rain changed crash risk; this framing shows annual crash counts only",
+    "metric": "number of police-reported crash rows per calendar year",
+    "denominator": "none; this is a count, not a rate",
+    "population": "all police-reported NYC motor vehicle crashes with crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive, calendar years",
+    "grouping": "calendar year derived from crash_date"
+  },
+  "data_check": {
+    "check_file": "./out/check_1.csv",
+    "facts_and_decisions": [
+      "The scoped 2013-2025 population has 2,132,218 crash rows; yearly counts are in check_1.csv.",
+      "Every year from 2013 through 2025 has date coverage from January 1 through December 31; no year in scope is partial.",
+      "crash_date is the only plan filter/grouping column. The date-range restriction defines the scoped rows, so NULL dates cannot be assigned to a year within this population; no other columns or rows are checked or filtered."
+    ],
+    "what_this_means": "The population remains all dated crash rows in the requested calendar years, with no additional exclusions. Complete calendar-year date coverage supports comparing full-year counts, but it does not supply weather or travel-exposure information.",
+    "decisions": ["Keep all rows in the year range and disclose that the measure is a reported crash count, not crash risk."],
+    "changes": "No change to the initial plan."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: this dataset cannot determine whether rain raised crash risk because it has no weather/rainfall measure and no non-crash traffic or travel-exposure denominator; it can show annual police-reported crash counts",
+    "metric": "number of police-reported NYC motor vehicle crash rows per calendar year",
+    "denominator": "not applicable to a count; each row represents one reported crash, and no exposure denominator is available",
+    "population": "all police-reported NYC motor vehicle crashes with a non-NULL crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date is from 2013-01-01 inclusive through 2026-01-01 exclusive"],
+    "years": "2013-2025 inclusive; all 13 years have full January 1-December 31 date coverage",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "Counts describe police-reported crashes, not risk per trip, mile, or other exposure. The file has no weather or rainfall field, so it cannot attribute annual changes to rain; crash_date NULL rows cannot be assigned to the requested years and are outside the dated population."
+  }
+}

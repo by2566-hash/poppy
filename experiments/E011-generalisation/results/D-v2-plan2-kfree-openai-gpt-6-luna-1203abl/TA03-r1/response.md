@@ -1,0 +1,5 @@
+The data show a sharp jump in “Unsafe Speed” coding between 2015 and 2016, while the share of crashes with the primary factor marked “Unspecified” falls substantially across the period. I’m treating the charts as trends in recorded attribution—not proof that underlying speeding itself increased—and excluding partial 2026.
+ANSWER:
+1. Crashes with police-recorded Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, with a sharp 2016 jump that makes changing factor reporting a key caveat (`out/option_1.png`).
+2. The share of crashes with Unsafe Speed recorded rose from 0.11% in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, though changing factor documentation may contribute (`out/option_2.png`).
+3. Reported injuries in crashes with Unsafe Speed recorded rose from 72 in 2013 to 2,818 in 2025, after peaking at 3,541 in 2023; this does not establish speed caused those injuries (`out/option_3.png`).

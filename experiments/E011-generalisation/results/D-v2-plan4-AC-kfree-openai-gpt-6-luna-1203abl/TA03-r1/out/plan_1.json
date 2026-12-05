@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: can track NYC police-reported crashes in which at least one listed contributing factor is Unsafe Speed, but cannot establish the broader level of speeding or risk per trip/mile",
+    "metric": "Annual number of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Unsafe Speed",
+    "denominator": "None for a count; every crash row in the selected years is in the population",
+    "population": "One row per police-reported NYC motor vehicle crash dated 2013 or later",
+    "filters": ["crash_date year >= 2013"],
+    "years": "2013 through the latest year present in the file; check whether the endpoint year is partial",
+    "grouping": "Calendar year of crash_date; a crash is counted once even if Unsafe Speed appears in multiple factor columns"
+  },
+  "data_check_decisions": {
+    "facts": "There are 2,132,218 crashes in complete calendar years 2013-2025. The file ends on 2026-06-11, so 2026 is partial (36,424 rows) and is excluded. No crash_date values are NULL. In 2013-2025, contributing_factor_vehicle_1 is NULL in 7,966 rows and Unspecified in 687,036 rows (32.2%); blank strings are absent. Factor_vehicle_1 missing/unknown/default counts by year are 119,377/203,742 in 2013 (58.6%), 98,047/217,708 in 2015 (45.0%), 64,251/229,833 in 2016 (28.0%), and 22,619/85,546 in 2025 (26.4%). Slots 2-5 have no blank strings but many NULL or Unspecified values (NULL counts: 349,166; 1,977,334; 2,096,656; 2,122,441 respectively), commonly reflecting no additional listed factor. The data dictionary has no exhaustive category list, so impossible factor strings cannot be independently identified. 2,131,639 rows have at least one factor slot missing or Unspecified, largely due to optional later slots.",
+    "decisions": "Exclude 2026 because it is incomplete, and use complete years 2013-2025. Keep the remaining crash population intact. Count a crash only when Unsafe Speed is explicitly recorded in any of its five contributing-factor slots, at most once; do not infer that missing or Unspecified entries mean speeding was absent. Disclose incomplete and changing factor reporting, including the sharp decrease in missing/Unspecified primary-factor values between 2015 and 2016, which coincides with a sharp increase in explicit Unsafe Speed counts and weakens year-to-year comparability. Do not remove crashes with unknown factor entries because that would select on reporting completeness."
+  },
+  "final_plan": {
+    "can_answer": "partly: measures explicit Unsafe Speed attributions among police-reported NYC crashes, not the overall prevalence of speeding or risk per trip/mile",
+    "metric": "Annual number of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Unsafe Speed, matched case-insensitively after trimming whitespace",
+    "denominator": "None for a count; all crash rows in each included year are retained as the population, and each qualifying crash is counted once",
+    "population": "One row per police-reported NYC motor vehicle crash dated in complete calendar years 2013 through 2025",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is a count of crashes with an explicitly recorded Unsafe Speed contributing factor, not a direct measure of all speeding or exposure-adjusted risk; unknown/Unspecified factor entries are retained but are not treated as affirmative speed reports. Missing/Unspecified values in contributing_factor_vehicle_1 fall from 45.0% of crashes in 2015 to 28.0% in 2016, coinciding with a sharp increase in explicit speed reports and weakening comparability. 2026 is omitted because the file covers only through 2026-06-11."
+  }
+}

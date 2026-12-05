@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of police-reported motor vehicle crashes per complete calendar year, by meteorological season",
+      "denominator": "Number of complete calendar years represented in the file",
+      "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+      "chart_type": "bar chart",
+      "reason": "Crash counts are a direct measure of reported crash volume and show whether the number of recorded crashes is concentrated in a season.",
+      "probability": 0.45,
+      "answer": "This dataset cannot establish whether summer is most dangerous per trip or mile; it shows summer had the highest mean police-reported crash count, 42,448.4 crashes per year, among the four seasons.",
+      "interpretation": "This answers the question only partly: it measures mean police-reported crash rows per complete calendar year from 2013 through 2025 (13 years), with winter defined as December-February, spring March-May, summer June-August, and fall September-November; summer averages 42,448.4 crashes per year, the largest seasonal mean. Crash volume is a defensible measure of how many reported crashes occur in each season, and averaging over the same 13 complete years gives each season the same time denominator. It leaves unanswered whether risk per trip, mile, or time spent on NYC streets is higher in summer because the data has no traffic or travel exposure denominator. The file covers 2012-07-01 to 2026-06-11, so 100,545 rows in partial 2012 and 36,424 in partial 2026 are excluded; among the 2,132,218 rows in complete years, date missing/impossible/default-value and invalid season-group counts are 0, so all are retained."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of reported people injured plus reported people killed in police-reported motor vehicle crashes per complete calendar year, by meteorological season",
+      "denominator": "Number of complete calendar years represented in the file",
+      "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+      "chart_type": "bar chart",
+      "reason": "Reported injury and death counts measure the human harm burden of crashes, which is a relevant complement to crash volume.",
+      "probability": 0.55,
+      "answer": "This dataset cannot establish whether summer is most dangerous per trip or mile; among complete-outcome crash rows, summer had the highest mean reported injured-plus-killed count, 15,073.8 people per year.",
+      "interpretation": "This answers the question only partly: it measures the mean number of reported people injured plus reported people killed per complete calendar year from 2013 through 2025 (13 years), counting each person equally and using only crash rows with both outcome fields reported; winter is December-February, spring March-May, summer June-August, and fall September-November, and summer averages 15,073.8 reported people per year. This is a defensible measure of reported human harm burden, averaged over the same 13 complete calendar years, although it does not weight deaths more heavily than injuries. It leaves unanswered whether individual travel is riskier in summer because the data has no traffic or travel exposure denominator. The file covers 2012-07-01 to 2026-06-11, so 100,545 rows in partial 2012 and 36,424 in partial 2026 are excluded; among 2,132,218 complete-year rows, 18 lack the injury field, 36 lack the killed field, and 42 (0.0020%) lack either, so those 42 are excluded rather than treated as zero, leaving 2,132,176 complete-outcome rows; date and season-group quality counts are 0."
+    }
+  ]
+}

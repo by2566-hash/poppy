@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can show crashes with a recorded alcohol-involvement contributing factor, but cannot establish that alcohol caused a crash or identify unrecorded involvement",
+    "metric": "Annual number of crash rows with an exact 'Alcohol Involvement' value in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Count of police-reported crash rows in the year; this is a count metric, not a rate",
+    "population": "All police-reported motor vehicle crash rows dated in a calendar year represented in the file",
+    "filters": ["No crash rows filtered out; count a crash as alcohol-recorded if at least one of the five contributing-factor columns exactly equals 'Alcohol Involvement'"],
+    "years": "All calendar years present in crash_date; inspect coverage and decide whether incomplete edge years should be excluded",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_and_decisions": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and begins July 1; 2026 has 36,424 rows and ends June 11. The fully covered intervening calendar years 2013-2025 contain 2,132,218 rows. crash_date is NULL on 0 rows. In 2013-2025, contributing_factor_vehicle_1 is NULL on 7,966 rows, blank on 0, Unknown/Unspecified on 687,036, and contains a malformed/unrecognized value on 2,074; vehicle_2 is NULL on 349,166, blank on 0, Unknown/Unspecified on 1,495,174, and malformed/unrecognized on 77; vehicle_3 is NULL on 1,977,334, blank on 0, Unknown/Unspecified on 144,122, and malformed/unrecognized on 5; vehicle_4 is NULL on 2,096,656, blank on 0, Unknown/Unspecified on 33,484, and malformed/unrecognized on 0; vehicle_5 is NULL on 2,122,441, blank on 0, Unknown/Unspecified on 9,198, and malformed/unrecognized on 0. The malformed/unrecognized counts refer to values '1', '80', or 'Illnes'; factor-column counts can overlap across columns.",
+    "decisions": "Exclude the partial edge years 2012 and 2026, retaining 2013-2025 for comparable full-calendar-year counts; this drops 136,969 candidate rows. Keep all rows in 2013-2025, including rows with NULL, blank, Unknown, Unspecified, or malformed/unrecognized factor entries, and count alcohol-recorded crashes only when at least one field has the exact positive label. Such uninformative factor entries may conceal alcohol involvement, so the metric is recorded involvement rather than total alcohol-related crashing. No change to the alcohol classification; the initial all-years range is narrowed to complete years because the endpoints are partial.",
+    "limitation": "Factor fields contain substantial NULL and Unknown/Unspecified values, especially in vehicle_2 through vehicle_5, plus 2,074 malformed/unrecognized values in vehicle_1 (and 77 and 5 in vehicle_2 and vehicle_3); these rows remain in the population but do not count as alcohol-recorded unless another field has the exact positive label. Partial years 2012 and 2026 are excluded. The contributing-factor fields do not establish causation or detect alcohol involvement that was not recorded."
+  },
+  "final_plan": {
+    "answerability": "partly: measures annual counts of crashes with a recorded alcohol-involvement contributing factor, not all crashes caused or influenced by alcohol",
+    "metric": "Annual count of distinct crash rows with an exact 'Alcohol Involvement' value in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Count of all police-reported crash rows in the calendar year; the displayed metric is a count, not a rate",
+    "population": "All police-reported motor vehicle crash rows in complete calendar years 2013-2025",
+    "filters": ["Keep all crash rows in 2013-2025; classify a crash once if any of the five contributing-factor fields exactly equals 'Alcohol Involvement'; NULL, blank, Unknown, and Unspecified values alone do not qualify"],
+    "years": "2013-2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The final population has 2,132,218 rows. The factor fields contain many NULL or Unknown/Unspecified values and some malformed/unrecognized values (see check_1.csv), which are retained and can leave alcohol involvement unidentified; the count is of recorded factor labels, not causal attribution or all alcohol-involved crashes. The 2012 and 2026 edge years are partial and excluded (100,545 and 36,424 rows, respectively)."
+  }
+}

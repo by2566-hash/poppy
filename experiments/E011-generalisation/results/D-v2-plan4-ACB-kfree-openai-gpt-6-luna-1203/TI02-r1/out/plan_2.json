@@ -1,0 +1,37 @@
+{
+  "status": "final",
+  "can_answer_question": "partly: the file can show each borough's share of NYC police-reported crash records in each year, but it has no resident-population denominator and cannot establish crashes per resident or which borough has the highest rate per resident.",
+  "metric": "Within each year, the percentage of all police-reported crash records attributed to each borough (including Unassigned/other).",
+  "denominator": "All crash-record rows in the same year, including rows with missing or unrecognized borough; this is a share of crash records, not residents.",
+  "population": "One row per police-reported motor vehicle crash in New York City, restricted to crash dates in 2013–2025 inclusive; include rows with missing or unrecognized borough as an Unassigned/other group.",
+  "filters": ["crash_date year from 2013 through 2025 inclusive; no borough or outcome filter"],
+  "years": "2013–2025 inclusive",
+  "grouping": "Year and borough, preserving missing, blank, unknown, or impossible borough values as Unassigned/other; calculate each borough group's share of that year's all crash rows.",
+  "data_check": {
+    "population_rows": 2132218,
+    "crash_date_null_rows_in_file": 0,
+    "rows_outside_2013_2025": 136969,
+    "borough_null_rows": 659713,
+    "borough_null_share": "30.940223%",
+    "borough_blank_unknown_or_unrecognized_rows": 0,
+    "annual_population_rows": {
+      "2013": 203742,
+      "2014": 206046,
+      "2015": 217708,
+      "2016": 229833,
+      "2017": 231007,
+      "2018": 231564,
+      "2019": 211486,
+      "2020": 112918,
+      "2021": 110558,
+      "2022": 103887,
+      "2023": 96607,
+      "2024": 91316,
+      "2025": 85546
+    },
+    "largest_adjacent_year_row_change": "2019 to 2020: -98,568 rows",
+    "year_coverage": "All included years 2013–2025 have observed dates from January 1 through December 31; no included year is partial by observed date range."
+  },
+  "decisions_after_data_check": "Exclude rows outside 2013–2025 because the plan is restricted to those calendar years. No rows have a NULL crash_date. Keep all 659,713 rows with NULL borough (30.940223% of the period population) as a separate Unassigned/other group, and include them in each year's denominator; there are no blank, unknown-marker, or other unrecognized borough values.",
+  "limitations": "This file has no resident-population denominators, so it cannot answer which borough had the highest crashes-per-resident rate. The metric is each borough's share of all police-reported crash-record rows in a calendar year, not a resident rate; 30.940223% of period records lack a borough and are shown as Unassigned/other. Annual row totals vary substantially, with a reduction of 98,568 from 2019 to 2020, so changes in share may reflect the denominator. Observed dates span all calendar days in every included year, though that does not establish reporting completeness."
+}

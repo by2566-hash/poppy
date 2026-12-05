@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can trend the share of factor-reportable crashes with a recorded Driver Inattention/Distraction factor, but cannot establish all distracted-driving crashes or whether the underlying behavior is becoming more common.",
+    "metric": "Annual share of factor-reportable crash rows with Driver Inattention/Distraction recorded in any of the five contributing-factor columns.",
+    "denominator": "Crash rows with at least one of the five contributing-factor fields containing a non-missing, non-unknown factor value; numerator is the subset with the distraction category in any factor field.",
+    "population": "Police-reported NYC crash rows in the selected calendar years with at least one usable contributing-factor value; each crash is counted once.",
+    "filters": ["Use all years represented in crash_date; after the data check, omit any year whose observed file coverage is only partial.", "Exclude rows without any usable factor value from numerator and denominator.", "Treat a distraction match as case-insensitive after trimming whitespace; do not infer distraction from other fields."],
+    "years": "All calendar years represented by crash_date, retaining complete calendar years only after checking date coverage.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": "check_2.csv",
+    "meaning_and_decisions": [
+      "The file spans 2012-07-01 through 2026-06-11, so 2012 and 2026 have partial observed coverage; exclude them and use complete years 2013-2025.",
+      "Across complete years, 695002 of 2132218 crash rows have no usable factor value in any of the five contributing-factor fields and are excluded from numerator and denominator. The individual factor columns have many missing-like/Unspecified entries (695002 in factor 1, 1844340 in factor 2, and at least 2121456 in factors 3-5); a crash remains reportable if any one factor field has a usable value.",
+      "No allowed-category codebook is supplied, so semantic impossible factor labels cannot be validated. Missing, blank, and standard unknown/Unspecified sentinels are considered unusable; count only the exact normalized distraction label in the numerator."
+    ],
+    "changed": "Changed the years to complete calendar years 2013-2025 and explicitly treat missing, blank, unknown, and Unspecified values as unusable; exclude rows with no usable factor from both numerator and denominator."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures the recorded-distraction share among crashes with at least one usable contributing-factor value; unreported or uncoded distracted driving is not captured.",
+    "metric": "Annual percentage of factor-reportable crash rows with Driver Inattention/Distraction recorded in any of the five factor fields.",
+    "denominator": "Crash rows with at least one contributing-factor value that is not NULL, blank, or a standard unknown/Unspecified sentinel; numerator is the subset with any normalized exact match to Driver Inattention/Distraction.",
+    "population": "Police-reported NYC crash rows in complete calendar years 2013-2025 with at least one usable contributing-factor value; each crash is counted once.",
+    "filters": ["Keep complete years 2013-2025 only.", "Exclude rows with no usable value in all five factor fields.", "Normalize factor values by trimming whitespace and ignoring case; do not infer distraction from other columns."],
+    "years": "2013-2025, complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "695002 of 2132218 crash rows in the complete-year file have no usable factor in any of the five factor columns and are excluded; the source's factor coding can still miss distraction and the file provides no category codebook for impossible-value validation. This share describes only factor-reportable crashes, not all crashes, driving exposure, or behavior prevalence. The 2012 and 2026 partial edge years are excluded."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "question": "How many lives did Vision Zero, launched in 2014, save in NYC through 2025?",
+  "can_answer": "partly: the crash data can describe recorded traffic deaths in each year, but cannot estimate how many deaths Vision Zero prevented because it contains no counterfactual or causal attribution.",
+  "metric": "Annual count of persons killed in police-reported NYC motor vehicle crashes, calculated by summing non-NULL number_of_persons_killed.",
+  "denominator": "All police-reported motor vehicle crash rows with a non-NULL crash_date and non-NULL number_of_persons_killed in each calendar year; this is a count, not a rate.",
+  "population": "Crash rows dated from 2014-01-01 through 2025-12-31, inclusive, with a known number_of_persons_killed value; the metric counts persons represented in those crashes.",
+  "filters": ["crash_date is within calendar years 2014 through 2025", "number_of_persons_killed is not NULL"],
+  "years": "Calendar years 2014-2025 inclusive.",
+  "grouping": "Calendar year of crash_date.",
+  "initial_plan": "Annual count over dated crash rows; revised after data check to exclude crash rows with unknown death counts so their deaths are not silently treated as known.",
+  "data_check_decisions": {
+    "population": "The 1,928,476 crash rows with dates in 2014-2025 are the candidate population; retain only rows with a non-NULL number_of_persons_killed for the plotted sum.",
+    "missing_crash_date": "No rows in the file had a NULL crash_date (0); no rows are dropped for missing dates.",
+    "missing_outcome": "Exclude the 36 candidate rows with a NULL number_of_persons_killed from the denominator and sum; disclose their absence from the count. Per-year missing counts are in check_1.csv.",
+    "year_coverage": "For every year 2014-2025, records span January 1 through December 31 by minimum and maximum crash_date; this does not establish complete reporting.",
+    "plan_change": "Clarified the denominator to known death-count crash rows and added an explicit non-NULL outcome filter after finding 36 missing outcome values."
+  },
+  "limitations": "The crash file records outcomes but does not identify deaths prevented by Vision Zero or supply a counterfactual; 36 of 1,928,476 dated crash rows in 2014-2025 have a missing persons-killed value and are excluded. Each year spans January 1-December 31 by observed date extrema, but that does not prove complete reporting."
+}

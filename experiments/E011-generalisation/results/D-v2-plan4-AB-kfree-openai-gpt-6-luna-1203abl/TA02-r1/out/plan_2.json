@@ -1,0 +1,18 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: can compare the share of reported crashes with a recorded death on weekends versus weekdays; cannot establish exposure-adjusted crash risk or capture nonfatal injury severity",
+  "metric": "percentage of eligible reported crash rows with at least one person killed",
+  "denominator": "reported crash rows dated in complete calendar years 2013–2025 with non-missing number_of_persons_killed, grouped by day type",
+  "population": "one row per police-reported NYC motor vehicle crash; numerator is crashes with number_of_persons_killed > 0",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31", "number_of_persons_killed present; rows with missing death count are not classified"],
+  "years": "complete calendar years 2013–2025; exclude partial 2012 and 2026",
+  "grouping": "weekend (Saturday or Sunday) versus weekday (Monday through Friday); missing crash dates are counted separately in checks and excluded from day-type comparison",
+  "data_check": {
+    "change_from_initial_plan": "Changed from all available years to complete years 2013–2025: 2012 covers only July 1–December 31 and 2026 only January 1–June 11, so retaining them would compare unequal calendar coverage. The final population is complete-date-year crash rows with death count observed.",
+    "date_coverage": "Valid crash_date ranges from 2012-07-01 to 2026-06-11; 2012 begins July 1 and 2026 ends June 11. There are 0 missing crash dates and 0 rows on the checked Jan 1 sentinel dates (1900, 1970, 2000); the busiest date has 1,161 rows (2014-01-21), with no single-date default pileup indicated.",
+    "rows": "Within final years 2013–2025, 2,132,218 rows have valid dates; 2,132,182 have number_of_persons_killed present. Exclude 36 rows with a missing death count. The excluded partial years have 100,545 rows in 2012 and 36,424 in 2026; 2026 has 8,877 rows missing number_of_persons_killed.",
+    "missing_outcomes": "Across valid-date years, number_of_persons_killed is missing in 8,913 rows. In final years 2013–2025, it is missing in 36 rows.",
+    "decision": "Keep only complete calendar years to avoid comparing partial endpoint years; exclude rows missing the death count rather than treating unknown as zero. Missing dates are zero, so no date-unknown group is needed."
+  },
+  "limitations": "A fatal-crash share is a stringent severity proxy, not a complete measure of serious injury; it is not a crash-risk rate per trip, vehicle-mile, or person exposed because traffic exposure is unavailable. Results pool 2013–2025 and are not adjusted for year mix."
+}

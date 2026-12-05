@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crash rows",
+      "denominator": "Count of rows per usable reported five-digit ZIP code; no traffic, population, or road-mile exposure denominator",
+      "grouping": "Usable reported five-digit ZIP code",
+      "chart_type": "Horizontal bar chart (top 15 ZIP codes by total crash-row count)",
+      "reason": "A crash count is a defensible measure of where the largest volume of police-reported crashes occurred.",
+      "probability": 0.55,
+      "answer": "On the reported-crash-count framing, ZIP code 11207 has the most qualifying crash records: 31,169 across the observed 2012–2026 file period.",
+      "interpretation": "This only partly answers which ZIP has the worst crash problem: counting one police-reported crash row per crash with a usable five-digit ZIP (excluding sentinel codes 0, 00000, and 99999) from 2012-07-01 through 2026-06-11, ZIP 11207 leads with 31,169 rows. This is a defensible measure of recorded crash volume, but it does not establish relative risk because the data has no traffic, population, or road-mile denominator. The data check found 691,703 of 2,269,187 dated rows (30.5%) with NULL or blank ZIP, which were excluded rather than treated as a ZIP; the included period has partial coverage in 2012 (July–December) and 2026 (January 1–June 11), so counts represent the usable-ZIP subset and include those partial-year boundaries. Usable-ZIP rows increased from 77,568 in partial 2012 to 155,967 in 2013, a change of 78,399; because this metric counts rows, a rise or fall across years can come from this change in the count denominator and reporting-period coverage rather than the outcome, so annual comparisons across those years require that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of reported persons injured plus persons killed in qualifying crashes",
+      "denominator": "Sum of recorded person injuries and deaths per usable reported five-digit ZIP code; no traffic, population, or road-mile exposure denominator",
+      "grouping": "Usable reported five-digit ZIP code",
+      "chart_type": "Horizontal bar chart (top 15 ZIP codes by total injury-plus-death count)",
+      "reason": "A total of people injured or killed is a defensible way to rank ZIP codes by the recorded human harm associated with crashes.",
+      "probability": 0.45,
+      "answer": "On the reported-casualty-burden framing, ZIP code 11207 has the largest total, with 13,222 reported persons injured plus persons killed.",
+      "interpretation": "This only partly answers which ZIP has the worst crash problem: summing number_of_persons_injured plus number_of_persons_killed for dated crashes with a usable five-digit ZIP (excluding sentinel codes 0, 00000, and 99999) and both outcome fields present from 2012-07-01 through 2026-06-11 gives ZIP 11207 the largest recorded burden at 13,222. This is a defensible measure of reported human harm, but it is not an exposure-adjusted casualty rate and cannot identify which ZIP has the greatest underlying risk. The data check found 691,703 of 2,269,187 dated rows (30.5%) with NULL or blank ZIP and excluded them, plus 6,760 of the ZIP-usable rows (0.43%) missing at least one summed field (11 missing injured and 6,757 missing killed), also excluded without imputation; 2012 (July–December) and 2026 (January 1–June 11) are partial years retained in the period."
+    }
+  ]
+}

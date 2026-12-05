@@ -1,0 +1,18 @@
+{
+  "answerability": "yes: the file can show the annual share of crashes with at least one recorded death, a narrow indicator of the most severe crash outcomes; it cannot show a population-adjusted fatality risk",
+  "metric": "Percent of eligible crashes with one or more people killed",
+  "denominator": "Eligible crash records with valid crash_date and nonmissing number_of_persons_killed",
+  "population": "One police-reported motor vehicle crash per row; each crash is eligible when crash_date and the death count are present",
+  "filters": ["valid crash_date", "nonmissing number_of_persons_killed"],
+  "years": "2013-2025 inclusive; omit 2012 and 2026 because the file only spans July-December 2012 and January 1-June 11, 2026",
+  "grouping": "Calendar year of crash_date",
+  "initial_plan": {
+    "years": "All calendar years represented by valid crash_date values; evaluate endpoint-year coverage before analysis"
+  },
+  "changes_from_initial": "Restricted the trend to 2013-2025 after the data check showed only partial observed date ranges for 2012 and 2026; excluded rows missing the death count.",
+  "data_check": {
+    "facts": "The file has 2,269,187 rows, with no missing crash_date and no crash_date at 1900-01-01 or 1970-01-01. Valid dates span 2012-07-01 through 2026-06-11; 2012 is observed only from July 1 and 2026 only through June 11. In 2013-2025, there are 2,132,218 candidate rows and 2,132,182 with number_of_persons_killed present; 36 rows have the death count missing. Across all valid-date years, 8,913 rows have the death count missing, including 8,877 in partial 2026.",
+    "decisions": "Exclude all 100,545 observed 2012 rows and all 36,424 2026 rows because those calendar years are only partly represented. Exclude the 36 2013-2025 rows missing the death count; keep all other eligible rows. The date is a typed DATE, so impossible date values cannot be represented in this column; no default-date rows were found."
+  },
+  "limitations": "This is the share of police-reported crashes with a recorded death, not population- or traffic-exposure-adjusted risk. Death counts are unavailable for 36 otherwise eligible 2013-2025 rows, which are excluded; observed partial years 2012 (100,545 rows) and 2026 (36,424 rows, including 8,877 with a missing death count) are excluded. Full observed date spans in the remaining years do not independently establish completeness or consistent reporting."
+}

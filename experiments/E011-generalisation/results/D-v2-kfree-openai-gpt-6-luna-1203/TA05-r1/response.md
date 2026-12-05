@@ -1,0 +1,5 @@
+I found a key limitation in the vehicle labels: the common “SUV” category also includes station wagons, and crash-level injuries aren’t assigned to a particular vehicle. I’m comparing the coded vehicle groups on outcomes per associated crash, which can show crash severity patterns but not driving-exposure risk.
+ANSWER:
+The data cannot establish whether SUVs are more dangerous, but 23.40% of crashes involving SUV/station-wagon-coded vehicles versus 22.65% involving sedan/passenger-car-coded vehicles had someone injured or killed, among crashes with both outcomes reported.
+The data cannot establish whether SUVs are more dangerous, but associated crashes averaged 33.73 injured persons per 100 SUV/station-wagon-coded crashes versus 32.36 per 100 sedan/passenger-car-coded crashes.
+The data cannot establish whether SUVs are more dangerous, but associated crashes had 13.90 persons killed per 10,000 SUV/station-wagon-coded crashes versus 10.29 per 10,000 sedan/passenger-car-coded crashes.

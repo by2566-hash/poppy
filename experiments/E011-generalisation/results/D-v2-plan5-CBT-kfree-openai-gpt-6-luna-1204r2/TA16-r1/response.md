@@ -1,0 +1,3 @@
+ANSWER:
+1. The annual count of crashes explicitly tagged “Alcohol Involvement” was 1,705 in 2025—112 more than in 2013, though below the 2016 peak of 2,769—so it did not go down across those endpoints.
+2. The share of reported crashes explicitly tagged “Alcohol Involvement” rose from 0.78% in 2013 to 1.99% in 2025, so it did not go down over the period; this share can be affected by the sharp 2019–2020 drop in total crash rows and changing factor-field completeness.

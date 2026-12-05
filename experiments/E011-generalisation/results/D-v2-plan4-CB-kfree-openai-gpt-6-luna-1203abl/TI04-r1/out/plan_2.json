@@ -1,0 +1,40 @@
+{
+  "framing_id": 2,
+  "initial_plan": {
+    "can_answer_question": "partly: this file can show reported crash deaths per reported crash, but without a counterfactual or evidence linking changes to Vision Zero it cannot identify how many deaths the program saved",
+    "metric": "reported persons killed per 1,000 eligible crash rows in each calendar year, calculated as 1,000 times the sum of number_of_persons_killed divided by the count of eligible rows",
+    "denominator": "count of police-reported crash rows with a recorded number_of_persons_killed in that calendar year",
+    "population": "all police-reported NYC motor vehicle crash rows in calendar years 2010 through 2025 with a recorded number_of_persons_killed",
+    "filters": ["crash_date is in calendar years 2010–2025", "number_of_persons_killed is not missing"],
+    "years": "2010–2025 inclusive, to show the pre-launch baseline years available in the requested comparison window and each year from the 2014 launch through 2025",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts": {
+      "source_rows_with_missing_crash_date": 0,
+      "source_rows_with_nonfinite_crash_date": 0,
+      "2010_and_2011_crash_rows": 0,
+      "2012_crash_rows": 100545,
+      "2012_observed_dates": "2012-07-01 through 2012-12-31; partial calendar year",
+      "final_2013_2025_crash_rows_before_outcome_filter": 2132218,
+      "final_2013_2025_rows_missing_number_of_persons_killed": 36,
+      "final_2013_2025_rows_with_recorded_number_of_persons_killed": 2132182,
+      "final_2013_2025_share_rows_missing_number_of_persons_killed_percent": 0.001688,
+      "yearly_missing_number_of_persons_killed_rows": {"2016": 2, "2017": 16, "2018": 14, "2020": 1, "2025": 3},
+      "date_default_values_checked_in_planned_years": {"1900-01-01": 0, "1970-01-01": 0, "2000-01-01": 0},
+      "2013_through_2025_coverage": "first and last observed dates are Jan 1 and Dec 31 in each year"
+    },
+    "meaning_and_decisions": "There are no records in 2010–2011 and 2012 is observed only from July 1, so those years are omitted rather than treated as zero or compared as full years. The annual denominator is the number of crash rows with a recorded total persons-killed value; in 2013–2025, 36 of 2,132,218 rows (0.001688%) are excluded from both numerator and denominator for that missing value. No missing or nonfinite crash dates or checked date defaults were found."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: deaths per reported crash can be described, but this observational crash file cannot estimate deaths saved by Vision Zero because it has no counterfactual or program attribution",
+    "metric": "reported persons killed per 1,000 eligible crash rows in each calendar year, computed as 1,000 multiplied by the sum of number_of_persons_killed divided by the count of rows with a recorded number_of_persons_killed",
+    "denominator": "annual count of police-reported NYC crash rows dated 2013–2025 with nonmissing number_of_persons_killed",
+    "population": "police-reported NYC motor vehicle crash rows dated 2013–2025 inclusive with a nonmissing number_of_persons_killed value",
+    "filters": ["crash_date is in calendar years 2013–2025", "exclude rows where number_of_persons_killed is missing"],
+    "years": "2013–2025 inclusive; 2013 is the only complete pre-launch year in the checked data, followed by the 2014–2025 post-launch period",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This describes reported persons killed per 1,000 police-reported crash rows, not a causal Vision Zero effect or lives-saved estimate. The denominator is reported crash rows, not trips, population, vehicle miles, or exposure to road risk. No 2010–2011 rows were present and 2012 was partial (July 1–December 31), so both are omitted; 2013 is the sole complete pre-launch comparison year. Exclude the 36 rows (0.001688% of 2013–2025 rows) with missing number_of_persons_killed from both numerator and denominator."
+  },
+  "changes_from_initial_plan": "Narrowed the annual comparison to 2013–2025 after the check showed no 2010–2011 rows and only a partial 2012; this avoids presenting a half-year as a full-year rate."
+}

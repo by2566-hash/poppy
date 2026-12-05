@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer_question": "partly: the file can count reported crashes in Manhattan, but cannot measure risk per vehicle or isolate the congestion-pricing toll zone and its causal effect",
+  "metric": "number of police-reported crashes per calendar month",
+  "denominator": "count of crash rows; this is not exposure-adjusted",
+  "population": "police-reported crash rows assigned to Manhattan",
+  "filters": ["crash_date in calendar years 2022 through 2025", "borough is Manhattan"],
+  "years": [2022, 2023, 2024, 2025],
+  "grouping": "calendar year and calendar month",
+  "chart_type": "monthly time-series lines, one per calendar year",
+  "data_check_and_decisions": {
+    "findings": "The dated candidate universe contains 377356 rows in 2022-2025. Manhattan population rows by year are 11988, 11823, 11903, and 13229; each year has dates at both calendar endpoints and records in all 12 months. In the candidate universe 109093 rows have borough missing/unknown/default and 0 have unexpected nonempty borough labels.",
+    "meaning_and_decisions": "Rows without a recognized Manhattan borough are not in the chart; keep this scope restriction and disclose the 109093 candidate rows excluded for missing/unknown/default borough. Use the recorded Manhattan rows as-is. The years have full endpoint coverage and all months represented, with no year shortened in the file's date span. Manhattan row counts increased by 1326 from 2024 to 2025; disclose this changing record volume when comparing count curves."
+  },
+  "limitations": "Crash rows measure reported crash counts, not risk per vehicle; the file has no vehicle exposure denominator and borough alone cannot isolate the toll zone. Borough-missing rows are excluded (109093 of the dated 2022-2025 candidate rows). Dates span all 12 months and calendar endpoints for each planned year, but file date coverage alone does not establish completeness or causation."
+}

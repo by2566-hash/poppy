@@ -1,0 +1,4 @@
+ANSWER:
+1. By motorist injuries per 100 police-reported crashes, the Bronx is higher than Manhattan in every year from 2013–2025, including 38.20 versus 20.39 in 2025; this measures motor-vehicle occupants, not drivers alone.
+2. By the share of crashes with at least one motorist injured, the Bronx is higher in every year from 2013–2025, including 24.33% versus 14.61% in 2025; the data cannot isolate drivers.
+3. By motorist deaths per 100,000 police-reported crashes, the Bronx is higher in 12 of 13 years (Manhattan is higher in 2020), with 2025 rates of 58.50 versus 30.24; these are occupant fatalities, not driver-specific risk.

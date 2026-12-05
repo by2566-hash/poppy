@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Total reported pedestrian casualties (number_of_pedestrians_injured + number_of_pedestrians_killed) by primary reported contributing factor",
+      "denominator": "No rate denominator; absolute count of reported pedestrian injuries plus deaths",
+      "grouping": "Primary contributing_factor_vehicle_1 label; null, blank, and unknown/unspecified/not-reported sentinel labels as Not reported; 10 highest-casualty named labels plus Failure to Yield Right-of-Way if needed, remaining named labels as Other reported factors",
+      "chart_type": "Horizontal bar chart",
+      "reason": "A careful analyst may prefer casualty totals because they represent observed pedestrian harm rather than merely counting crashes.",
+      "probability": 0.6,
+      "answer": "This data can answer the question only partly: for complete years 2013–2025, Failure to Yield Right-of-Way is associated with 26,065 reported pedestrian casualties, below Driver Inattention/Distraction at 27,781, while 48,477 casualties fall in Not reported.",
+      "interpretation": "This answers the question only as recorded pedestrian burden: it sums pedestrian injuries and deaths across NYC police-reported crash records in complete years 2013–2025, grouped only by contributing_factor_vehicle_1, the primary reported factor. The chart shows 26,065 casualties for Failure to Yield Right-of-Way versus 27,781 for Driver Inattention/Distraction; null, blank, and unknown/unspecified labels are grouped as Not reported (48,477), the ten highest-casualty named factors are shown individually along with Failure to Yield if needed, and lower-ranked named factors are combined as Other reported factors. Casualty totals are a defensible measure of recorded harm, but this dataset cannot verify causal responsibility, account for factors in other vehicle slots, or measure risk per pedestrian exposure. The check found 2012 (100,545 records) and 2026 (36,424 records) were partial years and excluded, while no 2013–2025 records had missing pedestrian injury or death values; 7,966 null and 687,036 unknown/not-reported/unspecified primary-factor records were retained as Not reported, and other factor labels were retained because no allowed-label codebook was supplied."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of police-reported crashes with at least one pedestrian death, by primary reported contributing factor",
+      "denominator": "For each year, all eligible police-reported crash records with at least one pedestrian death; one record per crash; pooled denominator for 2013–2025 summary",
+      "grouping": "Year and primary contributing_factor_vehicle_1 label; null, blank, and unknown/unspecified/not-reported sentinel labels as Not reported; six most frequent named factors plus Failure to Yield Right-of-Way if needed, remaining named labels as Other reported factors; pooled 2013–2025 bar",
+      "chart_type": "100% stacked bar chart by year, with pooled-period bar",
+      "reason": "A careful analyst may focus on fatal pedestrian crashes to distinguish the most severe recorded outcome from the broader injury burden.",
+      "probability": 0.4,
+      "answer": "This data can answer the question only partly: among 1,664 pedestrian-fatal crash records in 2013–2025, Failure to Yield Right-of-Way is the primary factor in 228 (13.7%), below Driver Inattention/Distraction at 248 (14.9%), while 785 (47.2%) are Not reported.",
+      "interpretation": "This framing measures, for each complete year 2013–2025 and for the pooled period, the share of crash records with at least one pedestrian death assigned to contributing_factor_vehicle_1; each qualifying crash record is counted once. The pooled bar shows 228 of 1,664 fatal-crash records (13.7%) assigned to Failure to Yield Right-of-Way, compared with 248 (14.9%) for Driver Inattention/Distraction and 785 (47.2%) Not reported; the six most frequent named factors are shown individually, Failure to Yield is included if not among them, and remaining named factors are combined as Other reported factors. This is a defensible view of the distribution among severe recorded crashes, but it does not establish causation or pedestrian risk per exposure and uses only the primary factor field. The check found partial 2012 and 2026 were excluded, no final-year pedestrian-death fields were missing, and 25 null plus 760 unknown/not-reported/unspecified primary factors were retained as Not reported; fatal-crash denominators changed most from 173 in 2013 to 133 in 2014, a decrease of 40, so a year-to-year share change across 2013–14 can reflect this denominator change and not a change in the factor-specific fatal-crash count, and should be compared with that caution."
+    }
+  ]
+}

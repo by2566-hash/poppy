@@ -1,0 +1,3 @@
+The file has complete calendar years from 2013 through 2025 (2012 and 2026 are partial). I’m treating a crash as alcohol-related when any of its five contributing-factor fields is recorded as “Alcohol Involvement”; that measures recorded attribution, not independently verified alcohol use.
+ANSWER: Alcohol-flagged crashes fell 38% from the 2016 peak of 2,769 to 1,705 in 2025, but that count remained slightly above 2013’s 1,593.  
+Alcohol-flagged crashes increased from 0.78% of all crash records in 2013 to 1.99% in 2025, a rise of 1.21 percentage points.

@@ -1,0 +1,4 @@
+The data spans 2012-07-01 through 2026-06-11, so I’m using complete calendar years 2013–2025 and excluding the partial endpoint years. Borough is NULL on 659,713 of the 2,132,218 dated records in that range; the count framing will omit those records, while the citywide-share framing will retain them in its denominator. Neither toll-zone membership nor traffic exposure is recorded, so both charts will be explicitly framed as crash-record proxies.
+ANSWER:
+1. This data cannot establish whether per-vehicle crash risk fell inside the toll zone; Manhattan-borough crash records numbered 13,229 in 2025 versus 11,903 in 2024 ([chart](out/option_1.png)).
+2. This data cannot establish whether per-vehicle toll-zone risk fell; Manhattan accounted for 15.46% of dated NYC crash records in 2025 versus 13.03% in 2024 ([chart](out/option_2.png)).

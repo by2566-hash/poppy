@@ -1,0 +1,5 @@
+The 2025 records span the full calendar year, so the treatment year is not partial in this file. The first check also showed zero latitude values, which are invalid for locating Manhattan crashes; I’m excluding those and tightening the latitude range before finalizing both plans.
+Both charts and value files now agree with the finalized plans. The proxy-zone crash-record counts are 6,591 in 2024 and 6,846 in 2025; the share of those crashes with a reported injury is 41.97% and 42.54%, respectively. Neither measure is per-vehicle risk.
+ANSWER:
+1. This crash data cannot establish whether pricing lowered crash risk per vehicle; the Manhattan latitude proxy recorded 6,591 crashes in 2024 and 6,846 in 2025 (`out/option_1.png`, `out/values_1.csv`).
+2. This crash data cannot establish whether pricing lowered crash risk per vehicle; crashes with at least one reported injured person made up 41.97% of eligible proxy-zone crashes in 2024 and 42.54% in 2025 (`out/option_2.png`, `out/values_2.csv`).

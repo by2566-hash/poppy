@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the data can compare the share of recorded rush-hour crashes involving reported injury or death over time, but cannot establish a causal change in underlying danger or exposure-adjusted risk",
+    "metric": "percentage of rush-hour crashes with at least one person reported injured or killed",
+    "denominator": "rush-hour crash rows with nonmissing injury and death counts",
+    "population": "one police-reported NYC motor vehicle crash per row, at any location and on any day, occurring from 07:00 to before 10:00 or from 16:00 to before 19:00 local crash time",
+    "filters": ["rush-hour time windows only", "valid crash_date years to be determined from file coverage", "exclude rows missing either person-injury or person-death count"],
+    "years": "all complete calendar years represented in the file; identify partial edge years in data check and exclude them",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts_file": "./out/check_1.csv",
+    "meaning_and_decisions": "The file has dates from 2012-07-01 through 2026-06-11: 2012 and 2026 are partial edge years and are excluded; use 2013-2025, whose observed dates span Jan 1 through Dec 31. No crash_date or crash_time values are missing for dated rows in these years, and the checked common date sentinels (1900-01-01, 1970-01-01, 0001-01-01) each occur zero times. Midnight-coded times are outside the rush-hour windows and are excluded; they increase from 2,895 in 2016 to 3,819 in 2017 and remain in the thousands in later years, so their actual time may be uncertain. Six rush-hour rows in 2017, six in 2018, one in 2020, and two in 2025 are missing at least one of the injury/death counts; exclude rows missing either count so the outcome and denominator use the same known-outcome population. The final denominator therefore contains only complete-year, in-window crash rows with both counts recorded. The sharp row-count change from 72,995 in 2019 to 36,138 in 2020 is reported with the results as a denominator caution. This review confirms coverage by observed date endpoints, not uninterrupted reporting on every date."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures the annual share of recorded crashes in defined rush-hour windows with reported injury or death, but does not establish causal change or exposure-adjusted danger",
+    "metric": "annual percentage of valid rush-hour crash rows with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "count of crash rows in the defined rush-hour windows in that year with both person-injury and person-death counts nonmissing",
+    "population": "one police-reported NYC motor vehicle crash per row, at any location and on any day, occurring from 07:00 inclusive to 10:00 exclusive or from 16:00 inclusive to 19:00 exclusive local crash time, in 2013-2025, with both outcome counts recorded",
+    "filters": ["retain rush-hour windows only", "retain calendar years 2013-2025", "exclude rows missing either person-injury or person-death count"],
+    "years": "2013-2025 inclusive; observed date endpoints span each full calendar year",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The data lack traffic/exposure denominators and do not establish causation; this definition includes all days, not weekdays only. Partial years 2012 and 2026 are excluded. Rush-hour rows missing either count are excluded (6 in 2017, 6 in 2018, 1 in 2020, 2 in 2025). Midnight-coded times, potentially default/unknown rather than actual midnight crashes, are excluded as outside the windows. A sharp 36,857-row denominator decrease from 2019 to 2020 can affect the annual share independent of outcome counts; endpoint coverage does not establish complete daily reporting."
+  }
+}

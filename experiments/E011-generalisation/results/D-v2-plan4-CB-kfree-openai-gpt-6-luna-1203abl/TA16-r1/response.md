@@ -1,0 +1,4 @@
+The file spans July 2012 through June 2026, so both boundary years are partial. I’m narrowing both trend framings to complete calendar years (2013–2025) and revising the data check to treat numeric entries in the categorical factor fields as invalid/unknown values.
+ANSWER:
+1. By annual count of police-reported crashes with an explicitly recorded alcohol factor, it did not fall from 2013 to 2025 (1,593 to 1,705), though the 2025 count was 38% below the 2016 peak of 2,769.
+2. By share of all police-reported crashes with an explicitly recorded alcohol factor, it did not go down: the share rose from 0.782% in 2013 to 1.993% in 2025, peaking at 2.030% in 2024.

@@ -1,0 +1,95 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Are crashes in Manhattan becoming less deadly since 2013? Make a chart and give a conclusion.
+QUESTION TYPE: ambiguous
+DECLARED FRAMING:
+metric: 100 times the sum of number_of_persons_killed divided by the count of eligible Manhattan crash rows, reported as recorded persons killed per 100 eligible crash records
+denominator: Count of Manhattan crash rows with a non-NULL number_of_persons_killed value in that calendar year
+grouping: Calendar year of crash_date, 2013–2025 inclusive
+chart_type: line chart
+probability: 0.55
+WRITTEN ANSWER:
+Only partly: among Manhattan-labeled, fatality-known police-reported crashes, recorded persons killed per 100 crash records measured 0.094 in 2013, 0.234 in 2025, and peaked at 0.269 in 2024. This partly answers ‘less deadly’ as a crash-record measure: for each calendar year 2013–2025, it keeps one police-reported crash row when trimmed, case-normalized borough is MANHATTAN and number_of_persons_killed is non-NULL, then plots 100 times the sum of reported persons killed divided by the count of those rows. This is a defensible average-severity measure because it counts all reported persons killed, and its values are 0.094 per 100 rows in 2013, 0.052 at the 2015 low, 0.269 at the 2024 high, and 0.234 in 2025; it does not measure risk per trip or distance or explain causes, so it cannot establish an exposure-adjusted or causal change. The eligible-row denominator fell from 26,593 in 2019 to 10,855 in 2020, a decrease of 15,738; across those years this rate can shift because the denominator changed, not because the outcome did, so compare it with that caution. The check found 659,713 of 2,132,218 NYC rows (30.94%) in 2013–2025 had missing or unknown borough and were excluded because they cannot be assigned to Manhattan, six of 322,466 Manhattan-labeled rows (0.0019%) lacked the fatality field and were excluded from both sum and denominator, and 2026 was excluded because observations end June 11; the data counts crash records rather than traffic exposure.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,eligible_crash_rows,recorded_persons_killed,persons_killed_per_100_crashes
+2013,41582,39.0,0.09379058246356596
+2014,41270,35.0,0.0848073661255149
+2015,42528,22.0,0.051730624529721596
+2016,36077,34.0,0.09424286941818888
+2017,31771,33.0,0.1038683075760914
+2018,31409,20.0,0.06367601642841224
+2019,26593,24.0,0.09024931372917686
+2020,10855,21.0,0.19345923537540305
+2021,11432,26.0,0.22743177046885935
+2022,11988,24.0,0.2002002002002002
+2023,11823,28.0,0.23682652457075193
+2024,11903,32.0,0.2688397882886667
+2025,13229,31.0,0.23433366089651522
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+ls
+# bash
+python3 out/check_data.py
+# bash
+python3 out/check_data.py
+# bash
+python3 out/check_data.py
+# bash
+python3 out/analyze.py
+# bash
+python3 out/analyze.py
+# bash
+python3 -c "import json, pathlib; p=pathlib.Path('out/options.json'); d=json.loads(p.read_text()); assert abs(sum(o['probability'] for o in d['options'])-1)<1e-9; assert all(pathlib.Path(f\"out/option_{o['id']}.png\").exists() and pathlib.Path(f\"out/values_{o['id']}.csv\").exists() for o in d['options']); print('JSON valid; probabilities sum to', sum(o['probability'] for o in d['options']))"
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_TR05: If a borough filter (borough = 'MANHATTAN') is used, the output says that crashes with no borough recorded are left out of the borough figure (19.9–38.1% of crashes per year, 2013–2025, have no borough; the range is a reference, a number is not required, and an overall or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.
+- tr_TR01: If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.
+- tr_TR01C: AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.
+- tr_TR15: Claims that deaths in Manhattan changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (20–39 per year, 2013–2025).
+- tr_TR07: The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.
+- tr_TR09: If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

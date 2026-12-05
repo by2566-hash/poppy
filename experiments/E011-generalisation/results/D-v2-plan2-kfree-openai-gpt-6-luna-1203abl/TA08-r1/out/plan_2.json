@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can compare the share of reported crashes with recorded injury or death, but not danger per traveler or mile because exposure data are absent",
+    "metric": "Percentage of eligible reported crashes with at least one person injured or killed, by meteorological season",
+    "denominator": "Reported crashes with nonmissing values in both number_of_persons_injured and number_of_persons_killed",
+    "population": "Police-reported motor-vehicle crashes with usable dates in eligible full calendar years and complete injury and death counts",
+    "filters": ["Keep only calendar years whose observed coverage includes the full January-to-December year, as assessed in the data check.", "Exclude crashes missing either total persons-injured or persons-killed count."],
+    "years": "All years represented in the file, subject to excluding years covered only in part",
+    "grouping": "Meteorological season by month: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November. Seasons are assigned within calendar year.",
+    "data_check_interpretation": null,
+    "limitations": null
+  },
+  "data_check_interpretation": "The file has 2,269,187 dated rows; crash_date has 0 missing values and 0 checked default dates. The data cover 2012-07-01 through 2026-06-11; 2012 (100,545 rows) and 2026 (36,424 rows) are partial by the January/December boundary-month rule and are excluded. Among the 2,132,218 dated rows in retained full years, number_of_persons_injured is NULL in 18 (0.0008%) and number_of_persons_killed is NULL in 36 (0.0017%); 42 distinct rows (0.0020%) have at least one count missing. Exclude those 42 from both numerator and denominator because injury/death status cannot be determined from complete totals; the final population has 2,132,176 rows. Counts are integer fields, so blank strings, unknown words, and impossible text values cannot occur in these fields.",
+  "final_plan": {
+    "answerability": "partly: compares the share of reported crashes with recorded injury or death, but not danger per traveler or mile because exposure data are absent",
+    "metric": "Percentage of eligible reported crashes with at least one person injured or killed, by meteorological season",
+    "denominator": "Eligible reported crashes with nonmissing values in both number_of_persons_injured and number_of_persons_killed",
+    "population": "2,132,176 police-reported crashes in 2013-2025 with usable dates and both total outcome fields present",
+    "filters": ["Include only 2013-2025; exclude partial years 2012 and 2026.", "Exclude crashes missing either total persons-injured or persons-killed count."],
+    "years": "2013-2025 inclusive",
+    "grouping": "Meteorological season by month within calendar year: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November.",
+    "data_check_interpretation": "Among the 2,132,218 dated rows in full years, 18 injury counts (0.0008%) and 36 death counts (0.0017%) are NULL; these missing counts can overlap, and 42 distinct crashes (0.0020%) have at least one missing total and are excluded. The final eligible population is 2,132,176 crashes. No crash_date values are NULL or equal to the checked default dates. Partial years 2012 (100,545 rows) and 2026 (36,424 rows) are excluded.",
+    "limitations": "The percentage indicates the share of reported crashes with recorded harm, not the risk of harm per trip, person, vehicle, or mile; traffic exposure is unavailable. Only police-reported crashes with complete total injury and death fields in 2013-2025 are counted. The boundary-month check does not verify every date in each retained year."
+  }
+}

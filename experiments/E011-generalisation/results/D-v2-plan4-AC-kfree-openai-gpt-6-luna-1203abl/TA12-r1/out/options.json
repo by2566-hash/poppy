@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean reported casualties per included crash, with casualties defined as persons injured plus persons killed",
+      "denominator": "Included crashes with both persons-injured and persons-killed counts observed",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A per-crash average gives an interpretable overall measure of reported human harm while accounting for the annual number of crashes.",
+      "probability": 0.45,
+      "answer": "This answers severity only partly: mean reported casualties per crash were 0.272 in 2013, peaked at 0.595 in 2024, and were 0.583 in 2025.",
+      "interpretation": "This answers the question only partly: it tracks calendar-year mean reported casualties per NYC police-reported motor vehicle crash, defining casualties as persons injured plus persons killed and dividing by crashes with both counts present, for complete observed calendar years 2013–2025. The mean was 0.272 in 2013, peaked at 0.595 in 2024, and was 0.583 in 2025, with one annual point for each year. This is defensible as reported harm per crash, but cannot represent every dimension of severity, traffic exposure, or the cause of any change. The check found no missing dates or 0001-01-01 date sentinels; I excluded partial 2012 (July–December) and 2026 (January–June, with 8,877 of 36,424 rows missing deaths), and excluded 42 complete-year crashes missing either outcome count; the full-year observed date spans touch Jan 1 and Dec 31 but do not prove every day is represented."
+    },
+    {
+      "id": 2,
+      "metric": "Percentage of included crashes with one or more reported persons injured or killed",
+      "denominator": "Included crashes with both persons-injured and persons-killed counts observed",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The share of crashes with any recorded casualty distinguishes casualty-producing crashes from those with no reported harm.",
+      "probability": 0.35,
+      "answer": "This answers severity only partly: the share of crashes with at least one reported injury or death was 19.77% in 2013, peaked at 44.05% in 2024, and was 43.74% in 2025.",
+      "interpretation": "This answers the question only partly: for each calendar year from 2013 through 2025, it plots the percentage of NYC police-reported crashes with injured plus killed persons greater than zero among crashes with both outcome counts present. That share was 19.77% in 2013, peaked at 44.05% in 2024, and was 43.74% in 2025. This is defensible for showing how often a reported crash involved any casualty, but it does not measure the number of people harmed or severity among crashes with casualties. The check found no missing dates or 0001-01-01 date sentinels; I excluded partial 2012 (July–December) and 2026 (January–June, with 8,877 of 36,424 rows missing deaths), and excluded 42 complete-year crashes missing either outcome count; the full-year observed date spans touch Jan 1 and Dec 31 but do not prove every day is represented."
+    },
+    {
+      "id": 3,
+      "metric": "Percentage of included crashes with one or more reported persons killed",
+      "denominator": "Included crashes with an observed persons-killed count",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A fatal-crash share isolates the most severe recorded outcome and provides a complementary severity indicator.",
+      "probability": 0.2,
+      "answer": "This answers severity only partly: fatal crashes were 0.139% of crashes with an observed death count in 2013, 0.278% in 2023, and 0.253% in 2025.",
+      "interpretation": "This answers the question only partly: for each calendar year from 2013 through 2025, it plots the percentage of NYC police-reported crashes with one or more persons killed among crashes with a nonmissing death count. The fatal-crash share was 0.139% in 2013, reached 0.278% in 2023, and was 0.253% in 2025. This is defensible as a focused indicator of fatal outcomes, but it leaves nonfatal injury severity and other dimensions of severity unanswered. The check found no missing dates or 0001-01-01 date sentinels; I excluded partial 2012 (July–December) and 2026 (January–June, with 8,877 of 36,424 rows missing deaths), and excluded 36 complete-year crashes with missing death counts; the full-year observed date spans touch Jan 1 and Dec 31 but do not prove every day is represented."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "final",
+  "can_answer": "partly: can compare reported pedestrian casualty burden across weekend/hour categories, but cannot determine danger per pedestrian or pedestrian trip because no pedestrian exposure denominator is available",
+  "metric": "reported pedestrians injured plus pedestrians killed per calendar-hour occurrence",
+  "denominator": "number of calendar-hour occurrences in each weekend-status by clock-hour group, using complete calendar years represented in the file",
+  "population": "police-reported NYC motor-vehicle crashes with a recorded time and nonmissing pedestrian injury and death counts, in included years; zero-pedestrian-casualty crashes contribute zero",
+  "filters": ["complete calendar years after data check", "nonmissing crash_date and crash_time", "nonmissing number_of_pedestrians_injured and number_of_pedestrians_killed"],
+  "years": "2013-2025 inclusive; selected because crash_date's observed bounds within each year span Jan 1 through Dec 31. Excludes partial 2012 and 2026.",
+  "grouping": "weekend status based on crash_date weekday (Saturday/Sunday versus Monday-Friday) crossed with clock hour 0-23; late night means clock hours 22, 23, 0, 1, 2, 3, and 4",
+  "data_check_and_decision": "crash_date spans 2012-07-01 through 2026-06-11. Select 2013-2025, the years whose observed date bounds pass the Jan 1-Dec 31 check; exclude 100,545 records in partial 2012 and 36,424 in partial 2026. In selected years crash_time, number_of_pedestrians_injured and number_of_pedestrians_killed have no NULL/missing values; typed DATE/TIME and INT fields cannot contain blank strings or text unknown markers, and invalid DATE/TIME values cannot be represented. Keep 00:00 times as reported, but flag them as potentially default-coded: annual counts rise from 24 in 2015 to 2,895 in 2016 and 3,819 in 2017. This is a change from the initial all-years plan to use only boundary-complete years; missing values cause no additional exclusions.",
+  "limitations": "Reported casualties per calendar-hour occurrence describe police-reported crash burden, not risk per pedestrian or pedestrian trip; the file has no pedestrian exposure denominator. The calendar-boundary check does not prove completeness of reporting. Midnight values may include default-coded unknown times, and are retained in the 00:00 bin."
+}

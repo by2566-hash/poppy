@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can show the annual share of reported crashes with an alcohol-related contributing factor, but cannot establish that alcohol caused a crash or capture unreported crashes",
+    "metric": "annual percentage of reported crashes with alcohol mentioned in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "all reported crash rows in the same calendar year",
+    "population": "one row per police-reported motor vehicle crash in New York City; numerator is the subset with an alcohol mention in any of the five contributing-factor fields",
+    "filters": ["all rows with a valid crash_date year; numerator requires at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 to contain the word alcohol, case-insensitively"],
+    "years": "all calendar years present in the file, assigned from crash_date",
+    "grouping": "calendar year"
+  },
+  "data_check_decision": {
+    "facts": "The file has 2,269,187 rows with valid crash dates from 2012-07-01 through 2026-06-11 and no null/unparseable crash dates or 1900-01-01 default dates. 2012 is partial (100,545 rows, July 1-December 31) and 2026 is partial (36,424 rows, January 1-June 11); every year from 2013 through 2025 is covered January 1-December 31. In the final-period rows (2,132,218), factor-1 has 7,966 NULL and 687,036 Unknown/Unspecified values; factor fields 1, 2, and 3 have 111, 27, and 4 unexpected numeric codes (1 or 80), respectively. 2,131,639 rows have at least one NULL/blank/unknown/impossible factor field, and 695,099 rows (32.6%) have all five factor fields NULL, blank, Unknown/Unspecified, or an unexpected numeric code.",
+    "decision": "Exclude the two partial years (2012 and 2026) so yearly shares compare full calendar years; retain all factor-missing, unknown, or unexpected-code rows in the denominator and count a crash in the numerator only when alcohol is explicitly mentioned in any of the five fields. Factor gaps can make the numerator undercount involvement."
+  },
+  "final_plan": {
+    "can_answer": "partly: shows the annual share of police-reported crashes explicitly tagged with an alcohol-related contributing factor, not all crashes involving alcohol or alcohol causation",
+    "metric": "annual percentage of crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the substring alcohol, case-insensitively",
+    "denominator": "all police-reported NYC motor vehicle crash rows dated in the same complete calendar year from 2013 through 2025, including rows with factor fields missing or unknown",
+    "population": "all police-reported NYC motor vehicle crash rows dated in a complete calendar year from 2013 through 2025; numerator is the subset with an explicit alcohol mention in any of the five contributing-factor fields, while rows with missing, unknown, or unexpected factor values remain in the denominator",
+    "filters": ["crash_date year is 2013 through 2025 inclusive", "numerator requires at least one of the five contributing-factor fields to contain alcohol, case-insensitively"],
+    "years": "complete calendar years 2013-2025 inclusive; partial 2012 and 2026 excluded",
+    "grouping": "calendar year",
+    "limitations": "Contributing factors are police-reported coded fields, not proof alcohol caused a crash; 695,099 of 2,132,218 rows (32.6%) have all five factor fields NULL, blank, Unknown/Unspecified, or unexpected numeric codes, so explicitly alcohol-tagged shares may miss unrecorded involvement."
+  }
+}

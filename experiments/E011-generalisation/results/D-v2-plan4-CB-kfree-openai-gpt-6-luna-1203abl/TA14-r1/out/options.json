@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of explicitly truck-coded police-reported crashes with at least one person killed (number_of_persons_killed >= 1).",
+      "denominator": "The plotted metric is a count of qualifying crash rows. Its comparison population is the annual count of eligible truck-involved crash rows with a usable number_of_persons_killed value; this is not a traffic-exposure rate.",
+      "grouping": "Calendar year of crash_date; complete calendar years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly addresses whether the number of fatal truck-involved crash reports is higher than in earlier years.",
+      "probability": 0.55,
+      "answer": "Crashes with at least one death rose from 5 in 2013 to 26 in 2025 among explicitly truck-coded police reports, although the count fell from 48 in 2024.",
+      "interpretation": "This framing answers whether the annual count rose by plotting complete calendar years 2013–2025, with one police-reported crash row counted as truck-involved when any of vehicle_type_code1–vehicle_type_code5 contains the literal substring TRUCK (case-insensitive) and as fatal when number_of_persons_killed >= 1; eligible rows require a nonmissing, nonnegative killed-person count. The count rises from 5 in 2013 to 26 in 2025, although it peaks at 48 in 2024 and falls to 26 in 2025. A count is a defensible reading of “more deadly crashes,” but it is not a traffic-exposure rate and cannot establish the count of unreported crashes or explain why the trend changed. The check found partial 2012 (July–December; 3,088 eligible truck rows) and 2026 (January 1–June 11; 3,036) and I excluded both, and I excluded 8,913 dated rows (0.39%) with missing or negative killed counts; missing/placeholder values affect 2.65%, 24.97%, 93.24%, 98.44%, and 99.57% of rows in vehicle-code slots 1–5 respectively (overlapping), so I retain a row if another slot explicitly says TRUCK and do not classify rows without that explicit match as trucks; the eligible-row denominator changes by +14,721 from 7,008 in 2015 to 21,729 in 2016, the largest adjacent-year change in the check, so a rise or fall in fatal-crash count across those years can come from this denominator change rather than the fatal outcome and should be compared cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of explicitly truck-coded police-reported crashes with at least one person killed (number_of_persons_killed >= 1).",
+      "denominator": "Eligible truck-involved crash rows per year with a nonmissing, nonnegative number_of_persons_killed; percentage = rows with at least one person killed divided by eligible rows, multiplied by 100.",
+      "grouping": "Calendar year of crash_date; complete calendar years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "A share compares fatality occurrence among reported truck-involved crashes while accounting for annual changes in the number of such reports.",
+      "probability": 0.45,
+      "answer": "The fatal-crash share rose from 0.0803% in 2013 to 0.2935% in 2025 among explicitly truck-coded reports, after peaking at 0.5180% in 2024.",
+      "interpretation": "This framing answers whether fatal crashes became a larger share of truck-involved crashes by grouping complete calendar years 2013–2025 and counting a police-reported crash row as truck-involved when any of vehicle_type_code1–vehicle_type_code5 contains the literal substring TRUCK (case-insensitive), with fatality defined as number_of_persons_killed >= 1 and the denominator restricted to rows with a nonmissing, nonnegative killed-person count. The share rises from 0.0803% in 2013 to 0.2935% in 2025, after reaching 0.5180% in 2024. This is a defensible comparison of fatal crashes relative to eligible truck-coded reports, but it does not estimate risk per vehicle-mile or establish the number of unreported crashes. The check found partial 2012 (July–December; 3,088 eligible truck rows) and 2026 (January 1–June 11; 3,036) and I excluded both, and I excluded 8,913 dated rows (0.39%) with missing or negative killed counts from numerator and denominator; missing/placeholder values affect 2.65%, 24.97%, 93.24%, 98.44%, and 99.57% of rows in vehicle-code slots 1–5 respectively (overlapping), so I retain a row if another slot explicitly says TRUCK and do not classify rows without that explicit match as trucks; the denominator changes by +14,721 from 7,008 in 2015 to 21,729 in 2016, the largest adjacent-year change in the check, so a rise or fall in share across those years can come from this change in the row denominator rather than a change in the fatality outcome and should be compared cautiously."
+    }
+  ]
+}

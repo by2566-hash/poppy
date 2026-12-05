@@ -1,0 +1,4 @@
+The file covers July–December 2012 and January–June 2026 at its endpoints, so I’ll use complete calendar years (2013–2025) for comparisons. Vehicle-type fields are only a proxy for vehicles involved; I’ll keep all crashes in the share denominator and treat unfilled/unknown vehicle slots as unrecorded, which can undercount multi-vehicle crashes.
+ANSWER:
+1. The share of crashes with at least two recorded vehicle types did not rise; it fell from 79.0% in 2019 to 65.5% in 2025, though missing vehicle-type information means this proxy may undercount actual multi-vehicle crashes.
+2. The annual count of crashes with at least two recorded vehicle types peaked at 184,712 in 2017 and fell to 56,069 in 2025; this count is not adjusted for total crash volume.

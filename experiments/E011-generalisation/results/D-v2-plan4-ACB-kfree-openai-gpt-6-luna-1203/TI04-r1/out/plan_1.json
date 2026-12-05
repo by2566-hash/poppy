@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the crash data can describe reported deaths by year during the Vision Zero period, but it cannot identify how many lives the policy caused to be saved",
+    "metric": "annual sum of number_of_persons_killed across crash records",
+    "denominator": "none; this is a count of reported deaths, not a rate",
+    "population": "police-reported NYC motor vehicle crashes with a usable crash_date in calendar years 2014 through 2025",
+    "filters": ["crash_date year from 2014 through 2025"],
+    "years": "2014-2025 inclusive",
+    "grouping": "calendar year of crash_date",
+    "columns_to_check": ["crash_date", "number_of_persons_killed"],
+    "initial_missing_data_decisions": "Check missing crash dates and missing number_of_persons_killed values. Exclude records with missing crash_date because they cannot be assigned to a year; exclude records with missing death count from the sum and disclose the resulting population. Check year coverage for partial years."
+  },
+  "data_check": {
+    "facts": "check_1.csv records 1,928,476 crashes with dates in 2014-2025, zero missing crash dates, and 36 missing number_of_persons_killed values (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025). Every year from 2014 through 2025 has observed dates from January 1 to December 31; the DATE type cannot hold empty, unknown-word, or impossible date encodings, and the supplied schema defines no default date sentinel. The check has no outcome values, totals, rates, or shares.",
+    "meaning_and_decisions": "The 36 crashes with missing death counts cannot contribute a known death count, so they are excluded from annual sums; this changes the counted population to crashes in the period with a nonmissing number_of_persons_killed. Their year-specific counts are disclosed. No crashes are unassignable due to missing dates. All planned years reach both calendar endpoints in the file, so none is identified as partial by observed date coverage; this does not establish reporting completeness."
+  },
+  "final_plan": {
+    "can_answer": "partly: describes annual reported crash deaths since the 2014 launch, but cannot estimate lives saved or attribute any change to Vision Zero",
+    "metric": "annual sum of number_of_persons_killed, counting the reported number of people killed in each crash",
+    "denominator": "none",
+    "population": "police-reported NYC motor vehicle crashes in calendar years 2014-2025 with nonmissing crash_date and nonmissing number_of_persons_killed",
+    "filters": ["crash_date from 2014-01-01 through 2025-12-31", "exclude rows with missing number_of_persons_killed"],
+    "years": "2014-2025 inclusive",
+    "grouping": "calendar year of crash_date",
+    "chart_type": "annual line chart of death counts",
+    "limitations": "This is a descriptive count in police-reported crash records, not a causal estimate or counterfactual of lives saved by Vision Zero. It excludes 36 of 1,928,476 in-period crash rows with missing death counts (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025); zero crash dates are missing. All years have observed dates at both calendar endpoints, but that alone does not establish completeness of reporting."
+  }
+}

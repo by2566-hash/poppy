@@ -1,0 +1,31 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file can compare motorist casualty totals in Bronx and Manhattan crashes, but not individual driver risk",
+    "metric": "total motorist casualties, calculated as number_of_motorist_injured plus number_of_motorist_killed",
+    "denominator": "none; absolute count",
+    "population": "police-reported crashes assigned to Bronx or Manhattan in all available calendar years, subject to nonmissing motorist outcome counts",
+    "filters": "borough normalized by trimming whitespace and ignoring case to Bronx or Manhattan; motorist injury and death fields nonmissing; identify partial boundary years",
+    "years": "all calendar years represented in the file",
+    "grouping": "borough (Bronx, Manhattan)"
+  },
+  "data_check": {
+    "facts": "check_1.csv: 2,132,218 crashes in the 13 complete years 2013-2025; 220,044 Bronx and 322,466 Manhattan crash rows. Borough is NULL/blank on 659,713 rows (30.940%); unknown/default and unrecognized borough labels are each 0. The two motorist outcome fields have 0 missing rows in either comparison borough across all final years. Yearly row counts and field-missingness checks are recorded in check_1.csv.",
+    "decisions": [
+      "Exclude 2012 and 2026 because they are partial years: 2012 covers July 1-December 31 (9,511 Bronx and 20,720 Manhattan rows); 2026 covers January 1-June 11 (4,533 Bronx and 5,299 Manhattan rows).",
+      "Exclude NULL/blank borough rows because they cannot be assigned; this is 659,713 of 2,132,218 rows (30.940%). No unknown/default or unrecognized borough labels were found. Exclude 929,995 rows from Brooklyn, Queens, and Staten Island because the comparison is specifically Bronx versus Manhattan.",
+      "Keep the Bronx and Manhattan rows for outcome calculation: both motorist injury and death fields have 0 missing rows, so no comparison rows are dropped for outcome missingness."
+    ],
+    "change_from_initial_plan": "Narrowed all available years to the complete calendar years 2013-2025 and explicitly normalized borough casing and surrounding whitespace."
+  },
+  "final_plan": {
+    "answerability": "partly: shows the reported motorist-casualty burden by borough, but cannot estimate individual driver risk",
+    "metric": "absolute total motorist casualties over 2013-2025, calculated by summing number_of_motorist_injured and number_of_motorist_killed over crash rows",
+    "denominator": "none; absolute total, not a rate",
+    "population": "all police-reported crashes assigned to Bronx or Manhattan in complete calendar years 2013-2025; count all motorist injuries and deaths associated with those crashes",
+    "filters": "crash_date year 2013-2025 inclusive; borough normalized by trimming whitespace and ignoring case to Bronx or Manhattan; no outcome-missing rows in this population per check",
+    "years": "complete calendar years 2013-2025 inclusive",
+    "grouping": "borough (Bronx, Manhattan)",
+    "limitations": "These are cumulative counts from police-reported crashes, not rates per driver, trip, or mile; motorist counts may include vehicle occupants other than drivers. Rows with missing borough (30.940% of all rows in 2013-2025) and other boroughs are not in the comparison, and partial 2012/2026 are excluded."
+  }
+}

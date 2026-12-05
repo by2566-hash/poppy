@@ -1,0 +1,1 @@
+ANSWER: By the recorded-additional-vehicle count, NYC crashes fell from 162,930 in 2013 to 56,077 in 2025, peaking at 184,724 in 2017. By share of crash rows, they fell from 79.97% to 65.55% over the same period, so the recorded multi-vehicle proxy did not become more common.

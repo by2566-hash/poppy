@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: can identify the ZIP code with the most recorded crashes, but not the highest crash risk or rate because population, traffic exposure, and road-mile denominators are not provided",
+    "metric": "number of police-reported crash rows",
+    "denominator": "no denominator; raw crash-row count",
+    "population": "all police-reported motor vehicle crashes in the file, grouped by ZIP code",
+    "filters": [],
+    "years": "all calendar years represented in the file; endpoint completeness to be checked",
+    "grouping": "ZIP code, with missing or invalid ZIP values considered for an explicit unknown group"
+  },
+  "data_check_meaning_and_decisions": {
+    "rows_and_years": "The initial all-years check identified 2012 as partial (2012-07-01 through 2012-12-31; 100545 rows) and 2026 as partial (2026-01-01 through 2026-06-11; 36424 rows). Years 2013-2025 have recorded date bounds spanning the calendar year. Keep only 2013-2025 so the comparison period is not diluted by partial endpoint years.",
+    "zip_code": "In 2013-2025, 660026 of 2132218 dated crash rows (31.0%) have a missing, unknown, or non-five-digit ZIP value; 0 rows use 0 or 00000. Exclude those unassignable rows rather than treat them as a ZIP, and group retained rows by five-digit ZIP. This population contains 1472192 crash rows across 235 distinct five-digit ZIP values.",
+    "crash_date": "No rows have a missing crash_date; all retained rows can be assigned to a planned year."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP with the greatest recorded crash count during the selected years, but cannot identify the highest crash risk or rate because population, traffic exposure, and road-mile denominators are absent",
+    "metric": "number of police-reported crash rows, summed across calendar years 2013-2025",
+    "denominator": "no denominator; raw crash-row count",
+    "population": "police-reported crashes dated 2013-2025 with a five-digit ZIP code",
+    "filters": ["crash_date year is 2013-2025", "zip_code is a five-digit numeric string"],
+    "years": "complete calendar years 2013-2025 by observed date bounds; excludes partial 2012 and 2026",
+    "grouping": "five-digit ZIP code",
+    "chart_population_display": "top 10 ZIP codes by crash-row count",
+    "limitations": "The number of reported crashes is burden, not risk per person, traveler, vehicle-mile, or road-mile. 660026 (31.0%) of rows in 2013-2025 have missing, unknown, or non-five-digit ZIP values and are excluded; 0 use 0 or 00000. 2012 (100545 rows) and 2026 (36424 rows) have partial observed date coverage and are excluded. Five-digit format is a syntactic ZIP check, not an independent validation that each ZIP is geographically within NYC."
+  }
+}

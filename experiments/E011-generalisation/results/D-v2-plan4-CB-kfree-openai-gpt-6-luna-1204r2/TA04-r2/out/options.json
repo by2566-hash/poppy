@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash records with driver inattention/distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows in that calendar year",
+      "grouping": "Calendar year extracted from crash_date; complete years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "Absolute counts directly show whether the annual volume of police-reported crashes attributed to the named distraction factor increased.",
+      "probability": 0.35,
+      "answer": "The recorded count rose from 23,634 crashes in 2013 to a peak of 60,304 in 2018, then fell to 22,353 in 2025, below its 2013 level.",
+      "interpretation": "This framing answers whether the annual count of crashes with the exact recorded factor Driver Inattention/Distraction increased: it climbed from 23,634 in 2013 to a peak of 60,304 in 2018, then fell to 22,353 in 2025. It is defensible as a direct measure of police-attributed crash volume, but leaves actual distracted-driving prevalence and the causes of count changes unanswered. It counts every dated crash in complete calendar years 2013-2025, including 695,002 rows with all five contributing-factor positions missing, blank, or Unspecified as not positively tagged; partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded because coverage begins July 1 and ends June 11, and no crash dates are missing. The all-crash denominator falls by 98,568 rows from 2019 (211,486) to 2020 (112,918), so a change in the count across those years may reflect this denominator contraction and not solely a change in distraction tagging; compare them with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of eligible crash records with driver inattention/distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "Crash rows in the year with at least one usable (not missing, blank, or explicitly unknown/unspecified) contributing-factor entry",
+      "grouping": "Calendar year extracted from crash_date; complete years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "The eligible-record share helps distinguish a change in recorded distraction's share from changes in the total number of crash reports.",
+      "probability": 0.65,
+      "answer": "Among crashes with at least one usable factor, the recorded distraction share rose from 28.01% in 2013 to 35.52% in 2025, peaking at 36.50% in 2020.",
+      "interpretation": "This framing answers whether crashes with the exact recorded factor Driver Inattention/Distraction make up a growing fraction of factor-classifiable crashes: the share was 28.01% in 2013, peaked at 36.50% in 2020, and was 35.52% in 2025. It is defensible as a share among crash rows where police recorded at least one usable factor, which adjusts for changing overall crash volume, but leaves the absolute crash count and actual distracted-driving behavior unanswered. Usable means at least one of the five factor fields is not NULL, blank, or explicitly unknown/Unspecified; 695,002 complete-year crashes with all five positions unavailable (32.6% of complete-year rows) are excluded, while a row with at least one usable factor is retained even if another position is unavailable, and partial 2012 and 2026 rows (40,937 and 26,189 eligible rows) are excluded for incomplete calendar years. The eligible denominator falls by 78,751 rows from 2019 (161,641) to 2020 (82,890), so the share can shift with the size of the eligible denominator and not just the tagged numerator; compare those years cautiously."
+    }
+  ]
+}

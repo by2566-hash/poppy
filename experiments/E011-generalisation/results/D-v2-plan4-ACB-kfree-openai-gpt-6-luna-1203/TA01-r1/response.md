@@ -1,0 +1,3 @@
+ANSWER:
+1. This file answers only part of whether Queens is getting safer: reported cyclist injuries and deaths totaled 626 in 2018 to 950 in 2025, without measuring risk per cycling trip ([chart](out/option_1.png)).
+2. This file answers only part of the question: cyclist-harm crashes were 1.49% of Queens crash rows in 2018 and 5.19% in 2025, a share that is not cyclist-trip risk ([chart](out/option_2.png)).

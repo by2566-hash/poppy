@@ -1,0 +1,31 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer_question": "partly: the annual injury-crash share in a geographic proxy can be described, but this dataset has no vehicle-travel exposure denominator and cannot measure risk per vehicle or establish a causal effect of congestion pricing",
+    "metric": "share of crashes with known injury status that have one or more reported persons injured",
+    "denominator": "police-reported crashes in the geographic proxy with a nonmissing, nonnegative number_of_persons_injured value, counted as records per year",
+    "population": "Police-reported crashes in Manhattan south of the approximate 60th Street latitude boundary with known injury status",
+    "filters": ["crash_date year is 2022, 2023, 2024, or 2025", "borough is Manhattan", "latitude is at least 40.4 and below 40.768 degrees north", "number_of_persons_injured is nonmissing and nonnegative"],
+    "years": [2022, 2023, 2024, 2025],
+    "grouping": "calendar year derived from crash_date",
+    "chart_type": "annual line chart of percentages"
+  },
+  "data_check_meaning_and_decisions": {
+    "coverage": "The file spans 2012-07-01 through 2026-06-11, with dated records from January 1 through December 31 in each planned year. No missing crash_date rows were found.",
+    "location_fields": "For 2022, 2023, 2024, and 2025 respectively, borough was null/empty/unknown on 35,100, 30,877, 26,085, and 17,031 dated rows; latitude was missing on 8,942, 7,284, 7,096, and 928 rows. No latitude was outside -90 to 90; latitude zero occurred on 1,865, 309, 528, and 1,914 rows overall. Among Manhattan-coded rows, latitude was missing on 421, 241, 170, and 59 rows and zero on 239, 47, 90, and 501 rows. Manhattan rows outside the proxy latitude band numbered 5,198, 5,031, 5,142, and 6,324.",
+    "outcome_field": "Within the final geographic proxy, number_of_persons_injured was missing on zero rows and negative on zero rows in every planned year. Thus no otherwise eligible zone records were excluded for unknown or invalid injury status.",
+    "decisions": "Exclude rows with missing/unknown borough, missing latitude, latitude zero, or latitude outside the proxy band. Latitude zero is a default/impossible NYC location and was excluded after the initial check showed that the lower-bound-only geographic filter would otherwise admit such rows. Keep all geographically eligible rows in the denominator because injury status is known and valid for each. The annual denominator counts are 6,369, 6,551, 6,591, and 6,846 records. The 2025 year is represented through December 31 in this file.",
+    "plan_change": "Changed the initial latitude filter from latitude below 40.768 to 40.4 <= latitude < 40.768, excluding zero/default and implausible coordinates while retaining the intended approximate south-of-60th-Street proxy."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: this describes the share of crashes with reported injuries in an approximate geographic proxy, but does not answer whether congestion pricing lowered crash risk per vehicle because there is no vehicle exposure denominator and the data alone cannot attribute changes to pricing",
+    "metric": "annual share of proxy-zone crashes with known injury status having number_of_persons_injured > 0",
+    "denominator": "all eligible police-reported crash records per year in the proxy zone with known nonnegative number_of_persons_injured",
+    "population": "Dated police-reported crashes with borough, after trimming whitespace and uppercasing, equal to MANHATTAN and latitude from 40.4 inclusive to 40.768 exclusive, and a known nonnegative number_of_persons_injured value; the location is a latitude-line proxy for the toll zone south of approximately 60th Street",
+    "filters": ["crash_date year in 2022-2025", "trimmed, uppercased borough equals MANHATTAN", "latitude is nonmissing and 40.4 <= latitude < 40.768; zero/default and out-of-band coordinates are excluded", "number_of_persons_injured is nonmissing and nonnegative"],
+    "years": [2022, 2023, 2024, 2025],
+    "grouping": "calendar year derived from crash_date",
+    "chart_type": "annual line chart of percentages",
+    "limitations": "This is injury involvement among reported crashes, not a per-vehicle crash risk rate; vehicle miles/trips or traffic volumes are unavailable. The zone is approximated using borough and latitude rather than legal boundary geometry. Records with missing/unknown borough or unusable/out-of-band latitude are excluded. Injury status is nonmissing and nonnegative for all eligible proxy-zone crashes in the planned years. The planned years have records spanning each full calendar year's date endpoints, although the dataset contains only police-reported crashes. An annual before/after comparison is descriptive and does not isolate a pricing effect."
+  }
+}

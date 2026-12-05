@@ -1,0 +1,4 @@
+The crash file has no weather or traffic-exposure fields, so it cannot establish whether rain increased crash risk. I’ll make the supported alternatives explicit: annual crash counts, and annual counts of crashes whose listed contributing factor is “Pavement Slippery” as a limited proxy—not as a rain measure.
+ANSWER:
+1. Annual reported crashes peaked at 231,564 in 2018 and fell to 85,546 in 2025, but these counts cannot show whether rain raised crash risk (`out/option_1.png`).
+2. Crashes listing “Pavement Slippery” ranged from 0.62% in 2023 to 1.40% in 2015 and were 0.79% in 2025, but that recorded factor is not a rain measure (`out/option_2.png`).
