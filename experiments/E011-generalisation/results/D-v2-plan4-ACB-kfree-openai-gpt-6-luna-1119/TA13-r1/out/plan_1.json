@@ -1,0 +1,35 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify the ZIP code with the largest number of police-reported crashes, but has no population, traffic-volume, road-mile, or other exposure denominator to establish which ZIP has the worst underlying risk or rate.",
+    "metric": "Number of police-reported crash rows.",
+    "denominator": "None; this is a count of crash rows, not a rate.",
+    "population": "Crash rows in all years available in the file with a valid five-digit ZIP code.",
+    "filters": ["Keep rows with a valid five-digit ZIP code; exclude missing, placeholder, or malformed ZIP codes."],
+    "years": "All years present in the file; assess completeness by year before analysis.",
+    "grouping": "ZIP code."
+  },
+  "data_check_and_decisions": {
+    "facts": {
+      "rows_in_file": 2269187,
+      "valid_zip_rows_population": 1577484,
+      "missing_invalid_or_placeholder_zip_rows": 691703,
+      "share_missing_invalid_or_placeholder_zip": 0.3048241507,
+      "default_zip_rows_00000_or_99999": 0,
+      "population_zip_values_missing_or_invalid_after_filter": 0,
+      "partial_years": ["2012-07-01 through 2012-12-31", "2026-01-01 through 2026-06-11"],
+      "full_calendar_years": "2013-2025"
+    },
+    "meaning_and_decisions": "Rows with missing, placeholder, or malformed ZIPs cannot be assigned to a ZIP group. Exclude 691703 rows (30.48% of all file rows), rather than combining them into an unknown-ZIP group, and disclose that the grouped result represents only 1577484 valid-ZIP rows. No default ZIP values were found, and the final population has no missing or invalid ZIP group values. Retain all observed years, including partial 2012 and 2026, to use the available history; disclose that those endpoints cover only six months and that ZIP totals therefore aggregate unequal calendar coverage. The check found 2013-2025 to be full calendar years."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP code with the largest count of police-reported crashes in this file, but cannot establish which ZIP has the worst underlying crash risk or rate because no exposure denominator is available.",
+    "metric": "Count of crash rows, one per police-reported motor vehicle crash.",
+    "denominator": "None; report the total row count per ZIP as a count, not a rate.",
+    "population": "Crash rows dated 2012-07-01 through 2026-06-11 with a valid five-digit ZIP code, with all available years retained.",
+    "filters": ["Trim ZIP text; retain only five-digit numeric ZIP codes other than 00000 and 99999. Exclude missing, placeholder, and malformed ZIP values."],
+    "years": "All years available, 2012-2026, including partial 2012 and 2026.",
+    "grouping": "ZIP code as a five-digit text value.",
+    "limitations": "691703 of 2269187 rows (30.48%) have missing, placeholder, or malformed ZIP values and are excluded; none of the retained rows have such a ZIP. 2012 is observed only from July 1 and 2026 only through June 11, while 2013-2025 are full calendar years, so totals include unequal time coverage. The data has no traffic, population, road-mile, or other exposure denominator; a high count does not establish high per-exposure risk, and the file covers police-reported crashes only."
+  }
+}

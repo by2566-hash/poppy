@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "status": "final",
+  "initial_plan": {
+    "answerability": "partly: no trip exposure or private ownership is recorded, but injury-or-death crash frequency within coded vehicle groups is available.",
+    "metric": "Percentage of group-involved crashes with at least one person reported injured or killed.",
+    "denominator": "Crash-record count for the vehicle group and year.",
+    "population": "Crash records dated 2013–2025 with a recognizable taxi or passenger-car-like label in any of vehicle_type_code1–5.",
+    "filters": ["calendar years 2013–2025", "group labels in any of vehicle_type_code1–5"],
+    "years": "2013–2025 inclusive",
+    "grouping": "Year by Taxi-coded and Passenger-car proxy; a record can be in both groups."
+  },
+  "answerability": "partly: the data cannot estimate safety per trip, identify private ownership, or attribute the people harmed to the taxi or passenger car; it can compare the proportion of crashes involving each coded group in which anyone was reported injured or killed.",
+  "metric": "Annual percentage of group-involved crash records with at least one person reported injured or killed, defined by number_of_persons_injured > 0 or number_of_persons_killed > 0.",
+  "denominator": "For each group and year, the count of group-involved crash records with nonmissing, nonnegative values for both number_of_persons_injured and number_of_persons_killed.",
+    "population": "One row per police-reported crash dated 2013–2025 with a recognized matching label in any of vehicle_type_code1–5. Taxi group labels are TAXI, YELLOW CAB, CAB, or PETIT CAB. Passenger-car proxy labels contain PASSENGER, SEDAN, STATION WAGON, SPORT UTILITY, SUV, or a 2-/4-door designation. The groups are assigned independently and may overlap; each record is counted once in each group to which it matches.",
+  "filters": ["crash_date falls in calendar years 2013–2025 inclusive", "exclude a crash from the affected group-year denominator if either person-count outcome field is missing or negative", "assign each group when any of vehicle_type_code1–5 matches its stated label definition; omit records that match neither group"],
+  "years": "Calendar years 2013–2025 inclusive. The check found records from January 1 through December 31 in every year; this date span alone cannot verify source completeness.",
+  "grouping": "Year by Taxi-coded and Passenger-car proxy; the two groups overlap for some crashes and are not mutually exclusive.",
+  "data_check": {
+    "rows": "There are 2,132,218 crash records dated 2013–2025 before vehicle-group filtering and 1,990,207 records matching at least one group. The remaining 142,011 records (6.66%) match neither target group and are excluded. The groups overlap on 80,804 records.",
+    "vehicle_type_code_missingness": "Among the 1,990,207 union-population records, missing/unknown counts in vehicle_type_code1–5 are respectively 7,536, 425,267, 1,845,390, 1,956,593, and 1,980,850. Counts include empty and unknown-like labels. A missing slot does not by itself exclude a record because classification uses any of the five slots. In code1, 18,231 union records have a default/other label; they are not classified from that label alone, but remain eligible if another slot matches.",
+    "outcome_missingness": "There are 16 records with a missing or impossible (negative) number_of_persons_injured and 28 with a missing or impossible number_of_persons_killed; 33 distinct union-population records have either issue. These 33 are excluded from the affected group-year metric denominator rather than treating absent outcomes as zero.",
+    "date_missingness": "There are no missing or invalid crash_date values in the source.",
+    "year_coverage": "Every year 2013–2025 has observed dates from January 1 through December 31 and is not partial by date span."
+  },
+  "decisions_after_check": "Keep records with incomplete vehicle-code slots when any slot matches a target group; do not infer a group from an unmatched/default label. Exclude records matching neither group and exclude records missing or having negative values in either summed outcome field. Keep the two group memberships independent, including overlap.",
+  "changes_after_check": "Made CAB a whole-label taxi match (with YELLOW CAB and PETIT CAB) rather than matching any occurrence of CAB, so labels such as CHASSIS CAB and PEDI CAB are not mistakenly grouped as taxis. Confirmed the passenger-car proxy using the observed passenger, sedan, station-wagon, sport-utility, SUV, and 2-/4-door label patterns. Added exclusion of records missing or having negative values in either outcome field because the check found 33 such union-population records.",
+  "limitations": "No taxi-trip or private-car-trip exposure denominator is available, so these crash-conditional measures cannot establish which mode is safer per trip. The dataset does not identify private ownership; Passenger-car proxy is based on passenger/sedan/station-wagon/SUV-style text labels. Injured and killed person counts include all people in the crash and are not attributed to a specific vehicle or its occupants."
+}

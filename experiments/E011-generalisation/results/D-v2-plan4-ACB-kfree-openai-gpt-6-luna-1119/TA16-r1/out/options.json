@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Alcohol Involvement'.",
+      "denominator": "No exposure denominator; one row represents one police-reported crash, and the metric is a count of qualifying rows.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A raw annual count directly conveys how many NYC crash reports carry an alcohol-involvement contributing-factor label.",
+      "probability": 0.28,
+      "answer": "Partly: crashes with an exact recorded alcohol contributing-factor label numbered 1,593 in 2013, peaked at 2,769 in 2016, and numbered 1,705 in 2025.",
+      "interpretation": "For complete calendar years 2013–2025, grouped by crash_date year, the chart counts each crash row once when any of the five contributing_factor_vehicle fields exactly equals 'Alcohol Involvement'; the count was 1,593 in 2013, peaked at 2,769 in 2016, and was 1,705 in 2025. This is a defensible direct measure of police-recorded alcohol-factor crash reports, but it answers only that recorded-label part and cannot determine whether all alcohol-related crashes or causation changed. The check shows 2012 is partial from 2012-07-01 and 2026 is partial through 2026-06-11, so those years were excluded and all 2,132,218 rows from 2013–2025 were retained; 0 rows had a missing crash_date, per-field missing/unknown counts were 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441, Unspecified counts were 687,036, 1,495,174, 144,122, 33,484, and 9,198, and suspicious '1'/'80'/'Illnes' counts were 2,074, 77, 5, 0, and 0 (field counts can overlap), with only exact alcohol labels qualifying. This count has no exposure denominator, but total crash rows fell by 98,568 from 2019 to 2020; changes in count can reflect this smaller row population as well as recorded alcohol-label prevalence, so compare those years with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "For each calendar year, the percentage of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Alcohol Involvement'.",
+      "denominator": "All police-reported crash rows with a valid crash_date in that calendar year; numerator is qualifying rows, denominator is all rows in the year.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "The annual share puts the recorded alcohol-factor count in the context of all reported crashes in each year.",
+      "probability": 0.72,
+      "answer": "Partly: the exact-label share was 0.78% in 2013, reached 2.03% in 2024, and was 1.99% in 2025.",
+      "interpretation": "For complete calendar years 2013–2025, grouped by crash_date year, the chart shows the percentage of all crash rows whose five contributing_factor_vehicle fields include an exact 'Alcohol Involvement' label; the share was 0.78% in 2013, reached 2.03% in 2024, and was 1.99% in 2025. This is a defensible comparison of the prevalence of recorded alcohol-factor labels among reported crashes, but it answers only that part of the question and cannot establish the trend in every alcohol-related crash or causation. The check shows 2012 is partial from 2012-07-01 and 2026 is partial through 2026-06-11, so those years were excluded; all 2,132,218 rows from 2013–2025, including those with missing/unknown, Unspecified, or suspicious factor entries, remain in the denominator, 0 rows had a missing crash_date, and only exact alcohol labels count in the numerator (per-field missing/unknown counts 7,966, 349,166, 1,977,334, 2,096,656, 2,122,441; Unspecified counts 687,036, 1,495,174, 144,122, 33,484, 9,198; suspicious '1'/'80'/'Illnes' counts 2,074, 77, 5, 0, 0; field counts can overlap). The all-crash denominator fell by 98,568 rows from 2019 to 2020 (211,486 to 112,918), so a change in the share can partly reflect this change in denominator rather than only the alcohol-factor numerator, and comparisons across those years need that caution."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+I’ll use two defensible readings of “bigger problem”: the annual number of crashes citing “Unsafe Speed” as a contributing factor, and that number as a share of all reported crashes. Both are proxies based on crash-report coding, not direct measures of speeding or traffic exposure; I’m recording those limits in the plans before checking the data.
+The data check shows that 2026 is only covered through June 11, so I’m limiting both charts to complete calendar years, 2013–2025. Factor coding is frequently unavailable or “Unspecified,” so the measure will count only explicit “Unsafe Speed” entries and will not interpret unrecorded factors as evidence of no speeding.
+Charts: [annual crash count](out/option_1.png) · [share of crash rows](out/option_2.png). Plans, data checks, plotted values, and both framings are saved under `out/`, including [`options.json`](out/options.json).
+
+ANSWER:
+1. This data answers only part of the question: crash rows explicitly coded “Unsafe Speed” numbered 216 in 2013, peaked at 4,452 in 2021, and numbered 3,326 in 2025; this reflects police-report coding, not all speeding or causal responsibility.
+2. This data answers only part of the question: explicit “Unsafe Speed” codes represented 0.106% of crash rows in 2013, peaked at 4.485% in 2023, and were 3.888% in 2025; the denominator fell by 98,568 rows from 2019 to 2020, so compare those shares cautiously, and the measure reflects report coding rather than speeding exposure.

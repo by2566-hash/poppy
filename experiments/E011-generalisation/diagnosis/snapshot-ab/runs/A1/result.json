@@ -1,0 +1,88 @@
+{
+ "wall_secs": 36.1,
+ "secs_total": 36.1,
+ "attempts": 1,
+ "timed_out": false,
+ "exit": 0,
+ "errors": [],
+ "steps": 5,
+ "step_finishes": 5,
+ "tool_calls": 4,
+ "tool_secs_total": 12.62,
+ "tools": [
+  {
+   "tool": "apply_patch",
+   "secs": 0.006,
+   "status": "completed",
+   "arg": ""
+  },
+  {
+   "tool": "bash",
+   "secs": 0.376,
+   "status": "completed",
+   "arg": "python3 -c \"import duckdb; r=duckdb.read_parquet('data/crashes.parquet'); print(duckdb.sql"
+  },
+  {
+   "tool": "bash",
+   "secs": 12.233,
+   "status": "completed",
+   "arg": "python3 -c \"import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; plt"
+  },
+  {
+   "tool": "read",
+   "secs": 0.005,
+   "status": "completed",
+   "arg": "/Users/chloehe/poppy-sandbox/E011/diag-snapshot-ab-1119/A1/out/note.txt"
+  }
+ ],
+ "step_secs": [
+  0.48,
+  1.52,
+  13.3,
+  1.52,
+  1.9
+ ],
+ "gaps": [
+  1.84,
+  1.83,
+  3.01,
+  4.24
+ ],
+ "gap_mean": 2.73,
+ "gap_max": 4.24,
+ "task": {
+  "note_ok": true,
+  "chart_ok": true,
+  "duckdb_ran": true,
+  "reply_done": true
+ },
+ "task_complete": true,
+ "config_snapshot_key": "<absent>",
+ "events_with_snapshot_hash": 10,
+ "git_samples": 18,
+ "git_distinct_pids": 10,
+ "git_cpu_secs_observed": 6.63,
+ "git_max_cpu_pct": 100.0,
+ "git_subcommands": [
+  "add",
+  "write-tree"
+ ],
+ "snapshot_repo": {
+  "exists": true,
+  "worktree": "/Users/chloehe",
+  "index_bytes": 3266470,
+  "indexed_total": 12377,
+  "indexed_inside_sandbox": 12371,
+  "indexed_inside_ocdata": 12358,
+  "indexed_outside_sandbox": 6,
+  "store_bytes": 88784896
+ },
+ "tokens": {
+  "input": 15,
+  "output": 221,
+  "reasoning": 86,
+  "cache_read": 20312,
+  "cache_write": 5395,
+  "total": 26029
+ }
+}

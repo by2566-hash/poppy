@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "status": "final plan after data check",
+  "can_answer": "partly: the data can track the share of police-reported crash rows in which a contributing-factor field exactly names Driver Inattention/Distraction, but cannot establish whether distracted driving itself is becoming more prevalent or dangerous",
+  "metric": "Annual share of all crash rows with Driver Inattention/Distraction named in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+  "denominator": "All police-reported NYC crash rows in the same year with a usable crash_date, including rows with missing, Unspecified, malformed, or other contributing-factor values",
+  "population": "All police-reported NYC motor-vehicle crash rows with a usable crash_date in 2013-2025; numerator rows have the exact factor named in at least one of five contributing-factor fields",
+  "filters": ["crash_date is in an included calendar year"],
+  "years": "Complete calendar years 2013-2025; exclude 2012 and 2026 because the file covers only July 1-December 31, 2012 and January 1-June 11, 2026",
+  "grouping": "Calendar year of crash_date",
+  "plan_changes": "The initial plan used all file years while reserving incomplete years for exclusion; the check showed 2012 and 2026 are partial, so the final plan explicitly uses only complete years 2013-2025.",
+  "data_check": {
+    "file": "out/check_2.csv",
+    "rows_and_dates": "There are 0 rows with missing crash_date. The file has 100545 rows in partial 2012 and 36424 in partial 2026; these are excluded. All years 2013-2025 have January 1 through December 31 date coverage.",
+    "factor_fields": "On the 2013-2025 rows before factor filtering, NULL / Unspecified / malformed-or-impossible counts by fields 1-5 are respectively 7966/687036/2074, 349166/1495174/77, 1977334/144122/5, 2096656/33484/0, and 2122441/9198/0; empty-string counts are 0 in every field. Unspecified is the default unknown value. These counts overlap across columns.",
+    "decisions": "Keep all complete-year crash rows in the denominator. Missing, Unspecified, and malformed values count in the denominator but not as positive factor matches unless another field exactly matches; do not drop those rows. Exclude the partial endpoint years."
+  },
+  "limitations": "This is a share of reported crashes, not a share of driving, drivers, or trips and not a measure of distracted-driving prevalence or risk. It uses only the exact Driver Inattention/Distraction label; separately coded Texting, Cell Phone, Other Electronic Device, Outside Car Distraction, and other potentially distraction-related labels are not included. Factor attribution is not proof of causation, and unspecified or malformed factor entries can obscure qualifying crashes."
+}

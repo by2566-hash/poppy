@@ -1,0 +1,37 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: the data can compare recorded motorist deaths per reported crash in the Bronx and Manhattan, but cannot establish which borough is more dangerous for drivers because it does not identify drivers separately from other motor-vehicle occupants or measure driving exposure",
+    "metric": "recorded motorist deaths per 10,000 eligible reported crashes, where deaths are number_of_motorist_killed",
+    "denominator": "reported crashes in the borough and calendar year with a nonmissing number_of_motorist_killed",
+    "population": "police-reported crashes in the Bronx or Manhattan in all calendar years represented in the file, counting motor-vehicle occupant deaths recorded in the motorist death column rather than driver deaths alone",
+    "filters": ["borough is Bronx or Manhattan", "number_of_motorist_killed is nonmissing"],
+    "years": "all calendar years represented in crash_date; group by calendar year",
+    "grouping": ["calendar year", "borough (Bronx or Manhattan)"]
+  },
+  "data_check_interpretation": {
+    "facts": [
+      "The file has dated crash rows in 2012-2026, with 2012 observed only from 2012-07-01 and 2026 only through 2026-06-11; both are partial calendar years.",
+      "Calendar years 2013-2025 have dates spanning January 1 through December 31.",
+      "Across 2013-2025 there are 2,132,218 dated rows; 659,713 (30.940223%) have a null, blank, or unknown borough before the borough filter, and there are 0 unexpected borough values.",
+      "In every year, no Bronx/Manhattan candidate crash is missing number_of_motorist_killed; no denominator exclusions for missing fatality data are needed.",
+      "Partial-year 2012 has 30,231 Bronx/Manhattan candidate crashes (9,511 Bronx; 20,720 Manhattan); partial-year 2026 has 9,832 (4,533 Bronx; 5,299 Manhattan)."
+    ],
+    "decisions": [
+      "Exclude rows with borough missing, blank, or unknown because they cannot be assigned to either comparison group; retain Bronx and Manhattan rows, with no unexpected values found.",
+      "Exclude partial years 2012 and 2026 so annual comparisons use calendar years with boundary-to-boundary coverage; their candidate crashes are not counted.",
+      "Keep all otherwise eligible crashes because the motorist-death field is complete in the selected boroughs and years."
+    ],
+    "changes": "Replace all years represented with complete calendar years 2013-2025; the metric and required nonmissing-death rule remain unchanged."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares recorded motorist deaths per reported crash in the Bronx and Manhattan, but does not establish which borough is more dangerous for drivers because people are not identified as drivers versus other motor-vehicle occupants and driving exposure is unavailable",
+    "metric": "10,000 times the sum of number_of_motorist_killed divided by eligible reported crashes",
+    "denominator": "number of police-reported crashes with Bronx or Manhattan borough and nonmissing number_of_motorist_killed, for each borough and calendar year",
+    "population": "police-reported Bronx and Manhattan crashes in complete calendar years 2013-2025; the death counts include motor-vehicle occupants, not drivers alone",
+    "filters": ["crash_date is in 2013-2025", "borough is Bronx or Manhattan, after trimming and case normalization", "number_of_motorist_killed is nonmissing"],
+    "years": "calendar years 2013-2025 inclusive",
+    "grouping": ["calendar year", "borough (Bronx or Manhattan)"],
+    "limitations": "A crash row is not a measure of miles, trips, time driven, or number of drivers at risk, and the motorist death field combines drivers with other motor-vehicle occupants; therefore this is occupant deaths per reported crash, not driver-specific risk. Rows with borough missing/blank/unknown (659,713 of 2,132,218, 30.940223%, in 2013-2025) are excluded because they cannot be assigned; 2012 (July 1-December 31) and 2026 (January 1-June 11) are excluded as partial years. No candidate Bronx/Manhattan rows in the selected years have a missing motorist-death field."
+  }
+}

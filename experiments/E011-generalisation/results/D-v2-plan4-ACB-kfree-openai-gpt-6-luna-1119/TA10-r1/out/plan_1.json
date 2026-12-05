@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "stage": "final",
+  "can_answer": "partly: it measures the annual count of police-reported crashes that explicitly list a motorcycle, but cannot establish exposure-adjusted risk, causation, or the full motorcycle crash burden when vehicle types are absent or generic",
+  "metric": "Annual number of police-reported crash records with at least one vehicle_type_code1 through vehicle_type_code5 equal to MOTORCYCLE after trimming and case normalization",
+  "denominator": "Annual reference population is all valid-date crash-record rows; the plotted metric is an absolute count of qualifying rows, not a ratio or exposure-adjusted rate",
+  "population": "All police-reported crash records with a valid crash_date from 2013 through 2025, the complete calendar years; among these, the plotted count includes records explicitly listing a motorcycle in any of the five vehicle type fields",
+  "filters": ["Keep crash_date from 2013-01-01 through 2025-12-31; exclude incomplete boundary years", "Count a record as motorcycle-involved only when at least one of vehicle_type_code1 through vehicle_type_code5, trimmed and case-insensitive, equals MOTORCYCLE"],
+  "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+  "grouping": "Calendar year of crash_date",
+  "plan_change_after_check": "The initial plan used every calendar year present; the check showed that 2012 and 2026 are partial, so the final plan uses only complete years 2013-2025 to avoid comparing boundary-year fragments with full years.",
+  "data_check": {
+    "facts": [
+      "There are 0 rows with missing crash_date.",
+      "2012 is partial (2012-07-01 through 2012-12-31; 100,545 rows) and 2026 is partial (2026-01-01 through 2026-06-11; 36,424 rows); both are excluded. Each year from 2013 through 2025 has full January 1-December 31 coverage.",
+      "In final plan years 2013-2025, vehicle_type_code1 has 33,357 missing/unknown/blank rows and 37,221 generic/default rows; vehicle_type_code2 has 511,078 and 90,941; vehicle_type_code3 has 1,986,490 and 3,758; vehicle_type_code4 has 2,098,501 and 676; vehicle_type_code5 has 2,122,845 and 128, respectively. Field counts overlap across crash records, especially for unused later-vehicle slots.",
+      "There are 31,323 crash records in 2013-2025 with all five vehicle type fields missing/unknown/blank or generic OTHER (about 1.5% of 2,132,218 rows); their motorcycle status cannot be classified from these fields. No valid vehicle-code dictionary is supplied to assess impossible text values."
+    ],
+    "decisions": [
+      "Exclude the partial 2012 and 2026 years; retain the complete 2013-2025 years.",
+      "Keep records with one or more missing vehicle slots and count them as motorcycle-involved if any other slot explicitly says MOTORCYCLE. Otherwise, only explicit MOTORCYCLE entries count toward the metric; generic/unknown values are not evidence of a motorcycle.",
+      "Keep the 31,323 records with all five vehicle fields missing/unknown/blank or generic OTHER in the annual population, but they cannot enter the explicitly identified motorcycle count; disclose this unclassifiable group."
+    ]
+  },
+  "limitations": "Police-reported crash-record counts do not adjust for motorcycle use, travel, or population exposure and cannot show causation or severity. The numerator identifies only records with an explicit MOTORCYCLE code; 31,323 rows (about 1.5%) in the complete-year population have all vehicle type fields missing/unknown/blank or generic OTHER and remain unclassified. Other generic/unknown codes are not treated as motorcycles."
+}

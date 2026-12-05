@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: this can show the annual fraction of reported crashes with at least one reported casualty, but not the full distribution or all dimensions of severity",
+    "metric": "percentage of eligible crashes with at least one person injured or killed, using a crash-level indicator from number_of_persons_injured and number_of_persons_killed",
+    "denominator": "number of eligible police-reported crash rows in the year",
+    "population": "all police-reported crashes with a usable crash_date in a calendar year and nonmissing values for both person injury and person death counts",
+    "filters": ["exclude rows with missing crash_date", "exclude calendar years that the file covers only in part", "exclude rows missing either person injury or person death count"],
+    "years": "all calendar years represented in crash_date, subject to excluding any calendar year the file covers only in part",
+    "grouping": "calendar year of crash_date",
+    "outcome_columns_used": ["number_of_persons_injured", "number_of_persons_killed"]
+  },
+  "data_check_meaning_and_decisions": {
+    "crash_date": "No missing crash dates (0 of 2,269,187) or checked sentinel/default dates were found. The file spans 2012-07-01 through 2026-06-11; 2012 has only Jul-Dec (100,545 rows) and 2026 only Jan 1-Jun 11 (36,424 rows), so both partial calendar years are excluded. All years 2013-2025 have observations from Jan 1 through Dec 31.",
+    "outcomes": "Within 2013-2025, 42 of 2,132,218 crash rows (0.002%) lack at least one of the two outcome fields: 2 in 2016, 19 in 2017, 16 in 2018, 1 in 2020, 1 in 2021 and 3 in 2025. Exclude those rows because a casualty/no-casualty status cannot be determined; retain the other 2,132,176 rows. No outcome value counts or sums were used in the check.",
+    "change_from_initial_plan": "Years are now fixed to the full calendar years 2013-2025 after identifying partial endpoints; rows missing either outcome are excluded as initially specified."
+  },
+  "final_plan": {
+    "can_answer": "partly: shows how often reported crashes involve any reported casualty, but not the severity among casualty crashes, all dimensions of severity, or changes in reporting",
+    "metric": "For each calendar year, eligible crash rows with number_of_persons_injured greater than zero or number_of_persons_killed greater than zero, divided by all eligible crash rows, expressed as a percentage",
+    "denominator": "eligible crash rows: police-reported crash rows in that full calendar year with both outcome fields nonmissing",
+    "population": "police-reported NYC crash rows in full calendar years 2013-2025 with both person injury and person death counts present",
+    "filters": ["exclude rows with missing crash_date (none found)", "exclude partial calendar years 2012 and 2026", "exclude rows missing either person injury or person death count (42 rows in 2013-2025)"],
+    "years": "2013-2025 inclusive; the file contains complete date coverage for each of these calendar years",
+    "grouping": "calendar year of crash_date",
+    "outcome_columns_used": ["number_of_persons_injured", "number_of_persons_killed"],
+    "limitations": "This measures the fraction of recorded crashes with at least one reported injured or killed person, not how many casualties occur in those crashes or the full severity distribution; changes in reporting and in the number and mix of recorded crashes may affect comparisons. The file begins mid-2012 and ends mid-2026, both excluded. In 2013-2025, 42 of 2,132,218 rows (0.002%) were excluded because either outcome was missing; no crash dates were missing or sentinel-valued."
+  }
+}

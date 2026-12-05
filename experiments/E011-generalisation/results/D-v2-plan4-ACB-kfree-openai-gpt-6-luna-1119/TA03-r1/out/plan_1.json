@@ -1,0 +1,57 @@
+{
+  "id": 1,
+  "question": "Has speeding become a bigger problem on NYC roads since 2013?",
+  "initial_plan": {
+    "answerability": "partly: the data can show the annual count of police-reported crashes in which at least one contributing_factor_vehicle_1..5 field is exactly 'Unsafe Speed'; it cannot measure all speeding or determine whether speeding itself caused a crash.",
+    "metric": "Annual count of distinct crash rows with 'Unsafe Speed' in any contributing_factor_vehicle_1..5 field.",
+    "denominator": "None; an absolute crash count (one row per crash).",
+    "population": "All police-reported NYC motor-vehicle crash rows dated 2013 or later in the file; count a row once if any of its five contributing-factor fields equals 'Unsafe Speed'.",
+    "filters": ["crash_date year >= 2013", "at least one contributing_factor_vehicle_1..5 equals 'Unsafe Speed'"],
+    "years": "Calendar years 2013 through the latest year represented in the file; identify years covered only in part during the data check.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": {
+      "missing crash_date rows": 0,
+      "rows dated 2013 or later including partial year": 2168642,
+      "rows in final full-year population 2013-2025": 2132218,
+      "2026 coverage": "partial: 36,424 rows dated 2026-01-01 through 2026-06-11",
+      "factor fields unavailable in 2013-2025 before the Unsafe Speed filter": {
+        "contributing_factor_vehicle_1": 695002,
+        "contributing_factor_vehicle_2": 1844340,
+        "contributing_factor_vehicle_3": 2121456,
+        "contributing_factor_vehicle_4": 2130140,
+        "contributing_factor_vehicle_5": 2131639
+      },
+      "Unspecified default codes in those factor fields": {
+        "contributing_factor_vehicle_1": 687036,
+        "contributing_factor_vehicle_2": 1495174,
+        "contributing_factor_vehicle_3": 144122,
+        "contributing_factor_vehicle_4": 33484,
+        "contributing_factor_vehicle_5": 9198
+      },
+      "impossible numeric factor codes '1' or '80' in those factor fields": {
+        "contributing_factor_vehicle_1": 111,
+        "contributing_factor_vehicle_2": 27,
+        "contributing_factor_vehicle_3": 4,
+        "contributing_factor_vehicle_4": 0,
+        "contributing_factor_vehicle_5": 0
+      }
+    },
+    "decisions": [
+      "Exclude 2026 because the file contains only 2026-01-01 through 2026-06-11; retain complete calendar years 2013-2025.",
+      "Keep crash rows regardless of missing, Unspecified, or impossible factor codes; the filter counts only an explicit exact 'Unsafe Speed' value in any factor field, and an unobserved code is not treated as evidence that speeding was absent.",
+      "Disclose that the five factor fields have substantial unavailable/default coding; the unavailable counts overlap across fields and are not additive."
+    ]
+  },
+  "final_plan": {
+    "answerability": "partly: count annual police-reported NYC crash rows explicitly coded with Unsafe Speed as a contributing factor, but not all speeding or causal speeding crashes.",
+    "metric": "Annual count of distinct crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is exactly 'Unsafe Speed'.",
+    "denominator": "None; absolute crash count, one row per crash.",
+    "population": "Crash rows dated in complete calendar years 2013-2025; each row is counted at most once in the annual count.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "at least one contributing_factor_vehicle_1..5 equals 'Unsafe Speed' for the plotted count"],
+    "years": "2013-2025 inclusive; exclude 2026 because the file covers only 2026-01-01 through 2026-06-11.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The file has no missing crash dates and contains 2,132,218 rows in the final full-year population. The 36,424 rows in 2026 are partial-year and excluded. Before the factor filter, unavailable values (NULL, blank, unknown/not-reported variants or Unspecified) affect 695,002 rows in factor 1, 1,844,340 in factor 2, 2,121,456 in factor 3, 2,130,140 in factor 4, and 2,131,639 in factor 5; Unspecified alone affects 687,036, 1,495,174, 144,122, 33,484, and 9,198 rows respectively. Numeric factor codes '1' or '80', treated as impossible for these descriptive factor fields, occur in 111, 27, 4, 0, and 0 rows respectively. Counts overlap between fields. Keep rows and disclose these coding gaps; count only explicit Unsafe Speed records. This is a police-report contributing-factor measure, not an exposure-adjusted or causal measure of speeding."
+  }
+}

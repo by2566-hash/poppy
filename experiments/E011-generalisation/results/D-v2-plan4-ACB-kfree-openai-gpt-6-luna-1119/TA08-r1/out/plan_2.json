@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: this can compare reported fatality burden by season, but cannot measure all street danger or account for travel exposure",
+    "metric": "Total reported persons killed in police-reported crashes, grouped by season",
+    "denominator": "No rate denominator; seasonal totals of reported killed persons",
+    "population": "Police-reported NYC crashes with a usable crash date in calendar years fully covered by the file, and a known number_of_persons_killed value",
+    "filters": ["Keep only complete calendar years after checking file coverage", "Keep crashes with a usable crash_date and nonmissing number_of_persons_killed"],
+    "years": "All years represented in the file, subject to removing partial boundary years after coverage checks",
+    "grouping": "Meteorological seasons: winter=December-February, spring=March-May, summer=June-August, fall=September-November"
+  },
+  "data_check": {
+    "findings": "The file covers 2012-07-01 through 2026-06-11, so 2012 and 2026 are partial; crash_date has no missing values and the season grouping has no missing or impossible values. Of 2,132,218 dated crashes in complete years 2013-2025, 36 have number_of_persons_killed missing (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025).",
+    "decisions": "Exclude all rows in the partial boundary years so all four seasons have equal calendar coverage; exclude the 36 complete-year rows with missing death counts because their contributions to the killed-person total are unknown. Keep all other eligible rows."
+  },
+  "final_plan": {
+    "answerability": "partly: the file measures reported crash fatality burden by season, not total street danger or danger per trip",
+    "metric": "Sum of number_of_persons_killed across eligible police-reported crash rows, by season",
+    "denominator": "No rate denominator; total reported killed persons",
+    "population": "2,132,182 NYC police-reported crashes dated in complete calendar years 2013-2025 with a nonmissing number_of_persons_killed value",
+    "filters": ["Use only complete calendar years 2013-2025", "Exclude rows with missing crash_date or number_of_persons_killed"],
+    "years": "2013-2025 inclusive",
+    "grouping": "Meteorological seasons: winter=December-February, spring=March-May, summer=June-August, fall=September-November",
+    "limitations": "The file starts 2012-07-01 and ends 2026-06-11, so partial years 2012 and 2026 are excluded; crash_date and derived season are complete for the included rows. Thirty-six complete-year crashes (36 of 2,132,218, about 0.0017%) have missing death counts and are excluded. The metric counts reported killed persons in police-reported crashes; it is not adjusted for trips, traffic volume, population, or other exposure and cannot establish which season is most dangerous overall."
+  }
+}

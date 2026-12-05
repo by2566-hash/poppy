@@ -1,0 +1,3 @@
+ANSWER:
+This crash file cannot establish whether SUVs are more dangerous; in 2025, 41.8% of eligible SUV-only crash rows and 40.6% of regular-car-only crash rows had at least one person injured (`out/option_1.png`).
+This crash file cannot establish whether SUVs are more dangerous; in 2025, SUV-only crashes averaged 0.554 people injured or killed per crash, compared with 0.539 for regular-car-only crashes (`out/option_2.png`).

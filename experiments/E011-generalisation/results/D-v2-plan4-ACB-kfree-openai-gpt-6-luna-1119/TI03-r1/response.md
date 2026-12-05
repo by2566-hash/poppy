@@ -1,0 +1,3 @@
+ANSWER:
+The crash-count framing cannot determine whether rain raised crash risk; annual police-reported crashes peaked at 231,564 in 2018 and totaled 85,546 in 2025 ([chart](out/option_1.png)).
+The injury-burden framing cannot determine whether rain raised crash risk; annual reported injuries peaked at 61,940 in 2018 and totaled 49,634 in 2025, with 18 NULL values omitted ([chart](out/option_2.png)).

@@ -1,0 +1,3 @@
+The checks show both planned years span January through December, but 43,116 rows (24.38%) have missing/unknown borough and cannot be assigned to Manhattan. I’m retaining Manhattan records with case/whitespace normalization (all 25,132 otherwise eligible Manhattan rows need that normalization) and will label the borough-only, non-exposure-adjusted limitation prominently.
+ANSWER: This data cannot determine whether risk per vehicle in the toll zone fell; for Manhattan-borough crashes, monthly counts ranged from 850–1,286 in 2025, versus 791–1,183 in 2024.
+This data cannot determine whether risk per vehicle in the toll zone fell; Manhattan-borough crashes averaged 28.32–41.67 rows per calendar day across 2025 months and 27.13–38.43 across 2024 months.

@@ -1,0 +1,3 @@
+ANSWER: Crash-count framing ([chart](out/option_1.png)): The data can only partly identify danger; Broadway has the most reported Manhattan crashes, with 7,832, followed by 2 Avenue with 7,065 in 2013–2025.
+
+Injury-burden framing ([chart](out/option_2.png)): The data can only partly identify danger; Broadway has the most reported injured people, with 2,346, followed by 2 Avenue with 1,678 in 2013–2025.

@@ -1,0 +1,35 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: crash records can compare recorded casualty burden for crashes with recorded SUVs and regular passenger cars, but cannot attribute casualties to an individual vehicle or establish risk per trip, mile, or vehicle.",
+    "metric": "Mean people injured or killed per qualifying crash row (number_of_persons_injured + number_of_persons_killed).",
+    "denominator": "Crash rows in each vehicle-presence group with nonmissing number_of_persons_injured and number_of_persons_killed.",
+    "population": "Police-reported NYC crashes in which at least one of vehicle_type_code1 through vehicle_type_code5 matches an SUV type or a regular passenger-car type; crashes may be in both groups.",
+    "filters": ["Classify a row as SUV-involved when any vehicle type slot identifies an SUV.", "Classify a row as regular-car-involved when any vehicle type slot identifies a regular passenger car; exclude SUVs from the regular-car class definition."],
+    "years": "All calendar years represented in the file, with partial years identified by checking date coverage.",
+    "grouping": "SUV-involved and regular-passenger-car-involved crash rows; groups may overlap when both are present."
+  },
+  "data_check": {
+    "facts_file": "out/check_2.csv",
+    "coverage": "The file spans 2012-07-01 through 2026-06-11. 2012 has 100545 rows and only July-December; 2026 has 36424 rows and ends June 11. Exclude these partial calendar years and use full years 2013-2025.",
+    "vehicle_type_quality": "In 2013-2025, missing/empty rows by vehicle_type_code1..5 are 16393, 439278, 1983647, 2097997, and 2122762; counts for missing/default-or-missing are 53613, 530217, 1987405, 2098673, and 2122890; rows with recognized unknown-code markers are 16963, 71798, 2843, 504, and 83. Empty later slots are common because a crash may have fewer than five listed vehicles, so use any explicit matching slot and do not discard a crash merely because another slot is blank. OTHER and unrecognized codes do not identify either comparison class. There is no closed vehicle-code domain in the supplied description to identify impossible codes independently.",
+    "population_and_outcome_quality": "In full years 2013-2025 there are 2132218 crash rows, of which 197881 have no affirmative match for either vehicle class and are outside the comparison; 439505 match both classes. The initial overlapping grouping would count these 439505 rows in both groups, so change the final grouping to mutually exclusive class-only crash rows and exclude mixed SUV-and-car crashes. In this exclusive population, 14 SUV-only rows and 14 regular-car-only rows have either number_of_persons_injured or number_of_persons_killed missing (the individual missing-field counts are 8 and 12 for SUV-only, and 5 and 12 for regular-car-only); exclude these because casualty burden cannot be summed when either count is missing. Keep recorded zeroes.",
+    "decisions": {
+      "partial_years": "Exclude 2012 and 2026 because they cover only part of the year.",
+      "vehicle_type_missing_or_default": "Keep a row when any slot provides an explicit class match; disclose that unknown/unmatched class coding leaves some crashes unclassified. Do not treat blank later slots as a crash-level missing type.",
+      "mixed_class_crashes": "Exclude rows with both an SUV and a regular passenger-car match so each plotted crash belongs to only one comparison group.",
+      "outcome_missing": "Exclude the 14 SUV-only and 14 regular-car-only rows with either injury or death count missing; keep rows where both values are observed, including zeroes.",
+      "unmatched_or_other_vehicle_types": "Exclude rows with no matching code from both comparison groups; no unsupported vehicle-class imputation."
+    }
+  },
+  "final_plan": {
+    "can_answer": "partly: it compares crash-level casualty burden in mutually exclusive recorded SUV-only and regular-car-only crashes, but cannot establish vehicle-specific danger or risk per trip, mile, or vehicle.",
+    "metric": "For each calendar year 2013-2025, mean people injured or killed per eligible crash row (number_of_persons_injured + number_of_persons_killed).",
+    "denominator": "Eligible crash rows in each class-only group and year with both number_of_persons_injured and number_of_persons_killed nonmissing.",
+    "population": "Police-reported NYC crashes dated 2013-2025 with explicit matching vehicle codes in any of vehicle_type_code1..5, in either the SUV-only or regular-car-only class; other vehicle types may also be present.",
+    "filters": ["SUV match: any of vehicle_type_code1..5 contains SUV or SPORT UTILITY (including mixed Station Wagon/Sport Utility labels).", "Regular passenger-car match: any slot contains SEDAN or equals CAR, PASSENGER VEHICLE, or AUTOMOBILE, after trimming and case-normalizing, and no SUV match is present.", "Keep a crash in SUV-only when SUV match is present and regular-car match is absent; keep a crash in regular-car-only when regular-car match is present and SUV match is absent; exclude crashes matching both or neither.", "Exclude rows if either number_of_persons_injured or number_of_persons_killed is missing; retain observed zeroes."],
+    "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026.",
+    "grouping": "Mutually exclusive SUV-only crash rows versus regular-car-only crash rows. A crash can include other types of vehicles; outcomes are for the whole crash, not attributed to either vehicle class.",
+    "limitations": "The file has only crash-level outcomes, not vehicle-specific casualty attribution or vehicle/trip/mile exposure. In 2013-2025, 439505 rows matching both classes are excluded, 197881 rows match neither, and 14 SUV-only plus 14 regular-car-only rows have at least one casualty field missing and are excluded. Type-code slots 2-5 are frequently empty (439278, 1983647, 2097997, and 2122762 rows respectively), usually reflecting fewer listed vehicles; the any-slot rule retains rows with another usable code. Code1 is missing/empty in 16393 rows and carries unknown markers in 16963; OTHER or unrecognized codes are not assigned to a class. Mixed station-wagon/sport-utility labels are included as SUV matches. Full-year coverage is limited to 2013-2025 because 2012 and 2026 are partial."
+  }
+}

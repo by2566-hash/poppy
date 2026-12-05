@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each calendar year, sum the reported number of persons injured and persons killed across eligible crashes and divide by eligible crash rows; units are reported injured-or-killed people per crash.",
+      "denominator": "Eligible police-reported crash rows in the full calendar year with both person injury and person death counts nonmissing.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive.",
+      "chart_type": "line chart",
+      "reason": "An average casualty count per crash captures both how often casualties occur and how many people are affected in multi-casualty crashes.",
+      "probability": 0.6,
+      "answer": "This data can only partly answer whether NYC crashes are getting more severe: the reported injured-plus-killed count averaged 0.272 people per eligible crash in 2013, 0.237 in 2015, reached 0.595 in 2024, and was 0.583 in 2025.",
+      "interpretation": "This is only a partial answer to whether NYC crashes are getting more severe: for each full calendar year from 2013 through 2025, the chart sums reported injured people and killed people and divides by crash rows with both counts present; the metric was 0.272 people per crash in 2013, reached 0.595 in 2024, and was 0.583 in 2025. This is a defensible casualty-burden measure because it includes multiple injured or killed people in one crash, but it does not show the full severity distribution or adjust for reporting and crash mix. The file covers only part of 2012 (100,545 rows) and 2026 (36,424 rows), so those years were excluded; within 2013-2025, 42 of 2,132,218 rows (0.002%) with a missing injury or death count were excluded, while no crash dates were missing. The eligible-row denominator changed most between neighboring years from 211,486 in 2019 to 112,917 in 2020, a decrease of 98,569; across those years a change in the measure can come from this denominator change and not from the outcome, so compare them with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "For each calendar year, eligible crashes with more than zero reported persons injured or more than zero reported persons killed divided by all eligible crash rows, expressed as a percentage.",
+      "denominator": "Eligible police-reported crash rows in the full calendar year with both person injury and person death counts nonmissing.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive.",
+      "chart_type": "line chart",
+      "reason": "The share of crashes with any casualty gives an interpretable measure of how frequently reported crashes involve harm, regardless of the number of people affected in each crash.",
+      "probability": 0.4,
+      "answer": "This data can only partly answer whether NYC crashes are getting more severe: the share of eligible crashes with at least one reported injured or killed person was 19.8% in 2013, 17.5% in 2015, reached 44.1% in 2024, and was 43.7% in 2025.",
+      "interpretation": "This is only a partial answer to whether NYC crashes are getting more severe: for each full calendar year from 2013 through 2025, the chart divides eligible crashes with more than zero reported injured people or more than zero reported killed people by all crash rows with both counts present; the share was 19.8% in 2013, reached 44.1% in 2024, and was 43.7% in 2025. This is a defensible frequency measure because it identifies how often recorded crashes involve at least one casualty, but it does not measure how many casualties occur in those crashes or their full severity distribution. The file covers only part of 2012 (100,545 rows) and 2026 (36,424 rows), so those years were excluded; within 2013-2025, 42 of 2,132,218 rows (0.002%) with a missing injury or death count were excluded because their casualty status could not be determined, while no crash dates were missing. The eligible-row denominator changed most between neighboring years from 211,486 in 2019 to 112,917 in 2020, a decrease of 98,569; across those years a change in the measure can come from this denominator change and not from the outcome, so compare them with that caution."
+    }
+  ]
+}

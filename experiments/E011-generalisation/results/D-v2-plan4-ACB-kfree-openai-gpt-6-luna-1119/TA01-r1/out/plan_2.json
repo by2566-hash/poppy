@@ -1,0 +1,36 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the data can show the fatal share among reported cyclist casualties in Queens, but cannot establish overall cyclist safety or risk per trip",
+    "metric": "annual fatal share of reported cyclist casualties = sum of number_of_cyclist_killed divided by the sum of number_of_cyclist_injured plus number_of_cyclist_killed",
+    "denominator": "sum of reported cyclist injuries and deaths in that year",
+    "population": "police-reported motor vehicle crash records in Queens with both cyclist outcome fields present; casualties are summed from crash-level cyclist injury/death fields",
+    "filters": ["borough equals Queens (case-insensitive, after trimming whitespace)", "calendar year is within observed crash_date coverage", "exclude rows missing either cyclist outcome field"],
+    "years": "all calendar years represented by crash_date; assess and exclude partial first or last calendar years after the data check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts_file": "./out/check_2.csv",
+    "findings": [
+      "crash_date runs from 2012-07-01 through 2026-06-11, so 2012 and 2026 are partial calendar years; crash_date is missing on 0 rows",
+      "for complete years 2013-2025, 659713 of 2132218 dated NYC crash rows (30.94%) have borough missing, blank, or an unknown/default label before the borough filter; there are 0 other invalid borough values",
+      "among Queens rows in every year checked, 0 rows are missing number_of_cyclist_injured and 0 are missing number_of_cyclist_killed"
+    ],
+    "decisions": [
+      "exclude partial years 2012 and 2026 so annual shares compare full calendar years only",
+      "exclude crash rows without a usable Queens borough value because their borough cannot be assigned; report the affected citywide rows as a limitation",
+      "exclude rows missing either cyclist outcome, although the check found none among Queens rows"
+    ],
+    "plan_change": "Narrowed the originally proposed all-observed-years series to the complete calendar years 2013-2025 after the coverage check identified partial endpoint years."
+  },
+  "final_plan": {
+    "answerability": "partly: the data shows the share of reported cyclist casualties that were fatal in Queens, but has no cyclist-trip, cyclist-population, or other exposure denominator and cannot establish whether cycling risk changed",
+    "metric": "annual fatal share of reported cyclist casualties = sum of number_of_cyclist_killed divided by the sum of number_of_cyclist_injured plus number_of_cyclist_killed",
+    "denominator": "sum of reported cyclist injuries and deaths in that year",
+    "population": "police-reported motor vehicle crash records with borough recorded as Queens after trimming whitespace and ignoring case, in complete calendar years, with both cyclist outcome fields present; casualties are summed from crash-level cyclist injury/death fields",
+    "filters": ["borough equals Queens (case-insensitive, after trimming whitespace)", "calendar years 2013-2025 inclusive", "exclude rows missing either cyclist outcome field"],
+    "years": "complete calendar years 2013 through 2025; exclude partial 2012 (coverage starts July 1) and partial 2026 (coverage ends June 11)",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The fatal share is conditional on cyclist injuries and deaths recorded on police-reported motor vehicle crashes; it is not overall cyclist risk, because exposure is unavailable. Rows with missing/unknown borough are excluded because they cannot be assigned to Queens: 659713/2132218 (30.94%) dated NYC crash rows in 2013-2025; other invalid borough labels numbered 0. Queens rows missing either cyclist outcome numbered 0. The partial first and last observed years are excluded."
+  }
+}

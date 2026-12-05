@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "sum of number_of_pedestrians_killed by crash year",
+      "denominator": "none; this is a count of pedestrian deaths, aggregated across crash rows",
+      "grouping": "calendar year extracted from crash_date",
+      "chart_type": "vertical bar chart",
+      "reason": "Summing the per-crash pedestrian fatality counts directly answers the requested annual number of pedestrians killed.",
+      "probability": 1.0,
+      "answer": "The annual pedestrian-death totals were 176 (2013), 133 (2014), 133 (2015), 149 (2016), 127 (2017), 123 (2018), 131 (2019), 101 (2020), 132 (2021), 135 (2022), 107 (2023), 124 (2024), and 119 (2025).",
+      "interpretation": "This directly answers how many pedestrians were killed in NYC motor vehicle crashes by summing number_of_pedestrians_killed across all police-reported crash rows in each calendar year from 2013 through 2025, with no borough filter; the plotted totals range from 101 in 2020 to 176 in 2013, and the 2025 total is 119. This is defensible because it sums the recorded count of pedestrians killed, rather than counting crashes, and it leaves unreported or otherwise unrecorded fatalities and population-risk rates unanswered. The check found 2,132,218 selected-year crash rows with observed dates spanning January 1 through December 31 in every year, but this date coverage does not establish reporting completeness. No selected-year rows were dropped or counted differently for missing values: crash_date had 0 NULL rows and 0 rows at the checked sentinel dates, while number_of_pedestrians_killed was missing on 0 rows in every selected year; no missing-value group or exclusion was needed."
+    }
+  ]
+}

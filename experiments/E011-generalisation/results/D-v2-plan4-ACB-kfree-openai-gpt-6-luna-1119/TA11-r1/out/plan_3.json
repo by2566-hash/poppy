@@ -1,0 +1,28 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: it can compare recorded injury and death burden per reported crash by borough, but cannot establish overall borough safety without exposure denominators",
+    "metric": "mean number of people injured or killed per reported crash",
+    "denominator": "reported crash rows with nonmissing values in both person injury and death columns, within the borough and selected years",
+    "population": "police-reported motor vehicle crashes with complete person injury and death counts",
+    "filters": "exclude a row only if either summed outcome field is missing, subject to data check",
+    "years": "all calendar years represented in crash_date; determine whether incomplete years require exclusion after data check",
+    "grouping": "borough; retain missing or nonstandard borough values as an explicit Unspecified/Other group",
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"]
+  },
+  "check_findings_and_decisions": {
+    "findings": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. Among complete years 2013-2025, 18 injury counts and 36 death counts are missing, with 42 rows missing at least one field. In the complete-outcome population, 659702 borough values are NULL (30.9%); there are no blank, sentinel, or nonstandard borough values.",
+    "decisions": "Exclude partial calendar years 2012 and 2026 and exclude the 42 selected-year rows missing either outcome field, so each crash contributes a complete injury-plus-death count. Keep the 659702 NULL borough records as a separate Unspecified group.",
+    "change_and_reason": "Changed the period to complete calendar years 2013-2025; maintain the complete-case denominator and explicitly exclude its 42 missing-outcome records. Keep NULL borough records visible because their count is substantial and assigning them to a borough is unsupported."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares recorded people-harmed burden per police-reported crash by borough, but cannot establish overall borough safety without population, traffic, or travel-exposure denominators",
+    "metric": "mean number of people injured plus killed per eligible reported crash (number_of_persons_injured + number_of_persons_killed)",
+    "denominator": "eligible reported crash rows in the borough, 2013-2025, with nonmissing values in both person outcome columns",
+    "population": "police-reported motor vehicle crashes in complete calendar years 2013-2025 with both person outcome counts present",
+    "filters": "Exclude 2012 and 2026 because they are partial calendar years; exclude rows missing either person outcome count; do not filter borough",
+    "years": "2013-2025 inclusive",
+    "grouping": "the five standardized borough names, plus Unspecified for NULL borough (and any nonstandard value if encountered; none were found)",
+    "limitations": "Only reports recorded people injured or killed per eligible police-reported crash, not risk per resident, road user, trip, vehicle-mile, or other exposure. 2012 (July-December) and 2026 (January-June 11) are partial and excluded. Of 2132218 crash rows in 2013-2025 before the outcome-completeness filter, 42 (0.002%) were excluded for a missing outcome field, leaving 2132176 eligible rows; 659702 (30.9%) eligible rows have NULL borough and remain in Unspecified rather than being assigned to a borough."
+  }
+}

@@ -1,0 +1,4 @@
+The checks support two useful but partial measures: crash frequency per calendar day and recorded injuries-plus-deaths per complete-outcome crash. The first is consistently lower for the defined Dec 24–Jan 1 window; the second varies by year, so I’m keeping their conclusions distinct.
+ANSWER:
+This only partly answers the question: for the defined Dec 24–Jan 1 window, police-reported crashes averaged 183.8 per day in 2025 versus 235.7 on other dates, and the window rate was lower in each year from 2013 to 2025.
+This only partly answers the question: complete-outcome crashes in the defined window averaged 0.510 injured-or-killed persons per crash in 2025 versus 0.584 on other dates, after the window measure was higher in 2023 and 2024.

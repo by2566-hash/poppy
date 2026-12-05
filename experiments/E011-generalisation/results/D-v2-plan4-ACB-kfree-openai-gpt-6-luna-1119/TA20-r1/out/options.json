@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crash rows per trimmed, case-normalized on_street_name, pooled across 2013–2025",
+      "denominator": "Absolute count of eligible crash rows, not an exposure-adjusted denominator",
+      "grouping": "Trim and case-normalize recorded on_street_name; pool matching names across years and segments; do not use cross_street_name",
+      "chart_type": "Horizontal bar chart",
+      "reason": "A street's reported crash count is a direct and interpretable measure of crash burden for news readers, even though it is not a risk rate.",
+      "probability": 0.55,
+      "answer": "This data can only partly identify the most dangerous streets: Broadway has the largest recorded Manhattan crash burden, with 7,832 reports in 2013–2025, followed by 2 Avenue with 7,065.",
+      "interpretation": "This data can only partly answer which streets are most dangerous: the chart ranks reported crash volume, led by Broadway (7,832) and 2 Avenue (7,065), rather than exposure-adjusted danger. It counts each police-reported crash row once, trims and case-normalizes recorded on_street_name, pools same-name segments and full calendar years 2013–2025, and is defensible as reported crash burden; it leaves per-mile, per-trip, or per-road-user risk unanswered because exposure data are absent. The checks found partial file coverage in 2012 (100,545 file rows) and 2026 (36,424), so both years were excluded; 659,713 selected-year rows with missing borough were not assigned to Manhattan, and 69,575 of 322,466 Manhattan rows (21.6%) with missing street names were excluded from street ranking, while no unknown/default borough or street values were found. Among usable street-attributed rows, the annual count falls by 14,160 from 2015 (42,052) to 2016 (27,892); because the metric counts rows, a rise or fall in street counts across those years can reflect this denominator change rather than a change in the outcome, so compare the years with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of nonmissing number_of_persons_injured values per trimmed, case-normalized on_street_name, pooled across 2013–2025",
+      "denominator": "Absolute count of reported injured people; no exposure-adjusted denominator",
+      "grouping": "Trim and case-normalize recorded on_street_name; pool matching names across years and segments; do not use cross_street_name",
+      "chart_type": "Horizontal bar chart",
+      "reason": "Reported injured-person totals emphasize the human harm associated with crashes, a meaningful alternative to ranking streets by crash volume alone.",
+      "probability": 0.45,
+      "answer": "This data can only partly identify the most dangerous streets: Broadway has the largest reported injured-person total, 2,346, followed by 2 Avenue with 1,678 in 2013–2025.",
+      "interpretation": "This data can only partly answer which streets are most dangerous: it ranks reported injured-person burden, led by Broadway (2,346) and 2 Avenue (1,678), not injury risk relative to exposure. The chart sums nonmissing number_of_persons_injured by trimmed, case-normalized on_street_name, pools same-name segments and full calendar years 2013–2025, and offers a defensible measure of reported harm; it leaves per-mile, per-trip, or per-road-user risk unanswered because exposure data are absent. The checks found partial file coverage in 2012 (100,545 file rows) and 2026 (36,424), so both years were excluded; 659,713 selected-year rows with missing borough were not assigned to Manhattan, 69,575 of 322,466 Manhattan rows (21.6%) with missing street names were excluded, and one eligible row with a missing injury value was omitted from the sum rather than treated as zero; no unknown/default borough or street values were found."
+    }
+  ]
+}

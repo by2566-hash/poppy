@@ -1,0 +1,17 @@
+{
+  "can_answer": "yes: the table has a pedestrian-killed count for each crash, so its annual sums directly answer how many pedestrians were killed in reported crashes",
+  "metric": "sum of number_of_pedestrians_killed by crash year",
+  "denominator": "none; this is a count of pedestrian deaths, aggregated across crash rows",
+  "population": "all police-reported motor vehicle crashes in NYC occurring from 2013 through 2025 inclusive",
+  "filters": "crash_date is in calendar years 2013–2025 inclusive; no borough or other filters",
+  "years": "calendar years 2013–2025 inclusive",
+  "grouping": "calendar year extracted from crash_date",
+  "data_check": {
+    "population_and_coverage": "The 2013–2025 population has 2,132,218 crash rows; every calendar year has rows and observed dates from January 1 through December 31.",
+    "filter_and_group_column": "crash_date has 0 NULL rows in the file and no rows at the checked default sentinel dates 0001-01-01, 1900-01-01, or 1970-01-01; no rows in the selected years are dropped for missing dates. Its DATE type cannot contain empty strings or unparseable dates.",
+    "summed_measure_column": "number_of_pedestrians_killed is missing on 0 crash rows in every selected year, so no crash row's pedestrian-fatality count is omitted or treated as zero due to missingness.",
+    "row_counts_by_year": "2013=203742; 2014=206046; 2015=217708; 2016=229833; 2017=231007; 2018=231564; 2019=211486; 2020=112918; 2021=110558; 2022=103887; 2023=96607; 2024=91316; 2025=85546.",
+    "decisions": "Keep the selected-date crash rows and sum their recorded pedestrian-killed counts. No rows are excluded or assigned to a missing/unknown group because the date and summed column have no missing values in the selected years. The dataset has rows spanning every day from January 1 to December 31 in each selected year; this supports treating each year as not partial by its observed date range, but does not independently establish completeness of reporting."
+  },
+  "limitations": "This is a count from police-reported NYC crashes recorded in this file, not a population-wide measure independently verified for completeness. The date range in the file spans January 1 through December 31 in each selected year, but that alone cannot establish complete crash reporting."
+}

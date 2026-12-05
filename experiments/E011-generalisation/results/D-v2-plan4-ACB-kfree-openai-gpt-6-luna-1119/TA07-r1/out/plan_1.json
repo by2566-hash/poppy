@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "stage": "final",
+  "question_answerability": "partly: police-reported crashes can show injury burden among rush-hour crashes, but not danger per trip, per mile, or for all road users",
+  "metric": "reported persons injured plus persons killed per 100 police-reported rush-hour crashes",
+  "denominator": "number of police-reported rush-hour crash rows in that year with both person-injury and person-killed counts present; the displayed metric is 100 times the sum of both counts divided by this denominator",
+  "population": "police-reported crash rows in complete calendar years 2013–2025 that occur during the defined rush-hour windows and have both outcome counts present; crash rows, not people or trips, are counted",
+  "filters": {
+    "time": "crash_time from 07:00:00 through 09:59:59 or from 16:00:00 through 18:59:59, local clock time; missing/unusable times are excluded",
+    "years": "complete calendar years 2013–2025 only; exclude the partial 2012 and 2026 calendar years"
+  },
+  "years": "2013–2025",
+  "grouping": "calendar year of crash_date",
+  "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"],
+  "data_check_decisions": {
+    "time": "No missing or impossible crash_time values were found in any year; midnight values were treated as outside the defined rush-hour windows. There are 23,787 midnight-valued rows in 2013–2025 (check_1.csv); retain the time-window definition and disclose that a midnight value could be genuine or a default.",
+    "date_and_years": "Use complete years 2013–2025. Exclude 2012 (observed dates 2012-07-01 through 2012-12-31) and 2026 (2026-01-01 through 2026-06-11) as partial years. No missing, impossible, or 1900/1970 default-candidate crash dates occur in rush-hour rows for represented years.",
+    "outcomes": "Exclude rush-hour rows missing either outcome count from both numerator and denominator so casualty counts are not treated as zero or partially observed. In 2013–2025 this is 15 rows total: 6 in 2017, 6 in 2018, 1 in 2020, and 2 in 2025. Keep all other eligible rows.",
+    "partial_2026_outcomes": "In excluded partial 2026, 2,803 of 11,689 rush-hour rows lack a killed-person count; the year is excluded in full rather than treated as comparable."
+  },
+  "plan_changes": "Changed the years from all represented years to complete calendar years 2013–2025 because 2012 and 2026 are partial. Excluded rows missing either outcome count from the metric denominator; the complete-year loss is 15 rows, avoiding an assumption that missing counts are zero.",
+  "limitations": "This measures reported injury-and-death burden per recorded crash, not crash risk per trip, distance, or time exposed, and it covers only police-reported crashes. Rush hour is defined here as 07:00–09:59 and 16:00–18:59. Missing outcome rows are excluded (15 of the eligible rows across 2013–2025); 2012 and 2026 are excluded as partial years. Midnight-valued times fall outside the selected windows and could be genuine or defaults."
+}

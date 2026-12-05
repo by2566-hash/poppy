@@ -1,0 +1,42 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: rank Manhattan streets by police-reported crash count on recorded on_street_name; no exposure-adjusted risk measure is available",
+    "metric": "Number of crash rows per recorded on_street_name",
+    "denominator": "Absolute count of crash rows; no exposure denominator",
+    "population": "Crashes with borough recorded as Manhattan and a usable recorded on_street_name",
+    "filters": ["full calendar years only", "borough equals Manhattan", "exclude missing, unknown, or default on_street_name"],
+    "years": "All full calendar years represented in crash_date, determined in the data check",
+    "grouping": "Trim and case-normalize on_street_name; pool all years and roadway segments sharing a name; do not use cross_street_name",
+    "chart_type": "Horizontal bar chart, 10 highest pooled street counts"
+  },
+  "data_check": {
+    "facts_file": "./out/check_1.csv",
+    "facts": {
+      "selected_years": "2013–2025 inclusive; crash_date missing in 0 rows",
+      "partial_years": "2012 spans 2012-07-01–2012-12-31 (100,545 file rows); 2026 spans 2026-01-01–2026-06-11 (36,424 file rows); both excluded",
+      "Manhattan_rows_before_street_filter": 322466,
+      "usable_street_population_rows": 252891,
+      "usable_street_rows_per_year": "2013: 41,418; 2014: 41,018; 2015: 42,052; 2016: 27,892; 2017: 19,731; 2018: 20,646; 2019: 17,248; 2020: 6,908; 2021: 6,638; 2022: 7,025; 2023: 6,871; 2024: 7,214; 2025: 8,230",
+      "borough_field": "In selected years, 659,713 rows have missing borough; 0 have unknown tokens and 0 have impossible/default values",
+      "on_street_name_field": "Among Manhattan rows, 69,575 have missing street name, 0 have unknown tokens, and 0 have default values; 252,891 have usable street names"
+    },
+    "meaning_and_decisions": [
+      "Only fully represented years are retained: exclude 2012 and 2026 because the file covers only part of each; no rows have missing crash_date.",
+      "Keep the borough=Manhattan filter. Rows with missing borough cannot be assigned to Manhattan and are excluded; the selected-year data check finds 659,713 such rows, while finding no unknown or impossible/default borough values.",
+      "Exclude 69,575 of 322,466 Manhattan rows (21.6%) with missing on_street_name from the street ranking rather than assign them to an invented street; report this excluded group. No unknown/default street tokens were found.",
+      "Pooled population count is 252,891 usable street-attributed crash rows. The largest adjacent-year change in this population is a decrease of 14,160 rows from 2015 (42,052) to 2016 (27,892); because the metric is a row count, changes in annual row volume can change pooled street counts without a change in underlying per-exposure danger."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: police-reported crash burden can be ranked by recorded Manhattan street name, but these data do not measure danger per mile, trip, traffic volume, or road-user exposure",
+    "metric": "Count of police-reported crash rows per trimmed, case-normalized on_street_name, pooled across 2013–2025",
+    "denominator": "Absolute count of eligible crash rows, not an exposure-adjusted denominator",
+    "population": "252,891 crash rows in full calendar years 2013–2025 with borough=Manhattan and a usable on_street_name",
+    "filters": ["exclude partial calendar years 2012 and 2026", "borough equals Manhattan", "exclude missing, unknown, or default on_street_name"],
+    "years": "2013–2025 inclusive",
+    "grouping": "Trim and case-normalize recorded on_street_name; pool matching names across years and segments; do not use cross_street_name",
+    "chart_type": "Horizontal bar chart of the 10 street-name groups with the largest pooled crash-row counts",
+    "limitations": "The chart shows reported crash volume on a street-name group, not crash risk: no traffic, pedestrian/cyclist exposure, street length, or segment-level denominator is available. It excludes 69,575 Manhattan rows without a usable street name and excludes partial 2012 and 2026. Annual eligible row volume changes most between 2015 and 2016, falling by 14,160, which can affect pooled row counts."
+  }
+}

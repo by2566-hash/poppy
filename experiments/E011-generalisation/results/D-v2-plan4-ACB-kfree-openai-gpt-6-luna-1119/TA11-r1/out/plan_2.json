@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: it can compare the fraction of reported crash records with a death by borough, but cannot establish overall borough safety without exposure denominators",
+    "metric": "percentage of reported crash rows with at least one person killed",
+    "denominator": "all reported crash rows in the borough and selected years",
+    "population": "police-reported motor vehicle crashes",
+    "filters": "none initially; rows with missing number_of_persons_killed will be handled based on the data check",
+    "years": "all calendar years represented in crash_date; determine whether incomplete years require exclusion after data check",
+    "grouping": "borough; retain missing or nonstandard borough values as an explicit Unspecified/Other group",
+    "outcome_columns": ["number_of_persons_killed"]
+  },
+  "check_findings_and_decisions": {
+    "findings": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. There are 36 missing death counts in complete calendar years 2013-2025. In the eligible population, 659705 borough values are NULL (30.9%); there are no blank, sentinel, or nonstandard borough values.",
+    "decisions": "Exclude partial calendar years 2012 and 2026. Exclude the 36 selected-year records with missing death counts rather than treating them as nonfatal. Keep the 659705 rows with NULL borough as a separate Unspecified group.",
+    "change_and_reason": "Changed the period to complete calendar years 2013-2025 and the denominator to records with a present death count, because partial coverage and unknown death status can distort the fatal-crash proportion. Kept NULL borough records visible because their count is substantial and assigning them to a borough is unsupported."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares recorded fatal-crash occurrence among police-reported crashes by borough, but cannot establish overall borough safety without population, traffic, or travel-exposure denominators",
+    "metric": "percentage of eligible reported crash rows with at least one person killed (number_of_persons_killed > 0)",
+    "denominator": "eligible reported crash rows in the borough, 2013-2025, with a nonmissing person death count",
+    "population": "police-reported motor vehicle crashes in complete calendar years 2013-2025 with a present person death count",
+    "filters": "Exclude 2012 and 2026 because they are partial calendar years; exclude rows missing number_of_persons_killed; do not filter borough",
+    "years": "2013-2025 inclusive",
+    "grouping": "the five standardized borough names, plus Unspecified for NULL borough (and any nonstandard value if encountered; none were found)",
+    "limitations": "Only reports the fraction of eligible police-reported crash records involving a recorded death, not risk per resident, road user, trip, vehicle-mile, or other exposure. 2012 (July-December) and 2026 (January-June 11) are partial and excluded. Of 2132218 crash rows in 2013-2025 before the death-count completeness filter, 36 (0.002%) were excluded for missing the death count, leaving 2132182 eligible rows; 659705 (30.9%) eligible rows have NULL borough and remain in Unspecified rather than being assigned to a borough."
+  }
+}

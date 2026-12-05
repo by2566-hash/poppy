@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: this file can compare the share of recorded crashes with any reported injury or death on weekends and weekdays, but it does not measure road-user exposure or establish why any difference occurs",
+    "metric": "annual share of crashes with at least one person injured or killed",
+    "denominator": "crashes in the year and day-type group with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "population": "police-reported NYC motor vehicle crashes with a valid crash date in each year covered by the file and observed injury and death counts",
+    "filters": ["valid crash_date", "both person-level injury and death counts observed"],
+    "years": "all calendar years represented in the file; determine coverage and partial years in the data check",
+    "grouping": ["year of crash_date", "weekend (Saturday or Sunday) versus weekday (Monday through Friday)"]
+  },
+  "data_check": {
+    "findings": "The file has 2,269,187 rows, no missing crash dates, and no rows on the checked 1900-01-01 or 1970-01-01 date sentinels. Coverage runs 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. In full years 2013-2025, 2,132,218 dated crashes have 2,132,176 records with both outcome columns observed, so 42 rows are excluded for a missing outcome (about 0.002%). The injury column has 18 missing rows and the death column 36; their overlap makes 42 distinct rows excluded. The partial 2026 year alone has 8,877 missing death counts among 36,424 dated crashes.",
+    "row_effect_and_decisions": "Exclude partial years 2012 (begins July 1) and 2026 (ends June 11) so annual weekend/weekday comparisons use complete calendar years; exclude the 42 full-year rows missing either outcome rather than classifying unknown outcomes as non-serious; retain and disclose the other eligible rows.",
+    "change": "Narrowed from all represented years to complete calendar years 2013-2025 after the check; no other population or metric change."
+  },
+  "final_plan": {
+    "can_answer": "partly: measures whether a higher share of recorded crashes involved injury or death on weekends versus weekdays; cannot establish road-user exposure, causal risk, or why any difference occurs",
+    "metric": "annual share (%) of eligible crashes with at least one person injured or killed, where a serious crash means number_of_persons_injured > 0 OR number_of_persons_killed > 0",
+    "denominator": "eligible police-reported crash rows in each calendar year and day-type group with both number_of_persons_injured and number_of_persons_killed nonmissing",
+    "population": "police-reported NYC motor vehicle crashes dated in complete calendar years 2013-2025, with both person-level outcome counts observed; one row per crash",
+    "filters": ["keep dates from 2013-01-01 through 2025-12-31", "exclude rows missing either person-level injury or death count"],
+    "years": "2013-2025 inclusive; complete calendar years only",
+    "grouping": ["calendar year of crash_date", "weekend = Saturday or Sunday; weekday = Monday through Friday"],
+    "limitations": "Crash shares are conditional on recorded crashes, not traffic volume, distance traveled, or people exposed, so they do not estimate per-trip or causal risk. Two partial years (2012 and 2026) are excluded; 2026 has 8,877 rows missing death counts among 36,424 dated crashes. In included years, 42 of 2,132,218 dated crashes (about 0.002%) lack one or both outcome counts and are excluded. The largest adjacent-year population change is 98,569 fewer eligible rows from 2019 (211,486) to 2020 (112,917), so changes in yearly shares across that transition may reflect the changed crash-row denominator as well as the outcome."
+  }
+}

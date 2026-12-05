@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file has up to five vehicle-type slots rather than an explicit vehicle count, so it can show the share of crashes with at least two recorded vehicle types among crashes with at least one recorded type",
+    "metric": "annual percentage of eligible crash rows with at least two recorded, non-missing vehicle_type_code values",
+    "denominator": "crash rows in the same year with at least one recorded, non-missing vehicle_type_code value",
+    "population": "police-reported crash rows in each calendar year represented in the file with at least one recorded vehicle type",
+    "filters": ["Exclude rows with no recorded vehicle type in any of vehicle_type_code1 through vehicle_type_code5; assess partial calendar years in the data check."],
+    "years": "all calendar years represented in crash_date, with partial years to be assessed in the data check",
+    "grouping": "calendar year of crash_date",
+    "vehicle_definition": "a crash is counted as having multiple recorded vehicles when at least two of vehicle_type_code1 through vehicle_type_code5 contain a value other than NULL, blank, or a recognized unknown/not-reported placeholder"
+  },
+  "data_check": {
+    "coverage": "2012-07-01 to 2012-12-31 and 2026-01-01 to 2026-06-11 are partial calendar years; exclude both and analyze full years 2013-2025.",
+    "vehicle_fields": "Before the eligibility filter in the final 2013-2025 population, missing/blank/recognized-unknown counts are vehicle_type_code1 33,356 (1.56%), code2 511,067 (23.97%), code3 1,986,490 (93.17%), code4 2,098,501 (98.42%), and code5 2,122,845 (99.56%). A total of 23,612 rows (1.11% of full-year rows) have no recorded vehicle type in any slot and are excluded because they cannot be classified in this denominator. Missing later slots commonly reflect fewer reported vehicles; within eligible rows, only two or more recorded non-placeholder slots count as evidence of multiple vehicles. Treat placeholders as missing; no codebook supports reliable identification of other impossible free-text values, so retain non-placeholder values as recorded.",
+    "decision": "Exclude partial 2012 (100,545 rows), 2026 (36,424 rows), and rows with no recorded type; retain the remaining eligible full-year population and disclose slot missingness and the proxy definition."
+  },
+  "final_plan": {
+    "can_answer": "partly: this measures the share of crashes with at least two recorded vehicle types among crashes with at least one recorded vehicle type, not the share of all crashes with two or more actual vehicles",
+    "metric": "annual percentage of eligible crash rows with at least two recorded, non-missing vehicle_type_code values",
+    "denominator": "crash rows in the same year with at least one recorded, non-missing vehicle_type_code value",
+    "population": "police-reported crash rows dated in full calendar years 2013-2025 with at least one recorded vehicle type in vehicle_type_code1 through vehicle_type_code5",
+    "filters": ["Keep only rows in 2013-2025 with at least one vehicle-type slot other than NULL, blank, or a recognized unknown/not-reported placeholder."],
+    "years": "2013-2025 inclusive (full calendar years only)",
+    "grouping": "calendar year of crash_date",
+    "vehicle_definition": "a crash is counted as having multiple recorded vehicles when at least two of vehicle_type_code1 through vehicle_type_code5 contain a value other than NULL, blank, or a recognized unknown/not-reported placeholder",
+    "limitations": "Vehicle-type slots are an imperfect proxy for vehicle count: missing later slots may reflect fewer vehicles, but missing or unrecognized values may also make a multi-vehicle crash appear to have fewer recorded types. Rows with no recorded vehicle type are excluded, the file has incomplete 2012 and 2026 coverage which are excluded, and the available description supplies no codebook to validate free-text values."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "question_answerability": {
+    "status": "partly",
+    "answerable_part": "The file can describe annual numbers of police-reported NYC crashes with at least one reported person killed from 2013 through 2025.",
+    "unanswerable_part": "It cannot identify how many lives Vision Zero saved; fatal-crash counts are not people counts and the data do not supply a counterfactual or isolate the program's effect."
+  },
+  "metric": "Annual count of police-reported crashes with number_of_persons_killed greater than zero.",
+  "denominator": "None; this is a count of qualifying crash rows, not a rate.",
+  "population": "Police-reported NYC motor-vehicle crash rows dated 2013-01-01 through 2025-12-31 with a valid reported number_of_persons_killed greater than zero.",
+  "filters": ["Keep rows with crash_date in calendar years 2013-2025.", "For the metric, keep rows where number_of_persons_killed is greater than zero; rows with missing or invalid death counts cannot be classified as fatal."],
+  "years": "Calendar years 2013-2025 inclusive, with 2013 as the pre-launch reference and 2014-2025 as the years from launch onward.",
+  "grouping": "Calendar year of crash_date among qualifying fatal-crash rows.",
+  "data_check": {
+    "facts": "check_2.csv records 2,132,218 rows before the fatal-crash filter and 3,271 qualifying rows across the plan years. number_of_persons_killed is missing for 36 pre-filter rows (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025), has no negative values, and equals zero on 2,128,911 rows. All years show observed crash_date coverage from January 1 through December 31; no partial year was detected. Dates are present for all qualifying rows.",
+    "decisions": "Exclude rows with missing number_of_persons_killed from the fatal-crash count because they cannot be classified; disclose their annual counts. Exclude rows with a valid zero because they do not meet the stated fatal-crash definition. Keep every plan year; observed dates reach both calendar-year boundaries."
+  },
+  "limitations": "A fatal-crash count counts crashes with at least one reported death, not the number of people killed or deaths prevented, and it cannot isolate a Vision Zero effect. Missing death counts mean 36 rows cannot be classified (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025); valid zero counts are nonfatal rows excluded by definition. Dates cover January 1-December 31 in every plan year, though observed boundaries alone do not prove complete reporting."
+}

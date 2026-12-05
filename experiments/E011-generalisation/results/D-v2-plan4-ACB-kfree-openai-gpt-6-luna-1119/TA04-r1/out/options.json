@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows with Driver Inattention/Distraction named in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "Count of crash rows (one row per police-reported crash); this is a count, not a rate",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "bar chart",
+      "reason": "A raw count directly measures the absolute number of reported crash records carrying the named factor each year.",
+      "probability": 0.35,
+      "answer": "This addresses only the police-reported crash component: the exact label appears in 23,634 crashes in 2013, reaches an annual high of 60,304 in 2018, and appears in 22,353 in 2025; it cannot determine whether distracted driving itself is getting worse.",
+      "interpretation": "This framing measures, by calendar year of crash_date, the count of New York City police-reported crash rows with the exact Driver Inattention/Distraction label in any of the five factor fields, with 23,634 in 2013, a high of 60,304 in 2018, and 22,353 in 2025; this is a count, not a rate. It is a defensible measure of absolute police-reported crash volume carrying that standardized label, but it leaves distracted-driving prevalence, risk, causation, and separately coded distraction factors unanswered. Checks found 0 missing dates; I exclude partial 2012 (100,545 rows) and 2026 (36,424), and in 2013–2025 factor fields 1–5 had 7,966/349,166/1,977,334/2,096,656/2,122,441 NULLs, 687,036/1,495,174/144,122/33,484/9,198 Unspecified defaults, and 2,074/77/5/0/0 malformed labels, with no blanks and possible overlap; I keep the full-year rows and treat these values as nonmatches only in their own field unless another field has the exact label. The row denominator fell by 98,568 between 2019 (211,486) and 2020 (112,918), so across those years a change in the plotted count can come from fewer total crash rows rather than the outcome, and the measure should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of all crash rows with Driver Inattention/Distraction named in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "All police-reported crash rows in the same calendar year with a usable crash_date, including rows with missing or other contributing-factor values",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "Normalizing by all reported crash rows distinguishes the share carrying the named factor from shifts in total crash volume.",
+      "probability": 0.45,
+      "answer": "This addresses only the distribution of recorded crash labels: the exact label is present on 11.6% of crash rows in 2013, a high of 27.5% in 2019, and 26.1% in 2025, so it does not establish whether distracted driving itself is getting worse.",
+      "interpretation": "This framing measures, by calendar year of crash_date, the share of all New York City police-reported crash rows with the exact Driver Inattention/Distraction label in any of the five factor fields; the plotted shares are 11.6% in 2013, a high of 27.5% in 2019, and 26.1% in 2025. The denominator includes all crash rows in each full calendar year, including rows with missing or other factor values, making this a defensible description of how common the label is among crash records; it leaves distraction during driving, driver or trip exposure, causal attribution, and separately coded distraction factors unanswered. Checks found 0 missing dates; I exclude partial 2012 (100,545 rows) and 2026 (36,424), and in 2013–2025 factor fields 1–5 had 7,966/349,166/1,977,334/2,096,656/2,122,441 NULLs, 687,036/1,495,174/144,122/33,484/9,198 Unspecified defaults, and 2,074/77/5/0/0 malformed labels, with no blanks and possible overlap; I keep all full-year rows in the denominator and these entries count as nonmatches only in their own field unless another field exactly matches. The denominator fell by 98,568 between 2019 (211,486) and 2020 (112,918), so across those years a rise or fall in the share can come from this denominator change and not from the outcome, and the share should be compared with that caution."
+    },
+    {
+      "id": 3,
+      "metric": "Annual sum of reported number_of_persons_injured in crashes with Driver Inattention/Distraction named in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "No rate denominator; a sum of the reported injured-person counts, not the number of injury-causing distracted drivers",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "An injury total describes the reported harm burden among crashes carrying the factor label rather than only their frequency.",
+      "probability": 0.2,
+      "answer": "This addresses only injury burden in these labeled crashes: reported injured-person totals are 6,202 in 2013, a high of 17,569 in 2019, and 13,324 in 2025, without showing that distraction caused the injuries or itself got worse.",
+      "interpretation": "This framing sums reported number_of_persons_injured, by calendar year of crash_date, across New York City police-reported crashes with the exact Driver Inattention/Distraction label, giving 6,202 in 2013, a high of 17,569 in 2019, and 13,324 in 2025; only nonmissing injury counts are summed. It is a defensible harm-burden measure for those labeled crashes, but does not attribute injuries causally to distraction or measure a rate; totals also depend on how many crashes receive the label, and other separately coded distraction factors are excluded. Checks found 0 missing dates; I exclude partial 2012 (100,545 rows) and 2026 (36,424), and in 2013–2025 factor fields 1–5 had 7,966/349,166/1,977,334/2,096,656/2,122,441 NULLs, 687,036/1,495,174/144,122/33,484/9,198 Unspecified defaults, and 2,074/77/5/0/0 malformed labels, with no blanks and possible overlap; I keep complete-year rows but only exact factor matches can enter the injury population, and 1 matching 2021 crash with missing number_of_persons_injured is excluded rather than treated as zero. The sum is a total rather than a rate, so it can change with the number of exact-match crashes as well as reported injuries per crash."
+    }
+  ]
+}

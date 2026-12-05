@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare the number of crash events with a recorded pedestrian injury or death by primary reported vehicle factor, but cannot measure danger or causal risk without pedestrian exposure or establish causation",
+    "metric": "count of crash rows with at least one recorded pedestrian injury or death, grouped by contributing_factor_vehicle_1",
+    "denominator": "all crash rows with at least one recorded pedestrian injury or death; report each factor's share of these crash events",
+    "population": "crash rows in all years present in the file with number_of_pedestrians_injured greater than zero or number_of_pedestrians_killed greater than zero",
+    "filters": "retain rows where number_of_pedestrians_injured > 0 or number_of_pedestrians_killed > 0, after excluding missing outcome values from the casualty-event condition",
+    "years": "all calendar years represented by crash_date in the file; identify partial years from observed coverage",
+    "grouping": "primary reported vehicle contributing factor (contributing_factor_vehicle_1); preserve unknown/missing/default labels as an explicit group"
+  },
+  "check_findings_and_decisions": {
+    "population_and_years": "For complete years 2013-2025, there are 124,292 pedestrian-harm crash rows. The excluded boundary years are partial: 2012 covers 2012-07-01 through 2012-12-31 and 2026 covers 2026-01-01 through 2026-06-11. Annual harm-crash denominators vary, from 6,541 in 2020 to 11,614 in 2013.",
+    "filter_columns": "Within 2013-2025, number_of_pedestrians_injured and number_of_pedestrians_killed are each missing in 0 rows before filtering and in 0 selected population rows. Thus the final condition (either count > 0) drops only rows without a recorded pedestrian injury or death, not rows with missing outcomes.",
+    "group_column": "Among the 124,292 selected rows, contributing_factor_vehicle_1 is NULL in 4,948, blank in 0, unknown/unspecified in 42,041, and numeric-only in 6; 42,041 rows pile up at unspecified-type defaults. Retain missing/default values and numeric-only labels in an explicit Unknown / unspecified / invalid group, not excluded; other impossible labels cannot be independently identified without an allowed-value dictionary.",
+    "changes": "Changed the metric from a pooled crash count to each year's share of pedestrian-harm crashes by primary factor, and changed years from all available years to complete years 2013-2025. This makes yearly factor mixes comparable while avoiding the partial 2012 and 2026 boundary periods; annual denominator changes still require caution."
+  },
+  "final_plan": {
+    "answerability": "partly: compares how pedestrian-harm crash events are distributed across primary reported vehicle factors each complete year; cannot establish danger/risk or causation because pedestrian exposure and causal attribution are not available",
+    "metric": "for each year, count pedestrian-harm crashes for each primary reported factor and divide by that year's total pedestrian-harm crashes; report percentage",
+    "denominator": "count of crash rows with both pedestrian outcome fields observed and at least one recorded pedestrian injury or death, separately for each year",
+    "population": "crash rows from complete years 2013-2025 with both pedestrian outcome fields nonmissing and either number_of_pedestrians_injured > 0 or number_of_pedestrians_killed > 0",
+    "filters": "retain complete calendar years 2013-2025 only; require both pedestrian injury/death counts nonmissing and at least one > 0",
+    "years": "complete calendar years 2013-2025; exclude partial 2012 and 2026",
+    "grouping": "year and primary reported vehicle contributing factor; NULL, blank, unknown, unspecified and numeric-only factor values shown as Unknown / unspecified / invalid, other labels retained as recorded",
+    "limitations": "A primary crash-level factor is associated with the event and is not proven to have caused it; shares among harmful crashes are not pedestrian risk rates because the file has no pedestrian exposure denominator. Unknown / unspecified / invalid factor labels occur in 46,995 of 124,292 selected rows (37.8%); the injury/death fields used for filtering have no missing rows. The largest neighboring-year change in the denominator is a drop of 3,756 rows from 2019 to 2020, so yearly shares can change through denominator size as well as through changes in the factor-specific crash counts."
+  }
+}

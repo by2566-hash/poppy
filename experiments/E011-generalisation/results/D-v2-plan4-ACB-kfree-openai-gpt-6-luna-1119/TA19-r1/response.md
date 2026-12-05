@@ -1,0 +1,5 @@
+The checks show that the factor field is unknown or unspecified in about a third of the rows. I’ll keep those rows visible as their own category; for the annual comparison, I’m using complete years only and showing each factor’s share of that year’s pedestrian-harm crashes.
+ANSWER:
+1. This file can answer only part of the question: failure to yield is the second-largest specified factor by recorded pedestrian injuries plus deaths, with 27,501 of 139,624 casualties (19.7%), behind driver inattention/distraction at 29,454, while 53,578 are in the unknown/unspecified/invalid group.
+2. This file can answer only part of the question: failure to yield is the second-largest specified factor by recorded pedestrian deaths, with 236 of 1,805 deaths (13.1%), behind driver inattention/distraction at 266, while 856 are in the unknown/unspecified/invalid group.
+3. This file can answer only part of the question: failure to yield was the largest specified factor among pedestrian-harm crashes in 2017 (22.5%), 2018 (24.3%), and 2025 (24.8%, 2,202 of 8,888), but the unknown/unspecified/invalid group was larger in every complete year from 2013 through 2025.

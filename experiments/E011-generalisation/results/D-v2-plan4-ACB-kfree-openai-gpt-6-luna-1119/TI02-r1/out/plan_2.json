@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the file can show each borough group's share of all recorded crashes, but it has no resident population denominator and cannot identify the highest crash rate per resident",
+    "metric": "share of all police-reported crash rows in the period assigned to each borough group",
+    "denominator": "all police-reported crash rows dated 2013-2025 inclusive, including rows with missing or invalid borough grouped as Unknown/invalid",
+    "population": "one row per police-reported crash dated from 2013 through 2025 inclusive",
+    "filters": ["crash_date year is 2013 through 2025 inclusive"],
+    "years": "2013-2025 inclusive",
+    "grouping": "recorded borough; recognized NYC boroughs remain separate, while missing, blank, unknown, or other invalid borough values are combined as Unknown/invalid",
+    "chart_type": "horizontal bar chart of each borough group's percentage of all crash rows"
+  },
+  "data_check": {
+    "facts_file": "check_2.csv",
+    "population_and_years": "2,132,218 crash rows in 2013-2025; every year 2013 through 2025 has records from January 1 through December 31, so no year in scope is partial.",
+    "group_column": "Borough is NULL on 659,713 rows (all borough values outside the five recognized boroughs); no blank or textual unknown values were found. Keep these rows in a separate Unknown/invalid share category, not dropped from the denominator, so borough shares are shares of all recorded crashes.",
+    "outcome_columns": "None; this plan calculates a share of crash rows and sums no injury or death columns.",
+    "changes": "No change to the initial plan."
+  },
+  "final_plan": {
+    "can_answer": "partly: the file can compare each recorded borough's share of crash rows, but cannot identify the highest crash rate per resident because no resident population denominator is present",
+    "metric": "percentage of all police-reported crash rows over 2013-2025 inclusive assigned to each borough group",
+    "denominator": "all 2,132,218 police-reported crash rows dated 2013-2025 inclusive, including rows without a recognized borough",
+    "population": "all crash rows with crash_date in 2013-2025 inclusive, including rows without a recognized borough",
+    "filters": ["crash_date year is 2013 through 2025 inclusive"],
+    "years": "2013-2025 inclusive; every year is complete in the file by observed date bounds",
+    "grouping": "five recognized NYC boroughs plus Unknown/invalid for NULL, blank, unknown, or non-borough borough values; data check found 659,713 NULL boroughs and no other invalid values, retained in Unknown/invalid",
+    "chart_type": "horizontal bar chart",
+    "limitations": "This is the share of recorded crash rows, not a per-resident rate; the file contains no resident population data. 659,713 of 2,132,218 in-period rows have NULL borough and are retained in Unknown/invalid, so they are included in the all-crash denominator but cannot be attributed to a borough. Each year 2013-2025 has full Jan 1-Dec 31 date coverage in the file."
+  }
+}

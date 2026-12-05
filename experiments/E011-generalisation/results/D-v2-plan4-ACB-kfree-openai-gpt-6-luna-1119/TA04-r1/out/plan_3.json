@@ -1,0 +1,20 @@
+{
+  "id": 3,
+  "status": "final plan after data check",
+  "can_answer": "partly: the data can track reported injuries in police-reported crashes where Driver Inattention/Distraction is named as a contributing factor, but cannot establish that distraction caused the injuries or whether distracted driving itself is becoming more prevalent or dangerous",
+  "metric": "Annual sum of reported number_of_persons_injured in crashes with Driver Inattention/Distraction named in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+  "denominator": "No rate denominator; a sum of the reported injured-person counts, not the number of injury-causing distracted drivers",
+  "population": "All police-reported NYC motor-vehicle crash rows in 2013-2025 with a usable crash_date and the exact factor named in at least one of the five contributing-factor fields; sum only nonmissing number_of_persons_injured values",
+  "filters": ["crash_date is in an included calendar year", "at least one of the five contributing-factor fields equals Driver Inattention/Distraction"],
+  "years": "Complete calendar years 2013-2025; exclude 2012 and 2026 because the file covers only July 1-December 31, 2012 and January 1-June 11, 2026",
+  "grouping": "Calendar year of crash_date",
+  "plan_changes": "The initial plan used all file years while reserving incomplete years for exclusion; the check showed 2012 and 2026 are partial, so the final plan explicitly uses only complete years 2013-2025. The check also found 1 injury count missing among factor-matching crashes, so it is omitted from the sum rather than treated as zero.",
+  "data_check": {
+    "file": "out/check_3.csv",
+    "rows_and_dates": "There are 0 rows with missing crash_date. The file has 100545 rows in partial 2012 and 36424 in partial 2026; these are excluded. All years 2013-2025 have January 1 through December 31 date coverage.",
+    "factor_fields": "On the 2013-2025 rows before factor filtering, NULL / Unspecified / malformed-or-impossible counts by fields 1-5 are respectively 7966/687036/2074, 349166/1495174/77, 1977334/144122/5, 2096656/33484/0, and 2122441/9198/0; empty-string counts are 0 in every field. Unspecified is the default unknown value. These counts overlap across columns.",
+    "injury_measure": "Among the factor-matching crashes in 2013-2025 there is 1 row with missing number_of_persons_injured (in 2021). Exclude that row from the sum rather than treating missing as zero; sum the reported values for the remaining matching rows.",
+    "decisions": "Keep complete-year rows that have an exact factor match and a reported injury count in the sum; do not treat a missing injury count as zero. Missing, Unspecified, and malformed factor values do not match in that field, but another field can qualify the crash. Exclude the partial endpoint years."
+  },
+  "limitations": "This is the reported number of persons injured in crashes where Driver Inattention/Distraction was named, not injuries proven to have been caused by distraction and not a rate or measure of driver risk. It uses only the exact Driver Inattention/Distraction label; separately coded Texting, Cell Phone, Other Electronic Device, Outside Car Distraction, and other potentially distraction-related labels are not included. Unspecified or malformed factor entries can obscure qualifying crashes, and 1 matching crash row with missing injury count is omitted from the sum."
+}
