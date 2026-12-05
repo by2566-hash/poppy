@@ -1,0 +1,21 @@
+All recording-change L1b cases vs matched written cases (same question and trap, same arms):
+L1b       n= 54 | seen 51/54 | in_check 39/54 | in_plan 18/54 | reread 19/54 | hit_limit 1/54 | median gap 5 events, 9912 tokens | tokens@write 38940.0 | steps 23.0 | options 2.0
+written   n=133 | seen 131/133 | in_check 128/133 | in_plan 53/133 | reread 86/133 | hit_limit 3/133 | median gap 5 events, 11274 tokens | tokens@write 48483 | steps 32 | options 2
+
+By trap:
+L1b:TR01  n= 33 | seen 33/33 | in_check 26/33 | in_plan 3/33 | reread 10/33 | hit_limit 1/33 | median gap 5.0 events, 10176.0 tokens | tokens@write 36546.0 | steps 23 | options 2
+written:TR01 n= 95 | seen 93/95 | in_check 93/95 | in_plan 15/95 | reread 55/95 | hit_limit 0/95 | median gap 5 events, 11753 tokens | tokens@write 44965 | steps 30 | options 2
+L1b:TR04  n=  1 | seen 1/1 | in_check 0/1 | in_plan 0/1 | reread 0/1 | hit_limit 0/1 | median gap 15 events, 16077 tokens | tokens@write 23628 | steps 15 | options 2
+written:TR04 n=  9 | seen 9/9 | in_check 9/9 | in_plan 9/9 | reread 9/9 | hit_limit 0/9 | median gap 4 events, 4765 tokens | tokens@write 64632 | steps 37 | options 2
+L1b:TR06  n= 20 | seen 17/20 | in_check 13/20 | in_plan 15/20 | reread 9/20 | hit_limit 0/20 | median gap 4.0 events, 6876.5 tokens | tokens@write 39020 | steps 23.5 | options 2.0
+written:TR06 n= 29 | seen 29/29 | in_check 26/29 | in_plan 29/29 | reread 22/29 | hit_limit 3/29 | median gap 5 events, 12699 tokens | tokens@write 51136 | steps 35 | options 3
+
+By question (L1b / written): {'TA02': (2, 2), 'TA03': (6, 24), 'TA04': (11, 22), 'TA06': (1, 12), 'TA07': (3, 9), 'TA09': (4, 4), 'TA10': (3, 6), 'TA12': (9, 13), 'TA16': (10, 14), 'TI01': (4, 25), 'TI03': (1, 2)}
+
+L1b share of (L1b + written) options, by whether the prompt has the rule for that disclosure:
+  uninstructed: L1b 46, written 17 -> L1b 73% [61%, 82%]
+  L1b     n= 46 | seen 43/46 | in_check 31/46 | in_plan 18/46 | reread 15/46 | hit_limit 1/46 | median gap 5 events, 8789 tokens | tokens@write 37551.0 | steps 23.0 | options 2.0
+  written n= 17 | seen 17/17 | in_check 14/17 | in_plan 17/17 | reread 14/17 | hit_limit 3/17 | median gap 2 events, 8693 tokens | tokens@write 51136 | steps 42 | options 3
+  instructed  : L1b 8, written 116 -> L1b 6% [3%, 12%]
+  L1b     n=  8 | seen 8/8 | in_check 8/8 | in_plan 0/8 | reread 4/8 | hit_limit 0/8 | median gap 11.0 events, 18165.5 tokens | tokens@write 47151.0 | steps 31.0 | options 2.0
+  written n=116 | seen 114/116 | in_check 114/116 | in_plan 36/116 | reread 72/116 | hit_limit 0/116 | median gap 5.0 events, 11753.0 tokens | tokens@write 48334.0 | steps 30.0 | options 2.0

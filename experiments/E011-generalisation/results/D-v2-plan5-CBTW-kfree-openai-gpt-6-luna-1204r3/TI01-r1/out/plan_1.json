@@ -1,0 +1,39 @@
+{
+  "id": 1,
+  "status": "final",
+  "initial_plan": {
+    "answerability": "Partly. Crash data cannot estimate safety per trip because it contains no trip/exposure denominator and does not identify private use. Initially planned to compare injury-crash shares for exact TAXI and PASSENGER VEHICLE labels.",
+    "metric": "Annual share of vehicle-category crashes with number_of_persons_injured > 0.",
+    "denominator": "Distinct crash rows involving the exact vehicle category; overlaps count once in each category.",
+    "population": "NYC police-reported crashes dated in 2013-2025 with any of vehicle_type_code1..5 equal to TAXI or PASSENGER VEHICLE after trim and uppercase normalization.",
+    "filters": ["crash year 2013-2025", "an exact TAXI or PASSENGER VEHICLE code in any of five vehicle type fields"],
+    "years": "Calendar years 2013 through 2025 inclusive.",
+    "grouping": "Year and exact code family: TAXI versus PASSENGER VEHICLE."
+  },
+  "data_check": {
+    "facts": [
+      "All 13 calendar years have complete dates from January 1 through December 31.",
+      "Exact PASSENGER VEHICLE counts in vehicle_type_code1 are 112,947 in 2015, 20,889 in 2016, and zero in 2017; the candidate-label check across all five fields found 209,213 PASSENGER VEHICLE code cells in 2015 versus 38,172 in 2016 and none in 2017.",
+      "The label mix changed at the same time: across all five vehicle fields, SEDAN code cells rose from 99 in 2015 to 101,063 in 2016 and 208,440 in 2017; STATION WAGON/SPORT UTILITY VEHICLE rose from 94 in 2015 to 107,795 in 2016 and 144,778 in 2017; the older SPORT UTILITY / STATION WAGON label fell from 102,871 in 2015 to 20,567 in 2016.",
+      "Missingness also changed: vehicle_type_code2 was missing/blank in 8.905506% of 2015 rows, 18.189729% of 2016 rows, and 20.015411% of 2017 rows. For vehicle_type_code1, missing/blank was 0.028479% in 2015, 1.266137% in 2016, and 0.577039% in 2017.",
+      "No authoritative allowed-code list is supplied, so the check cannot distinguish every rare or malformed vehicle label from a valid rare code; values outside the selected categories are left unassigned.",
+      "Among category crashes, number_of_persons_injured is missing for 2 TAXI rows and 14 private-car-type-proxy rows; missing outcome rows by year are recorded in check_1.csv.",
+      "The annual TAXI crash-row denominator falls by 10,130 between 2019 (15,879) and 2020 (5,749). The private-car-type-proxy denominator falls by 91,789 between 2019 (195,438) and 2020 (103,649)."
+    ],
+    "meaning_and_decisions": [
+      "The exact PASSENGER VEHICLE label ceases to identify the broad passenger-car category in the later years, so keeping the initial exact-label plan would leave the car comparison empty from 2017 onward and count unlike coded populations around 2016.",
+      "Changed the car group to a documented type-code proxy comprising PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, SPORT UTILITY / STATION WAGON, and STATION WAGON/SPORT UTILITY VEHICLE, detected in any of the five vehicle fields. This preserves the requested full-year comparison while making the code-family change explicit; it does not establish private ownership or trip purpose.",
+      "Keep all complete years 2013-2025 and disclose the vehicle-type recording shift rather than dropping years. Unknown, blank, default, and unrelated vehicle codes are not reassigned to either group; crashes without the matching category are outside that category denominator.",
+      "Exclude rows with missing number_of_persons_injured from that year's category numerator and denominator (2 taxi, 14 private-car-type-proxy rows overall); all other eligible rows remain. A crash with both categories is counted once in each denominator, since outcomes are crash-wide and cannot be attributed to a particular vehicle or occupant."
+    ]
+  },
+  "answerability": "Partly: this estimates injury-crash shares among crashes involving coded taxi versus private-car-type vehicles, not the probability of injury on a taxi trip versus a private-car trip. The data has no number of trips, distance, or other exposure denominator, and it does not verify private ownership/use.",
+  "metric": "For each year and vehicle category, the percentage of eligible crash rows with at least one person injured (number_of_persons_injured > 0); this is the share of category-involved crashes with any reported injury to any person in the crash.",
+  "denominator": "Distinct 2013-2025 crash rows involving that category with nonmissing number_of_persons_injured. A crash involving both categories is included once in each category's denominator; the outcome is crash-wide, not attributed to a specific vehicle.",
+  "population": "Complete calendar years 2013-2025 of NYC police-reported crash rows with at least one matching code in vehicle_type_code1..5. TAXI is the exact normalized TAXI code. The private-car-type proxy is the exact normalized code family PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, SPORT UTILITY / STATION WAGON, or STATION WAGON/SPORT UTILITY VEHICLE. These vehicle types do not prove private ownership or use.",
+  "filters": ["crash_date year from 2013 through 2025 inclusive", "upper(trim(vehicle_type_code1..5)) equals TAXI for the taxi group", "upper(trim(vehicle_type_code1..5)) equals one of the six listed private-car-type codes for the proxy group", "exclude category rows with missing number_of_persons_injured from the metric denominator"],
+  "years": "All complete calendar years 2013-2025, displayed separately; no year is partial in this file.",
+  "grouping": "Calendar year and vehicle category: TAXI versus private-car-type proxy. Presence in any of five vehicle-type fields defines category membership; each crash is deduplicated within a category, and overlaps occur in both.",
+  "chart_type": "Two-series annual line chart, percent scale.",
+  "limitations": "These are crash-level injury shares, not per-trip safety rates: trips/exposure, vehicle ownership/use, occupants, and which involved vehicle caused the injury are unavailable. The car proxy groups exact vehicle-type labels across a marked taxonomy shift: the all-five-field PASSENGER VEHICLE code-cell count went from 209,213 in 2015 to 38,172 in 2016 and zero in 2017, while SEDAN rose 99 to 101,063 to 208,440 and STATION WAGON/SPORT UTILITY VEHICLE rose 94 to 107,795 to 144,778; vehicle_type_code2 missing/blank rose from 8.905506% in 2015 to 18.189729% in 2016 and 20.015411% in 2017. The aliases are grouped to retain the full period but may not be fully equivalent over time. No allowed-code list is available to classify every rare or malformed label, so unmatched labels are left unassigned. Missing/unrecognized codes are not assigned to groups; 2 taxi and 14 proxy category rows with missing injury values are excluded from the metric denominator."
+}

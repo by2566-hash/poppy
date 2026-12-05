@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "annual share of eligible crashes with at least one person injured (number_of_persons_injured > 0)",
+      "denominator": "per-year crash rows in the applicable vehicle group with a nonmissing number_of_persons_injured value",
+      "grouping": "year and mutually exclusive SUV-coded versus regular-car-coded crash groups",
+      "chart_type": "line chart",
+      "reason": "The proportion of crashes involving any injury is an intuitive crash-level measure of how often a recorded crash involved harm.",
+      "probability": 0.48,
+      "answer": "In 2025, 41.8% of SUV-coded crashes involved an injury versus 40.6% of regular-car-coded crashes, with the SUV-coded share higher in each year from 2022 through 2025.",
+      "interpretation": "For each complete observed year from 2013–2025, the chart plots the percentage of crashes with number_of_persons_injured > 0; SUV-coded means at least one of the five vehicle type codes matches SUV or SPORT UTILITY and none matches SEDAN or PASSENGER VEHICLE, while regular-car-coded reverses those criteria, other vehicle types may also be present, and the denominator is group crash rows with a reported injury count. The two shares are close through 2021, after which the SUV-coded share is higher through 2025; this defensibly compares recorded injury occurrence per crash, but does not establish per-mile/trip risk or assign injuries to a specific vehicle or driver. The check found no missing/default crash dates, excluded partial 2012 (100,545 rows) and 2026 (36,424 rows), and found vehicle-code missing/unknown counts of 33,276 in slot 1, 510,622 in slot 2, and 1,986,478–2,122,844 in slots 3–5; rows were kept when any slot matched despite missing/unknown/OTHER in other slots, while 439,505 mixed-class crashes (20.6%), 197,881 neither-recognized crashes (9.3%), and 13 matched crashes missing the injury count were excluded. The largest adjacent-year denominator drops were 2019–2020: 29,754 SUV-coded crashes (62,261 to 32,507) and 32,760 regular-car-coded crashes (79,352 to 46,592), so changes across that break can reflect a shift in the number and mix of crashes as well as injury occurrence."
+    },
+    {
+      "id": 2,
+      "metric": "annual mean number_of_persons_injured per eligible crash (including crashes with zero injured people)",
+      "denominator": "per-year crash rows in the applicable vehicle group with a nonmissing number_of_persons_injured value",
+      "grouping": "year and mutually exclusive SUV-coded versus regular-car-coded crash groups",
+      "chart_type": "line chart",
+      "reason": "The mean injury count reflects the amount of recorded harm per crash, including whether some crashes injure multiple people.",
+      "probability": 0.37,
+      "answer": "SUV-coded crashes averaged fewer injured people per crash through 2021 but slightly more from 2022 onward, reaching 0.551 versus 0.538 in 2025.",
+      "interpretation": "For each complete observed year from 2013–2025, the chart plots the mean number_of_persons_injured per crash, including zeros; SUV-coded means at least one of the five vehicle type codes matches SUV or SPORT UTILITY and none matches SEDAN or PASSENGER VEHICLE, while regular-car-coded reverses those criteria, other vehicle types may also be present, and the denominator is group crash rows with a reported injury count. The mean is lower for SUV-coded crashes through 2021 and slightly higher from 2022–2025; it captures crash-level injury burden, but does not establish per-mile/trip risk or attribute injuries to a specific vehicle or driver. The check found no missing/default crash dates, excluded partial 2012 (100,545 rows) and 2026 (36,424 rows), and found vehicle-code missing/unknown counts of 33,276 in slot 1, 510,622 in slot 2, and 1,986,478–2,122,844 in slots 3–5; rows were kept when any slot matched despite missing/unknown/OTHER in other slots, while 439,505 mixed-class crashes (20.6%), 197,881 neither-recognized crashes (9.3%), and 13 matched crashes missing the injury count were excluded. The largest adjacent-year denominator drops were 2019–2020: 29,754 SUV-coded crashes (62,261 to 32,507) and 32,760 regular-car-coded crashes (79,352 to 46,592), so changes across that break can reflect a shift in the number and mix of crashes as well as injury burden."
+    },
+    {
+      "id": 3,
+      "metric": "annual share of eligible crashes with at least one person killed (number_of_persons_killed > 0)",
+      "denominator": "per-year crash rows in the applicable vehicle group with a nonmissing number_of_persons_killed value",
+      "grouping": "year and mutually exclusive SUV-coded versus regular-car-coded crash groups",
+      "chart_type": "line chart",
+      "reason": "A fatal-crash share is a distinct, high-severity outcome that adds information beyond injury occurrence and average injury count.",
+      "probability": 0.15,
+      "answer": "SUV-coded crashes had a higher fatal-crash share than regular-car-coded crashes in every year shown, including 0.296% versus 0.142% in 2025.",
+      "interpretation": "For each complete observed year from 2013–2025, the chart plots the percentage of crashes with number_of_persons_killed > 0; SUV-coded means at least one of the five vehicle type codes matches SUV or SPORT UTILITY and none matches SEDAN or PASSENGER VEHICLE, while regular-car-coded reverses those criteria, other vehicle types may also be present, and the denominator is group crash rows with a reported fatality count. The SUV-coded fatal-crash share is higher in every year shown; this is a defensible high-severity crash comparison, but does not establish per-mile/trip fatality risk or assign deaths to a specific vehicle or driver. The check found no missing/default crash dates, excluded partial 2012 (100,545 rows) and 2026 (36,424 rows), and found vehicle-code missing/unknown counts of 33,276 in slot 1, 510,622 in slot 2, and 1,986,478–2,122,844 in slots 3–5; rows were kept when any slot matched despite missing/unknown/OTHER in other slots, while 439,505 mixed-class crashes (20.6%), 197,881 neither-recognized crashes (9.3%), and 24 matched crashes missing the fatality count were excluded. The largest adjacent-year denominator drops were 2019–2020: 29,754 SUV-coded crashes (62,261 to 32,507) and 32,760 regular-car-coded crashes (79,352 to 46,592), so changes across that break can reflect a shift in the number and mix of crashes as well as fatal-crash occurrence."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crashes with number_of_persons_killed > 0 and at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK case-insensitively",
+      "denominator": "None; annual count",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "A count directly answers whether the number of police-reported fatal crashes explicitly involving trucks has grown.",
+      "probability": 0.45,
+      "answer": "Truck-coded fatal crashes rose from 5 in 2013 to 26 in 2025, though they peaked at 48 in 2024 and the increase was not steady.",
+      "interpretation": "For complete calendar years 2013–2025, this counts each police-reported NYC crash once when at least one person was killed and any of the five vehicle-type codes contains TRUCK, case-insensitively; the count rose from 5 in 2013 to 26 in 2025, with a 2024 peak of 48. This directly shows whether the annual number of recorded fatal crashes with an explicitly truck-coded vehicle is higher, but it does not measure truck exposure or establish that trucks caused the crashes. It leaves unanswered what share of all fatal crashes involved a truck-coded vehicle. The check excluded partial 2012 and 2026, 36 crashes with a NULL killed count, and 2,128,911 zero-killed nonfatal crashes; it kept crashes with missing vehicle codes but only counted explicit truck codes, and 23,590 crashes had all five vehicle codes blank or unknown."
+    },
+    {
+      "id": 2,
+      "metric": "Among crashes with number_of_persons_killed > 0, annual share with at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK case-insensitively",
+      "denominator": "All police-reported crashes in that calendar year with number_of_persons_killed > 0",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive; each fatal crash counted once",
+      "chart_type": "Line chart",
+      "reason": "A share shows whether truck-coded crashes make up a larger portion of fatal crashes, accounting for changes in the total number of fatal crashes.",
+      "probability": 0.55,
+      "answer": "The truck-coded share increased from 1.8% of fatal crashes in 2013 to 12.0% in 2025, after reaching 19.0% in 2024.",
+      "interpretation": "For police-reported NYC crashes in complete calendar years 2013–2025, fatal means at least one person was killed, and each crash enters the denominator once; the numerator counts crashes where any of the five vehicle-type codes contains TRUCK, case-insensitively. The truck-coded share rose from 1.8% in 2013 to 12.0% in 2025, peaking at 19.0% in 2024; this is a defensible way to compare truck-coded crashes as a portion of all fatal crashes, but it does not measure truck exposure or causal risk and leaves the absolute annual count unanswered. The check excluded partial 2012 and 2026, 36 crashes with a NULL killed count, and 2,128,911 zero-killed nonfatal crashes; 98 fatal crashes with all five vehicle codes blank or unknown stayed in the denominator without entering the numerator. The denominator fell most between neighboring plan years from 252 fatal crashes in 2024 to 216 in 2025, a decrease of 36, so a change in the share across those years can come from this smaller denominator as well as from changes in the truck-coded crash count."
+    }
+  ]
+}

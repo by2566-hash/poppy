@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash rows with Alcohol Involvement recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (case-insensitive exact category match), 2013-2025",
+      "denominator": "No denominator; count of qualifying crash rows",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A raw annual count directly answers whether the number of recorded alcohol-involvement crashes has declined.",
+      "probability": 0.45,
+      "answer": "Recorded alcohol-involvement crashes did not decline overall from 2013 to 2025: the count rose from 1,593 to 1,705, although it fell 38% from its 2016 peak of 2,769.",
+      "interpretation": "This framing answers whether the annual number of NYC police-reported crash rows in complete calendar years 2013-2025 with the exact case-insensitive 'Alcohol Involvement' category in any of the five contributing-factor fields declined; the count rose from 1,593 in 2013 to 1,705 in 2025, after peaking at 2,769 in 2016. A count is defensible for tracking how many recorded qualifying crashes occurred, but it does not answer what share of crashes they represent or measure all impaired driving or causation. Factor fields are often missing-like (33.7% in vehicle_1, 86.7% in vehicle_2, 99.5% in vehicle_3, 99.9% in vehicle_4 and 100.0% in vehicle_5 across dated rows), and vehicle_1 missing-like values fell from 58.6% in 2013 to 21.8% in 2017, so changes may reflect recording as well as outcomes; I retained crashes with unavailable factors in the population but they do not count in the qualifying total unless Alcohol Involvement appears in a field. The partial years 2012 (100,545 rows) and 2026 (36,424 rows) are excluded; overall crash rows dropped by 98,568 from 211,486 in 2019 to 112,918 in 2020, so the count's 2020 fall may also reflect lower crash volume rather than a change limited to alcohol-related crashes."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows with Alcohol Involvement recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (case-insensitive exact category match), 2013-2025",
+      "denominator": "All police-reported crash rows dated in the same complete calendar year",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "The share of all reported crashes adjusts the recorded alcohol-involvement count for changes in annual crash volume.",
+      "probability": 0.55,
+      "answer": "The recorded alcohol-involvement share increased from 0.78% of crashes in 2013 to 1.99% in 2025, rather than going down.",
+      "interpretation": "This framing answers whether the annual percentage of all NYC police-reported crash rows in complete calendar years 2013-2025 with the exact case-insensitive 'Alcohol Involvement' category in any of five contributing-factor fields went down; it rose from 0.78% in 2013 to 1.99% in 2025. This is defensible because its denominator is every reported crash row in that year, but it does not establish actual alcohol impairment or causal responsibility and leaves the absolute number of qualifying crashes as a separate question. Missing-like values affect the recorded numerator (33.7% of vehicle_1 and 86.7% of vehicle_2 are missing-like overall, rising to 99.5%-100.0% in vehicle_3-5); notably, vehicle_1 missingness changed from 58.6% in 2013 to 21.8% in 2017, so a rate change may reflect recording changes as well as outcomes, and all crashes remain in the denominator while only recorded Alcohol Involvement enters the numerator. Partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded; the largest adjacent-year denominator change was a drop of 98,568 crash rows from 211,486 in 2019 to 112,918 in 2020, so a rise or fall in the percentage across those years can come from this denominator change and not the alcohol-related outcome, and the comparison warrants caution."
+    }
+  ]
+}

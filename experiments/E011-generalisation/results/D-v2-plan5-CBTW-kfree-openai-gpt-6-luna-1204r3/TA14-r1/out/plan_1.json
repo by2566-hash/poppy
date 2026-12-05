@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "partly: the data can show whether the annual count of police-reported fatal crashes with a vehicle code identifying a truck changed, but it cannot establish that trucks became more dangerous or account for traffic exposure.",
+  "metric": "Annual count of police-reported fatal crash rows (number_of_persons_killed > 0) with at least one vehicle type code containing TRUCK; each crash counted once.",
+  "denominator": "Absolute count of qualifying crash rows, with annual total reported crash rows as context; the count is not exposure-adjusted.",
+  "population": "All police-reported motor vehicle crashes with a nonmissing crash_date in complete calendar years 2013–2025; one row per crash.",
+  "filters": [
+    "At least one person killed (number_of_persons_killed > 0).",
+    "At least one of vehicle_type_code1 through vehicle_type_code5 contains the word TRUCK, case-insensitively after trimming whitespace; count each crash row once."
+  ],
+  "years": "Complete calendar years 2013–2025 inclusive.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11. 2012 has 100,545 rows but only July–December; 2026 has 36,424 rows but only January–June. In 2026, number_of_persons_killed is missing on 8,877 rows (24.37%). In complete years 2013–2025, number_of_persons_killed is missing on 36 rows (2016: 2; 2017: 16; 2018: 14; 2020: 1; 2025: 3). Vehicle-type missing/unknown shares vary by slot and year; in vehicle_type_code2 the share changes from 21.02% in 2019 to 30.26% in 2020 and 34.40% in 2025. Vehicle-type labels show a marked shift between 2015 and 2016: in vehicle_type_code1, BOX TRUCK changes from 5 rows to 3,399 and TRACTOR TRUCK DIESEL from 5 to 1,647; the default OTHER label in that column falls from 6,896 rows in 2015 to 1,356 in 2016 and 6 in 2017. Other codes are common in later slots (vehicle_type_code3–5), consistent with those slots often being unused. The annual all-crash row count changes most between 2019 (211,486) and 2020 (112,918), a decrease of 98,568.",
+    "decisions": "Exclude partial years 2012 and 2026 so annual counts use complete calendar years; exclude 36 otherwise-in-period rows with missing number_of_persons_killed because their fatal status cannot be classified. Keep rows with blank/unknown vehicle type slots rather than dropping them, since later slots are frequently unused and missingness changes by year; count a crash as truck-involved only when at least one recorded slot positively contains TRUCK, and leave OTHER/unknown-only rows in the population but outside the truck numerator. The sharp change in truck labels and OTHER use around 2015–2016 and in vehicle_type_code2 missingness from 2019 to 2020 means changes may partly reflect classification/completeness rather than the underlying crash outcome. No codebook is supplied to validate other nonempty strings as impossible; use the stated text-match rule consistently."
+  },
+  "limitations": "Vehicle involvement is a proxy based on a case-insensitive substring match for TRUCK in vehicle_type_code1–5, including labels such as PICK-UP TRUCK and TOW TRUCK; it does not identify all trucks when codes are missing or use other labels. Partial years 2012 and 2026 are excluded. The sharp changes in vehicle type labels and completeness can affect the trend, and total crashes are not a traffic-exposure denominator; this is not a measure of truck risk or causation."
+}

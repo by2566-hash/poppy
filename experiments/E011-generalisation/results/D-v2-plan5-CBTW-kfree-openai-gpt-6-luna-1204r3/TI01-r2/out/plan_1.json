@@ -1,0 +1,24 @@
+{
+  "status": "partly: crash-level recorded casualty burden can be compared; per-trip safety cannot be answered",
+  "question_part_answered": "Compare recorded people injured plus killed per crash involving taxi-coded vehicles with the same measure for crashes involving passenger-car-proxy-coded vehicles, by year.",
+  "metric": "sum of number_of_persons_injured and number_of_persons_killed divided by the number of crashes in each vehicle group",
+  "denominator": "number of distinct crash rows in the group and year",
+  "population": "Police-reported NYC crash rows dated 2013-2025 with at least one vehicle_type_code1 through vehicle_type_code5 equal to TAXI or containing PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV; calculation rows additionally require nonmissing number_of_persons_injured and number_of_persons_killed; a crash may belong to both groups and is counted once within each group",
+  "filters": [
+    "crash_date year 2013-2025",
+    "trim and uppercase each vehicle_type_code field; exact TAXI or a passenger-car proxy label containing PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV in any field",
+    "exclude a group-year crash from the metric if either number_of_persons_injured or number_of_persons_killed is missing"
+  ],
+  "years": "2013-2025 inclusive",
+  "grouping": "year and vehicle-group proxy: TAXI-coded crash vs passenger-car-proxy-coded crash; memberships are nonexclusive",
+  "limitations": [
+    "Crash records contain no trip, distance, or passenger exposure denominator, so they cannot establish safety per trip.",
+    "Vehicle codes identify recorded vehicle type, not ownership; passenger-car labels are only a private-car proxy.",
+    "Crash-level casualties cannot be assigned to a particular vehicle in a multi-vehicle crash; groups may overlap.",
+    "Observed crash dates span Jan 1-Dec 31 in each year, including 2025, so no year is boundary-truncated in the file; this does not establish that every report for each year is present."
+  ],
+  "data_check_summary": {
+    "check_file": "check_1.csv",
+    "meaning_and_decisions": "The first check showed the exact PASSENGER VEHICLE label in vehicle_type_code1 drop from 20,889 rows in 2016 to zero in 2017, while SEDAN rose from 54,864 to 113,311; vehicle-type labels were therefore combined into a passenger-car proxy and that coding shift will be disclosed. In the final selected population, vehicle type missingness was checked before matching: vehicle_type_code1 was missing in 0.58%-2.81% per year and had 20,257 OTHER entries across the period; missing shares were 19.9%-21.0% for code2 through 2019 but 30.3% in 2020 and 34.4% in 2025, while codes3-5 were predominantly blank (roughly 90%-99.7% yearly), consistent with later vehicle slots often being unused. Do not drop a crash merely because one slot is blank or OTHER; keep it if another slot has a selected label, and exclude crashes with no selected group label. In the matching population, 16 rows lacked number_of_persons_injured and 28 lacked number_of_persons_killed; exclude any group-year row missing either measure from both numerator and denominator, and disclose the resulting complete-case population. Source rows had date boundaries Jan 1-Dec 31 for every year; treat years as observed full-boundary years, without claiming exhaustive reporting. The final metric remains crash-level and the exact recorded car labels remain a proxy, not ownership; vehicle groups overlap and total crash casualties cannot be attributed to a specific vehicle."
+  }
+}

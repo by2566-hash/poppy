@@ -1,0 +1,118 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crashes with at least one recorded vehicle_type_code1 through vehicle_type_code5 containing TRUCK (case-insensitive) and a known number_of_persons_killed greater than zero",
+      "denominator": "None; count of qualifying crash rows",
+      "grouping": "Calendar year of crash_date, all file years 2012–2026",
+      "chart_type": "Line chart",
+      "reason": "A careful analyst might use this framing to ask whether the absolute number of fatal truck-involved crashes has increased.",
+      "probability": 0.4,
+      "answer": "Among full years, fatal crashes with a recorded TRUCK vehicle type rose from 5 in 2013 to 48 in 2024, then fell to 26 in 2025; 2026 has 7 through June only.",
+      "interpretation": "Each observation is one police-reported crash grouped by crash_date calendar year; truck means a case-insensitive literal TRUCK match in any of vehicle_type_code1–5, and fatal means a known number_of_persons_killed greater than zero, with the count peaking at 48 in 2024 after 38 in 2017 and 2019. This count directly answers whether the number of recorded fatal truck-involved crashes increased, but it does not show whether a truck crash became more likely to be fatal or how many people died. The check excluded truck-identified rows with a missing killed count (361 of 187,998; 358 of 3,394, or 10.548%, in 2026), did not interpret a nonmatching type as proof of no truck, and retained partial endpoint years 2012 (from July 1) and 2026 (through June 11). Recording differs across years: vehicle_type_code1 Box Truck records rose from 5 in 2015 to 3,399 in 2016 while OTHER fell from 6,896 (3.168%) to 1,356 (0.590%) and identified-truck rows rose from 7,008 to 21,729; vehicle_type_code2 missingness rose from 21.022% in 2019 to 30.260% in 2020, so the change may reflect vehicle coding as well as fatal-crash counts.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1",
+          "found": "The selected Box Truck value is recorded 5 times in 2015 and 3,399 times in 2016; OTHER falls from 6,896 rows (3.168%) in 2015 to 1,356 (0.590%) in 2016, and missing/unknown/sentinel share changes from 2.661% in 2015 to 0.579% in 2017.",
+          "limits": "The sharp change in truck labels and identified-truck counts means the increase around 2016 may reflect different vehicle-type recording or classification, not only a change in fatal crashes."
+        },
+        {
+          "column": "vehicle_type_code2",
+          "found": "Missing/unknown/sentinel share increases from 21.022% in 2019 to 30.260% in 2020 and is 35.891% in 2026; OTHER falls from 6,652 rows (3.055%) in 2015 to 1,264 (0.550%) in 2016.",
+          "limits": "Truck involvement in a second vehicle may be missed more often in later years, making annual truck-fatality counts less comparable."
+        },
+        {
+          "column": "vehicle_type_code3–vehicle_type_code5",
+          "found": "Missing/unknown/sentinel shares are 93.236%, 98.437%, and 99.566%, respectively, across years; these higher-numbered vehicle slots are usually blank, and OTHER appears 1,045, 189, and 49 times in the three fields.",
+          "limits": "A truck not represented in a populated vehicle-type field cannot match the truck definition used here."
+        },
+        {
+          "column": "number_of_persons_killed",
+          "found": "Missing in 361 of 187,998 identified-truck crashes (0.192%) overall, including 358 of 3,394 rows (10.548%) in 2026; 2 are missing in 2018 and 1 in 2025.",
+          "limits": "Rows with unknown killed counts are excluded, particularly reducing the observed fatal-crash count in 2026."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years.",
+          "limits": "Counts for these endpoints are not full-year totals and should not be read as directly comparable with complete years."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of identified truck-involved crashes with a known number_of_persons_killed greater than zero",
+      "denominator": "Identified truck crash rows in that year with nonmissing number_of_persons_killed",
+      "grouping": "Calendar year of crash_date, all file years 2012–2026",
+      "chart_type": "Line chart",
+      "reason": "A careful analyst might use this framing to compare how often identified truck crashes were fatal, independently of their annual volume.",
+      "probability": 0.35,
+      "answer": "The fatal share among identified truck crashes rose from 0.080% in full-year 2013 to 0.518% in 2024, then fell to 0.293% in 2025 and 0.231% in partial 2026.",
+      "interpretation": "Each year’s value is the percentage of one-row police-reported crashes with a literal case-insensitive TRUCK match in vehicle_type_code1–5 and a known number_of_persons_killed that had at least one death; it rose from 0.065% in 2012 to a high of 0.518% in 2024 before falling. This conditional share is a defensible measure of fatal severity within identified truck crashes, but it does not answer how many fatal crashes occurred in absolute terms or estimate risk per truck-mile. The final denominator excludes rows with unknown killed counts (361 of 187,998 identified truck crashes; 358 of 3,394, or 10.548%, in partial 2026) and uses only recorded truck matches; 2012 is partial from July 1 and 2026 is partial through June 11. The check found the denominator grew by 14,721 rows between neighboring years 2015 (7,008) and 2016 (21,729), so a rise or fall in the share across those years can come from the denominator change and not from the fatal-crash outcome; vehicle_type_code1 Box Truck records rose from 5 to 3,399 while OTHER fell from 3.168% to 0.590% in 2015–2016, and vehicle_type_code2 missingness rose from 21.022% in 2019 to 30.260% in 2020, indicating truck identification changed across years.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1",
+          "found": "The selected Box Truck value is recorded 5 times in 2015 and 3,399 times in 2016; OTHER falls from 6,896 rows (3.168%) in 2015 to 1,356 (0.590%) in 2016, missing/unknown/sentinel share changes from 2.661% in 2015 to 0.579% in 2017, and truck-identified denominator rows jump from 7,008 to 21,729 between 2015 and 2016.",
+          "limits": "The fatal-share comparison is conditional on a truck-identification rule whose observed category mix shifts sharply, so changes may reflect coding/identification rather than fatality likelihood alone."
+        },
+        {
+          "column": "vehicle_type_code2",
+          "found": "Missing/unknown/sentinel share increases from 21.022% in 2019 to 30.260% in 2020 and is 35.891% in 2026; OTHER falls from 6,652 rows (3.055%) in 2015 to 1,264 (0.550%) in 2016.",
+          "limits": "Truck-involved crashes in the second vehicle field may be increasingly under-identified, affecting the denominator and share."
+        },
+        {
+          "column": "vehicle_type_code3–vehicle_type_code5",
+          "found": "Missing/unknown/sentinel shares are 93.236%, 98.437%, and 99.566%, respectively, across years; these higher-numbered vehicle slots are usually blank, and OTHER appears 1,045, 189, and 49 times in the three fields.",
+          "limits": "The literal match cannot identify truck involvement from vehicle slots whose types are not recorded."
+        },
+        {
+          "column": "number_of_persons_killed",
+          "found": "Missing in 361 of 187,998 identified-truck crashes (0.192%) overall, including 358 of 3,394 rows (10.548%) in 2026; 2 are missing in 2018 and 1 in 2025.",
+          "limits": "Rows with unknown fatality status are excluded from both numerator and denominator, with substantially more exclusions in partial 2026."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years.",
+          "limits": "The endpoint-year shares use partial-year crash populations."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "metric": "Annual sum of number_of_persons_killed among identified truck-involved crashes with a nonmissing killed count",
+      "denominator": "None; total persons killed in qualifying crash rows",
+      "grouping": "Calendar year of crash_date, all file years 2012–2026",
+      "chart_type": "Line chart",
+      "reason": "A careful analyst might use this framing to measure the annual human toll in truck-identified crashes rather than merely counting fatal crashes.",
+      "probability": 0.25,
+      "answer": "Recorded deaths in identified truck crashes rose from 5 in full-year 2013 to 52 in 2024, then fell to 26 in 2025 and 7 in partial 2026.",
+      "interpretation": "The plotted measure is the annual sum of number_of_persons_killed across one-row police-reported crashes with a literal case-insensitive TRUCK match in vehicle_type_code1–5, omitting rows where the killed count is missing; it reaches 52 in 2024 after 43 in 2022. This measures the number of recorded deaths in truck-identified crashes, a defensible toll measure, but it leaves unanswered whether the number of fatal crashes or the probability of a fatal crash increased. The check retained every year, including partial 2012 (from July 1) and 2026 (through June 11), and omitted unknown killed counts rather than treating them as zero; 358 of 3,394 identified-truck rows (10.548%) have missing killed counts in 2026, compared with 361 of 187,998 (0.192%) overall. Truck identification also shifts: vehicle_type_code1 Box Truck entries rise from 5 in 2015 to 3,399 in 2016 as OTHER falls from 3.168% to 0.590% and identified-truck rows increase from 7,008 to 21,729, while vehicle_type_code2 missingness rises from 21.022% in 2019 to 30.260% in 2020, so changes may partly reflect recording rather than deaths.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1",
+          "found": "The selected Box Truck value is recorded 5 times in 2015 and 3,399 times in 2016; OTHER falls from 6,896 rows (3.168%) in 2015 to 1,356 (0.590%) in 2016, and truck-identified rows jump from 7,008 to 21,729 between 2015 and 2016.",
+          "limits": "The change in truck-coded records may explain part of the apparent change in recorded deaths."
+        },
+        {
+          "column": "vehicle_type_code2",
+          "found": "Missing/unknown/sentinel share increases from 21.022% in 2019 to 30.260% in 2020 and is 35.891% in 2026; OTHER falls from 6,652 rows (3.055%) in 2015 to 1,264 (0.550%) in 2016.",
+          "limits": "Truck-involved crashes may be missed more often in the second vehicle field in later years."
+        },
+        {
+          "column": "vehicle_type_code3–vehicle_type_code5",
+          "found": "Missing/unknown/sentinel shares are 93.236%, 98.437%, and 99.566%, respectively, across years; these higher-numbered vehicle slots are usually blank, and OTHER appears 1,045, 189, and 49 times in the three fields.",
+          "limits": "Truck involvement not recorded in a populated vehicle-type field will not contribute to the fatality sum."
+        },
+        {
+          "column": "number_of_persons_killed",
+          "found": "Missing in 361 of 187,998 identified-truck crashes (0.192%) overall, including 358 of 3,394 rows (10.548%) in 2026; 2 are missing in 2018 and 1 in 2025.",
+          "limits": "The annual sum excludes unknown fatality counts and is particularly incomplete for 2026."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years.",
+          "limits": "Totals in the endpoint years cover only part of the year."
+        }
+      ]
+    }
+  ]
+}

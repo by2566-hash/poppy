@@ -1,0 +1,6 @@
+I’ll operationalize “distracted driving” using the crash report’s contributing-factor fields, check how those fields are recorded across years, then build defensible year-by-year framings with the required caveats.
+The reporting fields have a notable break: “Unspecified”/missing in the primary factor field falls from 45.0% of crashes in 2015 to 28.0% in 2016, and the dataset includes partial 2012 and 2026 years. I’ll omit those partial years from the trend charts, retain unreported factors in the denominator, and disclose the 2015–16 comparability issue.
+ANSWER:
+The share of NYC crash reports with an explicitly distraction-coded factor rose from 13.51% in 2013 to 28.12% in 2019, then stayed around 26.5–27.1% through 2025, showing an early increase but not steady recent worsening.
+The count of crash reports with an explicitly distraction-coded factor peaked at 61,798 in 2018 and fell to 22,881 in 2025—below its 2013 count of 27,521.
+The share whose primary reported factor was distraction-related rose from 12.76% in 2013 to 26.67% in 2019, then was 24.95% in 2025, indicating an early rise but no continued increase from its peak.

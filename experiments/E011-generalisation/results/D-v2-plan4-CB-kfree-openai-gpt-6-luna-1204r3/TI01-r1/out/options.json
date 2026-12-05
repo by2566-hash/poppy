@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual share of crashes involving the group with at least one person injured (number_of_persons_injured > 0)",
+      "denominator": "Number of group-involved crash rows with a nonmissing number_of_persons_injured value",
+      "grouping": "Taxi-coded versus passenger-car-coded crash involvement, based on any of vehicle_type_code1..5; taxi-coded means a trimmed code containing TAXI, and passenger-car-coded means a code matching PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV; groups may overlap.",
+      "chart_type": "Annual two-series line chart",
+      "reason": "A binary injury-involved crash share is an intuitive crash-conditional measure and avoids treating the number of people injured in one crash as multiple events.",
+      "probability": 0.55,
+      "answer": "In 2025, 52.0% of taxi-coded crashes versus 41.0% of passenger-car-coded crashes involved at least one reported injury; this crash-based comparison does not establish which trip is safer.",
+      "interpretation": "This answers only how often a crash involving each code-defined group had at least one reported injured person: in 2025 the share was 52.0% for taxi-coded crashes and 41.0% for passenger-car-coded crashes. The chart uses full calendar years 2013–2025 and counts police-reported NYC crash rows once in each matching group (groups may overlap): taxi-coded means any trimmed vehicle_type_code1..5 contains TAXI, while passenger-car-coded means any such code matches PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV; injury means number_of_persons_injured > 0 among rows with a nonmissing value, a defensible crash-conditional frequency measure. It cannot establish whether a taxi trip is safer than a private-car trip because the file has no trip or mileage exposure and vehicle codes do not establish private ownership or attribute all crash injuries to the matched vehicle. The check found 2/136,657 taxi-coded rows and 14/1,934,337 passenger-car-coded rows missing the injury count, excluded from numerator and denominator; code5 was missing/unknown/default in 136,028 taxi-coded and 1,924,984 passenger-car-coded rows but was retained when another code identified the group, and denominator counts fell by 10,130 taxi crashes and 91,789 passenger-car crashes from 2019 to 2020, so a change across those years can come from the denominator change rather than the injury outcome and the comparison warrants caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual reported persons injured per 100 group-involved crashes, calculated as the sum of nonmissing number_of_persons_injured values divided by group-involved crashes with a nonmissing value, times 100",
+      "denominator": "Number of group-involved crash rows with a nonmissing number_of_persons_injured value",
+      "grouping": "Taxi-coded versus passenger-car-coded crash involvement, based on any of vehicle_type_code1..5; taxi-coded means a trimmed code containing TAXI, and passenger-car-coded means a code matching PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV; groups may overlap.",
+      "chart_type": "Annual two-series line chart",
+      "reason": "Injured people per 100 crashes captures the reported injury burden per crash and distinguishes single-injury from multiple-injury crashes.",
+      "probability": 0.45,
+      "answer": "In 2025, taxi-coded crashes averaged 70.0 reported injured people per 100 crashes versus 56.4 for passenger-car-coded crashes; this is conditional crash severity, not per-trip risk.",
+      "interpretation": "This answers how many reported people were injured per 100 crashes involving each code-defined group: in 2025 the values were 70.0 for taxi-coded crashes and 56.4 for passenger-car-coded crashes. The chart covers full calendar years 2013–2025 and counts police-reported NYC crash rows once in each matching group (groups may overlap): taxi-coded means any trimmed vehicle_type_code1..5 contains TAXI, while passenger-car-coded means any such code matches PASSENGER VEHICLE, SEDAN, STATION WAGON, SPORT UTILITY, or SUV; it divides the sum of nonmissing number_of_persons_injured by matching crashes with a nonmissing value, capturing injury burden within reported crashes. It cannot determine safety per trip or identify privately owned cars, because the file has no trip/mileage exposure and the codes neither establish ownership nor assign every injured person to a particular vehicle. The check found 2/136,657 taxi-coded rows and 14/1,934,337 passenger-car-coded rows missing the injury count, excluded from sum and denominator; code5 was missing/unknown/default in 136,028 taxi-coded and 1,924,984 passenger-car-coded rows but was retained when another code identified the group, and denominator counts fell by 10,130 taxi crashes and 91,789 passenger-car crashes from 2019 to 2020, so a rate change across those years can come from the denominator change rather than the injury outcome and the comparison warrants caution."
+    }
+  ]
+}

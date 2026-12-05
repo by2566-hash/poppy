@@ -1,0 +1,26 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "answerability": "partly: the data can track the share of recorded crash injuries and deaths occurring in crashes where Unsafe Speed was recorded as a contributing factor, but cannot attribute each casualty to speeding or establish every speeding-related casualty",
+    "metric": "Annual percentage of all recorded persons injured or killed who were in crashes with Unsafe Speed recorded in at least one of the five contributing-factor fields; numerator and denominator are sums of number_of_persons_injured plus number_of_persons_killed",
+    "denominator": "All recorded persons injured plus killed in all police-reported crash rows in the same calendar year",
+    "population": "All one-row-per-crash police-reported NYC motor vehicle crashes from 2013 onward; numerator sums casualties in crashes with Unsafe Speed recorded in any of the five contributing-factor fields",
+    "filters": ["crash_date year is 2013 or later"],
+    "years": "Calendar years 2013 onward that the file covers completely; determine coverage from the data check",
+    "grouping": "Calendar year derived from crash_date"
+  },
+  "data_check": {
+    "facts": "The final complete-year population has 2,132,218 rows across 2013-2025. Each year 2013-2025 has dates from January 1 through December 31; 2026 has 36,424 rows only through June 11 and is partial. There are 0 NULL crash dates and 0 default 1900-01-01 dates in the final years. Before attribution classification, rows with missing/unknown or Unspecified in factor fields 1-5 are respectively 695,002/687,036; 1,844,340/1,495,174; 2,121,456/144,122; 2,130,140/33,484; and 2,131,639/9,198. Numeric-only factor labels occur in 111, 27, 4, 0, and 0 rows, and the observed misspelling Illnes occurs in 1,963, 50, 1, 0, and 0 rows in fields 1-5, respectively. Among final-year crash rows, number_of_persons_injured is missing in 18 rows and number_of_persons_killed is missing in 36 rows.",
+    "implications_and_decisions": "Exclude partial 2026; no rows are excluded for date quality. Retain all known injury/death values and omit only the missing outcome field from its respective sum, rather than treating a NULL as zero or discarding an otherwise useful crash row; the data check reports 18 missing injury fields and 36 missing killed fields. The exact Unsafe Speed filter has the same incomplete-factor limitation as the crash-share framing; keep and disclose unknown/Unspecified, numeric-only, and misspelled factor slots rather than assigning them to the speed group."
+  },
+  "final_plan": {
+    "answerability": "partly: measures the share of recorded casualties occurring in crashes labeled Unsafe Speed, but cannot show those casualties were caused by speeding or capture every speeding-related crash",
+    "metric": "Annual percentage of all known recorded persons injured plus killed who were in crashes with an exact Unsafe Speed label in any of the five contributing-factor fields; sum number_of_persons_injured and number_of_persons_killed separately, omitting NULL values in each sum",
+    "denominator": "Sum of all non-NULL number_of_persons_injured values plus all non-NULL number_of_persons_killed values in all crashes in the same calendar year",
+    "population": "One row per police-reported NYC motor vehicle crash dated in complete calendar years 2013-2025; numerator sums known injuries and deaths in crashes with Unsafe Speed recorded in any factor slot, denominator sums known injuries and deaths in all crash rows",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "Complete calendar years 2013 through 2025; exclude partial 2026 (January 1-June 11)",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "A casualty is counted because it occurred in a crash with an Unsafe Speed factor label; this does not attribute the injury or death to speeding. The measure is limited to exact police-recorded labels and unknown factor values may hide speed-related crashes. Keep known outcome fields and omit missing values from the respective sums: injury is missing in 18 crash rows and killed is missing in 36 rows (check_3.csv); missing values are not treated as zero. Numeric-only factor labels in slots 1/2/3 occur in 111/27/4 rows and the misspelling Illnes occurs in 1,963/50/1 rows, none classified as Unsafe Speed. 2026 is partial and excluded."
+  }
+}

@@ -1,0 +1,9 @@
+I’ll treat “speeding” as NYC crash records that identify **Unsafe Speed** as a contributing factor, and compare both the annual number and the share of reported crashes. These answer distinct versions of “bigger problem”; I’ll first document each definition and check the relevant data coverage and missingness.
+The file contains complete calendar years through 2025; 2026 ends on June 11, so I’m excluding that partial year. The check also finds 705,237 of 2,168,642 crashes since 2013 (32.5%) have no usable factor label in any of the five fields; I’ll keep these rows in the crash population and treat them as lacking a recorded Unsafe Speed label, not as verified non-speeding crashes.
+The first charts show a large jump in Unsafe Speed labels from 338 crashes in 2015 to 3,803 in 2016. The data check also shows that rows with no usable factor label fell from 119,377 in 2013 to 64,251 in 2016, so I’m adding a third, clearly conditional framing: the Unsafe Speed share among crashes that have at least one usable contributing-factor label. That makes the denominator’s coverage explicit without treating wholly unlabelled records as confirmed non-speeding.
+Maximum steps for this agent have been reached. The plans and checks, analysis scripts, charts (`./out/option_1.png`–`option_3.png`), plotted data, and validated `./out/options.json` are saved; no substantive tasks remain.
+
+ANSWER:
+The count of crashes labeled Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, but peaked at 4,452 in 2021, and changing factor-label coverage means this does not establish that speeding itself increased.
+The share of all reported crashes labeled Unsafe Speed rose from 0.11% in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, but cannot establish an underlying speeding trend.
+Among crashes with usable factor data, the Unsafe Speed label share rose from 0.26% in 2013 to 5.29% in 2025, peaking at 5.94% in 2023, though changing coverage limits that comparison.

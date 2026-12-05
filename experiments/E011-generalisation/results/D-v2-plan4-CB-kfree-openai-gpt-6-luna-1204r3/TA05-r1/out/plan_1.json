@@ -1,0 +1,45 @@
+{
+  "status": "final",
+  "initial_plan": {
+    "answerability": "partly: crash records can compare injury/fatality occurrence in crashes involving SUV-coded versus regular passenger-car-coded vehicles, but cannot attribute harm to a specific vehicle or establish that SUVs cause more danger; crashes can involve both groups.",
+    "metric": "Share of crashes involving the vehicle category that had at least one person injured or killed.",
+    "denominator": "Crash rows involving the category with nonmissing person-injury and person-death counts.",
+    "population": "One record per police-reported NYC crash; a crash is included for a category if any of its five vehicle type codes identifies that category. A crash may appear in both categories.",
+    "filters": "All calendar years in the file. SUV labels denote SUV or sport utility (including source labels combined with station wagon); regular-car labels denote sedan/passenger vehicle. Exclude rows with unknown type for category assignment and rows missing either person injury/death count.",
+    "years": "All calendar years represented by crash_date; report yearly values and identify partial years from the check.",
+    "grouping": "Calendar year and vehicle involvement category (SUV-coded vs regular passenger-car-coded)."
+  },
+  "data_check": {
+    "check_file": "check_1.csv",
+    "facts": {
+      "total_rows_and_years": "2,269,187 rows; years 2012-2026. 2012 covers 2012-07-01 through 2012-12-31 (100,545 rows; 90,015 involve either planned category). 2026 covers 2026-01-01 through 2026-06-11 (36,424 rows; 31,890 involve either category). Complete calendar years are 2013-2025.",
+      "group_labels": "Observed group-driving labels include SEDAN, 2 DR SEDAN, 4 DR SEDAN, PASSENGER VEHICLE, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, and SUV variants. Thus the source combines SUVs and station wagons in common labels.",
+      "vehicle_type_missing_or_unknown_rows_complete_years": {
+        "vehicle_type_code1": {"all_rows": 33454, "category_population": 7292},
+        "vehicle_type_code2": {"all_rows": 511559, "category_population": 410137},
+        "vehicle_type_code3": {"all_rows": 1986493, "category_population": 1790135},
+        "vehicle_type_code4": {"all_rows": 2098501, "category_population": 1900760},
+        "vehicle_type_code5": {"all_rows": 2122845, "category_population": 1924985}
+      },
+      "unknown_or_default_type_labels_complete_years": "Unknown/UNK variants in vehicle_type_code1-5 respectively: 17,047, 72,220, 2,843, 504, 83; OTHER labels respectively: 20,257, 19,141, 915, 172, 45. These are slot values, not unique crash counts.",
+      "outcome_missing_rows_complete_years": "In either-category population, number_of_persons_injured is missing in 14 rows and number_of_persons_killed in 25; 29 distinct rows are missing either field. By category, 15 SUV-coded rows and 15 passenger-car-coded rows are missing either field.",
+      "per_year_population_and_overlap": "check_1.csv gives annual rows by category, their union, their overlap, and rows in neither category. Example: 2019 has 116,087 SUV-coded rows and 133,178 passenger-car-coded rows; 2020 has 57,058 and 71,143."
+    },
+    "meaning_and_decisions": [
+      "Exclude partial 2012 and 2026 from annual comparisons; use complete years 2013-2025. Their available portions are not annual populations.",
+      "Treat code labels matching SUV or SPORT UTILITY as the SUV-coded group, including combined station-wagon labels; treat labels matching SEDAN or PASSENGER VEHICLE, and exact CAR, as regular passenger-car-coded. The common combined source label means SUVs cannot be separated from station wagons; retain this as a limitation.",
+      "Do not drop a crash because one vehicle-code slot is blank or unknown: any of five slots can identify a category, and these missing slot values are frequent in later slots. Keep a crash if at least one code identifies the category; unmatched/unknown-only crashes are excluded. Count crashes matching both groups in both groups rather than arbitrarily assigning them to one.",
+      "Treat UNKNOWN/UNK variants, OTHER, N/A, and blank vehicle slots as nonmatching labels unless a different slot identifies a planned group; keep unknown-only or other-only crashes out of both comparison groups rather than assigning an invented vehicle category.",
+      "Exclude the 29 complete-year category-population rows missing either person outcome field from the metric denominator; the check found 14 missing injury fields and 25 missing death fields."
+    ],
+    "changes": "Changed the years from all file years to complete calendar years 2013-2025 after finding partial 2012 and 2026 coverage. Clarified the observed combined SUV/station-wagon category and retained five-slot identification despite missing values in individual slots.",
+    "final_limitations": "The measure is an injury-or-death crash share, not vehicle-specific risk or causal danger; it has no per-mile/vehicle exposure, and a crash may be counted in both groups. SUV labels commonly combine SUVs with station wagons. Vehicle labels are free-text-like and unknown/unmatched-only rows are outside the comparison. Only complete calendar years 2013-2025 are compared; 29 category-population records missing one of the two person-outcome fields are excluded."
+  },
+  "metric": "Annual share of crashes involving the category with at least one person injured or killed.",
+  "denominator": "For each category-year, crash rows with at least one matching vehicle code and nonmissing number_of_persons_injured and number_of_persons_killed.",
+  "population": "One row per police-reported NYC crash in complete calendar years 2013-2025. SUVs are coded labels containing SUV or SPORT UTILITY (including combined sport-utility/station-wagon labels); regular passenger cars are labels containing SEDAN or PASSENGER VEHICLE, or exact CAR. A crash can count in both categories if it has both vehicle types.",
+  "filters": "Use 2013-2025 only. Require at least one matching code among vehicle_type_code1 through vehicle_type_code5. Exclude records missing either person injury or person death count. Do not exclude a row just because another vehicle-type slot is blank/unknown.",
+  "years": "Complete calendar years 2013-2025.",
+  "grouping": "Calendar year and type-involvement group: SUV-coded vs regular passenger-car-coded; groups can overlap.",
+  "limitations": "This is crash-level injury/fatality occurrence, not vehicle-specific danger or causal risk: crash records do not link people harmed to a particular vehicle or provide vehicle miles/exposure, and a crash may count in both groups. The common SUV code category includes station wagons. Partial 2012 and 2026 are excluded, as are 29 category-population rows missing either person injury or death count."
+}

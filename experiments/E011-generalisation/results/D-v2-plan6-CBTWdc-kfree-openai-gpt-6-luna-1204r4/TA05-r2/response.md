@@ -1,0 +1,3 @@
+ANSWER:
+SUV-involved crashes had a higher mean injury count in each year from 2022 through 2026, including partial 2026, reaching 0.605 versus 0.586 persons injured per crash in 2024.
+The share of crashes with an injury was also higher for SUV-involved crashes in each year from 2022 through 2026, including partial 2026, reaching 42.0% versus 40.8% in 2024; neither comparison establishes that SUVs are more dangerous.

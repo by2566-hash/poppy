@@ -1,0 +1,2 @@
+ANSWER: The annual police-reported crash count peaked at 231,564 in 2018 and fell to 85,546 in 2025, but this chart cannot show whether rain raised crash risk ([chart](out/option_1.png)).
+Recorded injured-person totals peaked at 61,940 in 2018, fell to 44,615 in 2020, and were 49,634 in 2025, but this chart cannot attribute the pattern to rain or estimate crash risk ([chart](out/option_2.png)).

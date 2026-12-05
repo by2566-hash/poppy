@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "status": "partly",
+  "answerable_part": "The file has no weather or exposure measure, so it cannot determine whether rain raises crash risk. It can describe the annual number of police-reported NYC crashes as context, but this is not a weather comparison or a risk estimate.",
+  "metric": "Annual count of police-reported crashes",
+  "denominator": "Count of crash rows; one row represents one police-reported crash",
+  "population": "All police-reported crash rows with crash_date in calendar years 2013 through 2025",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31; no weather or other row filters"],
+  "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "grouping": "Calendar year of crash_date",
+  "data_check": "There are 2,132,218 rows with dates in the planned years and no missing crash dates; all years 2013–2025 include records from January 1 through December 31. Because the only grouped/filtered field is a typed DATE and all rows assigned to the planned years have a valid year, there are no unusable or default-date rows within the population. Keep all dated rows; no data-check-driven plan change.",
+  "limitations": "The file records crashes, not rainy conditions, weather exposure, traffic volume, or the number of trips driven. Annual crash counts therefore describe police-reported crash totals only and cannot establish rain-related risk or causation."
+}

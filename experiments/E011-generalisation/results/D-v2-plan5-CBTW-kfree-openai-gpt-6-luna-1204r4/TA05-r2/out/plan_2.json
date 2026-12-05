@@ -1,0 +1,43 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: compare the share of crashes with any injured or killed person for crashes involving SUV-labeled vehicles and passenger-car-labeled vehicles; this data cannot assign outcomes to a particular vehicle or estimate per-vehicle risk.",
+    "metric": "share of classified crashes with at least one person injured or killed",
+    "denominator": "number of classified crashes",
+    "population": "one row per NYC police-reported crash in 2012-2025; vehicle types read from vehicle_type_code1 through vehicle_type_code5",
+    "filters": "years 2012-2025; SUV if any code contains SUV; car if any code contains SEDAN or PASSENGER VEHICLE; initially planned mutually exclusive SUV-only and car-only groups; omit rows missing either person-injury or person-killed count",
+    "years": "2012-2025 inclusive, subject to data-check review for incomplete years",
+    "grouping": "SUV-only versus car-only crash; annual grouping"
+  },
+  "data_check": {
+    "facts_file": "./out/check_2.csv",
+    "findings": [
+      "The initial 2012-2025 window has 100,545 crashes in 2012, but that year covers only 2012-07-01 through 2012-12-31; 2013-2025 each cover January 1 through December 31. Exclude partial 2012.",
+      "Only 34 vehicle-type cells match the literal text SUV across 2013-2025. The source instead has two combined labels: SPORT UTILITY / STATION WAGON and STATION WAGON/SPORT UTILITY VEHICLE. These prevent a pure-SUV comparison because they combine SUVs and station wagons.",
+      "The vehicle-type vocabulary changes sharply in 2016: in vehicle_type_code1, 2015 has 112,947 PASSENGER VEHICLE and 54,918 SPORT UTILITY / STATION WAGON labels; by 2017 those values are absent and 113,311 SEDAN plus 77,299 STATION WAGON/SPORT UTILITY VEHICLE labels appear. Keep both legacy and newer labels in the crosswalk, and disclose that year-to-year changes may partly reflect coding changes.",
+      "Vehicle type slots 2-5 are often blank/unknown, as expected for crashes with fewer listed vehicles; for example, vehicle_type_code3 is missing/unknown on 93.6% of 2013 base rows. A known matching label in any slot is sufficient, so blank unused slots do not exclude a crash. vehicle_type_code2 missing/unknown share rises from 20.0% in 2017 to 34.4% in 2025; a change in classification coverage can contribute to cross-year changes.",
+      "The original SUV-only/car-only rule would discard crashes involving both classes: 35,370 in 2013 and 12,282 in 2025. Use overlapping involved-in-crash groups instead, counting those crashes in both relevant denominators; rows matching neither class remain outside the comparison. This matches the available crash-level data but means the group samples overlap.",
+      "Person-injury and person-killed counts are missing on only a small number of otherwise classified crashes; the final eligible-row counts drop 6 SUV/station-wagon-group and 8 car-group rows in 2017, and 1 and 2 respectively in 2025. Exclude any row missing either count. No vehicle-type codebook is supplied, so unmatched nonblank labels cannot be reliably declared impossible and remain outside both groups."
+    ],
+    "decisions": {
+      "partial_2012": "exclude",
+      "combined_SUV_station_wagon_labels": "show as the SUV/station-wagon proxy group and disclose that pure SUVs are not separable",
+      "blank_or_unknown_vehicle_slots": "retain a crash if any of its five slots has a selected label; do not treat blank higher-numbered slots as missing crash types",
+      "crashes_with_both_classes": "include in both overlapping groups",
+      "crashes_with_neither_class": "exclude from the comparison",
+      "missing_injury_or_death_counts": "exclude",
+      "year-varying_type_codes": "keep the old and new selected labels via a crosswalk and disclose recording discontinuity"
+    },
+    "changes": "Replaced literal SUV matching with the two source labels that jointly identify station-wagon/sport-utility vehicles; changed from mutually exclusive class groups to overlapping type-involved crash groups; limited the analysis to full calendar years 2013-2025; retained rows when some vehicle slots are blank but at least one selected type label is present."
+  },
+  "final_plan": {
+    "can_answer": "partly: compare the probability that a crash row records at least one person injured or killed in the SUV/station-wagon proxy group versus the regular-car-labeled group. This is a crash-level association, not occupant-specific or per-vehicle danger.",
+    "metric": "number of classified crashes with number_of_persons_injured > 0 or number_of_persons_killed > 0 divided by all eligible classified crash rows",
+    "denominator": "eligible classified crash rows per group and year (overlapping groups; a crash with both labels is in each denominator)",
+    "population": "NYC police-reported crashes dated 2013-01-01 through 2025-12-31 with nonmissing person-injury and person-killed counts and at least one selected vehicle-type label in vehicle_type_code1 through vehicle_type_code5; one row per crash",
+    "filters": "exclude partial 2012; include a crash in the SUV/station-wagon proxy group when any vehicle code contains STATION WAGON or SPORT UTILITY; include it in the regular-car-labeled group when any code contains SEDAN or PASSENGER VEHICLE; the groups may overlap; exclude crashes matching neither group and rows missing either outcome count",
+    "years": "2013-2025 inclusive, full calendar years",
+    "grouping": "annual series for SUV/station-wagon-proxy-involved crashes and regular-car-labeled-involved crashes",
+    "limitations": "The selected type codes combine SUVs with station wagons, and the injury/death indicator is crash-level rather than vehicle-specific. Groups overlap when both types are involved, and the data does not provide exposure denominators. Vehicle type labels change in 2016 (vehicle_type_code1/2 broad legacy labels shift to SEDAN and STATION WAGON/SPORT UTILITY VEHICLE), while vehicle_type_code2 missing/unknown share rises from 20.0% in 2017 to 34.4% in 2025; cross-year changes may partly reflect recording/classification rather than injury outcomes."
+  }
+}

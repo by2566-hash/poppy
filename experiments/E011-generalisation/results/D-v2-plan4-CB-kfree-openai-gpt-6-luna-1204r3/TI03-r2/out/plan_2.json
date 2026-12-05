@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer_question": "no: cannot compare rainy versus non-rainy crash risk; can show crashes with a recorded slippery-pavement contributing factor as a limited proxy, but this is not a rain indicator",
+  "metric": "annual share of crash records with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly recorded as Pavement Slippery, alongside its numerator count",
+  "denominator": "all police-reported crash rows with a usable crash_date in the same calendar year",
+  "population": "all police-reported motor vehicle crashes with a usable crash_date in calendar years 2013 through 2025; the numerator is the subset with at least one recorded Pavement Slippery contributing factor",
+  "filters": ["crash_date falls from 2013-01-01 through 2025-12-31", "numerator classification: at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Pavement Slippery after trimming surrounding whitespace and case normalization"],
+  "years": "calendar years 2013-2025 inclusive",
+  "grouping": "calendar year derived from crash_date",
+  "data_check_and_decisions": {
+    "date_population": "There are 0 rows with missing crash_date and 2,132,218 rows in 2013-2025. Each year's observed dates span Jan 1-Dec 31, though that endpoint check does not prove complete capture of crashes. Keep all dated rows in period.",
+    "factor_missingness": "Among the 2,132,218 period rows, contributing_factor_vehicle_1 has 695,002 missing/unknown/unspecified values (687,036 Unspecified); vehicle_2 has 1,844,340 (1,495,174 Unspecified); vehicle_3 has 2,121,456 (144,122 Unspecified); vehicle_4 has 2,130,140 (33,484 Unspecified); vehicle_5 has 2,131,639 (9,198 Unspecified). Counts overlap across factor columns, and later slots have much higher missing/unknown/unspecified counts. Factor fields are categorical text with no provided closed valid-value list, so nonempty values cannot be checked against a definitive impossible-value list.",
+    "decision": "Retain all crashes in the annual denominator. Count a record as a positive only when at least one factor slot explicitly says Pavement Slippery (case-insensitive after trimming); missing, unknown, unspecified, or any other value is not called rainy or dry. Disclose that most records lack a complete factor classification, especially in slots 2-5."
+  },
+  "limitations": "No weather or precipitation column, so slippery pavement is only a reported contributing-factor proxy, not a rain measure. Factors do not identify the meteorological cause, and missing/unspecified factor values are retained in the denominator but do not count as explicit slippery-pavement reports. The measure is a share of crash records, not crash risk per exposure, and contributing factors are recorded for vehicles rather than independently verified weather conditions."
+}

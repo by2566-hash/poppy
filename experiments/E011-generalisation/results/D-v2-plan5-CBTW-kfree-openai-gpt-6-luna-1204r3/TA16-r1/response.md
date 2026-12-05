@@ -1,0 +1,2 @@
+ANSWER: By raw count, crashes with Alcohol Involvement explicitly recorded fell 38% from their 2016 peak of 2,769 to 1,705 in 2025, but 2025 was slightly above 2013’s 1,593, so the data do not show a steady decline.
+Among crashes with at least one valid named contributing factor, the alcohol-recorded share rose from 1.89% in 2013 to 2.71% in 2025, rather than declining.

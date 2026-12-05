@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer_question": "no: cannot compare rainy versus non-rainy crash risk; can show annual counts of police-reported crash records as context, but has no weather condition or driving-exposure denominator",
+  "metric": "number of police-reported crash records per calendar year",
+  "denominator": "count of crash rows; this is a crash volume, not a risk rate",
+  "population": "all police-reported motor vehicle crashes with a usable crash_date in calendar years 2013 through 2025",
+  "filters": ["crash_date falls from 2013-01-01 through 2025-12-31"],
+  "years": "calendar years 2013-2025 inclusive",
+  "grouping": "calendar year derived from crash_date",
+  "data_check_and_decisions": {
+    "date_population": "There are 0 rows with missing crash_date and 2,132,218 rows in 2013-2025. Each year's observed dates span Jan 1-Dec 31, although observed endpoints do not prove complete capture of all crashes.",
+    "decision": "Keep all dated rows in the requested years; no population rows are dropped due to date missingness."
+  },
+  "limitations": "This is annual crash-record volume, not a rainy-weather risk rate: the data has no weather/precipitation conditions and no vehicle-distance or other exposure denominator. There are 0 rows with missing crash_date, and observed dates span Jan 1-Dec 31 in each year 2013-2025; this endpoint check does not prove complete capture of all crashes. Keep all dated rows in the period; no plan-population rows are dropped for missing date. Counts must be interpreted as police-reported records, not all crashes or risk per trip."
+}

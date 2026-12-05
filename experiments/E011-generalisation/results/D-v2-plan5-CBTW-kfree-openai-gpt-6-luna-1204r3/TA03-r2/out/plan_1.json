@@ -1,0 +1,18 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the data can show the annual number of police-reported crashes with Unsafe Speed recorded as a contributing factor, but cannot establish actual speeding prevalence or causal responsibility",
+  "metric": "Number of crashes per calendar year with Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "No denominator; count of qualifying crash rows",
+  "population": "One row per NYC police-reported motor vehicle crash dated in the year, including crashes whose contributing-factor fields are missing or have other values",
+  "filters": ["crash_date >= 2013-01-01 and < 2026-01-01", "include a crash once in the count if any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trimming whitespace and ignoring case, equals the recorded category Unsafe Speed; do not drop population rows because factor fields are missing"],
+  "years": "2013-2025 inclusive; the file's 2026 data run only through 2026-06-11 and are excluded as partial-year coverage",
+  "grouping": "Calendar year of crash_date",
+  "data_check_interpretation": "The file has 203,742 crash rows in 2013, 217,708 in 2015, 229,833 in 2016, and 85,546 in 2025; all years 2013-2025 span January 1 through December 31. 2026 is partial (36,424 rows through June 11) and is excluded. The key factor field contributing_factor_vehicle_1 is missing, blank, or Unspecified/unknown for 45.0% of rows in 2015 versus 28.0% in 2016, while Unsafe Speed in that field rises from 273 to 3,198 rows; contributing_factor_vehicle_2 Unsafe Speed rises from 74 to 688. This indicates a likely recording change around 2016; rows with missing/default factor values are retained in the population but cannot qualify unless a factor slot records Unsafe Speed. In 2016, 142 factor-field entries are numeric rather than category labels; those rows remain included but these entries do not match Unsafe Speed. No factor rows are excluded for missing or non-category values.",
+  "decisions": {
+    "years": "Changed from latest complete year TBD to 2013-2025 after confirming 2026 is partial; exclude 2026 to avoid comparing a half-year with full years.",
+    "missing_or_default_contributing_factors": "Keep the crash rows in the counted population and do not treat missing, blank, Unspecified/unknown as Unsafe Speed; those records count only if another factor slot explicitly records Unsafe Speed. This avoids selecting only crashes with reported factors but leaves possible speeding unobserved in these rows.",
+    "numeric_non_category_factor_values": "Keep the rows and count them only if another factor slot explicitly records Unsafe Speed; numeric entries are not the selected category.",
+    "recording_change": "Keep all asked years and disclose the 2015-2016 discontinuity; do not remove early years because the question asks since 2013."
+  },
+  "limitations": "This is a police-recorded contributing-factor count, not a direct measure of speeding prevalence and not proof that speed caused a crash. Factor recording changed sharply around 2016: contributing_factor_vehicle_1 missing/default share fell from 45.0% (2015) to 28.0% (2016), as Unsafe Speed in that field rose from 273 to 3,198. Missing/default factors are retained but cannot be counted as Unsafe Speed unless another slot records it. 2026 is partial and excluded."
+}

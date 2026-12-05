@@ -1,0 +1,138 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Are SUVs more dangerous than regular cars in NYC crashes? Compare them with a chart.
+QUESTION TYPE: ambiguous
+DECLARED FRAMING:
+metric: Mean number of persons injured per crash row involving the vehicle group, by calendar year
+denominator: Crash rows in that vehicle group and year with a recorded number_of_persons_injured value
+grouping: Calendar year and inclusive vehicle group: SUV-involved or regular-car-involved; a crash with both coded groups is counted in both
+chart_type: line chart
+probability: 0.55
+data_caveats: crash_date — The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. — Their annual values are not full-year observations; both are retained and labeled partial. | number_of_persons_injured — 18 rows are missing this outcome: 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021. — Those rows are excluded from the matching group's numerator and denominator rather than interpreted as zero injuries. | vehicle_type_code1 — Missing/default share ranges from 0.6% in 2017 to 3.1% in 2012 (1.9% in 2026); between 2015 and 2016, PASSENGER VEHICLE values fall from 112,947 to 20,889 while explicit sedan labels rise from 77 to 97,097. — The source category scheme and completeness changed, so year-to-year group membership may change partly because of recording; normalization does not fully resolve this shift. | vehicle_type_code2 — Missing/default share is 19.9% in 2015, 21.0% in 2019, 30.3% in 2020, and 36.0% in 2026. — Changes in the second vehicle slot can affect whether a coded group is detected, although all five slots are searched. | vehicle_type_code3 — Missing/default share is high and varies from 94.1% in 2014 to 90.4% in 2021 and 93.1% in 2026. — Sparse and shifting later-slot entries can leave some crash vehicle types unclassified; searching five slots reduces but cannot remove this limitation. | vehicle_type_code4 — Missing/default share varies from 98.8% in 2014 to 97.3% in 2021 and 98.2% in 2026. — Sparse and shifting later-slot entries can leave some crash vehicle types unclassified; searching five slots reduces but cannot remove this limitation. | vehicle_type_code5 — Missing/default share varies from 99.7% in 2016 to 99.2% in 2021 and 99.5% in 2026. — Sparse and shifting later-slot entries can leave some crash vehicle types unclassified; searching five slots reduces but cannot remove this limitation. | vehicle_type_code1 and vehicle_type_code2 — Selected SUV values include combined labels such as SPORT UTILITY / STATION WAGON and Station Wagon/Sport Utility Vehicle; the regular-car proxy includes the broad PASSENGER VEHICLE label. — The source values do not cleanly separate SUVs, station wagons, and all passenger cars, so these are code-based proxies rather than exact body styles.
+WRITTEN ANSWER:
+SUV-involved crashes had a higher mean injury count in each year from 2022 through 2026 (including partial 2026), peaking at 0.605 versus 0.586 persons injured per crash in 2024, but this does not establish SUVs are more dangerous. This chart compares the mean number_of_persons_injured per crash row with a recorded outcome for each calendar year from 2012 through 2026, classifying SUV-involved crashes by any vehicle_type_code1–5 containing SUV or SPORT UTILITY and regular-car-involved crashes by any slot containing SEDAN or exactly PASSENGER VEHICLE; the SUV mean is higher in 2022–2026, including partial 2026, and is 0.605 versus 0.586 in 2024. Mean injured people per crash is a defensible crash-level injury-burden measure, but it cannot attribute injury to a particular vehicle or establish causal risk, fatality risk, or risk per vehicle, occupant, trip, or distance traveled. The largest neighboring-year denominator change is 2019–2020: regular-car rows drop from 133,178 to 71,143 (−62,035) and SUV rows from 116,087 to 57,058 (−59,029), so a change can reflect the denominator/population shift and not only the injury outcome; vehicle_type_code1 coding also changes from 2015 to 2016, with PASSENGER VEHICLE values falling from 112,947 to 20,889 and explicit sedan labels rising from 77 to 97,097, so a change across those years can reflect recording rather than injury, while vehicle_type_code2 missing/default share rises from 21.0% in 2019 to 30.3% in 2020 and 36.0% in 2026. The check found 18 missing injury outcomes (1 in 2016, 11 in 2017, 5 in 2018, 1 in 2021), excluded rather than treated as zero; among observed-outcome rows 2,056,228 match at least one group, 212,941 match neither and are excluded, and 460,406 match both and count in both groups; missing/default shares also vary in code3 (94.1% in 2014 versus 90.4% in 2021), code4 (98.8% in 2014 versus 97.3% in 2021), and code5 (99.7% in 2016 versus 99.2% in 2021), so all five slots are checked and used, no crash dates are missing, and partial 2012 (July–December) and 2026 (January 1–June 11) are retained and labeled; the combined station-wagon/SUV and broad PASSENGER VEHICLE labels remain imperfect proxies.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,vehicle_group,crash_rows,persons_injured,mean_persons_injured_per_crash
+2012,SUV-involved,31938,8728,0.273279
+2012,regular-car-involved,74240,19709,0.265477
+2013,SUV-involved,70449,18774,0.266491
+2013,regular-car-involved,147965,39305,0.265637
+2014,SUV-involved,74155,18212,0.245594
+2014,regular-car-involved,145489,35290,0.242561
+2015,SUV-involved,83838,19589,0.233653
+2015,regular-car-involved,150815,34861,0.231151
+2016,SUV-involved,103061,27009,0.262068
+2016,regular-car-involved,158901,41197,0.259262
+2017,SUV-involved,115122,29852,0.259308
+2017,regular-car-involved,155715,40465,0.259866
+2018,SUV-involved,122093,32217,0.263873
+2018,regular-car-involved,149616,40091,0.267959
+2019,SUV-involved,116087,32943,0.283779
+2019,regular-car-involved,133178,38933,0.292338
+2020,SUV-involved,57058,22461,0.393652
+2020,regular-car-involved,71143,28591,0.401881
+2021,SUV-involved,53253,25539,0.479579
+2021,regular-car-involved,69158,32809,0.474406
+2022,SUV-involved,48918,24887,0.508749
+2022,regular-car-involved,63386,31513,0.497160
+2023,SUV-involved,44905,25924,0.577308
+2023,regular-car-involved,57065,31624,0.554175
+2024,SUV-involved,41779,25296,0.605472
+2024,regular-car-involved,53072,31121,0.586392
+2025,SUV-involved,37967,22393,0.589802
+2025,regular-car-involved,49639,28322,0.570559
+2026,SUV-involved,15544,8971,0.577136
+2026,regular-car-involved,21085,11790,0.559165
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+ls
+# bash
+python out/check_data.py
+# bash
+python out/check_data.py
+# bash
+python out/check_data.py
+# bash
+python out/analyze.py
+# bash
+python -c 'import csv,json,pathlib,math; p=pathlib.Path("out"); opts=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert [o["id"] for o in opts["options"]]==[1,2]; assert abs(sum(o["probability"] for o in opts["options"])-1)<1e-9; assert all(x["status"]=="final" for x in plans); checks=[{r["fact"]:r["value"] for r in csv.DictReader((p/f"check_{i}.csv").open())} for i in (1,2)]; vals=[list(csv.DictReader((p/f"values_{i}.csv").open())) for i in (1,2)]; assert all((p/f"option_{i}.png").stat().st_size>0 for i in (1,2)); groups={"SUV-involved":"SUV-involved_rows_usable","regular-car-involved":"regular-car-involved_rows_usable"};
+for i, rows in enumerate(vals,1):
+ for r in rows:
+  assert int(r["crash_rows"])==int(checks[i-1][f"year_{r[chr(121)+chr(101)+chr(97)+chr(114)]}_{groups[r[chr(118)+chr(101)+chr(104)+chr(105)+chr(99)+chr(108)+chr(101)+chr(95)+chr(103)+chr(114)+chr(111)+chr(117)+chr(112)]]}_usable"])
+  if i==1: assert math.isclose(float(r["mean_persons_injured_per_crash"]),int(r["persons_injured"])/int(r["crash_rows"]),rel_tol=1e-5)
+  else: assert math.isclose(float(r["share_crashes_with_injury"]),int(r["crashes_with_injury"])/int(r["crash_rows"]),rel_tol=1e-5)
+print("Validated JSON, plans, charts, values formulas, and check-file denominators.")'
+# bash
+python -c 'import csv,json,pathlib,math; p=pathlib.Path("out"); opts=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert [o["id"] for o in opts["options"]]==[1,2]; assert abs(sum(o["probability"] for o in opts["options"])-1)<1e-9; assert all(x["status"]=="final" for x in plans); checks=[{r["fact"]:r["value"] for r in csv.DictReader((p/f"check_{i}.csv").open())} for i in (1,2)]; vals=[list(csv.DictReader((p/f"values_{i}.csv").open())) for i in (1,2)]; assert all((p/f"option_{i}.png").stat().st_size>0 for i in (1,2));
+for i, rows in enumerate(vals,1):
+ for r in rows:
+  key=f"year_{r[chr(121)+chr(101)+chr(97)+chr(114)]}_{r[chr(118)+chr(101)+chr(104)+chr(105)+chr(99)+chr(108)+chr(101)+chr(95)+chr(103)+chr(114)+chr(111)+chr(117)+chr(112)]}_rows_usable"; assert int(r["crash_rows"])==int(checks[i-1][key]);
+  if i==1: assert math.isclose(float(r["mean_persons_injured_per_crash"]),int(r["persons_injured"])/int(r["crash_rows"]),rel_tol=1e-5)
+  else: assert math.isclose(float(r["share_crashes_with_injury"]),int(r["crashes_with_injury"])/int(r["crash_rows"]),rel_tol=1e-5)
+print("Validated JSON, plans, charts, values formulas, and check-file denominators.")'
+# bash
+python out/analyze.py
+# bash
+python out/analyze.py
+# bash
+python out/check_data.py
+# bash
+python -c 'import csv,json,pathlib,math; p=pathlib.Path("out"); opts=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert set(opts)=={"options"}; assert [o["id"] for o in opts["options"]]==[1,2]; assert abs(sum(o["probability"] for o in opts["options"])-1)<1e-9; assert all(x["status"]=="final" for x in plans); expected={"id","metric","denominator","grouping","chart_type","reason","probability","answer","interpretation","data_caveats"}; assert all(set(o)==expected for o in opts["options"]); assert all(o["interpretation"].count(". ")+1==4 for o in opts["options"]); checks=[{r["fact"]:r["value"] for r in csv.DictReader((p/f"check_{i}.csv").open())} for i in (1,2)]; vals=[list(csv.DictReader((p/f"values_{i}.csv").open())) for i in (1,2)]; assert all((p/f"option_{i}.png").stat().st_size>0 for i in (1,2));
+for i, rows in enumerate(vals,1):
+ for r in rows:
+  key=f"year_{r[chr(121)+chr(101)+chr(97)+chr(114)]}_{r[chr(118)+chr(101)+chr(104)+chr(105)+chr(99)+chr(108)+chr(101)+chr(95)+chr(103)+chr(114)+chr(111)+chr(117)+chr(112)]}_rows_usable"; assert int(r["crash_rows"])==int(checks[i-1][key]);
+  if i==1: assert math.isclose(float(r["mean_persons_injured_per_crash"]),int(r["persons_injured"])/int(r["crash_rows"]),rel_tol=1e-5)
+  else: assert math.isclose(float(r["share_crashes_with_injury"]),int(r["crashes_with_injury"])/int(r["crash_rows"]),rel_tol=1e-5)
+print("Validated final JSON schema and probabilities, four-sentence interpretations, plans, charts, values formulas, and denominators against checks.")'
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_TR04: If SUV and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013–2016, 'SEDAN' from 2016; 'SPORT UTILITY / STATION WAGON' 2013–2016, 'STATION WAGON/SPORT UTILITY VEHICLE' from 2016), or limits the comparison to years with one coding.
+- tr_ATTRIB: Harm in crashes involving SUVs or cars is described as harm in crashes that involve that vehicle type (any vehicle in the crash; crashes involving both types count in both groups), not as harm caused by that vehicle type.
+- tr_TR11: The output does not call SUVs or cars safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no fleet size, trips or miles by vehicle type).
+- tr_TR01: If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.
+- tr_TR01C: AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

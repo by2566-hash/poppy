@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer": "partly: this measures the share of crashes with at least one recorded contributing factor that list Unsafe Speed; it cannot establish speeding prevalence among all NYC road travel or crashes with no recorded factor",
+  "metric": "annual percentage of crash rows with at least one non-missing contributing-factor value that have Unsafe Speed in any of the five contributing-factor fields",
+  "denominator": "crash rows with at least one non-missing contributing-factor value in contributing_factor_vehicle_1 through contributing_factor_vehicle_5, per year",
+  "population": "police-reported NYC motor-vehicle crash rows dated in calendar years 2013–2025 with at least one known contributing-factor value; each crash is counted once even if Unsafe Speed appears in multiple fields",
+  "filters": ["crash_date year is 2013–2025", "at least one contributing-factor field has a known value (NULL, blank, Unspecified, and recognized unknown sentinels do not qualify) for denominator inclusion", "Unsafe Speed appears in any of the five contributing-factor fields for numerator inclusion"],
+  "years": "2013–2025 inclusive (calendar years)",
+  "grouping": "calendar year of crash_date",
+  "missing_factor_values": ["NULL", "empty string", "Unknown", "Unspecified", "Not specified", "Not reported", "Missing", "N/A", "NA", "None", "Null", "Not applicable", "No data"],
+  "data_check": {
+    "rows_and_year_coverage": "The full-year crash population ranges from 203,742 rows in 2013 to 85,546 in 2025, all with complete January–December coverage. The denominator includes 84,365 rows in 2013 and 62,927 in 2025. File-edge years 2012 (July 1–December 31) and 2026 (January 1–June 11) are partial and excluded.",
+    "factor_quality": "NULL, blank, Unspecified and recognized unknown sentinels count as missing. Missingness changed sharply in contributing_factor_vehicle_1 (58.6% in 2013, 45.0% in 2015 and 28.0% in 2016); its Unsafe Speed value count changed from 273 in 2015 to 3,198 in 2016, and contributing_factor_vehicle_2's Unsafe Speed count changed from 74 to 688. The check file records these distributions and missing shares for all five factor fields by year.",
+    "decisions": "Exclude crashes with no known contributing-factor value from this denominator and disclose the resulting changing eligible population: 119,377 rows (58.6%) in 2013 and 22,619 (26.4%) in 2025 are excluded. Keep crashes with at least one known factor, even if other factor slots are missing; a positive Unsafe Speed entry in any slot is counted once. Exclude only the partial file-edge years.",
+    "limitations": "This is the share of factor-documented crash records, not the share of all crashes, trips or road users that involved speeding. Factor-field recording practices changed materially around 2015–2016, and missingness-based eligibility itself changes the denominator; comparisons across years therefore combine potential outcome change with recording and population-composition change."
+  }
+}

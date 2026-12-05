@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: show annual counts of reported crashes where Unsafe Speed is recorded, not speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual count of crash rows with Unsafe Speed in any of the five contributing_factor_vehicle fields",
+    "denominator": "No rate denominator; one crash row contributes at most one count",
+    "population": "Police-reported motor vehicle crashes dated 2013 or later",
+    "filters": ["crash_date year >= 2013"],
+    "years": "2013 through latest year present; inspect partial boundary years",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "facts": "There are 2,168,642 crash rows dated 2013 or later and no missing crash_date values. Years 2013-2025 each span Jan 1-Dec 31 and show all 365/366 distinct calendar dates; 2026 has 36,424 rows only from Jan 1 to Jun 11 (162 of 365 dates), so it is partial. In final years 2013-2025 there are 2,132,218 rows. Missing/unknown and Unspecified counts by factor field 1-5 in those years are respectively 7,966/687,036; 349,166/1,495,174; 1,977,334/144,122; 2,096,656/33,484; and 2,122,441/9,198. Numeric-only impossible value counts are 111, 27, 4, 0 and 0. In 695,099 rows (32.6% of the final population), all five factor fields are unusable (missing, unknown, Unspecified or numeric-only); this was 119,377 rows in 2013 and 22,619 in 2025. The largest neighboring-year population change is a decrease of 98,568 rows from 2019 to 2020.",
+    "effect_and_decisions": "Exclude 2026 because its partial coverage makes the annual total incomparable to complete years; use 2013-2025. Keep missing, Unspecified, numeric-only and otherwise unusable factor rows in the population and count them as not having a recorded Unsafe Speed label, rather than claiming they were not speeding. Factor usability changes notably across years, so the 2013-2016 jump in recorded Unsafe Speed labels may reflect changed reporting/label completeness as well as changes in crashes; this dataset cannot distinguish these. The five-column rule prevents double-counting a crash. The largest row-volume change is disclosed as context for annual count changes; no crash rows are otherwise filtered out."
+  },
+  "final_plan": {
+    "can_answer": "partly: count reported crash records that identify Unsafe Speed, but cannot establish speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual count of unique crash rows with a case-insensitive, trimmed exact label Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "No rate denominator; each eligible crash row contributes at most one crash to its year's count",
+    "population": "All police-reported motor vehicle crash rows with crash_date from 2013-01-01 through 2025-12-31; rows with no usable factor label remain in the population and are not counted as having a recorded Unsafe Speed label",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This measures police-report contributing-factor labels, not actual speeding prevalence or causal responsibility. In 695,099 (32.6%) of the 2,132,218 rows in 2013-2025, all five factor fields are unusable (missing, unknown, Unspecified or numeric-only); these rows stay in the population but cannot contribute a recorded Unsafe Speed label. In final years, missing/unknown counts for fields 1-5 are 7,966, 349,166, 1,977,334, 2,096,656 and 2,122,441; Unspecified counts are 687,036, 1,495,174, 144,122, 33,484 and 9,198. No-usable-factor rows fell from 119,377 in 2013 to 22,619 in 2025, so the sharp increase in recorded labels could partly reflect improved factor-label coverage; the data cannot separate that from changes in crashes. Exclude 2026 because data end June 11, 2026. Annual totals also reflect row-volume changes, including 98,568 fewer crash rows from 2019 to 2020."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "partly",
+  "answerable_part": "This crash-only dataset cannot determine whether rain raised crash risk because it has no weather, traffic exposure, or non-crash observations. It can show how many police-reported crashes were recorded in NYC in each calendar year from 2013 through 2025.",
+  "metric": "Number of police-reported crash rows per calendar year.",
+  "denominator": "Annual count of eligible crash rows; this is a count, not a rate.",
+  "population": "All crash rows with crash_date in calendar years 2013–2025.",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+  "years": "2013–2025 inclusive; calendar year derived from crash_date.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_and_decisions": {
+    "facts": "There are 2,132,218 dated crash rows across 2013–2025; crash_date is nonmissing for all rows. Each year has observed dates from January 1 through December 31, so none is an endpoint-partial year by the available dates. Annual row counts range from 203,742 in 2013 to 85,546 in 2025.",
+    "meaning": "The observed date range supports assigning all dated rows to requested calendar years, but does not establish that every crash was reported. Annual count changes can reflect changes in reporting or traffic exposure as well as crash occurrence.",
+    "decisions": "Keep all rows dated in 2013–2025. No rows are excluded for missing crash_date; zero rows have missing dates. No plan changes."
+  },
+  "limitations": "No weather or traffic exposure/non-crash observations are present, so this annual count cannot estimate a rain-related crash risk or a per-trip/per-vehicle risk."
+}

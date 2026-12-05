@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the file can show the share of crashes with usable contributing-factor information that have Driver Inattention/Distraction recorded, but cannot establish all distracted-driving crashes or a population-wide prevalence trend",
+    "metric": "Annual share of crashes with at least one usable contributing-factor value that have Driver Inattention/Distraction in any of the five vehicle factor fields",
+    "denominator": "Crash rows in the year with at least one usable contributing-factor value; one row per crash",
+    "population": "Police-reported NYC motor-vehicle crash rows in the file with at least one informative contributing-factor value",
+    "filters": ["Use all dates in the file", "Exclude a crash from the denominator if all five contributing_factor_vehicle fields are missing, blank, unknown, unspecified, or otherwise not informative", "Among included crashes, classify as distraction-identified if any factor field has the exact label Driver Inattention/Distraction"],
+    "years": "All calendar years represented by crash_date; assess first and last year for partial coverage",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_and_decisions": {
+    "facts": "There are 2,269,187 rows with a nonnull date across 2012–2026; 2012 covers 2012-07-01 through 2012-12-31 and 2026 covers 2026-01-01 through 2026-06-11. Among complete years, 119,377/203,742 rows (58.6%) in 2013 and 22,619/85,546 (26.4%) in 2025 have no informative value in any factor field. NULL and Unspecified/default values are frequent; there are no blank strings, and a small number of numeric/punctuation-only impossible labels occur in 2016 and 2026. No injury or death field is used.",
+    "decisions": [
+      "Exclude 2012 and 2026 because the observed dates show partial calendar-year coverage; retain complete years 2013–2025.",
+      "Exclude from each annual denominator the rows with no informative factor in any of the five fields. Treat NULL, blank, Unknown/Unspecified and equivalent noninformative labels, as well as numeric/punctuation-only labels, as unavailable. Keep other nonempty text categories, including Other, as informative.",
+      "Count an included crash in the numerator once if any of its five factor values identifies Driver Inattention/Distraction."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: this is the share of crashes with informative police-recorded contributing factors that have Driver Inattention/Distraction recorded, not the share of all driving or all distracted-driving events",
+    "metric": "Annual share of informative-factor crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal, after trimming and case normalization, to Driver Inattention/Distraction",
+    "denominator": "Crash rows in the selected year with at least one informative value across the five contributing_factor_vehicle fields; one row per crash",
+    "population": "Police-reported NYC motor-vehicle crashes from complete calendar years 2013–2025 with at least one informative contributing-factor value",
+    "filters": ["Exclude partial calendar years 2012 and 2026", "Exclude rows where all five factor values are NULL, blank, Unknown/Unspecified or equivalent noninformative labels, or numeric/punctuation-only impossible labels", "Keep other nonempty text factor categories as informative; identify distraction when any field has the normalized label Driver Inattention/Distraction"],
+    "years": "Complete calendar years 2013–2025",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Police-recorded contributing factors are not a complete independent measure of distraction; the share is conditional on at least one informative factor being recorded, and the excluded proportion changes over time. This is a share of crash records, not a rate per driver, trip, or mile, because exposure data are absent. Partial years 2012 and 2026 are excluded."
+  }
+}

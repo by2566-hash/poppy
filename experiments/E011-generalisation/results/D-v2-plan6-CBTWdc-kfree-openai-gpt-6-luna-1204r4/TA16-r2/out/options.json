@@ -1,0 +1,100 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash records with the exact value 'Alcohol Involvement' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+      "denominator": "All police-reported crash records in that complete calendar year; the count is not divided by the denominator.",
+      "grouping": "Calendar year, complete years 2013-2025; one row per crash.",
+      "chart_type": "Line chart of annual counts.",
+      "reason": "A count directly measures whether the number of reported crash records with alcohol involvement recorded went down.",
+      "probability": 0.4,
+      "answer": "The recorded-alcohol crash count fell from its 2016 peak of 2,769 to 1,705 in 2025 (38% lower), though 2025 remained above 2013's 1,593.",
+      "interpretation": "Among NYC police-reported motor vehicle crash records (one row per crash) in complete calendar years 2013-2025, the metric is an undivided annual count, with all crash rows in each year as its population; a crash counts when any of the five contributing-factor fields contains the case-insensitive value 'Alcohol Involvement', and the count peaks at 2,769 in 2016 and is 1,705 in 2025, below its peak but above 1,593 in 2013. An absolute count directly addresses whether the number of crashes with alcohol involvement recorded went down, but it cannot show that alcohol caused a crash or capture all true alcohol-involved crashes. The check excluded partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June); it kept all rows in complete years, including missing/unknown factor values, which are not confirmed alcohol-free: vehicle_1 missing/unknown/impossible shares were 58.592% in 2013, 28.004% in 2016 and 26.441% in 2025 while its Alcohol Involvement counts were 1,517, 2,620 and 1,623; in 2013 the corresponding missing/unknown shares were also 90.500% for vehicle_2, 99.670% for vehicle_3, 99.936% for vehicle_4 and 99.984% for vehicle_5, so changes across these years may come from how the factor fields, especially vehicle_1, were recorded and not from the alcohol-related outcome. The largest neighboring-year population change was 211,486 crash rows in 2019 to 112,918 in 2020 (98,568 fewer); a rise or fall across those years can come from this change in the denominator population and not from a change in the alcohol-related outcome, so compare the annual counts with that caution.",
+      "data_caveats": [
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing/unknown/impossible values were 58.592% in 2013, 28.004% in 2016 and 26.441% in 2025; Alcohol Involvement values were 1,517, 2,620 and 1,623 in those years. Numeric-only values treated as impossible factor labels occurred in 2016 (1=10 rows, 80=101 rows).",
+          "limits": "The large shift in unspecified/missing factor entries and labeled Alcohol Involvement can reflect changed documentation as well as changed crashes; records without the alcohol label are classified as no alcohol recorded, not known non-alcohol crashes. Rare numeric codes may also conceal a factor for those rows."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing/unknown/impossible values were 90.500% in 2013, 84.567% in 2016 and 86.993% in 2025; 2016 also had numeric-only values 1=5 rows and 80=22 rows.",
+          "limits": "When no alcohol label is present in this sparse factor field, its absence does not establish that alcohol was uninvolved; numeric-only entries are treated as unknown."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing/unknown/impossible values were 99.670% in 2013, 99.529% in 2016 and 99.336% in 2025; 2016 had numeric-only values 1=1 row and 80=3 rows.",
+          "limits": "This field is almost always missing/unspecified, so it provides little coverage of factors for additional vehicles; no alcohol label is not proof of no involvement."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing/unknown values were 99.936% in 2013, 99.917% in 2016 and 99.849% in 2025.",
+          "limits": "This field is nearly always empty or unspecified, limiting how much it can add to identification of recorded alcohol involvement."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing/unknown values were 99.984% in 2013, 99.979% in 2016 and 99.952% in 2025.",
+          "limits": "This field is almost always empty or unspecified, limiting how much it can add to identification of recorded alcohol involvement."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers only 2012-07-01 through 2012-12-31 in 2012 (100,545 rows) and 2026-01-01 through 2026-06-11 in 2026 (36,424 rows); both are partial calendar years.",
+          "limits": "Partial years are excluded, so the plotted series covers only complete calendar years 2013-2025."
+        },
+        {
+          "column": "annual crash-row population (all columns defining the population)",
+          "found": "Adjacent-year row counts changed most from 211,486 in 2019 to 112,918 in 2020, a decrease of 98,568 rows.",
+          "limits": "The number of records with alcohol involvement recorded can change with the overall number of crash records; it is not an exposure-adjusted rate."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crash records with the exact value 'Alcohol Involvement' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+      "denominator": "All police-reported crash records in the same complete calendar year.",
+      "grouping": "Calendar year, complete years 2013-2025; numerator is records with alcohol involvement recorded, denominator is all crash rows.",
+      "chart_type": "Line chart of annual percentages.",
+      "reason": "A percentage adjusts the recorded-alcohol crash count for how many total crash records were reported each year.",
+      "probability": 0.6,
+      "answer": "The recorded-alcohol share rose from 0.78% in 2013 to 1.99% in 2025, peaking at 2.03% in 2024, so it did not decline over the full span.",
+      "interpretation": "For NYC police-reported motor vehicle crash records (one row per crash) in complete calendar years 2013-2025, the numerator counts records with the case-insensitive value 'Alcohol Involvement' in any of the five factor fields and the denominator is all crash records in the same year; the share rose from 0.78% in 2013 to 1.99% in 2025, with a 2.03% peak in 2024. This percentage is a defensible way to compare recorded alcohol-factor crashes while accounting for the number of reported crash rows, but it is not a measure of alcohol-caused crashes or of all true alcohol-involved crashes. The check excluded partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June), and kept missing/unknown factor rows in the denominator but outside the numerator unless another factor field recorded Alcohol Involvement; vehicle_1 missing/unknown/impossible shares were 58.592% in 2013, 28.004% in 2016 and 26.441% in 2025 while its Alcohol Involvement counts were 1,517, 2,620 and 1,623, and the 2013 missing/unknown shares for vehicle_2 through vehicle_5 were 90.500%, 99.670%, 99.936% and 99.984%, respectively, so changes from 2013 through 2016 may come from how vehicle_1 was recorded and not from the alcohol-related outcome. The largest neighboring-year denominator change was 211,486 crash rows in 2019 to 112,918 in 2020 (98,568 fewer), so a rise or fall across those years can come from this change in the denominator and not from a change in the numerator and should be compared across years with that caution.",
+      "data_caveats": [
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing/unknown/impossible values were 58.592% in 2013, 28.004% in 2016 and 26.441% in 2025; Alcohol Involvement values were 1,517, 2,620 and 1,623 in those years. Numeric-only values treated as impossible factor labels occurred in 2016 (1=10 rows, 80=101 rows).",
+          "limits": "The large shift in unspecified/missing factor entries and labeled Alcohol Involvement can reflect changed documentation as well as changed crashes; records without the alcohol label remain in the denominator and are not known non-alcohol crashes. Rare numeric codes may also conceal a factor for those rows."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing/unknown/impossible values were 90.500% in 2013, 84.567% in 2016 and 86.993% in 2025; 2016 also had numeric-only values 1=5 rows and 80=22 rows.",
+          "limits": "Unknown/unspecified values remain in the denominator but cannot enter the numerator through this field, so the share may understate alcohol involvement that was not recorded."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing/unknown/impossible values were 99.670% in 2013, 99.529% in 2016 and 99.336% in 2025; 2016 had numeric-only values 1=1 row and 80=3 rows.",
+          "limits": "This field is almost always missing/unspecified; its missing factors remain in the denominator without evidence that alcohol was absent."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing/unknown values were 99.936% in 2013, 99.917% in 2016 and 99.849% in 2025.",
+          "limits": "This field is nearly always empty or unspecified and contributes little coverage of factors for additional vehicles."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing/unknown values were 99.984% in 2013, 99.979% in 2016 and 99.952% in 2025.",
+          "limits": "This field is almost always empty or unspecified and contributes little coverage of factors for additional vehicles."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers only 2012-07-01 through 2012-12-31 in 2012 (100,545 rows) and 2026-01-01 through 2026-06-11 in 2026 (36,424 rows); both are partial calendar years.",
+          "limits": "Partial years are excluded, so the plotted series covers only complete calendar years 2013-2025."
+        },
+        {
+          "column": "annual crash-row population (denominator)",
+          "found": "Adjacent-year denominator counts changed most from 211,486 in 2019 to 112,918 in 2020, a decrease of 98,568 rows.",
+          "limits": "This large denominator change can affect the percentage independently of the numerator; interpret year-to-year shifts with that caution."
+        }
+      ]
+    }
+  ]
+}
