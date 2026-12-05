@@ -745,3 +745,9 @@ Bo accepted the proposal (pending item 1 above): the denominator caution's regis
 - **Fragility [obs].** C − A upper bound −1. Secondary views: plain g8.3 C − A −15 [−39, +3]; g8.4 C − A −28 [−62, +3] (CIs cross 0). C − B holds under plain g8.3 (−25 [−42, −11]).
 - **Notes [obs].** TR04 fails unchanged across arms (A 8, B 9, C 8); gate-4 condition 1 met through TR06 (B 5 → C 0). DG-1 as labelled 100% in every arm and NARROWED_SILENT 0 everywhere (fidelity labels unvalidated). Median words A 81, B 182, C 204. B TB04-r2 produced no options: counted as a result.
 - Readers' shared low-confidence calls (same label from both): 8 TR04 items on vehicle-type missingness (FAIL), DG-1 Y018 (STATED).
+
+## 2026-12-05: Project frozen for writing (Bo, 2026-12-05)
+
+- Experimental phase CLOSED: no more experiments, model runs, or prompt or scorer changes.
+- Freeze commits on `checkpoint/prefreeze-2026-12-04`: `5d6656c6` (E012 results, report, PREREG, SCORER, M2, docs/report) and `9bd742df` (design and evidence; manifest `docs/report/COMMIT_MANIFEST_2026-12-05.md`). Local tag `frozen-2026-12-05` on the commit that records this entry. Not pushed.
+- Next: research synthesis (`docs/prompts/research-synthesis-prompt.md`, 4 phases, owner review after each). Prose drafting later, from the claim register.
