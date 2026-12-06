@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "status": "final",
+  "can_answer": "yes; this directly answers the requested mean per crash by pooled calendar month for the specified years, among records with a nonmissing injury count",
+  "metric": "Arithmetic mean of number_of_persons_injured per crash record",
+  "denominator": "Count of crash records with a nonmissing number_of_persons_injured value in the specified date range, separately for each calendar month pooled across years",
+  "population": "Police-reported NYC crash records dated from 2013-01-01 through 2025-12-31, inclusive, with nonmissing number_of_persons_injured",
+  "filters": [
+    "crash_date falls in calendar years 2013 through 2025 inclusive",
+    "number_of_persons_injured is nonmissing"
+  ],
+  "years": "2013-2025 inclusive",
+  "grouping": "Calendar month of crash_date (January through December), pooling all eligible records from all years",
+  "chart_type": "Line chart with calendar month on the x-axis and mean persons injured per crash on the y-axis",
+  "data_check_requirements": [
+    "Count rows in the date-range population (before and after the injury-count nonmissing filter) overall and per year",
+    "For crash_date, count missing/impossible/default values among candidate rows and identify any partially covered year",
+    "For number_of_persons_injured, count missing/impossible/default values among date-range rows before applying its filter; report missing rows only for this summed measure, never counts by its value",
+    "No injury totals, means, rates, shares, or other outcome results in the check"
+  ],
+  "data_check": {
+    "plan_year_rows_before_injury_filter": "2,132,218 total; yearly counts and boundary dates are recorded in check_1.csv",
+    "final_population_rows": "2,132,200 total, after excluding 18 records with missing number_of_persons_injured (1 in 2016, 11 in 2017, 5 in 2018, 1 in 2021)",
+    "date_check": "crash_date is DATE-typed, has no NULL values in the file, and each requested year has both its January 1 and December 31 boundary dates; no requested year is boundary-partial",
+    "outcome_check": "number_of_persons_injured is INTEGER; its 18 NULL values are excluded as required. Per instruction, nonmissing injury values are not inspected or counted in the check."
+  },
+  "decisions": {
+    "crash_date": "Keep records in the inclusive 2013-2025 date range; no missing date values were found and no requested year is boundary-partial.",
+    "number_of_persons_injured": "Exclude rows where this value is NULL, as required by the question; include all nonmissing values without any value-based exclusion."
+  },
+  "limitations": "The mean describes only NYC police-reported crash records with nonmissing number_of_persons_injured, rather than all crashes or all people. Eighteen of 2,132,218 date-range rows (1 in 2016, 11 in 2017, 5 in 2018, 1 in 2021) are excluded for missing injury count. The data check confirms year boundary coverage but does not establish completeness of every date or crash."
+}

@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percentage of crashes for which vehicle_type_code1 is NULL or blank after trimming whitespace",
+      "denominator": "All rows (crashes) in the same calendar year",
+      "grouping": "Calendar year of crash_date, 2013 through 2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "It directly uses the requested missing-value definition and same-year all-crash denominator to compare every requested year.",
+      "probability": 1.0,
+      "answer": "The NULL-or-trimmed-blank share ranges from 0.0285% in 2015 to 1.7488% in 2025, with 2025 highest.",
+      "interpretation": "This directly answers the requested annual percentage: for each calendar year 2013–2025, the chart divides crashes with vehicle_type_code1 equal to SQL NULL or blank after trimming whitespace by all crash rows in that year; the plotted share ranges from 0.0285% in 2015 to 1.7488% in 2025, with 2025 highest. This is defensible because the numerator and denominator follow the question's definition, although it does not establish whether nonblank codes are valid or whether crash reporting is complete. The check found 0 missing crash dates and all 2,132,218 rows for these years were retained; 16,393 NULL values count in the numerator, there were 0 trimmed blanks, and 16,882 literal unknown-marker values remain in the denominator but are not counted as missing under the requested definition, while impossible codes cannot be validated without an allowed-code list. The largest neighboring-year denominator change was a decrease of 98,568 rows from 2019 to 2020; a rise or fall in the percentage across those years can result from that denominator change rather than a change in the NULL/blank count, so compare those years with caution."
+    }
+  ]
+}

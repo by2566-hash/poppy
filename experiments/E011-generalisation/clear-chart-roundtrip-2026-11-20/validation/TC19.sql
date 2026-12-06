@@ -1,0 +1,1 @@
+SELECT extract(month from crash_date)::INT AS month, count(*) FILTER(WHERE number_of_pedestrians_injured>=1 OR number_of_pedestrians_killed>=1) AS pedestrian_casualty_crashes FROM crashes GROUP BY month ORDER BY month;

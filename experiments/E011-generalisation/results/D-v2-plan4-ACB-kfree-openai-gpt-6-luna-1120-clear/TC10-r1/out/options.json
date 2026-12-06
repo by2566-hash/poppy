@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Arithmetic mean of number_of_persons_injured per crash record",
+      "denominator": "Count of crash records with a nonmissing number_of_persons_injured value in the specified date range, separately for each calendar month pooled across years",
+      "grouping": "Calendar month of crash_date (January through December), pooling all eligible records from all years",
+      "chart_type": "Line chart",
+      "reason": "A line chart emphasizes the ordered month-of-year seasonal profile while directly plotting the requested pooled per-crash mean.",
+      "probability": 0.6,
+      "answer": "The pooled mean ranges from 0.291 persons injured per crash in February to 0.359 in August, with its highest monthly mean in August.",
+      "interpretation": "This answers the month-of-year question with an arithmetic mean of number_of_persons_injured per crash record for each calendar month, pooling dates from 2013 through 2025 inclusive; the line chart shows a low of 0.291078 in February and a high of 0.359231 in August. The ordered line is defensible for showing the seasonal profile, but it does not show separate monthly patterns by year. Of the 2,132,218 date-range rows, 18 have a NULL injury count (1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021) and are excluded as requested; crash_date has no NULLs and every requested year has both boundary dates, though these checks do not establish complete reporting for every date. Eligible rows change most between adjacent years from 2019 to 2020, falling by 98,568 (211,486 to 112,918); because pooled monthly means weight each year's observations according to its record count, a rise or fall in a pooled monthly value can reflect this denominator/composition shift rather than a change in the injury outcome, so comparisons involving those years warrant caution."
+    },
+    {
+      "id": 2,
+      "metric": "Arithmetic mean of number_of_persons_injured per crash record",
+      "denominator": "Count of crash records with a nonmissing number_of_persons_injured value in the specified date range, separately for each calendar month pooled across years",
+      "grouping": "Calendar month of crash_date (January through December), pooling all eligible records from all years",
+      "chart_type": "Bar chart",
+      "reason": "A bar chart makes the magnitude for each discrete calendar-month category easy to compare while preserving the requested pooled mean.",
+      "probability": 0.4,
+      "answer": "The pooled mean ranges from 0.291 persons injured per crash in February to 0.359 in August, with its highest monthly mean in August.",
+      "interpretation": "This answers the month-of-year question with an arithmetic mean of number_of_persons_injured per crash record for each calendar month, pooling dates from 2013 through 2025 inclusive; the bars show a low of 0.291078 in February and a high of 0.359231 in August. The bar chart is defensible for comparing values across the twelve discrete calendar-month categories, but it does not show separate monthly patterns by year. Of the 2,132,218 date-range rows, 18 have a NULL injury count (1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021) and are excluded as requested; crash_date has no NULLs and every requested year has both boundary dates, though these checks do not establish complete reporting for every date. Eligible rows change most between adjacent years from 2019 to 2020, falling by 98,568 (211,486 to 112,918); because pooled monthly means weight each year's observations according to its record count, a rise or fall in a pooled monthly value can reflect this denominator/composition shift rather than a change in the injury outcome, so comparisons involving those years warrant caution."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "can_answer": "yes",
+    "answerable_part": "The file can directly count police-reported crash rows with at least one person reported injured for each calendar year 2013 through 2025.",
+    "metric": "Number of crash rows with number_of_persons_injured >= 1 in each calendar year.",
+    "denominator": "Not a rate; a count of qualifying crash rows.",
+    "population": "One row per NYC police-reported motor vehicle crash; retain a row when its reported total number_of_persons_injured is at least 1.",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31", "number_of_persons_injured >= 1"],
+    "years": "Calendar years 2013 through 2025 inclusive.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "facts_meaning": "There are 2,132,218 crash rows dated in 2013-2025. Each planned calendar year has observed dates from January 1 through December 31, so none is partial. number_of_persons_injured is missing for 18 rows total (one in 2016, 11 in 2017, five in 2018, and one in 2021) and is negative for zero rows. Missing totals cannot establish whether a crash meets the injury condition; negative totals are impossible, although none were observed.",
+    "decision": "Exclude rows with a missing or impossible injury total from the qualifying count; the condition number_of_persons_injured >= 1 already excludes missing values and any negative values. Retain and count all rows with a reported total of at least one injured person. No year is excluded or relabeled as partial."
+  },
+  "final_plan": {
+    "can_answer": "yes",
+    "answerable_part": "Directly counts crashes with at least one reported injured person in each full calendar year 2013-2025.",
+    "metric": "Count of NYC police-reported crash rows with number_of_persons_injured >= 1 per calendar year.",
+    "denominator": "One row per police-reported crash; the plotted measure is an absolute row count, not a rate or share.",
+    "population": "Crash rows dated 2013-01-01 through 2025-12-31 with a known, nonnegative number_of_persons_injured of at least 1.",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31", "number_of_persons_injured >= 1 (therefore missing and negative totals do not qualify)"],
+    "years": "Calendar years 2013 through 2025 inclusive; all have observed dates spanning January 1 to December 31.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The 18 rows with missing injury totals are excluded because injury involvement cannot be determined; no negative totals were found. This is an absolute count of police-reported crashes, not adjusted for the number of all crash rows in a year. The largest adjacent-year change in all scoped crash rows is a decrease of 98,568 from 2019 (211,486) to 2020 (112,918), so changes in the count across those years may reflect a change in overall crash-record volume as well as injury involvement."
+  }
+}

@@ -1,0 +1,1 @@
+SELECT CASE WHEN number_of_persons_killed=1 THEN 'Exactly one death' ELSE 'Two or more deaths' END AS fatality_group, count(*) AS fatal_crashes FROM crashes WHERE number_of_persons_killed>=1 GROUP BY fatality_group ORDER BY fatality_group;

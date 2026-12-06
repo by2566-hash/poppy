@@ -1,0 +1,3 @@
+I’ll check the file’s year coverage and the pedestrian fields, then build the pooled-by-month crash count and save the required plan, check, chart, values, and answer files.
+The planned population is all reports dated 2013–2025, grouped by month; the data check found full observed calendar-year bounds and no missing or negative pedestrian counts. Zero counts are common and meaningful, so they remain in the population and indicate no reported casualty for that field.
+ANSWER: Pooled across 2013–2025, the count was highest in December (13,147 crashes) and lowest in August (8,667); [view the chart](out/option_1.png).

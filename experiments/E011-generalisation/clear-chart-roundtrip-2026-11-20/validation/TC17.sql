@@ -1,0 +1,1 @@
+SELECT extract(year from crash_date)::INT AS year, count(*) FILTER(WHERE latitude IS NOT NULL AND longitude IS NOT NULL) AS both_coordinates_present, count(*) FILTER(WHERE latitude IS NULL OR longitude IS NULL) AS at_least_one_coordinate_null FROM crashes GROUP BY year ORDER BY year;

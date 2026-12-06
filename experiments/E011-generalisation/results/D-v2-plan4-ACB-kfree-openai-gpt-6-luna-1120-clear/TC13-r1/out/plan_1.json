@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "question_part": "How many qualifying crashes had at least one person injured, and how many reported zero persons injured?",
+  "can_answer": "yes",
+  "metric": "Number of police-reported crash rows in each persons-injured category: at least one (number_of_persons_injured >= 1) and zero (= 0).",
+  "denominator": "Eligible crash rows with a nonmissing persons-injured count; the requested quantities are absolute crash-row counts, not rates.",
+  "population": "Rows for NYC police-reported crashes dated 2013-01-01 through 2025-12-31, inclusive, whose contributing_factor_vehicle_1 equals Driver Inattention/Distraction after trimming whitespace and ignoring case; rows with missing persons-injured counts are excluded.",
+  "filters": [
+    "crash_date is in 2013-01-01 through 2025-12-31 inclusive",
+    "lower(trim(contributing_factor_vehicle_1)) = 'driver inattention/distraction'",
+    "number_of_persons_injured is not missing"
+  ],
+  "years": "2013-2025 inclusive, calendar year from crash_date",
+  "grouping": "Persons-injured count category: at least one versus zero",
+  "chart_type": "Bar chart of the two absolute crash-row counts",
+  "data_check_interpretation": "The file has complete date coverage for every calendar year 2013-2025. Of 2,132,218 crash rows in those years, 695,002 have a missing, blank, or unknown/unspecified first-vehicle factor; these do not match the requested factor and are outside the target population. There are 443,203 rows matching the trimmed, case-insensitive factor, with one missing persons-injured count (in 2021) and no negative counts. Exclude that one row as requested, leaving 443,202 counted crashes. No other filters or definitions changed. The retained annual population is largest in 2018 (57,069) and smallest in 2025 (20,822); the largest adjacent-year change is a decrease of 26,560 rows from 2019 (55,186) to 2020 (28,626).",
+  "limitations": "This answers counts only for police-reported crashes with the specified recorded first-vehicle factor and nonmissing persons-injured count; it does not characterize crashes with missing/unknown or other first factors, or establish causation or injury risk. One of 443,203 factor-matching rows (0.0002%) is excluded for a missing injury count. Although every year is fully covered, eligible crash rows decrease by 26,560 from 2019 to 2020, so absolute category counts across those years can change with the number of eligible crashes and should not be interpreted as a change in injury likelihood."
+}

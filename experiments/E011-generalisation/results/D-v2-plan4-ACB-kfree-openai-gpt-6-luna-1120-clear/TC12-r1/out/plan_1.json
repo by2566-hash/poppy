@@ -1,0 +1,37 @@
+{
+  "can_answer": "yes",
+  "metric": "Annual percentage of crashes for which vehicle_type_code1 is NULL or blank after trimming whitespace",
+  "denominator": "All rows (crashes) in the same calendar year",
+  "population": "All police-reported crash rows dated from 2013-01-01 through 2025-12-31",
+  "filters": ["crash_date year is 2013 through 2025"],
+  "years": "Calendar years 2013 through 2025 inclusive",
+  "grouping": "Calendar year of crash_date",
+  "limitations": "This measures only whether vehicle_type_code1 is SQL NULL or blank after trimming whitespace; literal unknown-like words are retained and do not count as missing. The file's date ranges span January 1 through December 31 for each year, but this does not establish complete reporting. No valid vehicle-code vocabulary was supplied to check other values for impossibility.",
+  "data_check": {
+    "population_rows": 2132218,
+    "crash_date_NULL_rows_before_year_filter": 0,
+    "annual_rows": {
+      "2013": 203742,
+      "2014": 206046,
+      "2015": 217708,
+      "2016": 229833,
+      "2017": 231007,
+      "2018": 231564,
+      "2019": 211486,
+      "2020": 112918,
+      "2021": 110558,
+      "2022": 103887,
+      "2023": 96607,
+      "2024": 91316,
+      "2025": 85546
+    },
+    "date_coverage": "Each year's observed minimum and maximum crash_date are January 1 and December 31 of that year.",
+    "vehicle_type_code1_NULL_rows": 16393,
+    "vehicle_type_code1_trimmed_blank_rows": 0,
+    "vehicle_type_code1_unknown_marker_rows": 16882,
+    "vehicle_type_code1_broad_missing_rows_including_NULL_blank_and_markers": 33275,
+    "most_frequent_nonblank_literal": "Sedan (647498 rows); no default placeholder is indicated by this most frequent literal.",
+    "impossible_values": "Cannot validate against a permitted-code list because none was supplied."
+  },
+  "data_check_decisions": "Keep all dated crash rows in the denominator. Count only NULL or trim-to-empty vehicle_type_code1 in the numerator, exactly as requested; there were 0 trimmed blanks. Retain and disclose 16882 non-NULL unknown-marker values in the denominator without counting them in the numerator; other possible invalid strings cannot be identified without a vocabulary. No rows were excluded for missing crash_date in the file."
+}

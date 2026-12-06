@@ -1,0 +1,41 @@
+{
+  "id": 1,
+  "question": "For each year from 2013 to 2025, what percentage of NYC police-reported crashes have the first-vehicle contributing factor equal to Unspecified after trimming whitespace and ignoring case, using all crashes in that year as the denominator?",
+  "can_answer": "yes",
+  "answerable_part": "The requested annual share can be computed directly from one row per police-reported crash and contributing_factor_vehicle_1.",
+  "metric": "Annual percentage of all crash rows whose contributing_factor_vehicle_1, after trimming surrounding whitespace and comparing case-insensitively, equals 'Unspecified'.",
+  "denominator": "All crash rows with crash_date in each calendar year 2013 through 2025, including rows where contributing_factor_vehicle_1 is missing or otherwise not equal to Unspecified.",
+  "population": "All police-reported motor vehicle crashes in NYC represented by rows in crashes.parquet and dated 2013-01-01 through 2025-12-31, grouped by crash_date calendar year.",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+  "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "grouping": "Calendar year of crash_date.",
+  "columns_checked": ["crash_date", "contributing_factor_vehicle_1"],
+  "outcome_columns_summed": [],
+  "data_check_findings": {
+    "population_rows_by_year": {
+      "2013": 203742, "2014": 206046, "2015": 217708, "2016": 229833,
+      "2017": 231007, "2018": 231564, "2019": 211486, "2020": 112918,
+      "2021": 110558, "2022": 103887, "2023": 96607, "2024": 91316, "2025": 85546
+    },
+    "factor_missing_like_rows": {
+      "2013": 252, "2014": 467, "2015": 805, "2016": 724, "2017": 685,
+      "2018": 693, "2019": 733, "2020": 513, "2021": 532, "2022": 591,
+      "2023": 662, "2024": 647, "2025": 662,
+      "total": 7966
+    },
+    "factor_impossible_or_unrecognized_nonmissing_rows": {
+      "2013": 0, "2014": 0, "2015": 0, "2016": 329, "2017": 247,
+      "2018": 242, "2019": 218, "2020": 177, "2021": 192, "2022": 180,
+      "2023": 183, "2024": 150, "2025": 156, "total": 2074
+    },
+    "crash_date_missing_rows_before_year_filter": 0,
+    "year_coverage": "Every planned year has rows observed from January 1 through December 31, including 2025; DATE typing prevents impossible calendar dates."
+  },
+  "data_check_decisions": {
+    "missing_or_unrecognized_factor_rows": "Keep all crash rows in the requested all-crash denominator. Missing-like first-factor values (7,966 total; 252-805 per year) and 2,074 nonempty values outside the recognized factor vocabulary remain in the denominator and cannot qualify for the numerator unless the normalized text equals Unspecified.",
+    "missing_crash_date": "The pre-filter audit found 0 rows with a missing crash_date across the file, so the year filter drops no rows for missing dates.",
+    "unspecified": "Treat Unspecified as the valid target category, not as missing; its frequency was not calculated during the data check.",
+    "change_from_initial_plan": "No change to the population, metric, denominator, filters, years, or grouping. The quality check supports retaining every row as requested."
+  },
+  "limitations": "Observed crash_date values span the full calendar boundaries in every planned year, but this does not independently prove source completeness. The denominator includes rows with missing-like or unrecognized first-factor text, so these rows contribute to the denominator but not the Unspecified numerator. Annual row counts change substantially, especially the 98,568-row decrease from 2019 to 2020; percentages across years should be compared with that denominator change in mind."
+}

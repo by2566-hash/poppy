@@ -751,3 +751,27 @@ Bo accepted the proposal (pending item 1 above): the denominator caution's regis
 - Experimental phase CLOSED: no more experiments, model runs, or prompt or scorer changes.
 - Freeze commits on `checkpoint/prefreeze-2026-12-04`: `5d6656c6` (E012 results, report, PREREG, SCORER, M2, docs/report) and `9bd742df` (design and evidence; manifest `docs/report/COMMIT_MANIFEST_2026-12-05.md`). Local tag `frozen-2026-12-05` on the commit that records this entry. Not pushed.
 - Next: research synthesis (`docs/prompts/research-synthesis-prompt.md`, 4 phases, owner review after each). Prose drafting later, from the claim register.
+## 2026-11-20 — Twenty clear questions; frozen-v4 charts and chart-only reverse inference
+
+Requested by Jamie: add TC01–TC20, generate with frozen E010-v4 once per question, select the highest-probability chart(s), infer the question from the unchanged image in a fresh context, and compute MiniLM cosine similarity. No generator prompt, grader rule, or folder name was changed.
+
+Data: Downloads/nyc_crashes.parquet matched the pinned team fingerprint (dataset_receipt.json) and was copied into the ignored project data folder. An earlier public export differed, was rejected, and was deleted at Jamie's request; its diagnostic receipt remains. Every clear question has a saved nonempty reference SQL answer; these references remain outside model sandboxes.
+
+Generation uses GPT-6 Luna, D_enumerate.v2-plan4-ACB.md, free k, 50 steps, 600 seconds, concurrency 1, one repeat. Prompt and question-set SHA-256 are checked before calls. Environment and image-access preflights passed. Incremental run files use label D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1120-clear. Final counts and similarities are recorded in clear-chart-roundtrip-2026-11-20/REPORT.md once complete.
+
+
+## 2026-11-20 — Clear-only generation completed; pause before inverse inference
+
+20/20 runs completed with 27 chart options. All 27 PNGs opened successfully and have values CSVs. The flat generation_manifest.csv records every option's probability, metric, reason, answer, interpretation and source path. Jamie requested finishing and saving generation only. The running controller was intercepted before its first chart-inference model call; the boundary guard stopped it intentionally (not a failed model call). No chart reverse inference or cosine similarity was run. The controller now also reads PAUSE_AFTER_GENERATION for clean future resumptions. The initial first-chart selection copy was moved to the private paused-work folder to avoid presenting a partial selection as complete. The separate image canary was preflight only. Generator prompt, model, data and scoring rules were unchanged.
+
+## 2026-12-04 — Resumed blind reverse inference and local MiniLM similarity
+
+At Jamie's explicit request, resumed the saved clear-question batch without regenerating any charts. Selected the unique maximum-probability option in each of 20 runs (all option 1; no ties). Each unchanged image was attached as `chart.png` in a new OpenCode session with isolated local session storage. All calls used the same fixed image-only prompt, GPT-6 Luna, one step, and read-only permissions. Original questions, probabilities, plans, code, values and generator explanations were not supplied. Visible chart titles/captions remained available.
+
+The initial sandboxed connection could not reach the API and produced no events or answer; it was stopped and retained under `.work/image_01_sandbox_network_failure_2026-12-04/`. Retried with approved execution permissions. All 20 completed inference records have zero tool calls and distinct session IDs, verified by `verify_reverse.py`. The historical pause flags remain in `pause_history/`.
+
+Saved inferred questions and question pairs, then reused the existing offline `sentence-transformers/all-MiniLM-L6-v2` snapshot (384 dimensions, revision recorded in `similarity_metadata.json`). No installation, training or new embedding API was used. Unit-normalized embeddings yield cosine similarity via dot product. Main comparison preserves the complete analytical question, removing only the final chart-production instruction; full-input similarity is also retained. No text truncation occurred. All saved scores were checked against the stored embeddings.
+
+Twenty pairs: mean analytical cosine 0.9050, median 0.9121; lowest TC08 0.7881, highest TC02 0.9811 (`similarity_summary.json`). Scores are not accuracy or evidence of internal understanding. Raw inference JSON preserves the inferred metric, denominator, grouping, visible evidence and limitations for later manual inspection. No g8.3 scoring or new correctness assessment was performed.
+
+Outputs: `clear-chart-roundtrip-2026-11-20/{REPORT.md,question_comparison.csv,reverse_pairs.json,roundtrip_similarity.csv,reverse_context_audit.json}`. Selected images are in `top_probability_charts/D-v2-plan4-ACB-kfree-openai-gpt-6-luna-1120-clear/`. The E011-generalisation folder name is unchanged.

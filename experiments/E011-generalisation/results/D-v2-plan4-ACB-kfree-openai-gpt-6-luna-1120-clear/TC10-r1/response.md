@@ -1,0 +1,3 @@
+The question specifies one pooled-month metric, but both an ordered line chart and a month-by-month bar chart are defensible displays of it. I’m preparing both as separate chart framings, with identical eligible records and monthly means.
+ANSWER: The line chart ([PNG](out/option_1.png)) shows pooled monthly means from 0.291078 injured persons per crash in February to 0.359231 in August.
+The bar chart ([PNG](out/option_2.png)) shows the same pooled monthly means, with February lowest at 0.291078 and August highest at 0.359231.

@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "can_answer": "yes, subject to the data check for missing or invalid borough and injury values",
+    "metric": "For each borough, 100 times the sum of number_of_pedestrians_injured divided by the sum of number_of_persons_injured, over crash rows dated 2013-01-01 through 2025-12-31 inclusive.",
+    "denominator": "Sum of number_of_persons_injured across the borough's included crash rows.",
+    "population": "All police-reported crash rows with crash_date in calendar years 2013 through 2025; injury values are crash-level reported counts of persons, not unique individuals.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013-2025 inclusive, grouped over the full period rather than separately by year.",
+    "grouping": "borough; map NULL and empty/whitespace-only values to the displayed group Unknown. Check for other missing/unknown/impossible borough values before finalizing.",
+    "limitations": "To be completed after the data check."
+  },
+  "data_check_decisions": {
+    "rows_and_years": "2,132,218 crash rows fall in 2013-2025, with each year present from January 1 through December 31. No crash dates are NULL. All 13 years are complete calendar years.",
+    "borough": "659,713 rows (30.94% of the date-bounded population) have NULL borough; there are no blank/whitespace boroughs, recognized unknown-marker strings, or other noncanonical borough values. Keep these rows and group NULL borough as Unknown, as requested.",
+    "number_of_persons_injured": "18 rows (0.00084% of the date-bounded population) have this denominator field missing. Exclude those rows from both sums, because their denominator contribution is unknown and keeping their pedestrian-injury numerator would mismatch the two sums.",
+    "number_of_pedestrians_injured": "No rows have this numerator field missing. No exclusion is needed for this field.",
+    "change_and_population": "Finalize the population as date-bounded crash rows with non-NULL number_of_persons_injured; include all borough values and map NULL borough to Unknown. This excludes only the 18 rows missing the denominator field."
+  },
+  "final_plan": {
+    "can_answer": "yes, with the 18 rows missing the denominator field excluded",
+    "metric": "For each borough, 100 times the sum of number_of_pedestrians_injured divided by the sum of number_of_persons_injured, over included crash rows dated 2013-01-01 through 2025-12-31 inclusive.",
+    "denominator": "Sum of number_of_persons_injured across included crash rows in the borough; rows where this field is NULL are excluded from both numerator and denominator.",
+    "population": "Police-reported crash rows in calendar years 2013 through 2025 for which number_of_persons_injured is non-NULL. These are crash-level reported injury counts, not unique individuals.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive", "number_of_persons_injured IS NOT NULL"],
+    "years": "2013-2025 inclusive, aggregated over the full period rather than separately by year; all years have full calendar-year coverage.",
+    "grouping": "borough, with NULL borough displayed as Unknown; there were no blank values or noncanonical borough labels in the checked population.",
+    "limitations": "The measure is supported for available reported crash-level injury counts. 18 of 2,132,218 dated crashes (0.00084%) with missing number_of_persons_injured are excluded from both sums. 659,713 date-bounded rows (30.94%) have NULL borough and are mapped to Unknown, so the Unknown group aggregates crashes whose borough was not reported; the 18 denominator-missing rows are excluded from both sums regardless of borough."
+  }
+}

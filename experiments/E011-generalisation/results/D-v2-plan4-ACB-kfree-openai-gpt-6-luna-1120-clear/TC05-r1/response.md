@@ -1,0 +1,1 @@
+ANSWER: Among NYC police-reported crashes dated 2013–2025, the percentage with at least one person injured was Monday 24.26%, Tuesday 24.36%, Wednesday 24.55%, Thursday 24.18%, Friday 24.13%, Saturday 25.01%, and Sunday 25.56% ([chart](out/option_1.png); [plotted data](out/values_1.csv)).

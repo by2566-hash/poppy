@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer_question": "yes, for the count of police-reported crashes with at least one pedestrian injury or death as represented by the pedestrian injury and death columns; the data do not identify individual pedestrian people",
+  "metric": "number of crashes with number_of_pedestrians_injured > 0 OR number_of_pedestrians_killed > 0, counting each crash once",
+  "denominator": "one row per police-reported crash; absolute counts, with no rate or share denominator",
+  "population": "NYC police-reported motor vehicle crashes whose crash_date falls from 2013-01-01 through 2025-12-31",
+  "filters": [
+    "crash_date year is 2013 through 2025 inclusive",
+    "number_of_pedestrians_injured > 0 OR number_of_pedestrians_killed > 0; retain a row if either field establishes at least one pedestrian casualty, and count the crash once"
+  ],
+  "years": "2013 through 2025 inclusive",
+  "grouping": "calendar month of crash_date (January through December), pooling all included years",
+  "chart_type": "bar chart",
+  "data_check_meaning_and_decisions": {
+    "rows_and_year_coverage": "The date filter includes 2,132,218 crash rows in 2013–2025, and each year has observed dates spanning Jan 1 through Dec 31. Keep all years. Observed endpoints do not independently prove complete capture on every date.",
+    "crash_date": "No NULL crash dates occur in the file; among included years, observed endpoints span full calendar years. No date rows need to be dropped for missing grouping/filter values.",
+    "number_of_pedestrians_injured": "Among 2013–2025 rows, 0 are NULL and 0 are negative/impossible; 2,009,477 are zero. Keep zeros as meaningful reports of no pedestrian injury; no rows are dropped for missing/impossible values.",
+    "number_of_pedestrians_killed": "Among 2013–2025 rows, 0 are NULL and 0 are negative/impossible; 2,130,554 are zero. Keep zeros as meaningful reports of no pedestrian death; no rows are dropped for missing/impossible values.",
+    "joint_missingness": "No included crash rows have both pedestrian count fields NULL. Since neither field is missing, the OR condition is classifiable for every included row.",
+    "change_from_initial_plan": "No change to population, years, or metric. Clarified that zero is a valid no-casualty value and both fields jointly classify every included row.",
+    "year_row_count_caution": "The largest adjacent-year change in all crash rows in the plan years is a decrease of 98,568 from 211,486 in 2019 to 112,918 in 2020. The pooled measure is an absolute count, not normalized by annual report volume; monthly totals across these years can therefore reflect changes in the number of available crash rows as well as the qualifying-crash outcome."
+  },
+  "limitations": "Counts describe NYC police-reported crash rows and use the recorded pedestrian injury/death fields; observed dates span each calendar year's endpoints, but endpoint checks do not establish complete capture on every date. Monthly counts pool years with substantially different annual crash-row volumes, including a 98,568-row decrease from 2019 to 2020, and are not exposure-adjusted rates."
+}

@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each weekday, the percentage 100 × (number of crash rows with number_of_persons_injured >= 1) / (all crash rows on that weekday).",
+      "denominator": "All crash rows dated in 2013–2025 inclusive and assigned to that weekday, including the 18 rows with missing number_of_persons_injured.",
+      "grouping": "Day of week derived from crash_date, ordered Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+      "chart_type": "Bar chart",
+      "reason": "It directly reports the requested crash-level percentage using all reported crashes on each weekday as the denominator.",
+      "probability": 1.0,
+      "answer": "Among NYC police-reported crashes dated 2013–2025, the recorded-injury share ranged from 24.13% on Friday to 25.56% on Sunday, with Sunday highest and Friday lowest.",
+      "interpretation": "This answers the requested weekday percentage for NYC police-reported crash rows dated 2013-01-01 through 2025-12-31: weekday is derived from crash_date, a crash qualifies when number_of_persons_injured is at least 1, and each weekday's denominator is all reported crashes on that weekday; the shares are Monday 24.26%, Tuesday 24.36%, Wednesday 24.55%, Thursday 24.18%, Friday 24.13%, Saturday 25.01%, and Sunday 25.56%. This crash-level numerator and all-crash weekday denominator directly match the question, but leave unanswered how the percentages varied by year and how many people were injured; the chart does not measure the share of people injured or injury risk. Checks found 18 of the population rows missing number_of_persons_injured (1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021), while crash_date was never missing and every year had observed dates from January 1 through December 31; I kept those 18 rows in the denominator and did not count them in the numerator, so unknown injury statuses can lower the reported shares. The annual crash-row count fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, the largest adjacent-year change in the check file; any weekday measure compared across those years could shift because of denominator volume rather than injury outcomes, so such a comparison warrants caution."
+    }
+  ]
+}

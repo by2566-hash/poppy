@@ -1,0 +1,1 @@
+ANSWER: From 2013–2025, crashes with at least one cyclist injured numbered Brooklyn 18,789, Manhattan 14,923, Unknown (missing or blank borough) 13,405, Queens 9,507, Bronx 5,146, and Staten Island 596; [view the chart](out/option_1.png).

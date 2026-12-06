@@ -1,0 +1,1 @@
+Read only the attached image. No tools. Return only JSON with legend_entries (number), cyclist_colour (one word), and total_motorist (the integer total printed in its totals box). If you cannot see the image return {"no_image":true}.

@@ -1,0 +1,1 @@
+SELECT extract(year from crash_date)::INT AS year, count(*) AS crashes, count(*) FILTER(WHERE lower(trim(coalesce(contributing_factor_vehicle_1,'')))='unspecified') AS unspecified, 100.0*count(*) FILTER(WHERE lower(trim(coalesce(contributing_factor_vehicle_1,'')))='unspecified')/count(*) AS unspecified_pct FROM crashes GROUP BY year ORDER BY year;

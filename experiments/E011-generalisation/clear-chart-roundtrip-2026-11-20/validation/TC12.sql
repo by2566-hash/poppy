@@ -1,0 +1,1 @@
+SELECT extract(year from crash_date)::INT AS year, count(*) AS crashes, count(*) FILTER(WHERE vehicle_type_code1 IS NULL OR trim(vehicle_type_code1)='') AS missing_type, 100.0*count(*) FILTER(WHERE vehicle_type_code1 IS NULL OR trim(vehicle_type_code1)='')/count(*) AS missing_type_pct FROM crashes GROUP BY year ORDER BY year;

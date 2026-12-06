@@ -1,0 +1,1 @@
+SELECT CASE WHEN number_of_persons_injured=0 THEN '0' WHEN number_of_persons_injured=1 THEN '1' WHEN number_of_persons_injured=2 THEN '2' ELSE '3+' END AS injured_people, count(*) AS crashes FROM crashes WHERE number_of_persons_injured IS NOT NULL GROUP BY injured_people ORDER BY injured_people;

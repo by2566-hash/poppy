@@ -1,0 +1,33 @@
+{
+  "id": 2,
+  "question": "During 2013 to 2025, what percentage of NYC police-reported crashes in each borough involved at least one pedestrian injured, using all crashes in that borough as the denominator and showing missing or blank boroughs as Unknown?",
+  "initial_plan": {
+    "can_answer": "yes, subject to the data check for missing or invalid pedestrian-injury values and year coverage",
+    "metric": "For each year and borough group, percentage of crash rows whose number_of_pedestrians_injured is at least 1",
+    "denominator": "All police-reported crash rows in that borough group and year, including rows with missing pedestrian-injury values",
+    "population": "One row per police-reported NYC motor-vehicle crash, with crash_date from 2013-01-01 through 2025-12-31",
+    "filters": ["Include crash years 2013 through 2025 inclusive", "No borough filter; map NULL, empty, or whitespace-only borough to Unknown"],
+    "years": "2013-2025 inclusive, reported separately by calendar year",
+    "grouping": "calendar year and borough; missing or blank borough values are grouped as Unknown",
+    "numerator_rule": "Count rows with number_of_pedestrians_injured >= 1; do not infer injuries on rows where that field is missing or invalid",
+    "check_decisions": "Pending data check: decide how to handle missing/invalid injury values and any nonstandard borough values, and disclose the population actually represented."
+  },
+  "data_check": {
+    "rows_in_2013_2025": 2132218,
+    "year_coverage": "All 13 years have rows dated January 1 through December 31.",
+    "borough_check": "659713 rows (30.94%) have NULL or blank/whitespace borough and are grouped as Unknown; the remaining rows use the five named NYC borough labels, with no other borough values found.",
+    "pedestrian_injury_check": "0 rows have a NULL pedestrian-injured value and 0 have an impossible negative value.",
+    "decision": "Keep every crash row in the period. Retain missing/blank borough rows in the requested Unknown group. No rows are omitted for missing or invalid pedestrian-injury values; none were found."
+  },
+  "final_plan": {
+    "can_answer": "yes",
+    "metric": "For each calendar year and borough group, percentage = 100 × count of crash rows with number_of_pedestrians_injured >= 1 divided by all crash rows in that group and year.",
+    "denominator": "All police-reported crash rows in the borough group and calendar year.",
+    "population": "All 2132218 police-reported NYC motor-vehicle crash rows whose crash_date is in 2013-2025 inclusive.",
+    "filters": ["Include calendar years 2013 through 2025 inclusive", "No borough exclusion; map NULL, empty, or whitespace-only borough to Unknown", "No outcome-value exclusions; numerator counts values >= 1"],
+    "years": "Each calendar year from 2013 through 2025, inclusive",
+    "grouping": "calendar year and borough: Bronx, Brooklyn, Manhattan, Queens, Staten Island, and Unknown (NULL/blank/whitespace borough)",
+    "chart_type": "multi-series line chart, one line per borough group",
+    "limitations": "659713 rows (30.94% of all rows) have missing or blank borough and cannot be assigned to a named borough; they are shown as Unknown. All years have full calendar coverage, and no pedestrian-injury values are missing or negative. Annual denominators vary: the largest change among plotted borough-year denominators is Unknown, 35233 fewer crash rows from 2019 to 2020; the total population also fell by 98568 rows over those years. The percentage measures crashes recorded with at least one pedestrian injured, not an independently verified injury status."
+  }
+}

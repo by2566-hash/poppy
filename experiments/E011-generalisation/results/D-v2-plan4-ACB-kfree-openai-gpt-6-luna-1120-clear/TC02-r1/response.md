@@ -1,0 +1,4 @@
+The file has full calendar-date coverage from January 1 through December 31 in each requested year. The only classification gap is 36 crashes with a missing killed-person count across 2016, 2017, 2018, 2020, and 2025; I’ll exclude those unclassifiable records from the fatal-crash counts and disclose them.
+ANSWER:
+[Bar chart](out/option_1.png): Excluding crashes with missing killed-person counts, annual counts were 284 (2013), 252 (2014), 235 (2015), 235 (2016), 241 (2017), 228 (2018), 238 (2019), 254 (2020), 287 (2021), 280 (2022), 269 (2023), 252 (2024), and 216 (2025).
+[Line chart](out/option_2.png): Excluding crashes with missing killed-person counts, annual counts were 284 (2013), 252 (2014), 235 (2015), 235 (2016), 241 (2017), 228 (2018), 238 (2019), 254 (2020), 287 (2021), 280 (2022), 269 (2023), 252 (2024), and 216 (2025).

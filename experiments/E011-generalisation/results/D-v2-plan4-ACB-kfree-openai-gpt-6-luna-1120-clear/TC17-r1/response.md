@@ -1,0 +1,2 @@
+ANSWER: 1. The grouped bars show annual counts of crashes with both coordinates non-NULL and with at least one NULL from 2013–2025 (2025: 84,618 and 928; [chart](out/option_1.png), [plotted values](out/values_1.csv)).
+2. The stacked bars show the same two annual counts, with each bar’s total representing all crash rows that year (2025: 84,618 and 928; [chart](out/option_2.png), [plotted values](out/values_2.csv)).

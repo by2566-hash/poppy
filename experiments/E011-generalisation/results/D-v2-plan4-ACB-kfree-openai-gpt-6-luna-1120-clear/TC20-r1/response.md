@@ -1,0 +1,5 @@
+I’ll treat “fatal crashes” as crashes with at least one recorded death, then separate those with exactly one death from those with two or more. I’ll check date coverage and missing/default values before calculating, and will provide distinct overall and year-by-year views if the data supports both.
+The data covers all 13 requested years by observed first/last dates. In the date window, 36 crash rows have a missing death count and are excluded; zero-death crashes are valid but outside the fatal-crash population. I’m finalizing both an all-years count and an annual breakdown, with the data-quality limits recorded in each plan.
+ANSWER:
+1. Across 2013–2025, 3,162 fatal crashes involved exactly one recorded death and 109 involved two or more ([pooled chart](./out/option_1.png)).
+2. The annual breakdown sums to 3,162 crashes with exactly one recorded death and 109 with two or more ([annual chart](./out/option_2.png)).

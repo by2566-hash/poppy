@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "question": "Across NYC police-reported crashes dated 2013 to 2025, what percentage of crashes involved at least one person injured for each day of the week, using all reported crashes on that weekday as the denominator?",
+  "initial_plan": {
+    "can_answer": "yes, subject to missing injury counts and the coverage of the boundary years",
+    "metric": "For each weekday, 100 times the number of crash rows with number_of_persons_injured >= 1 divided by all crash rows on that weekday.",
+    "denominator": "All crash rows dated in the plan years and assigned to that weekday, including rows with a missing number_of_persons_injured value.",
+    "population": "One row per police-reported motor vehicle crash in NYC, dated 2013-01-01 through 2025-12-31 inclusive.",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31 inclusive"],
+    "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "grouping": "Day of week derived from crash_date, Monday through Sunday.",
+    "outcome_definition": "A crash is counted in the numerator when number_of_persons_injured is at least 1; a missing injury count is not treated as evidence of an injury and remains in the all-crashes denominator.",
+    "chart_type": "Bar chart of weekday percentages in Monday-to-Sunday order."
+  },
+  "data_check_and_decisions": {
+    "findings": [
+      "There are no crash rows with a missing crash_date in the file; the weekday grouping is derived from a valid DATE, so it has no missing, default, or impossible weekday values in the dated population.",
+      "Every year from 2013 through 2025 has observed dates from January 1 through December 31, with no partial-year boundary indicated by the first and last records.",
+      "number_of_persons_injured is missing in 18 population rows: 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; no such rows were found in the other years."
+    ],
+    "decisions": [
+      "Keep all dated crashes in the requested years in the denominator, including the 18 rows with missing injury counts, because the user explicitly requests all reported crashes as denominator.",
+      "Count a row in the numerator only when number_of_persons_injured is at least 1; the 18 missing injury counts therefore are not treated as documented injuries, and their inclusion can make the percentage lower than a rate computed only among crashes with known injury counts.",
+      "Keep all years; the first/last dates indicate complete calendar-year spans for the plan period."
+    ],
+    "changes": "No change to the population or denominator. The interpretation and chart limitation will disclose that 18 rows have unknown injury status but remain in the all-crash denominator."
+  },
+  "final_plan": {
+    "can_answer": "yes, with the stated missing-outcome limitation",
+    "metric": "For each weekday, the percentage 100 × (number of crash rows with number_of_persons_injured >= 1) / (all crash rows on that weekday).",
+    "denominator": "All crash rows dated in 2013–2025 inclusive and assigned to that weekday, including the 18 rows with missing number_of_persons_injured.",
+    "population": "One row per police-reported motor vehicle crash in NYC with crash_date from 2013-01-01 through 2025-12-31 inclusive; all 13 calendar years have observed dates from January 1 through December 31.",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31 inclusive"],
+    "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "grouping": "Day of week derived from crash_date, ordered Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.",
+    "outcome_definition": "A crash is counted in the numerator when number_of_persons_injured is at least 1. The 18 rows with this field missing remain in the denominator and are not counted as injured crashes.",
+    "limitations": "This is a percentage of reported crash rows, not people or crash risk. The injury status is missing for 18 rows, which remain in the denominator but cannot qualify for the numerator; first and last observed dates show a full calendar-year span for each year, though this does not establish completeness of reporting.",
+    "chart_type": "Bar chart of weekday percentages in Monday-to-Sunday order."
+  }
+}

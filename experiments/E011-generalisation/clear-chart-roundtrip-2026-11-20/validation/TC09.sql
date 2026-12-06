@@ -1,0 +1,1 @@
+SELECT extract(hour from crash_time)::INT AS hour, count(*) AS crashes, count(*) FILTER(WHERE number_of_persons_killed>=1) AS fatal_crashes, 100.0*count(*) FILTER(WHERE number_of_persons_killed>=1)/count(*) AS fatal_crash_pct FROM crashes WHERE crash_time IS NOT NULL GROUP BY hour ORDER BY hour;

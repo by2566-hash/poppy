@@ -1,0 +1,1 @@
+SELECT extract(month from crash_date)::INT AS month, count(*) AS known_injury_crashes, avg(number_of_persons_injured) AS mean_persons_injured_per_crash FROM crashes WHERE number_of_persons_injured IS NOT NULL GROUP BY month ORDER BY month;

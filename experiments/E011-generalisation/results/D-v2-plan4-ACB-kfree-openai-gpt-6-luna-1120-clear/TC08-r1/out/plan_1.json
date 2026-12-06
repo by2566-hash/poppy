@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "question": "During 2013 to 2025, what percentage of NYC police-reported crashes in each borough involved at least one person killed, using all crashes in that borough as the denominator and showing missing or blank boroughs as Unknown?",
+  "can_answer": "yes: the specified pooled percentage can be calculated from crash rows and number_of_persons_killed; this is a crash-record measure, not a measure of individual risk",
+  "metric": "Percentage of crashes with at least one person killed: 100 * count of crash rows where number_of_persons_killed > 0 / count of crash rows",
+  "denominator": "All in-period crash rows in the same borough group, including the 36 rows whose number_of_persons_killed is missing; those rows are not identifiable as fatal and remain in the denominator but not the fatality numerator",
+  "population": "One row per police-reported NYC motor vehicle crash from 2013-01-01 through 2025-12-31 inclusive, based on crash_date",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+  "years": "2013–2025 inclusive; the observed minimum and maximum crash_date in each year span Jan 1 through Dec 31",
+  "grouping": "borough; NULL, blank/whitespace-only, recognizable unknown-token, and other nonstandard values are shown as Unknown; the five NYC borough names are retained",
+  "columns_checked": ["crash_date", "borough", "number_of_persons_killed"],
+  "chart_type": "Bar chart of percentage by borough, including Unknown",
+  "data_check": {
+    "population_rows": 2132218,
+    "rows_per_year": {"2013": 203742, "2014": 206046, "2015": 217708, "2016": 229833, "2017": 231007, "2018": 231564, "2019": 211486, "2020": 112918, "2021": 110558, "2022": 103887, "2023": 96607, "2024": 91316, "2025": 85546},
+    "year_coverage": "Observed dates span Jan 1–Dec 31 in each of 2013–2025; no crash_date values are missing. This observed range does not establish reporting completeness within each year.",
+    "outside_period_rows": 136969,
+    "borough_quality": {"null_rows": 659713, "blank_rows": 0, "recognized_unknown_token_rows": 0, "other_nonstandard_values": 0},
+    "person_killed_missing_rows": 36
+  },
+  "data_check_decisions": {
+    "crash_date": "No missing crash_date rows; exclude 136969 rows dated outside 2013–2025 inclusive.",
+    "borough": "Retain all in-period rows; show the 659713 NULL boroughs and any blanks/unknown/nonstandard values in a separate Unknown group (no blanks, unknown tokens, or other nonstandard values were found).",
+    "number_of_persons_killed": "Retain all 36 rows with missing values in the denominator; because fatality status cannot be established, do not count them in the number identified as having at least one person killed, and disclose this limitation."
+  },
+  "limitations": "The Unknown borough group contains 659713 in-period rows with NULL borough (no blank or nonstandard borough values were found). Thirty-six in-period rows have missing number_of_persons_killed, so they remain in the denominator but are not counted as identified fatal crashes. Observed dates span each full calendar year, but this does not establish within-year reporting completeness. Pooled borough percentages are weighted by crash-record volumes, which varied substantially by year."
+}

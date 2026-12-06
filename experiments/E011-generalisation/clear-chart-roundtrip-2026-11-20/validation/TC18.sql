@@ -1,0 +1,1 @@
+SELECT coalesce(nullif(trim(borough),''),'Unknown') AS borough_group, sum(number_of_pedestrians_injured) AS pedestrians_injured, sum(number_of_persons_injured) AS persons_injured, 100.0*sum(number_of_pedestrians_injured)/nullif(sum(number_of_persons_injured),0) AS pedestrian_share_of_injuries_pct FROM crashes GROUP BY borough_group ORDER BY borough_group;

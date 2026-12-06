@@ -1,0 +1,1 @@
+SELECT coalesce(nullif(trim(borough),''),'Unknown') AS borough_group, count(*) FILTER(WHERE number_of_cyclist_injured>=1) AS cyclist_injury_crashes FROM crashes GROUP BY borough_group ORDER BY borough_group;

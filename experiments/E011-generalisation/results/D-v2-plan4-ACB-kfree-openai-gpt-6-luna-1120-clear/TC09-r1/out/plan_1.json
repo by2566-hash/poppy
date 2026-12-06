@@ -1,0 +1,25 @@
+{
+  "status": "final",
+  "can_answer": "partly: all recorded-time crashes can be used as the denominator, but 36 such crashes have no recorded killed-person count, so their fatality status cannot be determined",
+  "metric": "For each clock hour, 100 times the number of crashes with a recorded number_of_persons_killed >= 1 divided by all crashes with a recorded crash_time in that hour",
+  "denominator": "All crash rows dated in 2013-2025 inclusive with a recorded crash_time, grouped by extracted clock hour; rows with a missing killed-person count stay in the denominator",
+  "population": "Police-reported NYC motor vehicle crash rows dated 2013-01-01 through 2025-12-31 inclusive, with a recorded crash_time",
+  "filters": ["crash_date is in 2013-2025 inclusive", "crash_time is recorded"],
+  "years": "2013 through 2025 inclusive; the observed date bounds reach January 1 and December 31 in each of these years",
+  "grouping": "Clock hour 0 through 23 extracted from crash_time",
+  "outcome": "A crash is counted in the numerator only when number_of_persons_killed is recorded and >= 1; missing killed-person counts are unknown, not treated as nonfatal",
+  "chart_type": "Line chart of percentage by clock hour",
+  "data_check": {
+    "rows": "2,132,218 rows fall within the date window; all 2,132,218 have a recorded crash_time, so the final population has no time-filter exclusions",
+    "yearly_population": "For each year, the final population equals its dated-row count: 2013 203,742; 2014 206,046; 2015 217,708; 2016 229,833; 2017 231,007; 2018 231,564; 2019 211,486; 2020 112,918; 2021 110,558; 2022 103,887; 2023 96,607; 2024 91,316; 2025 85,546",
+    "missingness_and_values": "There are 0 crash_date NULL rows, 0 missing crash_time rows in the date window, and 0 invalid/impossible extracted hours; TIME is typed, so blank/unknown strings cannot occur. Exact midnight occurs in 23,787 rows (kept in hour 0 as valid time; no evidence supports treating it as a default). The killed-person count is missing in 36 population rows (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025; 0 in other years).",
+    "coverage": "Each of 2013-2025 has observed dates from January 1 through December 31, so none is partial by observed date bounds.",
+    "decisions": [
+      "Keep all recorded-time crashes in the denominator, as requested; none are dropped for missing crash_time.",
+      "For the numerator, count only recorded killed-person counts >= 1; retain the 36 missing-outcome rows in the denominator but do not classify them as nonfatal. This makes the displayed percentages observed positive shares and means the true share could be higher if any unknowns involved a death.",
+      "Keep exact-midnight times in hour 0 because midnight is a valid clock time and the file check cannot establish that these are defaults."
+    ],
+    "change_from_initial_plan": "Specified the missing-outcome handling after finding 36 unknown killed-person counts: retain these rows in the requested all-crash denominator, count only known positives in the numerator, and describe the answer as partial."
+  },
+  "limitations": "The 36 crashes with missing number_of_persons_killed remain in each hour's all-crash denominator but cannot be identified as fatal, so the plotted observed shares may understate the true shares. Exact midnight values are retained as valid hour 0 times."
+}

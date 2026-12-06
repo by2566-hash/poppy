@@ -1,0 +1,1 @@
+ANSWER: For 2013–2025, pedestrian injuries were 30.85% of all person injuries in Manhattan, 22.29% in the Bronx, 20.85% in Brooklyn, 19.41% in Queens, 15.24% in Staten Island, and 10.42% in Unknown; see the [chart](out/option_1.png), [plotted values](out/values_1.csv), and [options](out/options.json).

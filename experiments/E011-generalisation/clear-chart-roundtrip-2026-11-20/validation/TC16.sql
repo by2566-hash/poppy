@@ -1,0 +1,1 @@
+SELECT trim(zip_code) AS zip, count(*) AS injury_crashes FROM crashes WHERE zip_code IS NOT NULL AND trim(zip_code)<>'' AND number_of_persons_injured>=1 GROUP BY zip ORDER BY injury_crashes DESC, zip ASC LIMIT 10;

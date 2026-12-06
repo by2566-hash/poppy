@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of NYC police-reported crash rows with number_of_persons_injured >= 1 per calendar year.",
+      "denominator": "One row per police-reported crash; the plotted measure is an absolute row count, not a rate or share.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "An absolute crash-row count most directly answers ‘how many crashes’ and uses the dataset’s total-persons-injured field.",
+      "probability": 1.0,
+      "answer": "The annual counts for 2013–2025 are 40,062; 37,507; 37,868; 44,058; 44,500; 45,600; 45,255; 33,189; 38,590; 39,133; 40,264; 40,040; and 37,248, respectively.",
+      "interpretation": "This answers the question directly: for each full calendar year from 2013 through 2025, the chart counts one row per NYC police-reported crash when its known, nonnegative number_of_persons_injured total is at least 1, grouped by the calendar year of crash_date; the count peaks at 45,600 in 2018 and is lowest at 33,189 in 2020. This is a defensible measure because the file has one row per crash and an all-persons-injured field, but it does not show the number of injured people, a rate, or years beyond 2025. The check found full January–December date coverage in every planned year, 18 of 2,132,218 rows (0.0008%) with missing injury totals and no negative totals; missing or impossible totals are excluded because injury involvement cannot be determined, while all rows with a total of at least 1 are retained. This absolute count is not adjusted for annual crash-row volume: the largest neighboring-year change was a decrease of 98,568 rows between 2019 (211,486) and 2020 (112,918), so a change in the injured-crash count over those years could reflect that change in the number of all crash records, not only injury involvement, and should be compared with that caution."
+    }
+  ]
+}

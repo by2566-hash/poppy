@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of crashes with number_of_pedestrians_injured > 0 OR number_of_pedestrians_killed > 0, counting each crash once",
+      "denominator": "one row per police-reported crash; absolute counts, with no rate or share denominator",
+      "grouping": "calendar month of crash_date (January through December), pooling all included years",
+      "chart_type": "bar chart",
+      "reason": "A pooled calendar-month count directly answers how many distinct crash reports met the pedestrian injury-or-death condition in each month.",
+      "probability": 1.0,
+      "answer": "Pooled across 2013–2025, the highest monthly count was December (13,147 crashes) and the lowest was August (8,667).",
+      "interpretation": "From 2013–2025 inclusive, each calendar-month bar is the pooled count of NYC police-reported crash rows with pedestrians injured > 0 OR pedestrians killed > 0, with each crash counted once; December is highest at 13,147 and August lowest at 8,667. Because the source is one row per crash and these two fields capture either pedestrian injury or death, this is a direct count of the requested crash-level event, but it does not give the number of individual people involved. Among the 2,132,218 crash reports dated in those years, observed endpoints span each full calendar year; there are 0 NULL and 0 negative values in each pedestrian field, and no rows were dropped for missing or impossible values; zero field values (2,009,477 injured-zero and 2,130,554 killed-zero) were treated as valid no-injury/no-death field values, not missing, and rows with both fields zero do not meet the qualifier; dates outside 2013–2025 are excluded. The largest adjacent-year report-volume shift is a decrease of 98,568 rows from 211,486 in 2019 to 112,918 in 2020; across those years, a rise or fall in the pooled count can reflect this denominator change and not the pedestrian-crash outcome, so comparisons carry that caution."
+    }
+  ]
+}

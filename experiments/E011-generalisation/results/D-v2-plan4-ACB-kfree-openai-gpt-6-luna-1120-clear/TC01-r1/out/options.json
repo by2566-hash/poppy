@@ -1,0 +1,15 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of crash records (one row per police-reported crash) assigned to each calendar month, pooling years 2013 through 2025 inclusive",
+      "denominator": "Not a rate; raw count of eligible crash-record rows in each month",
+      "grouping": "Calendar month number/name from crash_date (January through December), pooled across all included years",
+      "chart_type": "Vertical bar chart",
+      "reason": "This directly reports the requested number of crash records in each named calendar month while pooling all requested years.",
+      "probability": 1.0,
+      "answer": "Pooling all police-reported crash records dated 2013–2025, June has the most records (189,216) and February the fewest (157,513).",
+      "interpretation": "This framing answers the question directly by counting one row per police-reported crash with a non-null crash_date from January 1, 2013 through December 31, 2025, assigning each to the calendar month in crash_date, and pooling all 13 years; June is highest at 189,216 records and February lowest at 157,513. Raw monthly record counts are a defensible match to 'how many crash records'; they leave unanswered whether monthly crash risk differs, because the counts are not rates adjusted for traffic exposure. The largest neighboring-year change in the row-count denominator is a decrease of 98,568 records from 211,486 in 2019 to 112,918 in 2020; across those years a change in a count measure can reflect this denominator change rather than an outcome change, so comparisons across them require caution. The check found 0 missing or unassignable crash dates out of 2,132,218 eligible records (0%), 0 checked sentinel dates within the eligible years, and 0 missing month groups; no eligible rows were excluded or counted separately, and every year has complete January 1–December 31 coverage."
+    }
+  ]
+}

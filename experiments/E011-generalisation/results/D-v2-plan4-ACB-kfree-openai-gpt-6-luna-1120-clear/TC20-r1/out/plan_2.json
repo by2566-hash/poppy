@@ -1,0 +1,38 @@
+{
+  "status": "final plan",
+  "can_answer": "yes: the file can count crashes with exactly one recorded death and crashes with two or more recorded deaths in each requested year, subject to data completeness and coverage checks",
+  "metric": "Annual number of NYC police-reported crash rows dated 2013–2025 with exactly one recorded person killed and with two or more recorded people killed",
+  "denominator": "No rate denominator; annual counts use one crash row per recorded crash",
+  "population": "Police-reported crashes dated from 2013-01-01 through 2025-12-31 with a valid number_of_persons_killed of at least one",
+  "filters": ["crash_date in 2013–2025 inclusive", "number_of_persons_killed is a valid nonnegative count and at least one"],
+  "years": "2013 through 2025 inclusive; determine whether the first or last year is only partially covered",
+  "grouping": "Calendar year of crash_date and recorded people killed: exactly one versus two or more, 2013–2025 inclusive",
+  "data_check": {
+    "date_window_rows": 2132218,
+    "valid_fatal_population_rows": 3271,
+    "missing_number_of_persons_killed_before_filter": 36,
+    "impossible_negative_number_of_persons_killed_before_filter": 0,
+    "zero_killed_rows_excluded_as_nonfatal": 2128911,
+    "missing_number_of_persons_killed_in_fatal_population": 0,
+    "annual_fatal_population_rows": {
+      "2013": 284,
+      "2014": 252,
+      "2015": 235,
+      "2016": 235,
+      "2017": 241,
+      "2018": 228,
+      "2019": 238,
+      "2020": 254,
+      "2021": 287,
+      "2022": 280,
+      "2023": 269,
+      "2024": 252,
+      "2025": 216
+    },
+    "largest_adjacent_year_population_change": "36 fewer eligible fatal-crash rows from 2024 (252) to 2025 (216).",
+    "year_coverage": "Every year 2013–2025 has observed dates from January 1 through December 31; internal date gaps were not assessed.",
+    "decisions": "Keep valid fatal-crash rows; exclude rows with a missing death count (36) because they cannot be assigned to either requested category; exclude zero-death rows (2,128,911) because they are nonfatal; no negative/impossible counts were found. The count field is INTEGER, so empty strings and unknown words cannot occur. No rows are dropped for missing grouping values after the valid-fatal filter. Null crash dates cannot be assigned to the requested years and are outside the defined population; their full-file count was not checked.",
+    "change_from_initial_plan": "No change to the population or metric; made the missing-count exclusion and zero-death exclusion explicit after checking the data."
+  },
+  "limitations": "Counts reflect police-reported records and recorded number_of_persons_killed, not independently verified deaths. Thirty-six in-window rows with missing death counts are excluded, and crash rows with null dates cannot be assigned to these years. All years span Jan 1–Dec 31 by observed min/max dates, but internal date gaps were not checked. Annual counts are absolute counts, not rates; the eligible fatal-crash population is 36 rows smaller in 2025 than 2024."
+}
