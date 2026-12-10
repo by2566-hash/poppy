@@ -1,7 +1,7 @@
 \documentclass[10pt]{article}
 \usepackage[letterpaper,margin=.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{booktabs,array}
+\usepackage{booktabs,array,graphicx}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Methods, statistics and models: supplement to Silent Errors in LLM-Generated Crash Charts},pdfauthor={Bo Yu, Chloe He, Jintong Li}}
 \setlength{\parindent}{0pt}
@@ -59,4 +59,11 @@ Agent to evaluation & The check file supplied coverage facts. & Accept the check
 & Disclosure wording allowed narrower years. & Measure requested-years direction and scope.\\
 \bottomrule
 \end{tabular}
+
+\newpage
+\normalsize
+{\small Silent Errors in LLM-Generated Crash Charts \hfill Appendix A, continued}\par\medskip
+\subsection*{Final agent architecture}
+\includegraphics[width=\linewidth]{figures/agent_architecture.pdf}\par\medskip
+\textbf{Figure A1.} How the final agent (PCF-final) works. The final agent samples several readings of a question, each with a probability (values shown are illustrative), then runs each through Plan--Check--Finalize. Orange marks the two additions in PCF-final (report Table~1), tested on held-out questions.
 \end{document}
