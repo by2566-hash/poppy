@@ -1,0 +1,7 @@
+I’ll compare motorcycle-involved crash counts over time, while checking the file’s year coverage and the vehicle-type fields before settling the final chart definitions.
+The data runs from July 2012 through June 11, 2026, so I’m restricting comparisons to complete calendar years, 2013–2025. The vehicle fields contain substantial blanks/unknowns; the finalized definitions will count only crashes with an explicit “MOTORCYCLE” vehicle label and disclose the unclassifiable records.
+The first review confirms the two charts and their values agree. I’m tightening the data-check documentation for non-descriptive vehicle-type entries as well, since those fields are free text and the file provides no official allowed-code list.
+ANSWER:
+
+1. [Annual crash count chart](out/option_1.png): This dataset answers only part of whether motorcycle crashes are a growing problem: NYC crash reports with an explicit MOTORCYCLE vehicle label numbered 2,194 in 2013, 1,515 in 2020, and 2,028 in 2025.
+2. [Share of all crash reports chart](out/option_2.png): This dataset answers only part of the question: explicitly motorcycle-coded reports made up 1.08% of all crash reports in 2013, 0.90% in 2018, and 2.37% in 2025.

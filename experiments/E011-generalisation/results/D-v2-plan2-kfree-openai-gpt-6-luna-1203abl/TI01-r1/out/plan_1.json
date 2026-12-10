@@ -1,0 +1,17 @@
+{
+  "status": "final",
+  "can_answer_question": "partly: this comparison describes injuries recorded in crashes, not injury risk per trip, because the file has no taxi or private-car trip counts or exposure measures",
+  "metric": "reported injured persons per 100 included crash records",
+  "denominator": "crash records in the vehicle-class group with a nonmissing number_of_persons_injured value",
+  "population": "Police-reported NYC crashes dated 2013–2025 with exactly one mapped class present across vehicle_type_code1–vehicle_type_code5: a taxi-coded vehicle or a passenger-car-proxy-coded vehicle",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31", "taxi label is TAXI (case-insensitive); passenger-car proxy labels are PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, and SPORT UTILITY / STATION WAGON", "exclude records with both mapped classes or neither mapped class", "exclude records with missing number_of_persons_injured from the metric denominator"],
+  "years": "2013–2025 inclusive; each year has observed crash dates from January 1 to December 31",
+  "grouping": "Taxi-coded-only crashes versus passenger-car-proxy-coded-only crashes; the latter includes SUV/station-wagon labels and is not proof of private ownership",
+  "data_check_decisions": {
+    "rows_and_coverage": "The final exclusive-class population has 1,909,388 records; 80,797 crashes have both mapped classes and 142,033 have neither, so both groups are excluded. Included rows in every year span January 1–December 31 in observed dates, though reporting completeness is not verifiable.",
+    "vehicle_type_fields": "Missing/unknown/default values were kept in individual slots rather than dropping a crash if another slot identified its class: among the included population, missing/default counts are 7,382, 424,374, 1,773,271, 1,877,879, and 1,900,654 in slots 1–5. Zero-only strings are invalid defaults; they do not supply a class. The 80,797 overlap records and 142,033 unclassified records are excluded as specified.",
+    "outcome_field": "Sixteen included crashes have missing number_of_persons_injured; exclude these from this metric's denominator and disclose the count.",
+    "plan_change": "Resolved the initial generic passenger-car label to an explicit set of observed labels. Since vehicle labels include passenger-vehicle and SUV/wagon classes and do not encode ownership, this is a passenger-car proxy rather than an exact private-car population."
+  },
+  "limitations": "This is reported injury burden per crash record involving a coded class, not safety per trip; crash-level injured-person totals are not vehicle-specific. Passenger-car type labels can include SUVs/wagons and cannot establish private ownership. Sixteen otherwise included crashes have missing injury counts and are omitted from the outcome denominator; 80,797 mixed-class crashes and 142,033 crashes with neither mapped class are excluded. All years have observed dates spanning the calendar year, but reporting completeness cannot be verified."
+}

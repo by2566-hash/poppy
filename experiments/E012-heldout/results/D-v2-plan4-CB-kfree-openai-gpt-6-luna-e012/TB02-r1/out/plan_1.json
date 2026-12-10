@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "Partly: the data can track crashes whose primary reported contributing factor is explicitly labeled Aggressive Driving/Road Rage, but it cannot measure all road rage or prove a change in underlying behavior.",
+    "metric": "Annual number of crash rows with contributing_factor_vehicle_1 exactly equal to Aggressive Driving/Road Rage.",
+    "denominator": "Absolute count of crash rows; one row represents one police-reported crash.",
+    "population": "All police-reported NYC motor vehicle crash rows in calendar years 2012 through 2025; the plotted subset requires a usable primary contributing factor with the exact road-rage label.",
+    "filters": ["crash_date year 2012-2025", "contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage; missing/unusable values are not labeled road-rage crashes"],
+    "years": "Calendar years 2012-2025 initially; data check will identify partial years and the final plan will use only fully covered calendar years within this range.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_review": {
+    "facts": "The file covers 2012 only from 2012-07-01 through 2012-12-31, while every year from 2013 through 2025 has rows dated January 1 through December 31. Across 2013-2025 there are 2,132,218 crash rows; primary factor is NULL in 7,966, blank in 0, a recognized unknown marker in 0, Unspecified in 687,036, and an impossible numeric-only string in 111 rows.",
+    "decisions": "Exclude the incomplete 2012 year. Keep all rows in each complete-year population, and count only exact primary-factor matches as labeled crashes; rows with NULL, Unspecified, or numeric-only factor remain in the all-crash context but cannot be identified as road-rage-labeled. Disclose the 695,113 rows without a usable primary factor (32.6% of all rows)."
+  },
+  "final_plan": {
+    "answerability": "Partly: estimates the trend in crashes explicitly coded with the primary contributing-factor label Aggressive Driving/Road Rage; does not measure unreported or differently coded road rage or establish behavioral causation.",
+    "metric": "Annual count of crash rows where contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage.",
+    "denominator": "Absolute number of police-reported crash rows with that exact primary-factor label per calendar year (one row per crash); no rate denominator.",
+    "population": "All police-reported NYC motor vehicle crashes dated in complete calendar years 2013-2025; the plotted count is the subset exactly labeled Aggressive Driving/Road Rage in contributing_factor_vehicle_1.",
+    "filters": ["crash_date year 2013-2025", "exact primary factor label Aggressive Driving/Road Rage is counted; NULL, blank, unknown markers, Unspecified, numeric-only strings, and other labels do not meet the numerator definition"],
+    "years": "Calendar years 2013-2025 inclusive. 2012 is excluded because the file begins on July 1; 2013-2025 each span January 1 through December 31.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "Primary contributing factor is a police-reported single-factor field, not a comprehensive measure of road rage. In 2013-2025, 7,966 rows have NULL factor, 687,036 are Unspecified, and 111 have impossible numeric-only values (695,113 total, 32.6% of all crash rows); they are retained in the all-crash population but cannot qualify as exact road-rage labels. The 2012 partial year is excluded."
+  }
+}

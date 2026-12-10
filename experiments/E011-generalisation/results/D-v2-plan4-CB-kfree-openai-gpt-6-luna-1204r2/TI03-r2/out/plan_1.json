@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer_question": "no: the file contains crashes but no weather observations, rainy/dry classification, traffic exposure, or non-crash periods, so it cannot determine whether rain raised crash risk; it can show the annual count of reported crashes instead",
+    "metric": "Number of police-reported crashes per calendar year",
+    "denominator": "Count of crash rows in that calendar year; not a population-at-risk or traffic-exposure denominator",
+    "population": "All crash rows with crash_date in calendar years 2013 through 2025",
+    "filters": "Keep dates in the inclusive calendar-year range 2013-2025; no weather or severity filter",
+    "years": "2013-2025 inclusive",
+    "grouping": "Calendar year derived from crash_date"
+  },
+  "data_check": {
+    "facts": "check_1.csv: 2,132,218 rows in the planned years; 2013-2025 each has rows and observed dates spanning January 1 through December 31; no missing crash_date rows in the file; year counts vary substantially, with the largest neighboring-year change from 2019 to 2020 (down 98,568 rows).",
+    "meaning_and_decisions": "All observed dates in each planned year include both calendar boundaries, so no year is identified as partial from the available date coverage check. No rows are excluded from the annual counts. Missing crash dates are zero in the file; dates outside 2013-2025 are excluded by the plan. Keep all planned crash rows and disclose that complete boundary coverage does not establish source completeness, and that annual crash counts are not risk rates."
+  },
+  "final_plan": {
+    "can_answer_question": "no: crash records have no weather classification or traffic/non-crash exposure denominator, so they cannot establish whether rain raised crash risk; this framing shows annual police-reported crash counts",
+    "metric": "Number of police-reported crash rows per calendar year",
+    "denominator": "Count of qualifying crash rows per calendar year; there is no population-at-risk or traffic-exposure denominator",
+    "population": "All crash rows with a nonmissing crash_date in calendar years 2013 through 2025",
+    "filters": "Include crash_date from 2013-01-01 through 2025-12-31; no weather or severity filter",
+    "years": "2013-2025 inclusive; observed dates span January 1 through December 31 in every year",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "The file has no rain/dry labels, weather observations, traffic exposure, or non-crash observations. All 13 years have observed records at both calendar boundaries, but this does not prove complete reporting; 2019 to 2020 has the largest neighboring-year change in row count (down 98,568), so annual count changes cannot be interpreted as changes in crash risk."
+  }
+}

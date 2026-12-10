@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash records per calendar year",
+      "denominator": "Count of crash rows; crash volume, not a risk rate",
+      "grouping": "Calendar year derived from crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "A careful analyst may use annual crash-record volume as context while clearly distinguishing it from weather-specific risk.",
+      "probability": 0.4,
+      "answer": "Reported crash-record volume peaked at 231,564 in 2018 and fell to 85,546 by 2025, but these counts cannot establish whether rain increased crash risk.",
+      "interpretation": "This answers only how the count of police-reported crash records changed: it includes every row with a usable crash_date in each calendar year from 2013 through 2025, and the chart peaks at 231,564 in 2018 before falling to 85,546 in 2025. The largest adjacent-year change in rows counted was a decrease of 98,568 between 2019 (211,486) and 2020 (112,918); across those years, a rise or fall in unadjusted crash volume can reflect changes in the number of records/exposure or reporting rather than a change in individual crash risk, so compare with caution. This leaves rainy-versus-non-rainy risk unanswered because the data has no weather condition or driving-exposure denominator. The check found 0 missing crash dates and observed dates from January 1 through December 31 in every plan year; all dated rows were retained, although complete date endpoints do not prove complete capture of crashes."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of crash records with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 explicitly recorded as Pavement Slippery, with numerator count",
+      "denominator": "All police-reported crash rows with a usable crash_date in that calendar year",
+      "grouping": "Calendar year derived from crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart of annual percentages",
+      "reason": "A careful analyst may show an explicitly reported slippery-pavement factor as a transparent, limited proxy for a road-condition signal present in the records.",
+      "probability": 0.6,
+      "answer": "Explicit ‘Pavement Slippery’ reports accounted for 0.62%–1.40% of yearly crash records (0.79% in 2025), but this proxy cannot show that rain raised crash risk.",
+      "interpretation": "This answers only how often crashes had a contributing factor explicitly recorded as ‘Pavement Slippery’: the numerator counts a crash once if any of the five vehicle-factor fields equals that label after trimming whitespace and ignoring case, and the denominator is every police-reported crash row with a usable crash_date in calendar years 2013-2025. The annual share ranged from 0.62% in 2023 (596 of 96,607 records) to 1.40% in 2015 (3,053 of 217,708), and was 0.79% in 2025 (673 of 85,546); this reported factor is not a rain measurement and does not establish crash risk per exposure. The largest adjacent-year denominator change was a decrease of 98,568 rows between 2019 (211,486) and 2020 (112,918), so a rise or fall in the share across those years can come from this denominator change rather than a change in the numerator, and comparisons need that caution. The check found 0 missing crash dates and full observed January 1-December 31 spans in all plan years, so all dated rows were kept in the denominator; factor values missing, unknown, or unspecified were also retained but not counted as explicit slippery reports, with counts of 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 across factor slots 1-5 respectively (including 687,036 and 1,495,174 Unspecified values in slots 1 and 2; these counts overlap, and later slots have higher missing/unknown/unspecified counts)."
+    }
+  ]
+}

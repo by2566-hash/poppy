@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can track crashes with a recorded Unsafe Speed contributing factor, but cannot measure all speeding behavior or establish causation",
+    "metric": "Annual count of crash records with Unsafe Speed recorded in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "None; count of qualifying crash records",
+    "population": "Police-reported NYC crash records dated 2013 onward; a record qualifies if any of the five contributing-factor fields is Unsafe Speed",
+    "filters": ["crash_date year >= 2013", "at least one contributing_factor_vehicle_1..5 equals Unsafe Speed"],
+    "years": "2013 onward; inspect file coverage and omit any partial calendar year from trend comparisons",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "facts": "The file covers 2013-01-01 through 2026-06-11; 2026 is partial. The speed-matching population from 2013 onward has 41,273 records, including 1,124 in partial 2026. In that population, contributing_factor_vehicle_2 is missing/unknown/default for 30,216 records, vehicle_3 for 40,730, vehicle_4 for 41,127, and vehicle_5 for 41,225; vehicle_1 is available for all 41,273. The schema provides no factor codebook to validate impossible labels.",
+    "decision": "Use only complete calendar years 2013-2025, excluding the 1,124 speed-matching records from 2026 because the file ends on June 11. Keep each other record matching Unsafe Speed in any of the five fields even when other factor fields are missing or unspecified: those optional fields do not invalidate a positive match. Interpret the result as crashes with speed recorded as a contributing factor, not all speeding crashes."
+  },
+  "final_plan": {
+    "answerability": "partly: the data can show the annual count of police-reported crashes with Unsafe Speed recorded as a contributing factor, but not all speeding behavior or causation",
+    "metric": "Annual count of distinct crash records with case-insensitive, trimmed value Unsafe Speed in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "None; count qualifying crash records",
+    "population": "Police-reported NYC crashes with crash_date in complete calendar years 2013-2025, inclusive; a crash qualifies when any of the five factor fields is Unsafe Speed",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "at least one of contributing_factor_vehicle_1..5 equals Unsafe Speed after trimming and case normalization"],
+    "years": "Complete calendar years 2013-2025; exclude 2026 because coverage ends 2026-06-11",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Contributing factors are police-recorded labels, not a measure of all speeding or proof that speed caused the crash. Matching crashes are retained if other factor fields are missing or unspecified; among matching records, 30,216 have vehicle_2 and 40,730 have vehicle_3 missing/unknown/default, and missing later factor fields are common. The file contains only partial 2026 coverage, so 2026 is excluded."
+  }
+}

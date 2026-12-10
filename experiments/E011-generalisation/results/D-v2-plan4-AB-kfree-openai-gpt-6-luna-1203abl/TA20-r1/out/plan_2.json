@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "status": "final",
+  "can_answer_question": "partly: it can identify streets with the largest recorded number of people injured or killed in crashes, but not individual risk or danger per vehicle, resident, street length, or travel exposure",
+  "metric": "Cumulative number of people injured plus people killed in police-reported crashes",
+  "denominator": "No rate denominator; an absolute count of reported people injured or killed",
+  "population": "One row per police-reported crash in Manhattan from 2013 through 2025 with a named on_street_name and non-missing values for both number_of_persons_injured and number_of_persons_killed",
+  "filters": ["borough, trimmed and uppercased, is MANHATTAN", "crash_date falls in a complete calendar year from 2013 through 2025", "on_street_name is not NULL, blank, or a recognized unknown placeholder", "both person injury and death counts are present"],
+  "years": "Complete calendar years 2013-2025; exclude 2012 and 2026 because the file contains only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11, respectively",
+  "grouping": "on_street_name, normalized by trimming whitespace and uppercasing; street aliases are not merged",
+  "chart_type": "Horizontal ranked bar chart of the 15 streets with the highest combined injured-and-killed person counts",
+  "data_check": {
+    "facts": "There are 322,466 Manhattan crash rows in the complete years 2013-2025. The reported street field is NULL, blank, or unknown in 69,575 rows (21.6%), leaving 252,891 named-street candidates. Among those candidates, number_of_persons_injured is missing in 2 rows and number_of_persons_killed is missing in 1 row; 2 rows have at least one missing measure. No Manhattan crash dates were missing or impossible. The partial endpoint years contain 23,816 named-street rows and are not used.",
+    "decisions": "Exclude records without a usable on_street_name because they cannot be assigned to a street; exclude rows missing either summed outcome rather than treating missing as zero; exclude partial endpoint years. The final population is 252,889 named-street crashes in complete years with both measures present."
+  },
+  "limitations": "This ranks recorded casualty burden only; there is no vehicle, pedestrian, street-length, or travel exposure denominator, and 21.6% of complete-year Manhattan rows lack an assignable street name. Uppercasing and trimming do not merge aliases."
+}

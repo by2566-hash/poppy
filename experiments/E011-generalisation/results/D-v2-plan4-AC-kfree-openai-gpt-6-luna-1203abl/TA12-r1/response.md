@@ -1,0 +1,6 @@
+I’ll use a small set of complementary severity measures supported by the crash-level fields: injuries or deaths per crash, the share of crashes with any reported injury/death, and fatal-crash share. I’ll define periods and checks before looking at outcomes, then generate and review each chart and its underlying values.
+The date coverage is July–December 2012 through January–June 2026. Both are partial years, and 2026 also has many missing death counts, so I’m excluding both boundary years from the trend charts. For complete calendar years, I’ll exclude only crashes with missing outcome fields and report those exclusions explicitly.
+ANSWER:
+1. This answers severity only partly: mean reported casualties per NYC police-reported crash (injured + killed) were 0.272 in 2013, peaked at 0.595 in 2024, and were 0.583 in 2025 ([chart](out/option_1.png)).
+2. This answers severity only partly: crashes with at least one reported injury or death were 19.77% of included crashes in 2013, peaked at 44.05% in 2024, and were 43.74% in 2025 ([chart](out/option_2.png)).
+3. This answers severity only partly: crashes with at least one reported death were 0.139% of included crashes in 2013, 0.278% in 2023, and 0.253% in 2025 ([chart](out/option_3.png)).

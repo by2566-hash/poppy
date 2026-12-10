@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "status": "final plan",
+  "can_answer": "partly: the data can compare the average number of police-reported crashes per calendar day on year-end holiday dates with other dates, but it has no traffic-volume or travel-exposure denominator and cannot establish individual road-user risk or overall danger causally",
+  "metric": "mean number of police-reported crashes per calendar day",
+  "denominator": "calendar days in the holiday-date group or comparison-date group, including dates with zero reported crashes",
+  "population": "all police-reported crash records dated in complete calendar years represented in the file",
+  "filters": ["Keep complete calendar years determined from crash_date coverage; exclude rows with missing or unusable crash_date."],
+  "years": "2013–2025 inclusive; the file covers 2012-07-01 through 2026-06-11, making 2012 and 2026 partial years",
+  "grouping": "year-end holiday dates (December 24 through January 1 inclusive, by month and day) versus all other dates",
+  "date_definition": "A date is in the year-end holiday group if it is December 24–31 or January 1.",
+  "data_check_meaning_and_decisions": "Resolved the initial complete-year specification to 2013–2025 after the coverage check found the file spans 2012-07-01 through 2026-06-11. Keep all crash records with dates in 2013–2025. The file has 2,132,218 such rows (per-year counts are recorded in check_1.csv); crash_date is DATE-typed, has zero missing rows, and none of the checked sentinel dates appears in these years. Exclude 2012 (100,545 records) and 2026 (36,424 records) because both are partial years. The date values require no further exclusion. The calendar-day denominator includes all 4,748 dates in 2013–2025, including dates with zero recorded crashes. Main limitation: these are counts per calendar day, not crash risks per trip, vehicle-mile, or road user; crash records do not measure exposure."
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows where any of vehicle_type_code1 through vehicle_type_code5, trimmed and case-normalized, contains the label MOTORCYCLE.",
+      "denominator": "No denominator; each qualifying crash row contributes one count, regardless of how many motorcycle-coded fields it contains.",
+      "grouping": "Calendar year, complete calendar years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly shows the volume of police-reported crashes that explicitly involve a motorcycle-coded vehicle.",
+      "probability": 0.55,
+      "answer": "This data can answer only part of whether motorcycle crashes are a growing problem: explicitly motorcycle-coded crash reports numbered 2,194 in 2013, 1,515 in 2020, and 2,028 in 2025.",
+      "interpretation": "This count framing answers the absolute-volume part of the question: the annual tally ranges from 1,515 in 2020 to 2,194 in 2013, with 2,028 reports in 2025. It is defensible as a direct count because each row is one police-reported crash and a row is counted once if any of its five vehicle-type fields contains MOTORCYCLE. It leaves unanswered motorcycle crash risk per trip and motorcycle-specific injury burden, which this file cannot establish. The file starts mid-2012 and ends June 11, 2026, so those partial years are excluded; the count also cannot include the 23,591 complete-year rows whose five vehicle-type fields are all missing or placeholders, or otherwise identify rows without an explicit motorcycle label; 54 numeric/punctuation-only vehicle-field entries likewise cannot identify a motorcycle unless another field explicitly says MOTORCYCLE."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all dated police-reported NYC crash rows that have at least one vehicle_type_code1 through vehicle_type_code5 field containing MOTORCYCLE after trimming and case normalization.",
+      "denominator": "All police-reported crash rows with a crash_date in the same complete calendar year, including rows with missing or unknown vehicle-type fields; numerator is motorcycle-identified rows.",
+      "grouping": "Calendar year, complete calendar years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "The share frames motorcycle-coded crashes relative to the annual volume of all reported crashes, rather than presenting counts alone.",
+      "probability": 0.45,
+      "answer": "This data can answer only part of whether motorcycle crashes are a growing problem: explicitly motorcycle-coded reports were 1.08% of all crash reports in 2013, 0.90% in 2018, and 2.37% in 2025.",
+      "interpretation": "This share framing answers what portion of all reported crashes had an explicitly motorcycle-coded vehicle: 1.08% in 2013, a low of 0.90% in 2018, and 2.37% in 2025. It is defensible because its denominator accounts for the changing total number of reported crash rows in each year, while remaining a share of crashes rather than a risk rate. It leaves unanswered whether risk per motorcycle trip or motorcycle-specific injury burden changed, because motorcycle exposure and person-level linkage are not available here. The partial 2012 and 2026 years are excluded; all 2013-2025 crash rows remain in the denominator, including 23,591 rows with all five vehicle fields missing or placeholders and 54 numeric/punctuation-only vehicle-field entries, which cannot enter the motorcycle numerator unless another field explicitly says MOTORCYCLE."
+    }
+  ]
+}

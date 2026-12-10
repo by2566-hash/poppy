@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "answerability": "partly: the data can track the share of crash rows with a reported vehicle code in slot 2 or later, but does not provide a definitive vehicle count or a traffic-exposure denominator",
+  "metric": "Annual share of eligible crash rows with at least one recognizable vehicle type code in vehicle_type_code2 through vehicle_type_code5 (a reported additional-vehicle-code proxy); NULL, blank, and sentinel values such as UNKNOWN, UNK, N/A, NONE, dash, and 0 do not count as recognizable",
+  "denominator": "All crash rows dated in each complete calendar year 2013-2025, including rows without a recognizable code in slots 2-5",
+  "population": "All police-reported crash rows; annual comparisons require a non-missing crash_date and the row is assigned to its calendar year",
+  "filters": ["Use all rows dated in complete calendar years 2013-2025; no geography or severity filters"],
+  "years": "2013-2025 inclusive; exclude partial 2012 and 2026",
+  "grouping": "Calendar year",
+  "initial_plan": true,
+  "data_check_interpretation": "No crash_date values are missing; the file covers 2012-07-01 through 2026-06-11. 2012 and 2026 are partial calendar years (100545 and 36424 rows respectively) and are excluded, leaving 2132218 dated crash rows in complete years 2013-2025. In those retained years, 501283 rows have no recognizable value in slots 2-5; this includes structural blanks and explicit sentinels, so the plan keeps these rows in the denominator and they are not counted in the numerator. Slot 2 itself is missing or a placeholder in 511073 rows, including 71272 UNKNOWN values; slot 3-5 missing/placeholder counts are 1986490, 2098501, and 2122845, respectively. These data support a reported-code proxy, not definitive vehicle counts.",
+  "changes_after_check": "Restricted the series to complete years 2013-2025 after the check found partial endpoint years 2012 and 2026. Clarified that UNKNOWN and other sentinel strings are not recognizable additional-vehicle codes; kept rows without recognizable codes in the annual denominator and outside the numerator.",
+  "limitations": "Only 2.13 million rows in complete years 2013-2025 are analyzed; 136969 rows from partial 2012/2026 are excluded. Of retained rows, 501283 (23.5%) have no recognizable code in slots 2-5, and blank/unknown slots cannot distinguish a true one-vehicle crash from incomplete vehicle coding. Thus the annual share measures the fraction of crash rows with a reported recognizable additional vehicle type code, not the fraction of actual multi-vehicle crashes, and it has no traffic-exposure denominator."
+}

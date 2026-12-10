@@ -1,0 +1,18 @@
+{
+  "status": "final",
+  "answerability": "partly: the data can show the share of police-reported crash rows where at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is exactly 'Unsafe Speed'; it cannot measure speeding prevalence on roads, unreported crashes, or establish that speed caused a crash.",
+  "metric": "annual percentage of all police-reported crash rows with 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "all police-reported crash rows in the same calendar year; each crash is counted once",
+  "population": "all police-reported NYC motor-vehicle crash rows dated 2013 through 2025, classified as speeding-associated when any of the five contributing-factor fields is exactly 'Unsafe Speed'",
+  "filters": ["crash_date calendar year from 2013 through 2025; no borough or other filter", "classification requires exact 'Unsafe Speed' in any of the five contributing-factor fields"],
+  "years": "2013-2025 inclusive; all years have full January 1 through December 31 coverage",
+  "grouping": "crash_date calendar year",
+  "data_check_scope": {
+    "population_and_years": "count all crash rows in the planned year range, overall and per year",
+    "columns": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"],
+    "factor_check": "for each contributing-factor field, check missing/unknown/impossible/default values on all rows before classification; per year report missing shares and counts of exact 'Unsafe Speed' values",
+    "outcomes": "no injury or death outcomes are summed"
+  },
+  "check_interpretation": "The planned population contains 2,132,218 crash rows; yearly rows range from 231,564 in 2018 to 85,546 in 2025, and the largest adjacent-year change is a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918). All 13 years are full calendar years. Keep every row in that year's denominator, including rows with missing, 'Unspecified', or anomalous factor values; classify only crashes with an exact 'Unsafe Speed' match in at least one of the five factor fields as positive. Thus the percentage is the recorded share, not the share among only crashes with known factors. Factor 1 has missing/unknown/Unspecified-like shares of 58.59% in 2013 versus 21.76% in 2017; factor 2 ranges from 84.21% in 2015 to 90.50% in 2013; factors 3-5 are over 99% missing/unknown/Unspecified-like in every year. Factor 1 also contains 101 '80', 10 '1', and 1,963 'Illnes' labels; factors 2 and 3 also contain small counts of these anomalous labels. These findings do not change the plan: retain all rows in the denominator, classify exact 'Unsafe Speed' matches across the five slots, and disclose that missing or anomalous entries can conceal relevant crashes.",
+  "limitations": ["The data measure police-reported crashes with a recorded contributing factor, not speeding activity or prevalence on NYC roads, and do not include unreported crashes.", "A recorded 'Unsafe Speed' is an attributed contributing factor, not independent proof that speeding caused the crash.", "Missing and 'Unspecified' values are retained in the denominator but are not positive matches, so the recorded share may understate the true share; factor-field recording differs across years.", "The annual denominator changed most from 2019 to 2020, declining by 98,568 crash rows; percentage changes describe the police-reported crash mix, not road exposure."]
+}

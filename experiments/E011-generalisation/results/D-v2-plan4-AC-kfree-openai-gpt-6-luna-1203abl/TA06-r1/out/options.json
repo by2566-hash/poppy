@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Percentage of police-reported crashes with at least one recorded motorist injury or death",
+      "denominator": "All police-reported crashes assigned to the Bronx or Manhattan in complete calendar years 2013-2025, with both motorist injury and death counts observed",
+      "grouping": "Borough (Bronx, Manhattan), pooled across 2013-2025",
+      "chart_type": "bar chart",
+      "reason": "A crash-level harm share compares how often reported crashes involve a motorist casualty while accounting for the different number of crash reports in each borough.",
+      "probability": 0.35,
+      "answer": "Only partly: in complete calendar years 2013–2025, 15.53% of Bronx crash reports and 7.73% of Manhattan crash reports recorded at least one motorist injury or death.",
+      "interpretation": "This partly addresses the question by comparing the recorded frequency of crash reports involving motorist harm, rather than a driver's risk. Each observation is one police-reported crash in the Bronx or Manhattan during complete calendar years 2013–2025; the numerator is crashes with at least one recorded motorist injury or death, and the denominator is all crashes with both fields observed, with each crash counted once. It leaves driver-specific danger unanswered because there are no driver or travel-exposure denominators and the motorist fields may include occupants other than drivers. The check found 30,231 target-borough crash rows in partial 2012 and 9,832 in partial 2026, which were excluded, and 659,713 NULL-borough rows in retained years, which the borough filter excludes; the selected outcome fields had 0 missing values, so none were dropped for that reason."
+    },
+    {
+      "id": 2,
+      "metric": "Recorded motorist deaths per police-reported crash",
+      "denominator": "All police-reported crashes assigned to the Bronx or Manhattan in complete calendar years 2013-2025, with an observed motorist death count",
+      "grouping": "Borough (Bronx, Manhattan), pooled across 2013-2025",
+      "chart_type": "bar chart",
+      "reason": "Deaths per crash isolates the most severe recorded motorist outcome and counts all recorded deaths rather than only whether a crash had one.",
+      "probability": 0.25,
+      "answer": "Only partly: in 2013–2025 the recorded motorist-death burden was 0.532 deaths per 1,000 Bronx crash reports and 0.183 per 1,000 Manhattan crash reports.",
+      "interpretation": "This partly addresses the question by comparing recorded motorist deaths per crash, a severity-burden measure rather than per-driver risk. The population is one police-reported Bronx or Manhattan crash per row during complete calendar years 2013–2025; the numerator counts all recorded motorist deaths and the denominator counts crashes with an observed motorist death count. It leaves driver-specific danger unanswered because there are no driver or travel-exposure denominators and motorist deaths may include occupants other than drivers. The check found 30,231 target-borough crash rows in partial 2012 and 9,832 in partial 2026, which were excluded, and 659,713 NULL-borough rows in retained years, which the borough filter excludes; motorist death counts were missing on 0 selected rows."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of police-reported crashes with at least one recorded motorist injury or death",
+      "denominator": "All police-reported crashes assigned to each borough in each complete calendar year 2013-2025, with observed motorist injury and death counts",
+      "grouping": "Calendar year and borough (Bronx, Manhattan)",
+      "chart_type": "line chart",
+      "reason": "Annual borough-specific shares show whether a pooled comparison is consistent across complete years rather than hiding year-to-year variation.",
+      "probability": 0.4,
+      "answer": "Only partly: the annual share of crash reports with a motorist injury or death was higher in the Bronx in each complete year 2013–2025, ranging from 11.61% to 25.76% versus 5.11% to 15.73% in Manhattan.",
+      "interpretation": "This partly addresses the question by showing how frequently reported crashes involved recorded motorist harm in each borough-year. Each point is the percentage of one-per-row police-reported crashes in the Bronx or Manhattan during one complete calendar year from 2013–2025 with at least one motorist injury or death; each crash is counted once in the numerator and denominator. It leaves driver-specific danger unanswered because the data provide neither driver or travel exposure nor driver-only casualty classification. The check found 30,231 target-borough crash rows in partial 2012 and 9,832 in partial 2026, which were excluded, and 659,713 NULL-borough rows in retained years, which the borough filter excludes; neither selected outcome field was missing on any retained borough-year row."
+    }
+  ]
+}

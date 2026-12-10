@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "status": "final plan after data check",
+  "answerability": "partly: can show the share of police-reported NYC crash rows with at least one contributing-factor slot coded Driver Inattention/Distraction, but cannot establish actual driving prevalence, exposure-adjusted risk, or causal role",
+  "metric": "annual percentage of all dated police-reported crash rows with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "all crash rows with a non-NULL crash_date in that calendar year, including rows whose contributing-factor fields are uninformative",
+  "population": "one row per police-reported NYC motor vehicle crash with a non-NULL crash_date in a calendar year",
+  "filters": ["non-NULL crash_date; no borough or severity filter", "numerator qualifies if any of the five contributing-factor fields equals Driver Inattention/Distraction, case-insensitively after trimming whitespace; all dated rows remain in the denominator"],
+  "years": "2013 through 2025 inclusive; exclude the partial date-extent years 2012 and 2026",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "rows": "The initial check found 2,269,187 dated crash rows in 2012–2026, with 100,545 in 2012 and 36,424 in 2026. Observed dates span only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11 in those boundary years; all years 2013–2025 have observed date extents from January 1 through December 31.",
+    "factor_fields": "Across the initial checked period, missing/unknown/default-unspecified counts for factor slots 1–5 are respectively 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582 rows. 764,845 rows have no informative contributing-factor slot among all five.",
+    "decisions": "Exclude the 2012 and 2026 boundary years because their observed date extents cover only part of the calendar year; retain all dated rows in 2013–2025, including rows with no informative factor slot. Such rows remain in the denominator but cannot qualify for the numerator without an explicit Driver Inattention/Distraction code. Empty later slots are common and do not invalidate a row if another slot has the target code. No factor label is treated as impossible because the supplied schema has no allowed-value codebook, and no rows are excluded on that basis."
+  },
+  "limitations": "The percentage describes recorded factor coding among police-reported crashes, not the prevalence of distracted driving in NYC traffic; it has no driving-exposure denominator and cannot establish causation. Full-year observed date extents do not guarantee complete reporting."
+}

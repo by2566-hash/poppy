@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the file can compare reported-crash frequency per calendar day in an explicitly defined year-end holiday window with non-holiday days, but cannot measure crash risk per trip or determine that holidays cause any difference",
+    "metric": "reported motor-vehicle crashes per calendar day",
+    "denominator": "calendar days in each period",
+    "population": "all police-reported NYC motor-vehicle crashes with a usable crash_date",
+    "filters": "year-end holiday window is December 24 through January 1 inclusive; comparator is all other dates in the same complete calendar years; use complete calendar years only",
+    "years": "all calendar years represented in the file, subject to excluding years covered only in part",
+    "grouping": "year-end holiday dates versus non-holiday dates, pooled across included years"
+  },
+  "data_check": {
+    "findings": "crash_date is present on every row and all non-NULL dates are valid DATE values; the file spans 2012-07-01 through 2026-06-11. 2012 is partial with 100545 rows and 2026 is partial with 36424 rows. Years 2013-2025 each span January 1 through December 31; their crash-row counts are recorded by year in check_1.csv.",
+    "decision": "Changed the initial scope of all represented years to complete calendar years only: exclude all rows in partial 2012 and 2026 (136969 rows combined), and retain all rows in the 13 full calendar years 2013-2025. No date rows are missing. The period grouping is the recurring calendar-date window December 24 through January 1 inclusive (December 24-31 plus January 1 in each included year), compared with every other calendar date in those same years."
+  },
+  "final_plan": {
+    "can_answer": "partly: this measures reported-crash frequency per calendar day, not danger per trip and not a causal holiday effect",
+    "metric": "number of police-reported NYC motor-vehicle crashes divided by calendar days in the period",
+    "denominator": "calendar days: 9 per included year in the year-end date group and the remaining calendar days in the same years in the non-holiday group",
+    "population": "all police-reported NYC motor-vehicle crashes dated in complete calendar years 2013-2025",
+    "filters": "crash_date is required; exclude partial file years 2012 and 2026. Year-end holiday dates are December 24-31 and January 1 in each included calendar year; all other dates in those years form the comparison group.",
+    "years": "2013-2025 inclusive",
+    "grouping": "year-end holiday dates versus non-holiday dates, pooled across included years",
+    "limitations": "The file records reported crashes but no traffic volume, trips, miles traveled, or other exposure denominator, so crashes per day cannot establish risk per trip or whether holiday travel itself is more dangerous. Partial 2012 and 2026 are excluded; no crash_date values are missing among the rows checked."
+  }
+}

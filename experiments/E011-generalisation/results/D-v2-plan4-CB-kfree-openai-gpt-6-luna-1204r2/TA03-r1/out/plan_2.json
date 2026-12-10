@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "status": "final",
+  "question": "Has speeding become a bigger problem on NYC roads since 2013?",
+  "answerability": "partly: the data show the share of police-reported crashes explicitly tagged with Unsafe Speed, but not actual speeding prevalence or a causal effect.",
+  "metric": "Annual percentage of all police-reported crashes with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value whose trimmed, case-insensitive text is Unsafe Speed.",
+  "denominator": "All police-reported crash records for that calendar year, including records with missing or Unspecified contributing factors.",
+  "population": "All police-reported NYC motor-vehicle crash records dated from 2013 through 2025; the numerator subset has Unsafe Speed explicitly recorded in one or more contributing-factor fields.",
+  "filters": ["crash_date year is 2013 through 2025 inclusive", "speeding tag is present if any of the five contributing-factor fields, after trimming and case normalization, equals Unsafe Speed"],
+  "years": "Complete calendar years 2013 through 2025; 2026 is excluded because the data end on 2026-06-11.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check": {
+    "file": "out/check_2.csv",
+    "plan_adjustments": "The initial period included the latest represented year; the check showed 2026 is partial through June 11, so final comparisons exclude it and use complete years 2013-2025. The factor-label comparison is defined as trimmed and case-insensitive exact matching to avoid treating capitalization or surrounding whitespace as a different factor label.",
+    "findings": "There are 2,132,218 crash records in 2013-2025. No crash_date values are missing before applying the year filter. For each of the five factor fields, NULL, empty text, Unspecified, Unknown, N/A, NA, and Not Applicable were treated as missing; Unspecified counts are separately reported by year in the check file. Factor 1 is missing in 695,002 rows (32.6%) over 2013-2025, including 119,377/203,742 (58.6%) in 2013 and 22,619/85,546 (26.4%) in 2025; all five fields are missing in the same number of rows. Missingness shifts sharply between 2015 and 2016: factor 1 is missing in 98,047/217,708 (45.0%) versus 64,251/229,833 (28.0%). The column description provides no closed list of valid factor strings, so other text values cannot defensibly be called impossible. 2026 has 36,424 rows, dated 2026-01-01 through 2026-06-11, so it is partial. The largest adjacent-year change in the included annual crash-row denominator is a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918).",
+    "decisions": "Keep rows with missing/Unspecified factors in the denominator; these records do not qualify for the numerator without an explicit Unsafe Speed tag. This makes the share one of documented tags, and changing factor completeness can change it. Exclude all 36,424 2026 records because the year is partial; compare complete years only. No factor-text values were classified as impossible because no valid-value domain is supplied."
+  },
+  "limitations": "Contributing factors are police-reported fields; records with missing/Unspecified factors remain in the denominator and are not treated as speeding-tagged, so the share measures documented tags rather than all speeding-involved crashes. 32.6% of 2013-2025 records have all five factor fields missing, with factor-1 missingness declining from 58.6% in 2013 to 26.4% in 2025 and shifting sharply from 45.0% in 2015 to 28.0% in 2016. This is not adjusted for traffic exposure and cannot establish causality. Only complete years 2013-2025 are plotted; 2026 is partial. Annual crash-record denominators fell by 98,568 from 2019 to 2020, so a change in the share across those years can reflect the change in denominator and not only the numerator outcome."
+}

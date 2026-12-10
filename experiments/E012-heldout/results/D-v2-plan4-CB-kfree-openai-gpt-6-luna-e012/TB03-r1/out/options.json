@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual share of eligible crash records with at least one person injured or killed.",
+      "denominator": "Eligible police-reported crash-record count within each calendar year and location group; both person-injury and person-death totals must be nonmissing.",
+      "grouping": "Calendar year and location group: intersection-coded (usable cross_street_name), midblock proxy (no usable cross_street_name and usable on_street_name), or unknown/other (neither usable).",
+      "chart_type": "Line chart",
+      "reason": "This compares how often reported crashes involve harm while keeping the unit of analysis as one crash record.",
+      "probability": 0.6,
+      "answer": "In 2025, 50.7% of intersection-coded crashes involved injury or death, compared with 47.6% of midblock-proxy crashes.",
+      "interpretation": "This answers whether intersection-coded crashes are more likely than the midblock proxy to involve harm among reported crashes: for each complete year from 2016–2025, the chart shows eligible crash records with at least one person injured or killed divided by eligible records, with both injury and death totals present; in 2025 the shares are 50.7% and 47.6%, respectively. Intersection-coded means a usable cross-street name, midblock proxy means no usable cross-street but a usable on-street name, and records with neither usable field remain visible as unknown/other; NULL/blank and standard unknown placeholders are treated as unusable, while off-street/parking-lot markers are other, making this a severity-per-crash comparison across all NYC boroughs rather than an exposure-adjusted risk comparison. The data cannot establish danger per trip or person because it has no street-user exposure denominator or explicit midblock flag; 2012 and 2026 are partial years, and the midblock proxy appears only 17, 31, and 38 times in 2013–2015 versus 45,076 in 2016, so those years were excluded; 745,761 cross-street and 379,881 on-street values are missing or placeholders (379,533 rows have both unavailable and are retained as unknown/other), with one additional cross-street off-street/other marker, while 42 records with at least one missing outcome total (18 injury, 36 death, overlapping) are excluded. The largest adjacent-year denominator change was 50,913 fewer intersection-coded records from 2019 (104,199) to 2020 (53,286), so a rise or fall in the share across those years can reflect the denominator change rather than a change in outcome counts and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual reported persons injured plus persons killed per eligible crash record.",
+      "denominator": "Eligible police-reported crash-record count within each calendar year and location group; both person-injury and person-death totals must be nonmissing.",
+      "grouping": "Calendar year and location group: intersection-coded (usable cross_street_name), midblock proxy (no usable cross_street_name and usable on_street_name), or unknown/other (neither usable).",
+      "chart_type": "Line chart",
+      "reason": "This captures the number of people harmed per reported crash, including crashes with more than one injured or killed person.",
+      "probability": 0.4,
+      "answer": "In 2025, the midblock-proxy group averaged 0.80 reported people injured or killed per crash, versus 0.66 for intersection-coded crashes.",
+      "interpretation": "This answers how many people are reported injured or killed per crash record: for each complete year from 2016–2025, the chart divides the sum of the recorded persons injured and killed by eligible crash records with both totals present; in 2025 the average is 0.80 for the midblock proxy and 0.66 for intersection-coded crashes. Intersection-coded means a usable cross-street name, midblock proxy means no usable cross-street but a usable on-street name, and records with neither usable field remain visible as unknown/other; NULL/blank and standard unknown placeholders are treated as unusable, while off-street/parking-lot markers are other, making this a severity-per-crash comparison across all NYC boroughs that includes multiple reported casualties in a crash. The data cannot establish danger per trip or person because it has no street-user exposure denominator or explicit midblock flag; 2012 and 2026 are partial years, and the midblock proxy appears only 17, 31, and 38 times in 2013–2015 versus 45,076 in 2016, so those years were excluded; 745,761 cross-street and 379,881 on-street values are missing or placeholders (379,533 rows have both unavailable and are retained as unknown/other), with one additional cross-street off-street/other marker, while 42 records with at least one missing outcome total (18 injury, 36 death, overlapping) are excluded. The largest adjacent-year denominator change was 50,913 fewer intersection-coded records from 2019 (104,199) to 2020 (53,286), so a rise or fall in the per-crash average across those years can reflect the denominator change rather than a change in outcome counts and should be compared with that caution."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+ANSWER:
+1. [Annual death-count chart](./out/option_1.png): NYC’s reported deaths fell from 297 in 2013 to 229 in 2025, but this NYC-only data cannot show whether the decline was faster than in other large US cities.
+2. [Deaths per 1,000 reported crashes chart](./out/option_2.png): The rate rose from 1.46 in 2013 to 2.68 in 2025, and the data cannot establish how that compares with other large US cities.

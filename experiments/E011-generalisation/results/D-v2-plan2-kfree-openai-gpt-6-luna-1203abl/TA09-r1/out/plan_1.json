@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file does not give a dedicated count of vehicles involved, but recorded vehicle-type fields can support a proxy for crashes with at least two recorded vehicles",
+    "metric": "annual share of crashes with at least two recorded vehicle types",
+    "denominator": "all crash rows in the same year",
+    "population": "one row per police-reported motor vehicle crash in NYC, classified by how many vehicle-type fields identify a vehicle",
+    "filters": "none; use every crash row",
+    "years": "all calendar years represented in crash_date; include the edge years subject to checking for partial coverage",
+    "grouping": "calendar year; multi-vehicle proxy means at least two of vehicle_type_code1 through vehicle_type_code5 are populated with a recognized value"
+  },
+  "data_check": {
+    "facts": "The file has 2,269,187 crash rows dated 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and only dates 2012-07-01 to 2012-12-31; 2026 has 36,424 rows and only dates 2026-01-01 to 2026-06-11. The complete-year interval 2013-2025 has 2,132,218 rows. Within those years, vehicle_type_code1 is NULL/blank/unknown in 33,356 rows (1.6%) and vehicle_type_code2 in 511,067 rows (24.0%); fields 3-5 are missing/unknown on most rows, consistent with there being at most five reported-vehicle slots. OTHER appears in code1 on 20,257 rows and code2 on 19,141 rows, while UNKNOWN appears in code1 on 16,868 rows and code2 on 71,272 rows. The schema gives no authoritative valid-code list, so impossible vehicle codes cannot be reliably identified from this data alone.",
+    "meaning_and_decisions": "Exclude partial years 2012 and 2026 from annual comparisons, rather than treating them as full-year observations. Keep all rows in the complete years, including rows with missing or unknown vehicle codes, in the denominator; classify a crash as positive only when at least two vehicle slots contain a nonempty value other than an explicit unknown token (UNKNOWN, UNK, UNSPECIFIED, N/A, NA, NULL, NONE). Treat OTHER as a populated broad vehicle-type category, and disclose that it is common. Rows with fewer than two such values remain in the denominator but are not classified as observed multi-vehicle, so unrecorded vehicle slots can make this measure lower than the true share; use 'recorded vehicle types' in the metric and interpretation. No crash rows are excluded for missingness, and no injury/death columns are used."
+  },
+  "final_plan": {
+    "answerability": "partly: it measures the annual share with at least two recorded vehicle types, not all actual multi-vehicle crashes",
+    "metric": "annual share of crash rows with at least two recognized populated vehicle_type_code fields among vehicle_type_code1 through vehicle_type_code5",
+    "denominator": "all crash rows dated in the same complete calendar year, including rows with unknown or missing vehicle-type fields",
+    "population": "one row per police-reported NYC motor vehicle crash, years 2013-2025 inclusive",
+    "filters": "exclude the partial endpoint years 2012 and 2026; otherwise include every crash row; vehicle values are recognized when nonempty and not UNKNOWN, UNK, UNSPECIFIED, N/A, NA, NULL, or NONE; OTHER counts as populated",
+    "years": "complete calendar years 2013 through 2025",
+    "grouping": "calendar year",
+    "limitations": "Vehicle-type fields are a proxy rather than a dedicated vehicle count; 511,067 of 2,132,218 complete-year rows have missing/unknown vehicle_type_code2, and no authoritative valid-code list is supplied. Keeping all such rows in the denominator and counting only two or more recognized populated slots may understate actual multi-vehicle crashes. Exclude partial endpoint years: 2012 has 100,545 rows from July-December and 2026 has 36,424 rows through June 11."
+  }
+}

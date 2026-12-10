@@ -1,0 +1,170 @@
+\documentclass{article}
+\usepackage[final]{ds1006_2026}
+% The course style inherits a NeurIPS conference notice in final mode.
+\makeatletter
+\renewcommand{\@noticestring}{NYU Center for Data Science, DS1006 Capstone, Fall 2026.}
+\makeatother
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,array,xcolor}
+\definecolor{pcfink}{HTML}{173747}
+\definecolor{pcfteal}{HTML}{007769}
+\definecolor{pcfrust}{HTML}{A1482E}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Bo Yu, Chloe He, Jintong Li}}
+\input{question_rows.tex}
+\title{Silent Errors in LLM-Generated Crash Charts}
+\author{Bo Yu\\\textsf{by2566@nyu.edu}\And Chloe He\\\textsf{ch4087@nyu.edu}\And Jintong Li\\\textsf{jl13640@nyu.edu}}
+\begin{document}
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{7pt}
+\setlength{\floatsep}{6pt}
+\maketitle
+\begin{abstract}
+An analyst's crash question can have several readings. What conclusion does each chart support? On nine held-out New York City questions, adding year-by-year checks and written disclosures reduced chart options with a silent error from 28/40 (PCF-base) to 15/40 (PCF-final). The paired difference was $-32$ percentage points [95\% CI $-55,-12$]. Against plain enumeration (ENUM), PCF-final's difference was $-25$ points [$-52,-1$]. Both alternative scoring views favored PCF-final over ENUM, but their intervals included zero. The final agent still missed vehicle-coding changes. In a development ablation, removing a partial-answer guard restored supported trend answers from 1/23 to 22/23. In a blinded audit, the grader with higher overall agreement passed nine of 13 human-rated failures.
+\end{abstract}
+
+\section{When a correct count supports a misleading answer}
+Did NYC bus crashes become more common? An analyst could ask how many crashes involved a bus or what share of crashes with classifiable vehicles involved one. The final agent found a falling count and a rising share (Figure~\ref{fig:bus}). Neither chart's conclusion mentioned that school-bus labels first appeared in 2016. Their effect on either trend is unknown.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=.60\linewidth]{figures/bus_example.pdf}
+\caption{Two options from the same held-out answer. From 2013 to 2025 the count fell from 6,585 to 3,350 and the share rose from 3.27\% to 3.99\%. Both failed the vehicle-coding check.}
+\label{fig:bus}
+\end{figure}
+
+LIDA generates charts [1] and VisEval assesses their validity and readability [2]. We evaluate a \emph{chart option}: a chart, answer and interpretation. A seemingly complete option has a \emph{silent error} if it fails a reference-value, source, claim-support or applicable pitfall check.
+
+\textbf{RQ1.} Can an agent reduce silent errors on new questions while answering trends over the requested years and disclosing narrower scope? \textbf{RQ2.} Can evaluation detect safeguards that suppress supported answers and graders that pass misleading ones?
+
+\section{Agent configurations and evaluation design}
+We froze 2,269,187 NYC crash records [3] (complete years 2013--2025) and specified readings, reference values and pitfalls per question. We piloted four approaches [4,5] on six questions. For direct generation, critique and revision, and self-checking, mimo-v2.6-flash completed 5/6, 5/6 and 2/6. GPT-6 Luna completed 6/6 under each and powered later runs. Team review favored enumeration for preserving readings, without blind ranking. A scorer checked 307 numbers for derivability but missed three known base or label errors, prompting claim-level checks.
+
+\begin{table}[!ht]
+\centering
+\caption{Successive configurations. ENUM, PCF-base and PCF-final ran on held-out questions.}
+\label{tab:configs}
+{\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.78\linewidth}@{}}
+\toprule
+Configuration & What the agent does \\
+\midrule
+ENUM & Enumerates defensible readings with model-assigned probabilities [6].\\
+PCF-core & Plan--Check--Finalize: plan each reading, check the data with code, revise and plot.\\
+PCF-v4 & Adds a pre-filter missingness check, a denominator-shift disclosure and a partial-answer guard that can withhold trends.\\
+PCF-base & Drops the guard. Reports the largest yearly shift in a row-count denominator.\\
+PCF-final & Adds a year-by-year recording check and a recording-change disclosure naming the column, years and change. Keeps the requested comparison.\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+With a static data profile, ENUM's silent-error rate was 50\% versus 49\% without it. We tested query-time coverage notes and a prompt to report exclusions. With the prompt alone, all 41 options described excluded rows. In PCF, the findings could change the measure, denominator or years before plotting. Counting zeros in outcome columns revealed some results during planning. We limited those checks to missing values before comparing PCF-core with ENUM (Figure~\ref{fig:dev}, left).
+
+In a Brooklyn run, the agent filtered by borough before checking for missing borough names. We reverted a bundled change and tested three cumulative additions on the same six pilot questions.
+
+\paragraph{Why we removed the guard.} In a pre-registered comparison on 21 questions, the plain rubric grader found fewer silent errors for PCF-v4 than ENUM (45\% versus 74\%). On time questions, fewer applicable options stated a direction (18\% versus 84\%, rule frozen before labelling). In a separate same-session ablation, removing the guard restored direction from 1/23 to 22/23, with a silent-error difference of $-4$ points [$-27,+21$]. We kept this version as PCF-base.
+
+\begin{figure}[!ht]
+\centering
+\newcommand{\ratebar}[2]{\textcolor{#1}{\rule{\dimexpr 0.83pt*#2\relax}{4.5pt}}}
+\begin{minipage}[t]{.57\linewidth}\raggedright
+\small\textbf{Development set}\par
+\footnotesize Silent-error rate\par\smallskip
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}l@{\hspace{5pt}}l@{}}
+\multicolumn{2}{@{}l}{\emph{Same-day comparison with ENUM}}\\
+ENUM & \ratebar{pcfink}{42} 42\%\\
+PCF-core & \ratebar{pcfteal}{22} 22\%\\
+\multicolumn{2}{@{}l}{\emph{Separate pilot runs: cumulative additions}}\\
+PCF-core & \ratebar{pcfink}{19} 19\%\\
++ partial-answer guard & \ratebar{pcfteal}{36} 36\%\\
++ pre-filter missingness check & \ratebar{pcfteal}{22} 22\%\\
++ denominator-shift disclosure & \ratebar{pcfteal}{11} 11\%\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.40\linewidth}\raggedright
+\small\textbf{Same-session ablation}\par
+\footnotesize Direction given\par\smallskip
+With partial-answer guard\par
+\ratebar{pcfrust}{4}\quad 1/23 (4\%)\par\smallskip
+Without partial-answer guard\par
+\ratebar{pcfteal}{96}\quad 22/23 (96\%)\par\smallskip
+Silent-error difference for removal:\par
+$-4$ percentage points [$-27,+21$].
+\end{minipage}
+\caption{After seeing the pilot results, we revised scoring for calendar and unit numbers. On the same outputs, PCF-core went from 41\% to 22\% silent errors and ENUM stayed at 42\%. This changed our decision in favor of keeping PCF-core. The separate ablation isolates the guard.}
+\label{fig:dev}
+\end{figure}
+
+Persistent failures prompted yearly checks of missing values and labels and a written disclosure. On seven questions selected for earlier failures, allowing a shorter period cut requested-years direction from 18/19 to 6/20. PCF-final retains the requested years. Its comparison with PCF-base tests the check and disclosure together.
+
+\paragraph{Why require disclosure?} Of 235 initially failed recording-change checks, 35 issues went undetected, 54 unwritten and 77 partly disclosed. Adjudication overturned 69 verdicts. The agent saw 51 of 54 unwritten findings. Compared with 133 matched disclosures, distance and step pressure were similar or lower. Omissions without and with a rule were 46/63 (73\% [61,82]) and 8/124 (6\% [3,12]) in this observational comparison. Admission required general wording, ablation support, at most ten points lost on requested-years direction and a pass on questions frozen before design. A required caveat field lost 17 direction points [$-32,0$]. We rejected that field, reinsertion of the check summary and a same-model critic. A code check for missing disclosures remains untested.
+
+\paragraph{Question sets.} Reusing the 21 questions for development required a fresh test. Reference items for ten held-out questions predated the final prompt. We froze the protocol, prompts, scorer and references before generation. Each configuration used GPT-6 Luna, 50 steps and two runs per question in matched blocks. We set one near-original question aside in advance. One PCF-base run returned no options. Questions were the independent units.
+
+\section{Held-out errors and responsiveness}
+With blind review of recording changes, silent-error rates were 63\% (ENUM), 70\% (PCF-base) and 38\% (PCF-final). A pre-registered sensitivity analysis dropped two pitfall checks first written for these questions, on changes in location format and location coverage; rates became 58\%, 55\% and 38\%. Figure~\ref{fig:held} gives unadjusted intervals for two pre-specified contrasts. PCF-base versus ENUM had no decision rule. Numeric references were missing for 18/43, 16/40 and 18/40 options, respectively. Other checks still applied.
+
+ENUM and PCF-final counted 629 crashes tagged ``Aggressive Driving/Road Rage'' in 2013 and 763 in 2025. Only PCF-final reported that missing or unusable first-factor entries fell from 58.6\% in 2013 to 21.9\% in 2017. More tagged crashes need not mean more road rage.
+
+\begin{figure}[!ht]
+\centering\includegraphics[width=.75\linewidth]{figures/paired_differences.pdf}
+\caption{Paired silent-error differences on nine questions. Negative favors the first agent. The 95\% intervals resample whole questions 4,000 times. More options give a question greater weight. Both alternative PCF-final versus ENUM intervals included zero: $-15$ points [$-39,+3$] with the rubric alone and $-28$ [$-62,+3$] with the revised three-pass grader. The sensitivity analysis without the two pitfall checks first written for these questions gave $-21$ [$-44,+0$], also reaching zero.}
+\label{fig:held}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Post-hoc description of the pre-specified comparison. Each cell gives options with a silent error divided by options returned across both runs.}
+\label{tab:question-errors}
+{\footnotesize\renewcommand{\arraystretch}{0.91}
+\newcommand{\QuestionGroup}[1]{\multicolumn{4}{@{}l}{\emph{#1}}\\}
+\newcommand{\QuestionRow}[4]{#1 & #2 & #3 & #4\\}
+\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Question & ENUM & PCF-base & PCF-final\\
+\midrule
+\HeldoutQuestionRows
+\midrule
+All nine questions & 27/43 & 28/40 & 15/40\\
+\bottomrule
+\end{tabular*}}
+\end{table}
+
+PCF-final's error rate was lower than PCF-base's on five questions and tied on four (Table~\ref{tab:question-errors}). Road rage and fastest rise accounted for nine of 13 fewer flawed options, while every option failed on buses, intersections and emergency vehicles.
+
+\paragraph{Question type and responsiveness.} In table order, error rates were 93\%, 92\%, 54\% for ambiguous questions and 7\%, 29\%, 7\% for insufficient data. On five time questions, 20/26 (77\%), 24/25 (96\%) and 20/23 (87\%) options gave the requested-years direction. The $-9$-point difference met the ten-point tolerance, but its interval [$-36,+12$] admits a larger loss.
+
+
+
+\section{How much confidence should the evaluation carry?}
+GPT-6 Luna also graded answers. The rubric grader had failed disclosures lacking the reference's exact numbers. Our pre-audit selection rule retained one rubric pass with blind adjudication for three recording-change families before held-out generation. Two Claude Opus 5.5 readers independently saw only the item and hash-frozen rule. The coordinating session resolved disagreements against the rule, consulting a third reader if unsure. Bo Yu, project lead and rubric coauthor, audited 60 blinded development items selected mainly for disagreements or failures.\footnote{See the separate Appendix A and \emph{claims.md} in the source package. The \texttt{final-code/} demo runs PCF-final on one question. In saved offline replay, prompts and all 44 charts from its 20 held-out runs matched byte for byte.}
+
+\paragraph{Which grader passed failures?} On 20 recording-change checks (15 selected disagreements, five agreements), blind adjudication matched Bo on 19 and the rubric grader on six. The revised grader restated 76 development items (44 texts, 13 families) as required meanings, demanded a quotation for a pass, and took a majority of three passes. Without a majority, any failure decided the verdict. Across 40 pitfall checks, agreement rose from 21/40 (52\%, Wilson 95\% interval 37--67, Cohen's $\kappa$ 0.21, Gwet's AC1 0.06) to 27/40 (68\%, 52--80, $\kappa$ 0.18, AC1 0.47). But the revised grader passed nine of 13 human-rated failures (42--87\%) versus zero (0--23\%), violating our adoption rule. Restatement and voting changed together.
+
+\paragraph{Scope and transfer.} Claude Opus 5.5 labelled no held-out option as silently narrowing scope. Audit agreement was 10/10 for requested-years direction but only 7/10 for scope.
+
+\paragraph{Robustness.} For six pilot questions, Jaccard overlap was 0.42--1.00 within phrasings and 0.53--1.00 across original, casual and formal versions. Within each question, rephrasing changed the readings about as much as repeating the same wording. On borderline-enriched evidence, repeat grading flipped 21 of 156 verdicts (13\%). Cosine distance from all-MiniLM-L6-v2 and all-mpnet-base-v2 separated paraphrases from unrelated questions (AUC 1.00 for both), but less reliably from one-field changes such as killed to injured (AUC 0.85 and 0.73). On 20 clear SQL-validated questions, a fresh Luna session inferred the question from PCF-v4's chart alone, title visible. MiniLM cosine similarity averaged 0.905 (range 0.788--0.981). The lowest-scoring pair was faithful, so we used similarity only to flag possible drift.
+
+Before we designed the final prompt, a script printed only aggregate held-out item counts for reporting-policy changes (7), vehicle coding (2) and contributing-factor recording (1). The assistant drafting the protocol read the ten question texts once, after the final prompt and development plan were hashed. No subsequent design decision used those texts. Prompt designers read no reference items, reference values or pitfall wording.
+
+One dataset, one generator and nine headline questions limit transfer. The shared grader may favor its own outputs or longer answers [7,8]: median answer plus interpretation grew from 81 words (ENUM) to 204 (PCF-final). The rubric rewards disclosure. Reader comprehension remains untested.
+
+\paragraph{Conclusion.} Yearly checks and disclosure reduced silent errors, though vehicle coding remained unresolved. Measuring direction exposed a guard that withheld supported answers, and counting passed failures ruled out a grader with higher agreement. Transfer needs independent annotation, new data and reader testing.
+
+\paragraph{Contributions.} Bo Yu designed the Plan--Check--Finalize workflow, the evaluation methodology and the rubric grader, ran the main development, generalisation and held-out studies, and audited the grader. Chloe He proposed and ran the critique-and-revision study, ran the rephrasing study, drafted the generalisation questions and their reference readings, and ran the first tests on them. Jintong Li ran the self-checking runs and the chart-to-question round trip on 20 SQL-validated questions, and built the demo. All authors framed the problem with the mentors and prepared the presentations and report.
+
+\begin{ack}
+We thank Ryan Lingo and Rajeev Chhajer of Honda Research Institute, 99P Labs, for mentoring this NYU capstone. We used AI assistance in drafting and LaTeX preparation.
+\end{ack}
+\section*{References}
+{\footnotesize\setlength{\parskip}{0pt}
+[1] V. Dibia. \href{https://aclanthology.org/2023.acl-demo.11/}{LIDA: A Tool for Automatic Generation of Grammar-Agnostic Visualizations and Infographics using Large Language Models}. ACL System Demonstrations, 2023.\par
+[2] N. Chen et al. \href{https://doi.org/10.1109/TVCG.2024.3456320}{VisEval: A Benchmark for Data Visualization in the Era of Large Language Models}. IEEE TVCG, 31(1), 2025.\par
+[3] City of New York. \href{https://data.cityofnewyork.us/d/h9gi-nx95}{Motor Vehicle Collisions -- Crashes}. NYC Open Data, dataset h9gi-nx95. Project snapshot downloaded October 3, 2026.\par
+[4] A. Madaan et al. \href{https://arxiv.org/abs/2303.17651}{Self-Refine: Iterative Refinement with Self-Feedback}. 2023.\par
+[5] Z. Gou et al. \href{https://arxiv.org/abs/2305.11738}{CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing}. ICLR, 2024.\par
+[6] J. Zhang et al. \href{https://arxiv.org/abs/2510.01171}{Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity}. arXiv:2510.01171, 2025.\par
+[7] L. Zheng et al. \href{https://arxiv.org/abs/2306.05685}{Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena}. 2023.\par
+[8] K. Wataoka, T. Takahashi and R. Ri. \href{https://arxiv.org/abs/2410.21819}{Self-Preference Bias in LLM-as-a-Judge}. arXiv:2410.21819, 2024.\par}
+\end{document}

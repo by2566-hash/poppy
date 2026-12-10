@@ -1,0 +1,5 @@
+I’ll check what the crash file can support: it has no weather or traffic-exposure fields, so it cannot estimate rainy-weather crash risk, but it can show defensible patterns in crash counts over the requested years. I’ll document the plans and row-quality checks before producing the charts and answers.
+The file supports two useful but non-weather framings: annual reported crash counts and total crash counts by recorded borough. All 13 requested years have records at both calendar-year boundaries; borough is missing on about 31% of records, so I’ll retain those as a separate group rather than discard them. Neither chart can establish risk or whether rain raises it.
+ANSWER:
+- Because the file has no weather or traffic-exposure data, rain-related risk cannot be tested; annual crash counts peaked at 231,564 in 2018 and fell to 85,546 in 2025 ([chart](out/option_1.png), [values](out/values_1.csv)).
+- Rain-related risk likewise cannot be tested; from 2013–2025, `[missing borough]` had 659,713 records, while Brooklyn had the most among named boroughs with 473,801 ([chart](out/option_2.png), [values](out/values_2.csv)).

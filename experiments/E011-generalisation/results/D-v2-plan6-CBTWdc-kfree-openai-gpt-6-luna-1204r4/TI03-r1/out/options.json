@@ -1,0 +1,27 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash records per calendar year.",
+      "denominator": "None; the plotted measure is an annual count of rows, not a rate or risk per trip, mile, person, or weather exposure.",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "Line chart",
+      "reason": "Annual crash-record volume is the most direct context this dataset can provide for a question about whether crash occurrence changed over time.",
+      "probability": 1.0,
+      "answer": "The data cannot establish whether rain raised NYC crash risk; they show annual reported-crash counts peaking at 231,564 in 2018 and falling to 85,546 by 2025.",
+      "interpretation": "The chart counts all police-reported NYC motor vehicle crash records dated in 2013–2025, grouped by calendar year derived from crash_date. Recorded counts peaked at 231,564 in 2018 and then declined to 85,546 in 2025, making this a defensible description of annual crash-record volume. It leaves the rain-related risk question unanswered because the supplied fields contain neither rain observations nor a travel- or weather-exposure denominator. The check found 0 missing crash_date rows in the source, 0 rows at the five checked common default dates in the plan years, and full January 1–December 31 date spans in every year, so no in-period rows were dropped for date quality; dates outside 2013–2025 were excluded by the period filter. The largest neighboring-year count change was a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918); because this is a row count without an exposure denominator, a change across those years can reflect a change in recorded crash volume rather than a change in risk.",
+      "data_caveats": [
+        {
+          "column": "weather/rain (not present in the supplied fields)",
+          "found": "The described dataset has no weather or rain observation field.",
+          "limits": "Crashes cannot be classified by rainy versus non-rainy conditions, so the effect of rain on crash occurrence or risk cannot be estimated."
+        },
+        {
+          "column": "travel/weather exposure denominator (not present in the supplied fields)",
+          "found": "The described dataset contains crash records but no trip, mileage, traffic, or weather-exposure measure.",
+          "limits": "Annual crash counts are not exposure-adjusted risks and cannot show whether risk per unit of travel was higher in rain."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "question": "Between 2013 and 2025, were older pedestrians more likely to die in NYC crashes than younger pedestrians?",
+  "initial_plan": {
+    "answerability": "no for the older-versus-younger comparison; partly for annual NYC pedestrian fatality totals",
+    "metric": "Annual sum of number_of_pedestrians_killed",
+    "denominator": "None; this is a count of reported pedestrian deaths, not a likelihood or rate",
+    "population": "Police-reported crash rows with a nonmissing crash_date in calendar years 2013 through 2025, inclusive",
+    "filters": ["crash_date is in 2013–2025"],
+    "years": "2013–2025 inclusive, subject to actual file coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_limitations": ["No pedestrian age or age-group column", "No population or pedestrian-exposure denominator"]
+  },
+  "data_check": {
+    "findings": "The 2013–2025 population contains 2,132,218 dated crash rows, with every calendar year represented from January 1 through December 31. There are zero missing crash dates in the file and zero missing number_of_pedestrians_killed values in the selected rows. The annual crash-row counts are recorded in check_1.csv; the largest neighboring-year change is a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918).",
+    "decisions": "Keep the dated rows for all years and use the recorded nonmissing pedestrian-fatality counts; no rows are lost to missing dates or outcomes. The large change in crash-row volume is disclosed because the annual fatality count is a volume measure, not a risk rate.",
+    "plan_change": "No population or metric change. The check confirms complete calendar-year date coverage and complete pedestrian-fatality values for the selected population."
+  },
+  "final_plan": {
+    "answerability": "no for the older-versus-younger comparison; partly for annual NYC pedestrian fatality totals",
+    "metric": "Sum of number_of_pedestrians_killed by calendar year, counting recorded pedestrian deaths in dated crash rows",
+    "denominator": "None; annual count of recorded pedestrian deaths, not a likelihood or rate",
+    "population": "All police-reported crash rows with crash_date in calendar years 2013 through 2025 inclusive; all 2,132,218 rows have a nonmissing pedestrian-killed value",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013–2025 inclusive; every year has full calendar-year coverage",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The dataset has no pedestrian age/age-group or pedestrian-exposure denominator, so this cannot compare age-specific death likelihood. Annual totals can change with crash-record volume; dated crash rows fall by 98,568 between 2019 and 2020."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of distinct crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals 'Alcohol Involvement'",
+      "denominator": "No rate denominator; report the absolute number of qualifying rows, with each crash row counted once",
+      "grouping": "Calendar year of crash_date, complete calendar years 2013-2025",
+      "chart_type": "Line chart",
+      "reason": "An absolute annual count directly describes the recorded frequency of crashes with an alcohol-involvement contributing-factor label.",
+      "probability": 0.45,
+      "answer": "This dataset cannot establish whether alcohol-related crashing itself went down; it records 1,593 crashes with an Alcohol Involvement factor in 2013 and 1,705 in 2025, with a high of 2,769 in 2016.",
+      "interpretation": "Because the table records contributing factors rather than verified alcohol involvement, this chart answers only the recorded-label part of the question: it counts each crash row once when any of the five factor fields exactly says 'Alcohol Involvement', by complete calendar year 2013-2025, and the recorded counts are 1,593 in 2013 and 1,705 in 2025. An absolute count is a defensible measure of recorded frequency, but it leaves unanswered whether all actual alcohol-involved crashing declined or whether alcohol caused crashes. The check found no missing crash dates; I excluded 136,969 rows in partial 2012 and 2026, while keeping factor-missing, default, and no-letter values in the population without counting them in the numerator unless another slot has the exact label: all five fields are missing/unknown in 695,002 of 2,132,218 rows (32.6%), at least one is missing/unknown in 2,131,639 (99.97%), factor 2 has a default label in 1,495,174 rows, and no-letter values occur in 111/27/4/0/0 rows across factor fields 1-5. The all-crash population declines by 98,568 rows between 2019 (211,486) and 2020 (112,918), so a change in the count across those years can reflect the change in crashes available to be counted and not just the recorded-alcohol outcome; compare those years with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals 'Alcohol Involvement'",
+      "denominator": "All police-reported crash rows with valid crash_date in each complete calendar year 2013-2025",
+      "grouping": "Calendar year of crash_date, complete calendar years 2013-2025",
+      "chart_type": "Line chart",
+      "reason": "The share of all reported crash rows contextualizes the recorded alcohol-factor count against the number of crashes reported each year.",
+      "probability": 0.55,
+      "answer": "This dataset cannot establish whether alcohol-related crashing itself went down; the share of crash rows labeled Alcohol Involvement was 0.78% in 2013 and 1.99% in 2025, with a high of 2.03% in 2024.",
+      "interpretation": "Because the table records contributing factors rather than verified alcohol involvement, this chart answers only the recorded-label share: the numerator counts each crash row once if any of the five factor fields exactly says 'Alcohol Involvement', and the denominator is all reported crash rows in each complete year 2013-2025; the share is 0.78% in 2013 and 1.99% in 2025. This percentage is a defensible way to contextualize recorded alcohol-factor crashes among all reported crashes, but it leaves unanswered whether the actual number or share of alcohol-involved crashes declined or whether alcohol caused crashes. The check found no missing crash dates; I excluded 136,969 rows in partial 2012 and 2026, while retaining factor-missing, default-labeled, and no-letter values in the denominator and counting them in the numerator only if another slot has the exact label: all five fields are missing/unknown in 695,002 of 2,132,218 rows (32.6%), at least one is missing/unknown in 2,131,639 (99.97%), factor 2 has a default label in 1,495,174 rows, and no-letter values occur in 111/27/4/0/0 rows across factor fields 1-5. The denominator falls by 98,568 crash rows from 2019 (211,486) to 2020 (112,918), so a rise or fall in the share across those years can come from that denominator change and not from a change in the recorded-alcohol numerator; compare them with that caution."
+    }
+  ]
+}

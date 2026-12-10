@@ -1,0 +1,43 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare the share of reported crashes involving taxi-coded and private-passenger-car-coded vehicles that had any reported injury or death, but it cannot estimate safety per trip or attribute crash casualties to a specific vehicle group.",
+    "metric": "For each vehicle group and year, percentage of crash rows involving that group with at least one person injured or killed in the crash (number_of_persons_injured > 0 or number_of_persons_killed > 0).",
+    "denominator": "Crash rows involving the respective vehicle group with nonmissing number_of_persons_injured and number_of_persons_killed; not trips, occupants, or vehicle-miles. A crash can belong to both groups.",
+    "population": "Police-reported NYC motor-vehicle crash rows dated 2013-01-01 through 2025-12-31 with at least one taxi-coded vehicle or at least one private-passenger-car-coded vehicle and both person injury/death fields observed.",
+    "filters": ["crash_date year in 2013-2025", "at least one vehicle_type_code1..vehicle_type_code5 maps to taxi or private passenger car", "both number_of_persons_injured and number_of_persons_killed are nonmissing"],
+    "years": "Calendar years 2013 through 2025 inclusive, grouped by crash_date year.",
+    "grouping": "Year and vehicle group (taxi vs private passenger car); group mapping will be based on the vehicle-code values in the data check."
+  },
+  "data_check": {
+    "file": "check_2.csv",
+    "facts_and_meaning": [
+      "The planned vehicle-code group union contains 1,990,425 of 2,132,218 crash rows in 2013-2025 (93.35%); 141,793 rows (6.65%) have no matching target code and are not part of either comparison group.",
+      "Among the group-union rows, number_of_persons_injured is missing in 16 rows and number_of_persons_killed in 28; 33 distinct rows (0.0017% of the group union) have one or both missing, so the complete-outcome denominator excludes those rows rather than treating missing values as zero.",
+      "Vehicle-code slots are sparse: NULL counts in slots1-5 are 16,393; 439,278; 1,983,647; 2,097,997; and 2,122,762. Blank/unknown-token counts are 17,062; 72,292; 2,846; 504; and 83, and Other-default counts are 20,258; 19,141; 915; 172; and 45. The filters check all five slots; a missing cell does not exclude a row when another slot matches.",
+      "For the passenger-car group, the observed-outcome denominator falls from 195,441 rows in 2019 to 103,653 in 2020, a decrease of 91,788, the largest adjacent-year change among the two group denominators. This population change can affect the plotted share independently of a change in casualty-crash counts.",
+      "Observed date minima/maxima cover Jan 1-Dec 31 in every year 2013-2025, including 2025; no year is partial by endpoint dates, though this does not establish continuous reporting on every date."
+    ],
+    "decisions": [
+      "Keep rows with a match in any one of five vehicle-code slots despite missing or unknown codes in other slots; disclose that only explicit code labels are classifiable.",
+      "Exclude the 141,793 rows without a recognized taxi or passenger-car code; do not impute vehicle group or assign unknown/default codes to a comparison group.",
+      "Exclude the 33 target-group crash rows missing one or both person injury/death fields from both numerator and denominator; do not treat missing outcomes as zero.",
+      "Count a crash row in both groups if both code groups appear; disclose the overlap and that outcomes describe the whole crash, not casualties attributable to the taxi or passenger-car vehicle."
+    ],
+    "changes": "Renamed the planned private-passenger-car group to passenger-car-coded because the file has no vehicle ownership or private/for-hire indicator; retained only explicit type labels. Added a complete-outcome filter after the check found 33 target rows with missing injury/death fields."
+  },
+  "final_plan": {
+    "answerability": "partly: it compares crash-level casualty involvement conditional on a coded vehicle appearing in a reported crash, but cannot establish safety per trip or assign casualties to taxi/private-car occupants.",
+    "metric": "For each year and code group, 100 times the count of group-involving crashes with at least one person injured or killed divided by the count of group-involving crashes with both person injury and death fields observed.",
+    "denominator": "Distinct crash rows per group-year with both number_of_persons_injured and number_of_persons_killed observed; this is not a trip, occupant, or distance-travelled denominator.",
+    "population": "NYC police-reported motor-vehicle crashes dated 2013-01-01 through 2025-12-31 with at least one matching taxi or passenger-car code in vehicle_type_code1..5 and both person injury/death counts present. A crash row is included once per matching group, so groups can overlap.",
+    "filters": [
+      "crash_date year is 2013-2025",
+      "taxi group: any of vehicle_type_code1..5, after trimming, uppercasing, and collapsing internal whitespace, contains the token TAXI or equals YELLOW CAB",
+      "passenger-car group: any of vehicle_type_code1..5, after trimming, uppercasing, and collapsing internal whitespace, exactly matches one of CAR, CAR/SUV, PASS, PASSENGER, PASSENGER VEHICLE, PASSENGER VEH, PASSANGER, SEDAN, 2 DR SEDAN, 2-DOOR SEDAN, 2 DOOR SEDAN, 4 DR SEDAN, 4-DOOR SEDAN, 4 DOOR SEDAN, 2DR SEDAN, 4DR SEDAN, 2DR, 4DR, 2 DOOR, 4 DOOR, SUV, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WAGON, STATION WAGON/SUV, SUBURBAN, SUBN, SUBN WHI, WAGON, SW, SW/SUV, 4D, 4DS, 4DSD, 4SEDN, 2D, 2DS, SUDAN, SUDN, or P/V",
+      "both number_of_persons_injured and number_of_persons_killed must be observed; a numerator crash has either count greater than zero"
+    ],
+    "years": "Calendar years 2013-2025 inclusive, grouped by year of crash_date; endpoint checks cover all 13 years.",
+    "grouping": "Calendar year and nonexclusive code group: explicit taxi labels vs explicit passenger-car/body-style labels. Unmatched/default/unknown codes are not assigned to either group.",
+    "limitations": "This is the percentage of reported crashes involving a coded group that had any casualty anywhere in the crash; it does not show risk per taxi or private-car trip, or injuries to that vehicle's occupants. The file does not identify private ownership. The exact explicit-code mapping excludes 141,793 of 2,132,218 rows (6.65%) with no matching group code; missing vehicle-code cells in unused slots are retained when another slot matches. The outcome filter excludes 33 of 1,990,425 target-group-union rows (0.0017%) because one or both person counts are missing. Crashes matching both groups contribute to each group. The largest adjacent-year denominator change is a decline of 91,788 passenger-car-coded crash rows from 2019 to 2020; changes in the plotted share across those years can arise from this denominator shift, so compare with caution. Endpoint dates cover every year, but do not prove continuous reporting."
+  }
+}

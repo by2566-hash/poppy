@@ -1,0 +1,5 @@
+I’ll treat “safer per trip” as only partly answerable: the file has crash records, not trip counts or vehicle-specific exposure. I’ll compare crash-level injury outcomes among records with taxi- or private-car-labeled vehicles, while making that limitation explicit.
+The check confirms full calendar-year coverage through 2025, but the type coding shifts materially: private-car labels change around 2015–16, and missing vehicle-type slot 2 rises after 2019. I’m preserving all matching labels across those variants, excluding only records with unavailable outcome fields, and will flag that these are crash-level comparisons rather than trip-risk estimates.
+ANSWER: The data cannot establish safety per trip; taxi-labeled crash records had lower injury-or-fatality shares in 2013–2016 but higher shares from 2017 onward, reaching 52.17% versus 41.11% for the private-car-labeled proxy in 2025.
+
+The data cannot establish safety per trip; taxi-labeled crash records had lower fatal-crash shares in 11 of 13 years, with higher shares in 2017 and 2024, and 0.190% versus 0.200% in 2025.

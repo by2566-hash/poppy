@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of persons reported killed in NYC motor vehicle crashes, calculated as the sum of number_of_persons_killed among police-reported crash rows dated 2013–2025 with a recorded value.",
+      "denominator": "Not applicable; an annual count summed over eligible crash rows.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly describes the reported fatality burden and retains the absolute number of deaths rather than normalizing it by crash volume.",
+      "probability": 0.65,
+      "answer": "This data cannot determine how many lives Vision Zero saved; reported crash deaths were 262 in launch year 2014 and 229 in 2025 (33 fewer).",
+      "interpretation": "The chart plots the calendar-year sum of number_of_persons_killed among police-reported NYC crashes dated 2013–2025 with a recorded total; 2013 is the only complete pre-launch year in the checked data. The reported death count was 262 in launch year 2014 and 229 in 2025, with the series reaching 297 in both 2013 and 2021. An annual count is a defensible measure of reported fatality burden, but the file has no counterfactual or program attribution and therefore cannot identify lives saved by Vision Zero. There were no 2010–2011 rows and 2012 was partial (100,545 rows from July 1–December 31), so those years are omitted; 36 of 2,132,218 rows in 2013–2025 (0.001688%; 2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025) lacked number_of_persons_killed and were excluded, leaving only crashes with recorded totals."
+    },
+    {
+      "id": 2,
+      "metric": "Reported persons killed per 1,000 eligible crash rows in each calendar year, computed as 1,000 times the sum of number_of_persons_killed divided by the count of rows with a recorded number_of_persons_killed.",
+      "denominator": "Annual count of police-reported NYC motor vehicle crash rows dated 2013–2025 with nonmissing number_of_persons_killed.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "Normalizing the reported death count by eligible crash rows describes fatality burden relative to the number of reported crashes, which is useful when annual crash volume varies.",
+      "probability": 0.35,
+      "answer": "This data cannot determine how many lives Vision Zero saved; the rate was 1.27 reported deaths per 1,000 eligible crashes in 2014 and 2.68 in 2025.",
+      "interpretation": "The chart groups police-reported NYC crash rows by calendar year of crash_date from 2013–2025 and shows 1,000 multiplied by the annual sum of number_of_persons_killed divided by the annual count of rows with a recorded total; the 36 rows with missing totals are excluded from both parts. The rate was 1.27 reported deaths per 1,000 eligible crashes in 2014 and 2.68 in 2025, with its lowest value 1.00 in 2018 and highest 2.93 in 2024. This crash-normalized measure is defensible for describing deaths relative to reported crash volume, but its denominator is not travel exposure and the data has no counterfactual or program attribution, so it cannot estimate Vision Zero lives saved; no 2010–2011 rows were present and 2012 was partial (100,545 rows from July 1–December 31), so both are omitted, and 36 of 2,132,218 rows in 2013–2025 (0.001688%) with missing number_of_persons_killed were excluded. The eligible-row denominator fell by 98,569 from 211,486 in 2019 to 112,917 in 2020, so a change in this rate across those years can come from the denominator change independently of deaths and should be compared with that caution."
+    }
+  ]
+}

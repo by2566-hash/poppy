@@ -1,0 +1,23 @@
+options (headline): {'base': 33, 'rule': 32}
+
+[re-judged (primary)] TR04+TR06 failing: base 24, rule 5, fall 19 -> c1 OK; per rep [(13, 3), (11, 2)] -> c2 OK
+  TR04: base 13, rule 5
+  TR06: base 11, rule 0
+  TR01 failing: base 2, rule 1 -> c6 OK
+
+[g8.3] TR04+TR06 failing: base 26, rule 12, fall 14 -> c1 OK; per rep [(13, 6), (13, 6)] -> c2 OK
+  TR04: base 13, rule 5
+  TR06: base 13, rule 7
+  TR01 failing: base 7, rule 10 -> c6 NO
+
+silent-error (TR01 re-judged, registered): base 27/33 = 82%, rule 15/32 = 47% -> c3 OK
+silent-error (TR01/TR04/TR06 re-judged): base 76%, rule 31%
+DGR Time, asked-window (direction_full_span): base 15/19 = 79%, rule 19/19 = 100% -> c4 OK
+DGR Time, DG-1 as labelled: base 15/19 = 79%, rule 18/19 = 95%
+question fidelity: base {'FULL': 33}; rule {'FULL': 32} -> c5 OK
+step-limit hits: base 2, rule 0 -> c7 OK
+FACTOR failing (g8.3): base 1, rule 1 -> c8 OK
+  base TA03/TA04: 'police' in option text 9/10; FACTOR FAIL 1
+  rule TA03/TA04: 'police' in option text 8/10; FACTOR FAIL 1
+gold no_key: base 10/33
+gold no_key: rule 9/32

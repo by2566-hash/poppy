@@ -1,0 +1,4 @@
+Both plans are only partial answers: the file has no trip or mileage exposure, and casualties are recorded for the crash as a whole. The checks cover 2,132,218 crashes in complete calendar years 2013–2025; I’m validating the vehicle-code labels before locking the group definitions, because that determines whether “private car” is represented consistently across years.
+ANSWER:
+1. [Crash-count chart](out/option_1.png): In 2025, 3,692 crashes involved a taxi code versus 75,325 involving a private-car code, but these counts cannot establish which is safer per trip.
+2. [Injury/death-share chart](out/option_2.png): In 2025, 52.2% of eligible taxi-involved crashes and 41.1% of eligible private-car-involved crashes had a reported injury or death, but this crash-level measure cannot establish safety per trip or attribute casualties to either vehicle.

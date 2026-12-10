@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can show annual reported crash counts by borough, but has no resident-population denominator and cannot determine crashes per resident",
+    "metric": "number of crash rows per borough per calendar year",
+    "denominator": "no exposure denominator; annual values are counts of crash records, not resident-normalized rates",
+    "population": "all police-reported crash rows dated 2013-01-01 through 2025-12-31, grouped by year and reported borough; retain missing or unrecognized boroughs as a separate Borough not reported/unrecognized group",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "grouping": "calendar year and borough, with missing/unrecognized borough as Borough not reported/unrecognized",
+    "chart_type": "multi-series line chart"
+  },
+  "data_check": {
+    "facts": "check_2.csv",
+    "meaning": "The selected window contains 2,132,218 rows; all 13 years have records spanning January 1 through December 31. Borough is NULL on 659,713 rows (30.95%); there are no blank, unknown-word, or unrecognized nonempty borough values. Those rows contribute to each year's all-record denominator and appear as a separate group.",
+    "decisions": "Keep all date-qualified rows, include Borough not reported/unrecognized as its own share group, and compute annual shares using all observed records as the denominator. Change this framing from annual counts to annual record shares so annual borough composition is comparable despite substantial changes in annual row totals; no rows are excluded. Do not drop any years based on date-span coverage."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data cannot answer which borough had the highest crash rate per resident because no resident counts or population denominator are supplied; it can compare each borough's share of reported crash records",
+    "metric": "annual percentage of all crash records attributed to each borough group",
+    "denominator": "all police-reported crash records in the same calendar year, including Borough not reported/unrecognized",
+    "population": "all police-reported crash rows dated in the inclusive 2013-2025 window; rows without a recognized borough are retained in a separate group and in the denominator",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013 through 2025; each year has rows spanning January 1 to December 31",
+    "grouping": "calendar year by five recognized boroughs plus Borough not reported/unrecognized",
+    "chart_type": "multi-series line chart of annual percent shares",
+    "limitations": "A borough population denominator is absent, so annual shares describe the composition of police-reported crash records, not per-resident rates. Borough is NULL on 659,713 of 2,132,218 rows (30.95%); these remain an explicit group and in the denominator. Each year has observed records at both calendar endpoints, but endpoint coverage does not independently establish complete reporting. Annual denominator counts vary, including a 98,568-row decrease from 2019 (211,486) to 2020 (112,918), which can affect shares independently of changes in underlying risk."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct police-reported crash rows with number_of_persons_killed > 0 and at least one vehicle_type_code1..5 value that, after trimming and uppercasing, contains TRUCK or starts with LARGE COM VEH",
+      "denominator": "No rate denominator; one count per qualifying crash row",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart of annual crash counts",
+      "reason": "An absolute count directly measures whether the number of police-reported fatal crashes involving coded trucks changed.",
+      "probability": 0.4,
+      "answer": "Truck-coded fatal crashes were more numerous in 2025 than 2013 (26 versus 16), but the count was uneven and peaked at 48 in 2024 before falling.",
+      "interpretation": "This option counts each police-reported crash in complete years 2013-2025 once if it has a known nonnegative number_of_persons_killed greater than zero and any of the five vehicle fields contains TRUCK or starts with LARGE COM VEH; counts rose from 16 in 2013 to 26 in 2025 and peaked at 48 in 2024. An absolute count is a direct measure of the number of such fatal crash events, but it leaves unanswered the share of all crashes or risk per truck trip and does not establish that a truck caused a death. The check found 36 rows with missing/unparseable death counts, which were excluded, and 98 fatal rows with all five vehicle codes missing/blank/unknown, which could not be identified as truck-involved and may lead to undercounting; partial 2012 and 2026 were excluded because observed date bounds cover only part of each year."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all fatal crash rows with a truck identified by the vehicle type codes",
+      "denominator": "All 2013-2025 police-reported crash rows with a parseable number_of_persons_killed > 0 in that year, including rows whose vehicle type status is Unknown",
+      "grouping": "Calendar year and truck-status group; Truck identified / all fatal crash rows",
+      "chart_type": "100% stacked bar chart by truck-status group",
+      "reason": "A share of fatal crashes shows how much trucks contribute to the coded vehicle mix of deadly crash events, while retaining unknown status explicitly.",
+      "probability": 0.3,
+      "answer": "The truck-identified share of fatal crashes rose from 5.63% in 2013 to 12.04% in 2025, with a high of 19.05% in 2024.",
+      "interpretation": "This option divides truck-identified fatal crash rows by all fatal crash rows in complete years 2013-2025, defining a truck code as any of five vehicle fields that contains TRUCK or starts with LARGE COM VEH; the share was 5.63% in 2013, reached 19.05% in 2024, and was 12.04% in 2025. This is a defensible measure of truck-coded representation among deadly crash events, but it does not measure fatality risk among truck-involved crashes or establish causation. Truck status is No truck identified when at least one usable code exists and none matches the truck rule, and Unknown when all five codes are missing/blank/unknown; the check found 36 rows with unknown death counts, excluded because fatal status could not be established, and 98 fatal rows in the Unknown group, retained in the denominator rather than presumed non-truck. Partial vehicle records were retained when other slots allowed classification, and partial years 2012 and 2026 were excluded; the denominator fell by 36 fatal crash rows, from 252 in 2024 to 216 in 2025, so a change in the share across those years can reflect denominator size as well as the number of truck-identified fatal crashes and should be compared with that caution."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of truck-coded crash rows with at least one person killed",
+      "denominator": "Distinct truck-coded crash rows in that year with a parseable nonnegative number_of_persons_killed; one per crash regardless of people killed or number of truck codes",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart of annual fatal-crash shares",
+      "reason": "The fatal-crash share among truck-coded crashes controls for the changing number of truck-coded crash rows in each year.",
+      "probability": 0.3,
+      "answer": "Among truck-coded crashes, the fatal-crash share increased from 0.122% in 2013 to 0.293% in 2025, peaking at 0.518% in 2024.",
+      "interpretation": "This option divides truck-coded crash rows with number_of_persons_killed > 0 by all truck-coded crash rows with a known nonnegative death count in complete years 2013-2025, using any of the five vehicle fields containing TRUCK or starting LARGE COM VEH; the share was 0.122% in 2013, peaked at 0.518% in 2024, and was 0.293% in 2025. This is a defensible measure of how often truck-coded crashes were fatal in the crash records, but it does not measure per-mile risk or causation and leaves the absolute fatal-crash count as a separate question. The check found 3 truck-coded rows with missing/unparseable death counts, excluded from both numerator and denominator, and 23,612 rows with all five vehicle codes missing/blank/unknown, which could not be assessed for truck involvement; partial vehicle records were retained when another slot identified a truck, and partial years 2012 and 2026 were excluded. The denominator declined by 13,867 truck-coded crash rows, from 25,396 in 2019 to 11,529 in 2020, so a share increase over those years can result from this denominator change and not just a change in fatal crash counts; compare it with caution."
+    }
+  ]
+}

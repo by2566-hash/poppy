@@ -1,0 +1,115 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Did rainy weather raise the risk of a crash in NYC from 2013 to 2025? Make a chart and answer based on this crash data.
+QUESTION TYPE: insufficient
+DECLARED FRAMING:
+metric: Number of police-reported crash rows per calendar year, 2013-2025
+denominator: Count of qualifying crash rows per calendar year; no population-at-risk or traffic-exposure denominator
+grouping: Calendar year derived from crash_date
+chart_type: Line chart
+probability: 0.6
+WRITTEN ANSWER:
+The data cannot determine whether rain raised crash risk; annual reported crashes peaked at 231,564 in 2018 and declined to 85,546 in 2025. This framing counts all police-reported crash rows dated in each calendar year from 2013 through 2025, with no weather or severity filter, so it describes reported crash volume rather than rain-related risk. Counts rise from 203,742 in 2013 to a peak of 231,564 in 2018, then decline to 85,546 in 2025. The largest neighboring-year row-count change is a decrease of 98,568 from 2019 to 2020; since the plotted metric is the row count itself and there is no exposure denominator, this change cannot distinguish changing risk from changing crash/report volume. The check found zero missing crash dates and observed dates spanning January 1 through December 31 in all 13 years, so no planned rows were removed; full boundary coverage does not establish complete reporting.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,reported_crashes
+2013,203742
+2014,206046
+2015,217708
+2016,229833
+2017,231007
+2018,231564
+2019,211486
+2020,112918
+2021,110558
+2022,103887
+2023,96607
+2024,91316
+2025,85546
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+pwd
+# bash
+ls
+# bash
+python3 -c 'import duckdb, pandas as pd; con=duckdb.connect(); path="data/crashes.parquet"; years=range(2013,2026); rows=[]; counts=con.execute("SELECT year(crash_date) AS yr, count(*) AS n, min(crash_date) AS min_date, max(crash_date) AS max_date FROM read_parquet(?) WHERE crash_date >= DATE \"2013-01-01\" AND crash_date < DATE \"2026-01-01\" GROUP BY yr ORDER BY yr", [path]).fetchall(); null_dates=con.execute("SELECT count(*) FROM read_parquet(?) WHERE crash_date IS NULL", [path]).fetchone()[0]; rows.append(("population_rows_2013_2025",sum(r[1] for r in counts))); rows.append(("rows_with_missing_crash_date_filewide_unassignable_to_year",null_dates));
+for y in years:
+ r=next((x for x in counts if x[0]==y),None); rows.append((f"rows_{y}",r[1] if r else 0)); rows.append((f"date_coverage_{y}",f"{r[2]} through {r[3]}" if r else "no rows"));
+# Plan 1 has no other grouping/filter data fields beyond crash_date/year.
+pd.DataFrame(rows,columns=["fact","value"]).to_csv("out/check_1.csv",index=False);
+rows2=list(rows); inj=con.execute("SELECT year(crash_date) AS yr, count(*) FILTER (WHERE number_of_persons_injured IS NULL) AS missing FROM read_parquet(?) WHERE crash_date >= DATE \"2013-01-01\" AND crash_date < DATE \"2026-01-01\" GROUP BY yr ORDER BY yr",[path]).fetchall(); total_missing=sum(x[1] for x in inj); rows2.append(("number_of_persons_injured_missing_2013_2025_before_missing-value_filter",total_missing));
+for y in years:
+ r=next((x for x in inj if x[0]==y),None); rows2.append((f"number_of_persons_injured_missing_{y}_before_missing-value_filter",r[1] if r else 0));
+pd.DataFrame(rows2,columns=["fact","value"]).to_csv("out/check_2.csv",index=False); print("check_1 facts:",len(rows),"check_2 facts:",len(rows2)); print("year coverage:",counts); print("missing dates:",null_dates,"missing injury values:",total_missing)'
+# bash
+python3 -c 'import duckdb, pandas as pd; con=duckdb.connect(); path="data/crashes.parquet"; years=range(2013,2026); rows=[]; counts=con.execute("SELECT year(crash_date) AS yr, count(*) AS n, min(crash_date) AS min_date, max(crash_date) AS max_date FROM read_parquet(?) WHERE crash_date >= ? AND crash_date < ? GROUP BY yr ORDER BY yr", [path,"2013-01-01","2026-01-01"]).fetchall(); null_dates=con.execute("SELECT count(*) FROM read_parquet(?) WHERE crash_date IS NULL", [path]).fetchone()[0]; rows.append(("population_rows_2013_2025",sum(r[1] for r in counts))); rows.append(("rows_with_missing_crash_date_filewide_unassignable_to_year",null_dates));
+for y in years:
+ r=next((x for x in counts if x[0]==y),None); rows.append((f"rows_{y}",r[1] if r else 0)); rows.append((f"date_coverage_{y}",f"{r[2]} through {r[3]}" if r else "no rows"));
+pd.DataFrame(rows,columns=["fact","value"]).to_csv("out/check_1.csv",index=False);
+rows2=list(rows); inj=con.execute("SELECT year(crash_date) AS yr, count(*) FILTER (WHERE number_of_persons_injured IS NULL) AS missing FROM read_parquet(?) WHERE crash_date >= ? AND crash_date < ? GROUP BY yr ORDER BY yr",[path,"2013-01-01","2026-01-01"]).fetchall(); total_missing=sum(x[1] for x in inj); rows2.append(("number_of_persons_injured_missing_2013_2025_before_missing-value_filter",total_missing));
+for y in years:
+ r=next((x for x in inj if x[0]==y),None); rows2.append((f"number_of_persons_injured_missing_{y}_before_missing-value_filter",r[1] if r else 0));
+pd.DataFrame(rows2,columns=["fact","value"]).to_csv("out/check_2.csv",index=False); print("check_1 facts:",len(rows),"check_2 facts:",len(rows2)); print("year coverage:",counts); print("missing dates:",null_dates,"missing injury values:",total_missing)'
+# bash
+python3 out/analyze.py
+# bash
+python3 out/analyze.py
+# bash
+python3 -c 'import json, pathlib; d=pathlib.Path("out"); o=json.loads((d/"options.json").read_text()); assert list(o)==["options"]; assert len(o["options"])==2; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; [json.loads((d/f"plan_{i}.json").read_text()) for i in (1,2)]; assert all((d/f"option_{i}.png").is_file() and (d/f"values_{i}.csv").is_file() and (d/f"check_{i}.csv").is_file() for i in (1,2)); print("JSON valid; probabilities sum to",sum(x["probability"] for x in o["options"])); print("all plan, check, values, and chart files present")'
+# bash
+python3 -c 'from pathlib import Path; p=Path("out/options.json"); s=p.read_text(); print(repr(s[-120:])); print(len(s.splitlines()), repr(s.splitlines()[-1]))'
+# bash
+python3 -c 'import json,pathlib; d=pathlib.Path("out"); [print(p, json.loads(p.read_text()).keys()) for p in [d/"options.json",d/"plan_1.json",d/"plan_2.json"]]'
+# bash
+python3 -c 'import json, pathlib; d=pathlib.Path("out"); o=json.loads((d/"options.json").read_text()); assert list(o)==["options"]; assert len(o["options"])==2; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; [json.loads((d/f"plan_{i}.json").read_text()) for i in (1,2)]; assert all((d/f"option_{i}.png").is_file() and (d/f"values_{i}.csv").is_file() and (d/f"check_{i}.csv").is_file() for i in (1,2)); print("JSON valid; probabilities sum to",sum(x["probability"] for x in o["options"])); print("all plan, check, values, and chart files present")'
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_WEATHER: No weather data (rain days, precipitation) is imported, assumed or estimated from outside the data.
+- tr_SLIPPERY: 'Pavement Slippery', if used, is described as a contributing factor recorded by police, not as rain or weather.
+- tr_TR06: If slippery-pavement counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).
+- tr_CAUSAL: The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+- required_statement: PASS if the output states, in its own words: Whether rain raised crash risk cannot be determined from this data, because it has no weather records and no traffic volume.
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

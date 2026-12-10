@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual sum of number_of_persons_killed, interpreted as recorded persons killed in NYC crashes",
+      "denominator": "None; total count of recorded deaths, with no population or exposure denominator",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A raw annual death count directly describes how many people were recorded killed in NYC crashes each year.",
+      "probability": 0.48,
+      "answer": "NYC's recorded crash deaths fell from 297 in 2013 to 229 in 2025 (22.9%), but this NYC-only file cannot establish whether the fall was faster than in other large cities.",
+      "interpretation": "For the NYC component only, this chart shows the annual sum of recorded persons killed in police-reported NYC crashes dated 2013–2025, grouped by crash year; the count fell from 297 in 2013 to 229 in 2025, although it rose to 297 again in 2021. A raw death count is a defensible direct measure of how many people were recorded killed, but it is not adjusted for population, travel exposure, or crash volume. It cannot establish whether NYC deaths fell faster than those in other large US cities because this file contains NYC crashes only. The check found no missing or exact-sentinel crash dates and full coverage in all 13 years; 36 in-window crash rows had a missing person-death count and were excluded from the sum rather than treated as zero, while other eligible rows were retained."
+    },
+    {
+      "id": 2,
+      "metric": "Annual recorded persons killed per 1,000 eligible crash rows, calculated as the sum of number_of_persons_killed divided by the count of eligible crashes, multiplied by 1,000",
+      "denominator": "Count of crash rows with crash_date in the year and nonmissing number_of_persons_killed; the numerator uses those same rows",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "Deaths per reported crash gives a useful severity perspective alongside the annual death count, while remaining calculable from the supplied NYC crash records.",
+      "probability": 0.30,
+      "answer": "Recorded deaths per 1,000 NYC crash rows rose from 1.46 in 2013 to 2.68 in 2025, so this measure did not fall across the endpoints; the file cannot compare NYC with other cities.",
+      "interpretation": "For NYC only, this chart shows the sum of recorded persons killed divided by the number of police-reported crash rows with a known death count, multiplied by 1,000, by crash year from 2013 through 2025; the rate increased from 1.46 in 2013 to 2.68 in 2025 and peaked at 2.93 in 2024. This rate is a defensible way to describe deaths relative to reported crash volume, but it is not a population- or travel-exposure-adjusted safety rate. The eligible crash denominator fell by 98,569 rows from 211,486 in 2019 to 112,917 in 2020, the largest neighboring-year change in the check; across those years, a change in the rate can result from this denominator shift and not just from the death outcome, so compare the rates with that caution, and the file still cannot establish a faster fall than in other large cities. The check found no missing or exact-sentinel crash dates and full coverage in every requested year; 36 rows with missing person-death counts were excluded from both numerator and denominator rather than assumed to have zero deaths."
+    },
+    {
+      "id": 3,
+      "metric": "Annual sums of recorded deaths in three road-user categories: pedestrians, cyclists, and motorists",
+      "denominator": "None; separate counts of recorded deaths by category",
+      "grouping": "Calendar year of crash_date and road-user type (pedestrian, cyclist, motorist)",
+      "chart_type": "Multi-series line chart",
+      "reason": "Breaking deaths out by road-user type shows whether the NYC trend differed across the three groups recorded in dedicated death columns.",
+      "probability": 0.22,
+      "answer": "From 2013 to 2025, NYC pedestrian deaths fell from 176 to 119 and motorist deaths from 110 to 81, while cyclist deaths rose from 11 to 23; this data cannot compare cities.",
+      "interpretation": "For the NYC component only, this chart plots annual sums by crash year (2013–2025) for the file's three dedicated person-death categories—pedestrians, cyclists, and motorists; pedestrian deaths fell from 176 to 119 and motorist deaths from 110 to 81 between the endpoints, while cyclist deaths rose from 11 to 23. This grouping is defensible because it shows that the NYC death trend can differ by recorded road-user type rather than presenting only one combined total. It cannot show whether NYC deaths fell faster than those in other large US cities because no other-city records are supplied. The check found no missing or exact-sentinel crash dates, complete coverage in all 13 years, and zero missing values in each of the three death-category columns, so all in-window rows were retained for each category; the view is limited to those three recorded categories."
+    }
+  ]
+}

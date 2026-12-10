@@ -1,0 +1,4 @@
+The data can support crash-level comparisons, but not a per-trip safety rate. The vehicle-type labels also shift notably across years, so I’m treating “private car” as an explicit passenger-car-code proxy and will make the overlap, coding changes, and missing exposure data clear.
+ANSWER:
+1. Taxi-coded crashes had a lower share with any reported injury or death than passenger-car-coded crashes in 2013–2016, but a higher share from 2017 onward (52.17% vs. 41.12% in 2025); this crash-row comparison cannot establish safety per trip (`out/option_1.png`).
+2. Fatal-crash shares fluctuate without a consistent taxi advantage (in 2025, 0.190% for taxi-coded crashes vs. 0.199% for passenger-car-coded crashes); this also cannot establish safety per trip (`out/option_2.png`).

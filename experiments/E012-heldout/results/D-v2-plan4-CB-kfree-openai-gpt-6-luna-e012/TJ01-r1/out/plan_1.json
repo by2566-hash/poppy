@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer_question": "partly: age-specific likelihood cannot be measured because no pedestrian age or person-level pedestrian records are present; the data can show annual pedestrian deaths in reported crashes",
+    "metric": "annual count of pedestrians killed, calculated as the sum of number_of_pedestrians_killed",
+    "denominator": "none; this is a count, not a rate",
+    "population": "all police-reported crash rows in calendar years 2013 through 2025 with a nonmissing number_of_pedestrians_killed value",
+    "filters": "crash_date calendar year from 2013 through 2025; exclude rows where number_of_pedestrians_killed is missing from the sum and disclose their count",
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": "The plan years contain 2,132,218 crash rows, and all have a nonmissing crash date and number_of_pedestrians_killed value, so the outcome filter removes no rows (0/2,132,218, or 0%). No rows in the source have either checked date sentinel (1900-01-01 or 1970-01-01); crash_date is DATE-typed, so text unknowns and impossible date strings cannot occur. Each year's observed endpoints span January 1 through December 31, including 2025; this endpoint check does not establish that reporting is complete. The file has no pedestrian age or person-level pedestrian records, so it cannot support an older-versus-younger comparison.",
+  "decisions": "Keep all plan-year crash rows; no missing crash dates or pedestrian-death counts and no checked sentinel dates were found, so nothing is excluded for these issues. Retain zero-valued outcome records in the sum without tabulating their frequency. Treat full-year observed endpoints as a coverage check only, not proof of completeness; disclose the age and person-denominator limitation.",
+  "final_plan": {
+    "can_answer_question": "partly: the age-specific likelihood comparison is not answerable because the file has no pedestrian age or person-level pedestrian denominators; it can describe total pedestrian fatalities in reported crashes by year",
+    "metric": "annual count of pedestrians killed, calculated by summing number_of_pedestrians_killed across crash rows",
+    "denominator": "none; an annual count, not a rate",
+    "population": "all police-reported crash rows dated in calendar years 2013–2025; all rows have a nonmissing pedestrian-death count in the check",
+    "filters": "crash_date in calendar years 2013–2025; no additional rows excluded",
+    "years": "calendar years 2013–2025 inclusive, grouped by year(crash_date)",
+    "grouping": "calendar year of crash_date",
+    "limitations": "No pedestrian age or person-level pedestrian exposure is available, so the data cannot compare older and younger pedestrians' likelihood of death. Death totals are counts across police-reported crash records, and observed Jan 1–Dec 31 endpoints do not prove complete reporting. The check found 0 missing pedestrian-death values and 0 missing crash dates among 2,132,218 plan-year rows; no rows were dropped."
+  }
+}

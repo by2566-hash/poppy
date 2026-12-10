@@ -1,0 +1,32 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the file does not directly measure road rage, but contributing-factor entries can identify crashes reported with the label Aggressive Driving/Road Rage",
+    "metric": "annual share of all crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 entry exactly equal to Aggressive Driving/Road Rage",
+    "denominator": "all validly dated crash rows in the same calendar year, including rows without the proxy label",
+    "population": "all police-reported NYC motor vehicle crash rows in each calendar year represented in the file; each proxy crash is counted once in the numerator, even if the label appears in multiple factor fields",
+    "filters": ["crash_date is a valid date"],
+    "years": "all calendar years represented by crash_date in the file; identify any partial first or last year in the data check",
+    "grouping": "calendar year of crash_date",
+    "proxy_definition": "at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Aggressive Driving/Road Rage"
+  },
+  "data_check_review": {
+    "facts": {
+      "years_and_rows": "The file covers 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and is partial; 2026 has 36,424 rows and is partial. The 13 full calendar years 2013-2025 contain 2,132,218 rows. crash_date is nonmissing on all 2,269,187 file rows.",
+      "factor_fields": "In the final 2013-2025 population, NULL/blank/unknown-or-Unspecified counts are recorded for all five factor fields in check_2.csv. Unspecified alone occurs 687,036 times in factor 1, 1,495,174 in factor 2, 144,122 in factor 3, 33,484 in factor 4, and 9,198 in factor 5; factor fields 1-3 also contain 111, 27, and 4 numeric-looking values respectively that are impossible as category labels.",
+      "denominator": "Per-year total crash-row denominator counts are in check_2.csv. The largest adjacent-year change in denominator rows during 2013-2025 is a decrease of 98,568 from 2019 to 2020."
+    },
+    "decisions": "Exclude the incomplete 2012 and 2026 years so only complete calendar years are compared. Keep all crash rows in the share denominator, including rows whose contributing-factor fields are missing, Unspecified, or contain numeric-looking impossible categories. Such factor values do not count as road-rage tagged unless another field has the exact label; count a crash once in the numerator even if multiple factor fields match.",
+    "change": "Narrow the initial all-represented-years plan to complete calendar years 2013-2025 because 2012 and 2026 are partial."
+  },
+  "final_plan": {
+    "can_answer": "partly: estimates the share of police-reported crashes tagged Aggressive Driving/Road Rage, not the share of road-rage incidents or all aggressive driving",
+    "metric": "annual percentage of all crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Aggressive Driving/Road Rage",
+    "denominator": "All police-reported crash rows with a date in the same complete calendar year",
+    "population": "all police-reported NYC crash rows dated in complete calendar years 2013-2025",
+    "filters": ["crash_date falls in 2013-2025"],
+    "years": "2013-2025 inclusive; 2012 and 2026 excluded because their observed dates cover only part of the calendar year",
+    "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+    "proxy_definition": "numerator is crash rows with at least one of the five contributing_factor_vehicle fields exactly equal to Aggressive Driving/Road Rage; each crash row is counted once",
+    "limitations": "The label is a police-reported contributing-factor proxy, not a direct measurement of road rage, motive, or every aggressive-driving event. Factor fields are often NULL or Unspecified; those rows stay in the denominator and count as untagged unless another field has the exact proxy label. A small number of numeric-looking impossible categories are retained and handled the same way. 2012 and 2026 are partial and excluded. Changes in total crash reporting/volume affect the denominator."
+  }
+}

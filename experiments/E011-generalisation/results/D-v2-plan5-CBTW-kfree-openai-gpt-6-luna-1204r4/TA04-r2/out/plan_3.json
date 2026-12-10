@@ -1,0 +1,13 @@
+{
+  "status": "final",
+  "answerability": "partly: the data can show the annual injury burden per crash among crashes with distraction recorded, but it cannot determine whether distracted driving itself worsened or establish injury risk per trip or mile.",
+  "metric": "Sum of number_of_persons_injured divided by the number of distraction-recorded crash rows with a nonmissing number_of_persons_injured value, reported as injured persons per crash.",
+  "denominator": "Distraction-recorded crash rows with a nonmissing number_of_persons_injured value for that year.",
+  "population": "Police-reported NYC crash rows in which at least one of the five contributing-factor fields is exactly 'Driver Inattention/Distraction'; injury outcome missing rows are omitted from both numerator and denominator.",
+  "filters": "Retain only crashes with the exact distraction label in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5; omit rows with missing number_of_persons_injured from this rate.",
+  "years": "Full calendar years 2013-2025; exclude 2012 and 2026 because the file covers only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11, respectively.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_meaning_and_decisions": "The factor fields contain frequent NULL/blank/Unspecified entries, especially fields 2-5; use exact-label crashes only and count other/missing factor rows as not recorded as distraction, not as proof that distraction was absent. contributing_factor_vehicle_1 missing/unknown share falls from 58.6% in 2013 to 21.8% in 2017, including 45.0% in 2015 versus 28.0% in 2016; retain the years but disclose the recording discontinuity. Numeric-only entries occur in contributing factor fields 1-3 in 2016 (111, 27, and 4 rows); these are not exact-label matches. One of the distraction-recorded crash rows in 2021 has a missing number_of_persons_injured value; omit only that row from both rate numerator and denominator. Exclude partial 2012 and 2026 years.",
+  "initial_plan_change": "After checking date coverage, narrowed the planned years from all represented years to complete calendar years 2013-2025; define the denominator as crashes with nonmissing injury count, omitting the single missing outcome in 2021.",
+  "limitations": "This is injuries per distraction-recorded crash, not injury risk per trip/mile and not a measure of all distracted driving; numerator outcomes are crash-level reported person-injury counts, and factor recording changes may alter which crashes qualify."
+}

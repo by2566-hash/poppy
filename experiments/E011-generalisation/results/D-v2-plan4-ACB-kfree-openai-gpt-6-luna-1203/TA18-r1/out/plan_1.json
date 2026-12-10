@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can compare recorded person deaths per Manhattan crash over time, but cannot measure exposure-adjusted risk, explain causes, or establish why any change occurred",
+    "metric": "recorded persons killed per 100 eligible Manhattan crash records",
+    "denominator": "count of Manhattan crash rows with a non-NULL number_of_persons_killed value in the year",
+    "population": "police-reported crashes in Manhattan; each row is one crash record, and the summed outcome is persons reported killed",
+    "filters": ["crash_date year >= 2013", "borough trimmed and case-normalized equals MANHATTAN", "number_of_persons_killed is not NULL"],
+    "years": "2013 through the last fully covered calendar year in the file, to be set after the coverage check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "scope_and_facts": "The file has records from 2013-01-01 through 2026-06-11. The first year begins on January 1, while 2026 is partial by its observed date bound. For 2013-2025 there are 2,132,218 NYC crash rows; 659,713 (30.94%) have borough NULL, blank, or an unknown-style label before the borough filter. There are 322,466 Manhattan-labeled rows; six have number_of_persons_killed missing (three in 2017 and three in 2018). The resulting eligible population has 322,460 rows. See check_1.csv for annual counts.",
+    "decisions": "Use complete calendar years 2013-2025 and exclude 2026 because it is observed only through June 11. Exclude rows whose borough is missing or unknown because the data cannot establish whether they are Manhattan; this necessarily omits any Manhattan crashes among those records. Exclude the six Manhattan-labeled rows missing number_of_persons_killed from both the summed numerator and row denominator. No value-frequency check was made on the fatality column because this plan sums it, as required by the check protocol."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures recorded persons killed per reported Manhattan crash record, not risk per trip, distance, or population, and the data cannot establish the cause of any change",
+    "metric": "100 times the sum of number_of_persons_killed divided by the count of eligible Manhattan crash rows, reported as recorded persons killed per 100 eligible crash records",
+    "denominator": "count of Manhattan crash rows with a non-NULL number_of_persons_killed value in that calendar year",
+    "population": "police-reported crashes with borough trimmed and case-normalized to MANHATTAN and a non-NULL number_of_persons_killed; numerator counts reported persons killed across those crash records",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "borough trimmed and case-normalized equals MANHATTAN", "number_of_persons_killed is not NULL"],
+    "years": "2013-2025 inclusive; 2026 is excluded as partial through 2026-06-11",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The 659,713 NYC records (30.94% of 2,132,218 rows in 2013-2025) with missing or unknown borough are omitted before identifying Manhattan. Six of 322,466 Manhattan-labeled records (0.0019%) lack number_of_persons_killed and are excluded from numerator and denominator. The data counts crash records, not traffic exposure, and this descriptive series cannot establish causality."
+  }
+}

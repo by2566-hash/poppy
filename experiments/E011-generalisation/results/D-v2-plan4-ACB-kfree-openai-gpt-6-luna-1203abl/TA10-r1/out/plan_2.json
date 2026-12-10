@@ -1,0 +1,40 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: can describe the share of all police-reported NYC crash records that have a recorded motorcycle vehicle type; cannot establish whether motorcycle travel became riskier or explain changes in rider exposure.",
+    "metric": "Annual percentage of eligible crash records with at least one vehicle_type_code1–vehicle_type_code5 whose normalized value is MOTORCYCLE.",
+    "denominator": "All police-reported crash records with a usable crash_date in the analyzed complete calendar years; numerator is the subset with at least one recorded MOTORCYCLE type code.",
+    "population": "All police-reported NYC crash records with a usable crash_date in the analyzed complete calendar years, including records without a recorded motorcycle type.",
+    "filters": ["A record is in the numerator if any of vehicle_type_code1–vehicle_type_code5, after trimming and uppercasing, equals MOTORCYCLE; no motorcycle code is not treated as proof that a motorcycle was absent."],
+    "years": "All complete calendar years represented by crash_date in the file; exclude any boundary year that the data check identifies as covered only in part. Grouping year is calendar year from crash_date.",
+    "grouping": "Calendar year.",
+    "chart_type": "Line chart of annual share of crash records, expressed as a percentage."
+  },
+  "data_check_assessment": {
+    "facts": {
+      "file_date_range": "2012-07-01 through 2026-06-11; 0 crash_date values missing, 0 dates equal to the checked defaults 1900-01-01 or 1970-01-01, and impossible dates cannot occur in the DATE column.",
+      "partial_years": "2012 is represented from July 1 and 2026 only through June 11; exclude both. Analyze complete calendar years 2013–2025.",
+      "vehicle_type_missing_or_unknown_rows_in_2013_2025_before_filter": {
+        "vehicle_type_code1": {"null_or_blank": 16393, "unknown_or_default_token": 16964, "combined": 33357},
+        "vehicle_type_code2": {"null_or_blank": 439278, "unknown_or_default_token": 71800, "combined": 511078},
+        "vehicle_type_code3": {"null_or_blank": 1983647, "unknown_or_default_token": 2843, "combined": 1986490},
+        "vehicle_type_code4": {"null_or_blank": 2097997, "unknown_or_default_token": 504, "combined": 2098501},
+        "vehicle_type_code5": {"null_or_blank": 2122762, "unknown_or_default_token": 83, "combined": 2122845}
+      },
+      "all_five_vehicle_type_fields_missing_or_unknown": 23612,
+      "denominator_rows_2019_and_2020": {"2019": 211486, "2020": 112918, "change": -98568}
+    },
+    "meaning_and_decisions": "The two file-edge years are excluded because the file only covers part of each. The denominator keeps all crash records from 2013–2025, including rows with blank/unknown vehicle-type slots; only exact recorded MOTORCYCLE codes enter the numerator. There are 23,612 rows with all five vehicle-type fields missing/unknown, which remain in the denominator but are not assumed to be non-motorcycle crashes; this can make the identified-code share lower than the true motorcycle-involved share. Empty later slots can also mean no additional vehicle was recorded, so per-slot blank counts are disclosed rather than used to drop records. The denominator has its largest adjacent-year change from 2019 to 2020, down 98,568 rows; compare the shares with that denominator change in mind."
+  },
+  "final_plan": {
+    "can_answer": "partly: measures the share of reported crash records with recorded motorcycle-code involvement, not total motorcycle crash incidence, motorcycle travel exposure, or risk per rider, vehicle, trip, or distance.",
+    "metric": "Annual percentage of all dated crash records with at least one of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equal to MOTORCYCLE.",
+    "denominator": "All police-reported NYC crash records with a non-null crash_date in complete calendar years 2013–2025; numerator is the subset with an exact MOTORCYCLE code in any of the five vehicle type fields.",
+    "population": "All police-reported NYC crash records with a non-null crash_date in complete calendar years 2013–2025, including records without a recorded motorcycle code.",
+    "filters": ["Include all crash records in the denominator regardless of vehicle-type fields.", "A record enters the numerator if any of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equals MOTORCYCLE."],
+    "years": "Calendar years 2013–2025 inclusive. Exclude 2012 (file starts 2012-07-01) and 2026 (file ends 2026-06-11) as partial years. Exclude records with null crash_date; the check found 0 such records.",
+    "grouping": "Calendar year from crash_date.",
+    "chart_type": "Line chart of annual share, expressed as a percentage.",
+    "limitations": "This is the share of crash records with an explicitly recorded MOTORCYCLE vehicle code, not the share of all actual motorcycle-involved crashes if type codes are missing or use another label. The check found 23,612 records in 2013–2025 with all five vehicle-type fields missing/unknown; these stay in the denominator but are not treated as known non-motorcycle crashes. The denominator is total reported crashes, not motorcycle exposure, and 2012 and 2026 are partial and excluded."
+  }
+}

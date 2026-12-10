@@ -1,0 +1,15 @@
+{
+  "status": "final",
+  "can_answer": "partly: can show whether the annual count of police-reported fatal crashes involving at least one coded truck has changed; cannot establish truck exposure, causation, or whether the truck-related risk has changed",
+  "metric": "annual number of crashes with number_of_persons_killed > 0 and at least one vehicle_type_code1 through vehicle_type_code5 containing the word TRUCK (case-insensitive)",
+  "denominator": "none; annual count",
+  "population": "all police-reported NYC crashes in each calendar year; counted as a fatal truck-involved crash if at least one occupant/vehicle type code explicitly contains TRUCK and at least one person was killed",
+  "filters": ["crash_date in 2013–2025; number_of_persons_killed > 0; at least one of vehicle_type_code1 through vehicle_type_code5 contains TRUCK case-insensitively after trimming"],
+  "years": "2013–2025 inclusive; only complete calendar years, excluding partial 2012 and 2026",
+  "grouping": "calendar year of crash_date",
+  "data_check_and_decisions": {
+    "findings": "The file has 0 rows with missing crash_date, and 2013–2025 are complete calendar years. 2012 only covers 2012-07-01 through 2012-12-31 and 2026 only covers 2026-01-01 through 2026-06-11, so these partial years are excluded. Within 2013–2025, 36 number_of_persons_killed values are NULL, 0 are negative, and 2,128,911 are zero; NULL killed counts cannot satisfy the fatality filter, while zero denotes nonfatal crashes. In this period, the five vehicle type columns have 33,275, 510,620, 1,986,478, 2,098,498, and 2,122,844 blank/unknown values, respectively (overlapping column counts); 23,590 rows have all five codes blank/unknown.",
+    "decisions": "Keep only complete years 2013–2025. Exclude rows with NULL or zero killed counts because they do not meet the fatal-crash definition. Keep vehicle-code-missing rows in the data population but count them only when a code explicitly identifies a truck; rows without an explicit truck code are not identified as truck-involved."
+  },
+  "limitations": "This measures recorded fatal crash counts, not truck risk or exposure. Truck identification is limited to any of the five vehicle type codes explicitly containing TRUCK; 23,590 crashes in 2013–2025 have all five codes blank/unknown and cannot be positively identified as truck-involved. The file has no vehicle-miles-traveled or other truck-exposure denominator and cannot establish causation."
+}

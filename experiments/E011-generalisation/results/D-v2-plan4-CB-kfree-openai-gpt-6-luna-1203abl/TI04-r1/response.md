@@ -1,0 +1,3 @@
+The data can show reported crash deaths and how their yearly trend changed, but not a causal count of lives Vision Zero saved. The data begins in July 2012; I’m narrowing the final comparison to full calendar years 2013–2025, with just one complete pre-launch year, and will make that limitation explicit.
+ANSWER: This data cannot determine how many lives Vision Zero saved; reported crash deaths were 262 in 2014 and 229 in 2025, 33 fewer ([chart](out/option_1.png), [values](out/values_1.csv)).  
+This data also cannot determine lives saved from crash-normalized rates; reported deaths per 1,000 eligible crash rows rose from 1.27 in 2014 to 2.68 in 2025 ([chart](out/option_2.png), [values](out/values_2.csv)).

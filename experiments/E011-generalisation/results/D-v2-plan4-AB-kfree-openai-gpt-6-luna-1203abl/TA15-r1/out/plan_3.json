@@ -1,0 +1,43 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "answerability": "partly: the file can show the share of reported pedestrian casualties killed by day of week and hour, a conditional severity measure, but not risk per pedestrian exposure",
+    "metric": "pedestrian deaths divided by pedestrian casualties (injuries plus deaths), expressed as deaths per 100 casualties",
+    "denominator": "reported pedestrian casualties in the same weekday-hour cell; cells with no casualties have no defined share",
+    "population": "all police-reported motor vehicle crash rows in complete calendar years with valid crash date and time and nonmissing pedestrian injury and death counts; calculate the cell share from summed reported pedestrian deaths and injuries",
+    "filters": [
+      "complete calendar years only",
+      "valid crash_date",
+      "valid crash_time",
+      "both pedestrian outcome counts nonmissing"
+    ],
+    "years": "all complete calendar years represented in the file; exclude any partial boundary year",
+    "grouping": "weekday (Monday through Sunday) by local crash hour (00:00\u201300:59 through 23:00\u201323:59); aggregate across included years"
+  },
+  "data_check": {
+    "facts_file": "check_3.csv",
+    "meaning_and_decisions": {
+      "calendar_coverage": "Boundary years without both January 1 and December 31 in the observed date extent are excluded; complete years are retained. This checks partial boundary years, not possible unobserved gaps within a year.",
+      "crash_date": "Null dates cannot be assigned to a year and are excluded; DATE-typed dates have no other impossible values in the selected complete-year population. The explicitly checked 0001/1900/1970 sentinels are reported; no sentinel is treated as a usable date.",
+      "crash_time": "Rows with missing times cannot be placed in weekday-hour cells and are excluded. Midnight is a valid hour and is retained rather than treated as missing/default; its count is disclosed.",
+      "outcomes": "Rows missing any outcome count used by this framing are excluded, not imputed as zero. Missing counts are reported overall and by year."
+    },
+    "changes": "No filter change: use complete calendar years only, exclude missing time and required outcome fields, retain valid midnight observations."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures how often reported pedestrian casualties are fatal, conditional on a reported pedestrian casualty, not danger per pedestrian, walking trip, or time exposed",
+    "metric": "pedestrian deaths as a percentage of all pedestrian casualties, with casualties defined as reported pedestrian injuries plus deaths",
+    "denominator": "all reported pedestrian casualties in each weekday-hour cell; cells with zero casualties are undefined and shown blank",
+    "population": "2,132,218 police-reported motor vehicle crash rows dated 2013\u20132025 with valid crash date/time and both pedestrian counts nonmissing; zero-casualty rows are retained in population but do not enter the share denominator",
+    "filters": [
+      "calendar years 2013\u20132025",
+      "valid crash_date",
+      "valid crash_time",
+      "nonmissing number_of_pedestrians_injured and number_of_pedestrians_killed"
+    ],
+    "years": "complete calendar years 2013 through 2025, aggregated",
+    "grouping": "weekday by recorded crash hour; weekend means Saturday or Sunday by calendar date; late night means 22:00\u201305:59 by recorded hour, with the day assigned by the crash date",
+    "chart_type": "weekday-by-hour heatmap of pedestrian deaths per 100 reported pedestrian casualties",
+    "limitations": "This is a conditional severity share, not an exposure-based pedestrian danger rate, and cells with few casualties can have unstable shares. The date extent identifies 2012-07-01\u20132012-12-31 and 2026-01-01\u20132026-06-11 as partial years, so both are excluded; 0 crash dates are null and 0 eligible rows have missing time or either pedestrian outcome count. There are 23,787 eligible midnight records (about 1.1% of the 2,132,218 rows); midnight is retained as valid but could include defaulted times, so that cell needs caution."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percent of crash rows with one or more of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 containing 'distraction', 'cell phone', or 'texting' (case-insensitive)",
+      "denominator": "All police-reported NYC crash rows dated in each complete calendar year 2013-2025, including rows with missing-like or Unspecified factor values",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A share adjusts the reported-factor count for changes in the annual number of crash reports.",
+      "probability": 0.4,
+      "answer": "The explicitly distraction-coded share rose from 13.51% in 2013 to 28.12% in 2019, then remained near 26.5-27.1% in 2022-2025 (26.75% in 2025), indicating an early increase but not a steady recent worsening.",
+      "interpretation": "This framing answers whether the share of NYC motor-vehicle crash reports with an explicitly distraction-coded factor has risen: it increased from 13.51% in 2013 to a 28.12% peak in 2019 and was 26.75% in 2025. It counts each crash row once when any of the five contributing-factor fields contains 'distraction', 'cell phone', or 'texting' (case-insensitive), divided by all crash rows in that calendar year; this adjusts for report volume but cannot establish how much distracted driving actually occurred. The check found 2012 is partial (July 1-December 31; 100,545 rows) and 2026 is partial (January 1-June 11; 36,424 rows), so both are excluded; missing-like values range from 84.21%-90.50% in factor 2 and 99.31%-99.98% in factors 3-5, while all crash rows remain in the denominator and missing-like/Unspecified values do not qualify. contributing_factor_vehicle_1 missing-like rows fell from 98,047/217,708 (45.04%) in 2015 to 64,251/229,833 (27.96%) in 2016, and the hand-held phone label's capitalization and the appearance of 'Texting' also change around 2016, so movement across those years may reflect recording rather than the outcome; further, the all-crash denominator fell by 98,568 rows from 2019 (211,486) to 2020 (112,918), so a rise or fall in the share across those years can reflect this denominator shift and not only the outcome, and is compared with that caution.",
+      "data_caveats": [
+        {
+          "column": "crash_date",
+          "found": "No missing dates; available coverage is 2012-07-01 through 2026-06-11, leaving 2012 (100,545 rows) and 2026 (36,424 rows) partial.",
+          "limits": "Partial years are excluded from the annual comparison because they do not represent full-year crash populations."
+        },
+        {
+          "column": "crash_date (annual population size)",
+          "found": "Full-year rows dropped by 98,568 between 2019 (211,486) and 2020 (112,918).",
+          "limits": "The share's denominator changes substantially across this pair, so the comparison is interpreted with the shift in report volume in mind."
+        },
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing-like entries changed from 58.59% in 2013 to 21.76% in 2017, including a drop from 45.04% (98,047 rows) in 2015 to 27.96% (64,251 rows) in 2016; 'Cell Phone (hand-held)' is used through 2015, 'Cell Phone (hand-Held)' appears in 2016 onward, and 'Texting' first appears in 2016.",
+          "limits": "Many unknown primary factors are treated as non-matches, and changing completeness or labels can alter the reported share independently of actual distracted driving; case-insensitive matching handles the hand-held capitalization variant."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing-like values ranged from 84.21% in 2015 to 90.50% in 2013 (89.12% in 2021 and 86.99% in 2025).",
+          "limits": "Distraction listed only in a second factor is often unavailable and may be missed."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing-like values ranged from 99.31% in 2024 to 99.67% in 2013.",
+          "limits": "A third-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing-like values ranged from 99.84% in 2024 to 99.94% in 2013.",
+          "limits": "A fourth-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing-like values ranged from 99.95% in 2020 to 99.98% in 2014.",
+          "limits": "A fifth-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+          "found": "The columns are open-text categories and the data description supplies no valid-value list, so impossible or alternate labels cannot be independently assessed; the check also found capitalization variation in hand-held phone labels.",
+          "limits": "The text rule captures the observed distraction/cell-phone/texting labels but may miss other labels that do not contain those terms."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Annual count of crash rows with one or more of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 containing 'distraction', 'cell phone', or 'texting' (case-insensitive)",
+      "denominator": "Not applicable; this is an annual count, with the full-year crash population reported alongside for context",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The number of explicitly distraction-coded crash reports directly shows the recorded annual burden, even though it does not adjust for total crash volume.",
+      "probability": 0.35,
+      "answer": "The count rose from 27,521 in 2013 to a peak of 61,798 in 2018, then fell to 22,881 in 2025, below its 2013 level, so coded crash counts do not show worsening over the full period.",
+      "interpretation": "This framing answers whether the annual number of NYC motor-vehicle crash reports explicitly coded with a distraction-related factor has grown: it peaked at 61,798 in 2018 after 27,521 in 2013, then declined to 22,881 in 2025. A crash is counted once if any of the five contributing-factor fields contains 'distraction', 'cell phone', or 'texting' (case-insensitive); this shows coded report counts directly but leaves the rate of distracted driving and uncoded cases unanswered. The check found 2012 is partial (July 1-December 31; 100,545 rows) and 2026 is partial (January 1-June 11; 36,424 rows), so they are excluded; the full-year population rows remain eligible, but missing-like values do not qualify and affect 84.21%-90.50% of factor-2 values and 99.31%-99.98% of factor-3-through-5 values. Total crash rows fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, so count changes across those years can reflect total crash-report volume rather than the outcome; contributing_factor_vehicle_1 missing-like entries also fell from 45.04% in 2015 to 27.96% in 2016, so changes across that break can reflect how the factor was recorded rather than the outcome.",
+      "data_caveats": [
+        {
+          "column": "crash_date",
+          "found": "No missing dates; available coverage is 2012-07-01 through 2026-06-11, leaving 2012 (100,545 rows) and 2026 (36,424 rows) partial.",
+          "limits": "Partial years are excluded from the annual comparison because they do not represent full-year crash populations."
+        },
+        {
+          "column": "crash_date (annual population size)",
+          "found": "Full-year rows dropped by 98,568 between 2019 (211,486) and 2020 (112,918).",
+          "limits": "An annual count can fall because there were fewer crash reports overall, even if the share of reports with a distraction-related factor did not fall."
+        },
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing-like entries changed from 58.59% in 2013 to 21.76% in 2017, including a drop from 45.04% (98,047 rows) in 2015 to 27.96% (64,251 rows) in 2016; 'Cell Phone (hand-held)' is used through 2015, 'Cell Phone (hand-Held)' appears in 2016 onward, and 'Texting' first appears in 2016.",
+          "limits": "Many unknown primary factors do not qualify, and changing completeness or labels can alter coded counts independently of actual distracted driving; case-insensitive matching handles the hand-held capitalization variant."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing-like values ranged from 84.21% in 2015 to 90.50% in 2013 (89.12% in 2021 and 86.99% in 2025).",
+          "limits": "Distraction listed only in a second factor is often unavailable and may be missed."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing-like values ranged from 99.31% in 2024 to 99.67% in 2013.",
+          "limits": "A third-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing-like values ranged from 99.84% in 2024 to 99.94% in 2013.",
+          "limits": "A fourth-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing-like values ranged from 99.95% in 2020 to 99.98% in 2014.",
+          "limits": "A fifth-factor-only distraction is very rarely observable in these records."
+        },
+        {
+          "column": "contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+          "found": "The columns are open-text categories and the data description supplies no valid-value list, so impossible or alternate labels cannot be independently assessed; the check also found capitalization variation in hand-held phone labels.",
+          "limits": "The text rule captures the observed distraction/cell-phone/texting labels but may miss other labels that do not contain those terms."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "metric": "Annual percent of crash rows whose contributing_factor_vehicle_1 contains 'distraction', 'cell phone', or 'texting' (case-insensitive)",
+      "denominator": "All police-reported NYC crash rows dated in each complete calendar year 2013-2025, including rows with missing-like or Unspecified primary factors",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The primary-factor-only share gives a narrower, consistent definition based on the first reported contributing factor.",
+      "probability": 0.25,
+      "answer": "The primary-factor share rose from 12.76% in 2013 to a peak of 26.67% in 2019 and was 24.95% in 2025, showing an early rise but no continuing increase from its peak.",
+      "interpretation": "This framing answers whether distraction is increasingly reported as the primary contributing factor: the share rose from 12.76% in 2013 to 26.67% in 2019 and was 24.95% in 2025. It counts a motor-vehicle crash only when contributing_factor_vehicle_1 contains 'distraction', 'cell phone', or 'texting' (case-insensitive), divided by all crash rows in that calendar year; this focuses on the first reported factor but leaves distraction coded only in a later field unanswered. The check found 2012 is partial (July 1-December 31; 100,545 rows) and 2026 is partial (January 1-June 11; 36,424 rows), so both are excluded; all other rows, including missing-like/Unspecified primary factors, remain in the denominator without qualifying. contributing_factor_vehicle_1 missing-like entries fell from 98,047/217,708 (45.04%) in 2015 to 64,251/229,833 (27.96%) in 2016, so changes across those years can come from how the field was recorded rather than the outcome; the denominator also fell by 98,568 rows from 2019 (211,486) to 2020 (112,918), so a rise or fall in the share across those years can reflect the denominator shift and not only the outcome, and is compared with that caution.",
+      "data_caveats": [
+        {
+          "column": "crash_date",
+          "found": "No missing dates; available coverage is 2012-07-01 through 2026-06-11, leaving 2012 (100,545 rows) and 2026 (36,424 rows) partial.",
+          "limits": "Partial years are excluded from the annual comparison because they do not represent full-year crash populations."
+        },
+        {
+          "column": "crash_date (annual population size)",
+          "found": "Full-year rows dropped by 98,568 between 2019 (211,486) and 2020 (112,918).",
+          "limits": "The share's denominator changes substantially across this pair, so the comparison is interpreted with the shift in report volume in mind."
+        },
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing-like entries changed from 58.59% in 2013 to 21.76% in 2017, including a drop from 45.04% (98,047 rows) in 2015 to 27.96% (64,251 rows) in 2016; 'Cell Phone (hand-held)' is used through 2015, 'Cell Phone (hand-Held)' appears in 2016 onward, and 'Texting' first appears in 2016.",
+          "limits": "Many unknown primary factors are treated as non-matches, and changing completeness or labels can alter the reported share independently of actual distracted driving; case-insensitive matching handles the hand-held capitalization variant."
+        },
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "This open-text column has no supplied valid-value list, so impossible or alternate labels cannot be independently assessed.",
+          "limits": "The text rule may miss alternate labels that do not contain distraction, cell phone, or texting."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: compare injury-or-death involvement among reported crashes by cross-street recording status, but cannot estimate danger per trip or identify midblock crashes with certainty",
+    "metric": "share of reported crashes with at least one person injured or killed",
+    "denominator": "crash rows with nonmissing injury and death counts in the location group",
+    "population": "all crash rows in the file across all years present, classified by whether cross_street_name was recorded",
+    "filters": [],
+    "years": "all calendar years present in the file",
+    "grouping": "cross_street_name recorded versus not recorded; unrecorded includes NULL, blank, and placeholder values and is not assumed to mean midblock"
+  },
+  "data_check": {
+    "facts_file": "check_2.csv",
+    "meaning": "The file has full observed calendar spans for 2013-2025, but only July-December 2012 and January-June 11, 2026; partial years are not comparable as full annual observations. Among the 2,132,218 2013-2025 candidate rows, number_of_persons_injured is missing on 18 and number_of_persons_killed on 36; 42 rows have at least one of these counts missing and are excluded. On the 2,132,176 retained rows, cross_street_name is NULL on 838,764, blank on 17, and a recognized nonblank placeholder on 76. Its missing-or-placeholder share shifts from 15.4% in 2015 to 42.6% in 2016, suggesting a change in location-field recording. The retained yearly row population falls by 98,569 from 2019 to 2020.",
+    "decisions": {
+      "crash_date": "exclude rows from partial years 2012 and 2026; use full calendar years 2013-2025",
+      "cross_street_name": "show missing-or-placeholder values as their own location-recording group; do not treat them as midblock",
+      "injury_and_death_counts": "exclude the 42 rows with either outcome count missing from the denominator because injury-or-death involvement cannot be determined; retain rows with known zero counts",
+      "change_from_initial_plan": "revise the all-years period to full calendar years 2013-2025 and explicitly exclude outcome-missing records"
+    }
+  },
+  "final_plan": {
+    "can_answer": "partly: estimates the share of reported crashes involving injury or death, not risk per trip, and compares a recorded-intersection proxy with records lacking a usable cross street",
+    "metric": "annual share of crashes with at least one person injured or killed",
+    "denominator": "crash rows in the same year and location-recording group with both number_of_persons_injured and number_of_persons_killed reported",
+    "population": "police-reported crash rows dated 2013-2025 with both outcome counts nonmissing",
+    "filters": ["retain only full calendar years 2013-2025", "exclude rows missing either total persons injured or total persons killed", "classify NULL, blank, and placeholder cross_street_name values as no cross street recorded"],
+    "years": "2013-2025, inclusive",
+    "grouping": "cross street recorded (intersection proxy) versus no cross street recorded (unknown location; not assumed to be midblock)",
+    "limitations": "This measures injury-or-death involvement among police-reported crashes and lacks traffic or pedestrian exposure, so it is not per-trip danger. The cross-street proxy cannot confirm midblock crashes. The missing-or-placeholder cross_street_name share changes from 15.4% in 2015 to 42.6% in 2016, so year-to-year differences may reflect location recording; annual crash-row volume also drops by 98,569 from 2019 to 2020. Forty-two rows with missing injury/death counts are excluded, and partial 2012 and 2026 are excluded."
+  }
+}

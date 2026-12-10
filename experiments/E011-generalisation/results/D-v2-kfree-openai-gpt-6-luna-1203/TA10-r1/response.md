@@ -1,0 +1,5 @@
+The file covers July 2012 through June 2026, so I’m using complete calendar years 2013–2025 to avoid comparing partial years. I’ll distinguish reported crash counts, their share of all recorded crashes, and crashes with any reported injury; the data cannot isolate injuries to motorcycle riders specifically.
+ANSWER:
+Annual counts do not show steady growth: 2,082 motorcycle-coded crashes in 2025 were 5.1% below 2,195 in 2013, despite a rebound from 2020 ([chart](./out/option_1.png)).
+Motorcycle-coded crashes rose from 1.08% of all crash records in 2013 to 2.43% in 2025, though the total crash-record denominator also fell sharply ([chart](./out/option_2.png)).
+Crashes involving a motorcycle-coded vehicle with at least one person injured rose 29.8%, from 1,129 in 2013 to 1,466 in 2025, after peaking in 2023 ([chart](./out/option_3.png)).

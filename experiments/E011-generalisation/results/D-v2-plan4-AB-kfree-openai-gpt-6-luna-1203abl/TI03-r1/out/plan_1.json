@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "question": "Did rainy weather raise the risk of a crash in NYC from 2013 to 2025?",
+  "initial_assessment": {
+    "answerability": "partly; the data has no weather observation or exposure denominator, but a reported pavement-slippery contributing factor can be used as a limited roadway-condition proxy",
+    "metric": "annual share of reported crashes with at least one contributing_factor_vehicle_1..5 equal to 'Pavement Slippery'",
+    "denominator": "all police-reported crash rows in the year",
+    "population": "all police-reported NYC motor vehicle crash rows dated 2013 through 2025",
+    "filters": ["crash_date in calendar years 2013 through 2025"],
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "scope_and_population": "The check covered 2,132,218 crash rows dated 2013-2025, with the annual row counts recorded in check_1.csv. The source's first and last crash dates in each year span January 1 through December 31; this establishes full calendar endpoints, not uniform day-level reporting.",
+    "column_quality": "Among these rows, the five contributing-factor columns have respectively 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 values missing in some form (NULL or 'Unspecified'; no blanks were found). There are 695,002 rows where all five factor fields are missing/unknown. No 'Other' values were found. The supplied schema has no allowed-value list, so other impossible factor labels cannot be independently classified. These column counts overlap and must not be added as unique rows; crash_date is present and within the plan years for every included row.",
+    "row_decisions": "Keep every crash row in the annual denominator; do not drop crashes because factor fields are missing. Count a crash in the numerator only if at least one of its five factor fields, after trimming and case-folding, equals 'Pavement Slippery'. Missing or 'Unspecified' entries do not match and are therefore counted in the denominator as no recorded slippery-pavement factor. Disclose this under-recording limitation; no rows are removed or made a separate chart group.",
+    "plan_change": "Retain the initial metric and years; the check confirms all calendar years have first/last dates at the year boundaries, while the high and uneven factor missingness requires explicit disclosure and retaining those rows in the denominator."
+  },
+  "final_plan": {
+    "answerability": "partly; the file cannot measure rain or crash risk because it contains no weather observations, traffic/exposure denominator, or rainy-day comparison, but it can show the annual share of crashes with a reported 'Pavement Slippery' contributing factor as a limited roadway-condition proxy",
+    "metric": "annual percentage of all police-reported crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Pavement Slippery' after trimming whitespace and ignoring case",
+    "denominator": "all police-reported crash rows in the same calendar year, including rows with missing or 'Unspecified' contributing factors",
+    "population": "all police-reported NYC motor vehicle crash rows dated 2013-01-01 through 2025-12-31",
+    "filters": ["crash_date in calendar years 2013 through 2025"],
+    "years": "2013-2025 inclusive; source date endpoints span each full calendar year",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Pavement Slippery is a reported contributing-factor label, not a measure of rain; crash risk needs weather and exposure (such as traffic or trips) data. Missing/Unspecified factor entries are retained in the denominator but cannot qualify for the numerator, and 695,002 of 2,132,218 rows (32.6%) have all five factor fields missing/unknown."
+  }
+}

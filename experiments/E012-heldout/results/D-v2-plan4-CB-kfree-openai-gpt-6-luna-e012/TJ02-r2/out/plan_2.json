@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer_question": "no: the file has no dollar cost, property-damage amount, or other monetary measure; it can show persons injured or killed as non-dollar human-harm context",
+    "metric": "annual number of persons injured plus persons killed, summed across police-reported crashes",
+    "denominator": "sum of reported person counts among crash rows with nonmissing injury and death counts; this is a count, not a rate",
+    "population": "crash rows with crash_date in calendar years 2013 through 2025 and nonmissing number_of_persons_injured and number_of_persons_killed",
+    "filters": ["crash_date is in 2013–2025", "both person injury and death count fields are present"],
+    "years": "2013–2025 inclusive, calendar year from crash_date",
+    "grouping": "calendar year from crash_date"
+  },
+  "data_check": {
+    "facts": "check_2.csv reports 0 NULL crash dates and full January 1–December 31 coverage in every target year. Of 2,132,218 crash rows dated 2013–2025, 18 have a missing number_of_persons_injured and 36 have a missing number_of_persons_killed; 42 rows have at least one of the two fields missing (some overlap). The final eligible population is 2,132,176 rows; eligible rows per year are in check_2.csv.",
+    "meaning_and_decision": "Keep rows with both person-count fields present and exclude the 42 rows with either field missing (42/2,132,218, about 0.002%) from both numerator and denominator; do not impute missing counts or create an unknown outcome group because the intended metric requires both counts to be known. After initial planning, change the metric from a total casualty count to mean casualties per eligible crash so that the annual crash denominator makes the human-harm intensity interpretable; this remains a non-dollar proxy. No target year is partial."
+  },
+  "final_plan": {
+    "can_answer_question": "no: this file contains no dollar-cost or property-damage measure; this framing answers only whether the reported human-harm count per eligible crash changed",
+    "metric": "annual mean of number_of_persons_injured plus number_of_persons_killed per eligible police-reported crash",
+    "denominator": "number of crash rows in that year with both person injury and death count fields nonmissing; display as people injured or killed per eligible crash",
+    "population": "crash rows dated from January 1, 2013 through December 31, 2025 with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "filters": ["crash_date in 2013–2025", "number_of_persons_injured IS NOT NULL", "number_of_persons_killed IS NOT NULL"],
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year from crash_date",
+    "limitations": "This is a human-harm intensity measure, not a dollar-cost measure. It adds injuries and deaths as counts of people (not as equivalent economic losses), excludes the 42 rows with either person-count field missing, and does not include property damage or other crash costs. The data check found full calendar-year coverage in all target years."
+  }
+}

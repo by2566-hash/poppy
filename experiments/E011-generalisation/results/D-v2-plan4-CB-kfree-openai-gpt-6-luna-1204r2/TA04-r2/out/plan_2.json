@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can track the share of crashes with at least one usable contributing-factor entry that are tagged for driver inattention/distraction; cannot establish actual distraction prevalence or causality",
+    "metric": "Annual percentage of eligible crash records with driver inattention/distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Crash rows in the year with at least one usable (not missing, blank, or explicitly unknown/unspecified) contributing-factor entry",
+    "population": "Police-reported crash rows with at least one usable contributing-factor entry",
+    "filters": [
+      "Retain rows having at least one usable contributing-factor value across contributing_factor_vehicle_1 through contributing_factor_vehicle_5"
+    ],
+    "years": "Every calendar year represented by crash_date in the file; data check will identify endpoints and any partial years",
+    "grouping": "Calendar year extracted from crash_date"
+  },
+  "data_check_notes": {
+    "facts_file": "check_2.csv",
+    "meaning_and_decisions": "The five contributing-factor columns have field-specific missing/default counts within 2013-2025 in check_2.csv; the dominant unavailable value is the explicit Unspecified default. Within complete years there are 695,002 crash rows with no usable entry in any of the five positions. For the known-factor share, exclude 695,002 rows with no usable factor entry from numerator and denominator, retain rows with at least one usable entry even if another position is missing/unknown, and use the resulting 1,437,216 eligible rows (67.4% of complete-year rows). No crash_date values are missing, no common date sentinels occur in final years, and impossible dates cannot occur in the DATE-typed column, so keep all dated rows within complete years. Exclude partial endpoint years: 2012 has 100,545 dated rows observed only from July 1 (including 40,937 with a usable factor) and 2026 has 36,424 rows through June 11 (including 26,189 with a usable factor). The file cannot establish whether 2012 had earlier crashes before its first observed date."
+  },
+  "final_plan": {
+    "answerability": "partly: can track the share of crashes with at least one usable contributing-factor entry that are tagged for driver inattention/distraction; cannot establish actual distraction prevalence or causality",
+    "metric": "Annual percentage of eligible crash records with driver inattention/distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Crash rows in the year with at least one usable (not missing, blank, or explicitly unknown/unspecified) contributing-factor entry",
+    "population": "Police-reported crash rows with at least one usable contributing-factor entry",
+    "filters": [
+      "Retain rows having at least one usable contributing-factor value across contributing_factor_vehicle_1 through contributing_factor_vehicle_5"
+    ],
+    "years": "2013-2025 inclusive; complete observed calendar years only; exclude partial 2012 (from July 1) and 2026 (through June 11)",
+    "grouping": "Calendar year extracted from crash_date",
+    "limitations": "Police-reported contributing factors reflect what was recorded, not all actual distraction. The share excludes 695,002 complete-year rows with no usable factor in any position and retains 1,437,216 rows with at least one usable factor; per-column missing/Unspecified counts are in the check CSV. Partial observed years 2012 and 2026 are excluded; coverage before July 1, 2012 cannot be determined from this file."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can compare the share of reported crashes with a recorded Unsafe Speed contributing factor, but cannot measure all speeding behavior or establish causation",
+    "metric": "Annual share of crash records with Unsafe Speed recorded in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "All police-reported NYC crash records with a non-missing crash_date in that calendar year",
+    "population": "All police-reported NYC crash records dated 2013 onward; records with unavailable contributing factors remain in the denominator and are not classified as speed-recorded",
+    "filters": ["crash_date year >= 2013"],
+    "years": "2013 onward; inspect file coverage and omit any partial calendar year from trend comparisons",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "facts": "The denominator population contains 2,168,642 crash records from 2013 onward, including 36,424 records in partial 2026, and covers 2013-01-01 through 2026-06-11. contributing_factor_vehicle_1 is missing/unknown/default in 705,237 records (697,035 specifically Unspecified). It is Unspecified in 119,125 of 203,742 records in 2013 (58.5%) and 21,957 of 85,546 in 2025 (25.7%). Missing/unknown/default counts for vehicle_2 through vehicle_5 are 1,876,161, 2,157,610, 2,166,511, and 2,168,049. The schema provides no factor codebook to validate impossible labels.",
+    "decision": "Use only complete calendar years 2013-2025, excluding all 36,424 records in partial 2026. Keep every dated crash in the denominator. Classify a crash as speed-recorded only if any factor field explicitly says Unsafe Speed; records without that label stay in the denominator rather than being dropped or treated as proof that speed was absent. This makes the plotted share a share of recorded crashes, not an estimate of the share that truly involved speeding."
+  },
+  "final_plan": {
+    "answerability": "partly: the data can show the share of police-reported crashes with Unsafe Speed recorded as a contributing factor, but not all speeding behavior or causation",
+    "metric": "Annual percentage of crash records with case-insensitive, trimmed value Unsafe Speed in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "All police-reported NYC crash records with a non-missing crash_date in that calendar year",
+    "population": "All police-reported NYC crash records dated in complete calendar years 2013-2025, inclusive; records without a recorded Unsafe Speed factor remain in the denominator",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "Complete calendar years 2013-2025; exclude 2026 because coverage ends 2026-06-11",
+    "grouping": "Calendar year of crash_date",
+    "numerator": "Distinct crash records with Unsafe Speed in any of the five contributing-factor fields after trimming and case normalization",
+    "limitations": "Contributing factors are police-recorded labels, not a measure of all speeding or proof that speed caused the crash. In the 2013-onward denominator, vehicle_1 is missing/unknown/default in 705,237 records (697,035 Unspecified); vehicle_1 was Unspecified in 58.5% of 2013 records versus 25.7% in 2025, so changing factor documentation may contribute to the trend. Optional later factor fields are also frequently missing or unspecified; all dated crashes stay in the denominator, and no speed label is not evidence of no speeding. The file contains only partial 2026 coverage, so 2026 is excluded."
+  }
+}

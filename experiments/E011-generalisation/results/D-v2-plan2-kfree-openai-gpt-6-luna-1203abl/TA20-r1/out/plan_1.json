@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: identifies Manhattan street names with the most police-reported crashes, but not per-mile or per-trip risk",
+    "metric": "number of police-reported crashes",
+    "denominator": "crashes in the selected Manhattan population; a count, not a rate",
+    "population": "one row per police-reported crash in Manhattan",
+    "filters": ["borough is Manhattan", "street name is usable for grouping"],
+    "years": "all calendar years present in the file, with partial boundary years to be identified in the data check",
+    "grouping": "on_street_name"
+  },
+  "data_check": {
+    "file": "check_1.csv",
+    "facts_meaning_and_decisions": [
+      "The initial all-years scope contains 348485 Manhattan crashes; 2012 has 20720 rows from July 1 through December 31 and 2026 has 5299 rows from January 1 through June 11. These partial boundary years were excluded, leaving 322466 crashes across 13 complete years, 2013-2025.",
+      "Among the final 322466 crashes, 69574 on_street_name values are NULL, one is blank, and none match the recognized unknown/default tokens (21.6% missing/blank). Keep those 69575 crashes and show them together as a distinct 'Street not recorded' group, rather than excluding them or treating them as a named street.",
+      "Impossible street-name values cannot be counted from the supplied columns because no reference list of valid street names is available.",
+      "Borough is complete by construction of the Manhattan population filter; normalize case and surrounding spaces when applying it."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: describes cumulative reported crash burden by recorded Manhattan street name, but cannot estimate danger per mile, trip, or person",
+    "metric": "number of police-reported crashes",
+    "denominator": "crashes in the selected Manhattan population; a count, not a rate",
+    "population": "one row per police-reported crash with borough case/space-normalized to Manhattan and crash_date in 2013-2025",
+    "filters": ["upper(trim(borough)) = MANHATTAN", "crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "complete calendar years 2013-2025",
+    "grouping": "trimmed on_street_name; NULL, blank, or recognized unknown/default tokens are one 'Street not recorded' group",
+    "missing_data_decision": "Keep all rows; show the 69575 crashes with missing/blank street name as their own group.",
+    "limitations": "These are cumulative police-reported crash counts, not exposure-adjusted risk; street-name fields do not identify a consistent street segment, and no reference list is available to validate impossible street-name values. Complete years are 2013-2025; partial 2012 and 2026 are excluded."
+  }
+}

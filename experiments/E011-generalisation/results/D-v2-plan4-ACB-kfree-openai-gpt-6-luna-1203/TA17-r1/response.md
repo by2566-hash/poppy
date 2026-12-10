@@ -1,0 +1,3 @@
+ANSWER:
+1. This dataset can only partly answer the question: in the defined Dec 24–Jan 1 window, recorded injured-plus-killed persons per crash exceeded the Jan 2–Dec 23 measure in 10 of 13 complete seasons, including 0.604 versus 0.594 in 2024.
+2. This dataset can only partly answer the question: the defined Dec 24–Jan 1 window had fewer police-reported crashes per 100 calendar days than Jan 2–Dec 23 in each of the 13 complete seasons from 2013 through 2025.

@@ -1,0 +1,12 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the file can compare recorded death-and-injury burden per calendar day on a defined year-end holiday window with other dates, but it has no traffic-volume or travel-exposure denominator and cannot establish individual road-user risk or causation",
+  "metric": "reported persons killed plus persons injured per calendar day, pooled across the included years",
+  "denominator": "calendar days in the holiday window or the rest of the calendar year, including days with no recorded crashes",
+  "population": "police-reported motor vehicle crashes dated in complete calendar years 2013–2025 with nonmissing values for both persons-injured and persons-killed counts",
+  "filters": ["include calendar years 2013–2025, whose observed crash dates span January 1 through December 31", "classify December 24–31 and January 1 in each calendar year as the year-end holiday window; classify all remaining calendar dates as other dates", "exclude crash rows missing either number_of_persons_injured or number_of_persons_killed from the casualty sum"],
+  "years": "2013–2025 inclusive",
+  "grouping": ["year-end holiday window (December 24–January 1, inclusive, within each calendar year) versus other dates, pooled over 2013–2025"],
+  "data_check_decisions": "The initial all-years scope was narrowed to complete calendar years 2013–2025 because 2012 covers only July 1–December 31 (100,545 dated rows) and 2026 covers only January 1–June 11 (36,424 dated rows). Crash_date has 0 missing rows and 0 rows at checked sentinels 0001-01-01, 1900-01-01, or 1970-01-01. In retained years 2013–2025, 18 rows have a missing persons-injured count and 36 rows have a missing persons-killed count; the missing sets overlap, and 42 unique rows are excluded from the metric (1 in the holiday window and 41 on other dates). Exclude rather than impute these unknown values; keep reported zero values as valid values.",
+  "limitations": "This is reported casualty burden per calendar day, not exposure-adjusted road-user risk. The file has no traffic volume or travel-exposure denominator and does not identify official holidays."
+}

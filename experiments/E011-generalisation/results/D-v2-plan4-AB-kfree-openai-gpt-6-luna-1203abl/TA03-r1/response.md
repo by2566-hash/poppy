@@ -1,0 +1,4 @@
+The file has complete annual coverage through 2025, while 2026 stops on June 11. I’m narrowing both comparisons to full years (2013–2025); for the factor-eligible framing, the checks also show 705,237 rows where all five factor fields are unusable, which will be excluded and disclosed.
+ANSWER:
+1. Only partly: the [crash-count chart](out/option_1.png) shows 216 police-reported crashes citing Unsafe Speed in 2013, a peak of 4,452 in 2021, and 3,326 in 2025; this counts recorded citations, not all speeding.
+2. Only partly: the [eligible-crash share chart](out/option_2.png) shows Unsafe Speed recorded in 0.26% of crashes with a usable factor in 2013, 5.29% in 2025, and a peak of 5.94% in 2023; this share also reflects reporting, not all speeding.

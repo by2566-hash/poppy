@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer_question": "no: the file contains crashes but no weather observations, rainy/dry classification, traffic exposure, or non-crash periods, so it cannot determine whether rain raised crash risk; it can show annual reported-person injury burden instead",
+    "metric": "Sum of number_of_persons_injured on crash rows per calendar year",
+    "denominator": "No rate denominator; sum of recorded injured persons across qualifying crash rows",
+    "population": "All crash rows with crash_date in calendar years 2013 through 2025 and a recorded number_of_persons_injured value",
+    "filters": "Keep dates in the inclusive calendar-year range 2013-2025; exclude rows with missing number_of_persons_injured from the sum; no weather or severity filter",
+    "years": "2013-2025 inclusive",
+    "grouping": "Calendar year derived from crash_date",
+    "outcome_column": "number_of_persons_injured"
+  },
+  "data_check": {
+    "facts": "check_2.csv: 2,132,218 crash rows in the planned years; 2013-2025 each has rows and observed dates spanning January 1 through December 31; no missing crash_date rows in the file; 18 planned-year rows have missing number_of_persons_injured (0 in 2013-2015, 1 in 2016, 11 in 2017, 5 in 2018, 0 in 2019-2020, 1 in 2021, and 0 in 2022-2025).",
+    "meaning_and_decisions": "All observed dates in each planned year include both calendar boundaries, so no year is identified as partial from the available date coverage check. Missing number_of_persons_injured values cannot contribute to a sum; exclude those 18 rows from the injury sum and disclose the omission, while keeping every crash row with a recorded injury value. Missing crash dates are zero in the file; dates outside 2013-2025 are excluded by the plan."
+  },
+  "final_plan": {
+    "can_answer_question": "no: crash records have no weather classification or traffic/non-crash exposure denominator, so they cannot establish whether rain raised crash risk; this framing shows annual recorded injury burden in crashes",
+    "metric": "Sum of recorded number_of_persons_injured values on crash rows per calendar year",
+    "denominator": "No rate denominator; a yearly sum of recorded injured persons, excluding rows where number_of_persons_injured is missing",
+    "population": "Crash rows with a nonmissing crash_date in calendar years 2013 through 2025; the injury sum uses only rows with a recorded number_of_persons_injured value",
+    "filters": "Include crash_date from 2013-01-01 through 2025-12-31; exclude missing number_of_persons_injured from the sum; no weather or severity filter",
+    "years": "2013-2025 inclusive; observed dates span January 1 through December 31 in every year",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "The file has no rain/dry labels, weather observations, traffic exposure, or non-crash observations, so injury totals cannot establish rain-related crash risk. Eighteen of 2,132,218 planned-year crash rows have missing injury counts and are omitted from the sums; 2019 to 2020 has the largest neighboring-year change in crash-row count (down 98,568), which complicates year-to-year comparisons of a total."
+  }
+}

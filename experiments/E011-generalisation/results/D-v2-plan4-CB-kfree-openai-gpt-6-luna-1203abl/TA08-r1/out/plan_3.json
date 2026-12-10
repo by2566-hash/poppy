@@ -1,0 +1,22 @@
+{
+  "status": "final plan",
+  "initial_plan": {
+    "years": "all years in file, pending coverage check",
+    "metric": "share of crashes with at least one reported person injured or killed by meteorological season",
+    "grouping": "winter (Dec-Feb), spring (Mar-May), summer (Jun-Aug), fall (Sep-Nov)"
+  },
+  "answerability": "yes, for the share of crashes with at least one reported person injured or killed by season; no for exposure-adjusted risk or the full severity of each crash",
+  "metric": "share of crashes with at least one reported person injured or killed in each meteorological season",
+  "denominator": "all 2,132,176 crashes with nonmissing reported person injury and death counts in each season, pooled over complete calendar years 2013-2025",
+  "population": "police-reported NYC motor vehicle crashes with usable crash_date in complete calendar years 2013-2025 and nonmissing number_of_persons_injured and number_of_persons_killed",
+  "filters": ["include only 2013-2025, the complete calendar years in the file", "exclude rows missing either person injury/death count because injury status is unknown"],
+  "years": "2013-2025 inclusive; exclude partial 2012 (100,545 dated rows) and partial 2026 (36,424 dated rows)",
+  "grouping": "meteorological season within calendar year: winter (December-February), spring (March-May), summer (June-August), fall (September-November); a crash is injury/fatality-involved if either reported person count is greater than zero; pool complete cases within each season across years",
+  "data_check_decisions": {
+    "coverage": "Changed the initial all-years scope to 2013-2025 after the check found these are the complete calendar years. Exclude all 100,545 dated rows in partial 2012 and 36,424 dated rows in partial 2026.",
+    "outcome_missingness": "Among 2,132,218 dated crash rows in 2013-2025, 18 lack number_of_persons_injured, 36 lack number_of_persons_killed, and 42 unique rows have either field missing (12 have both). Exclude those 42 rows, leaving 2,132,176 records with known injury status (0.0020% excluded).",
+    "zero_values": "The injury and death columns have many zero values (checked per year); keep zeros as valid no-reported-harm values, not missing values.",
+    "date_values": "No missing crash_date rows or checked common default dates were found."
+  },
+  "limitations": "The share describes recorded victim involvement among police-reported crashes, not individual street-user risk or exposure-adjusted risk. It excludes partial 2012 and 2026 and 42 complete-year crashes with an unknown injury status; zero victim counts are retained as no reported injury or death."
+}

@@ -1,0 +1,312 @@
+[
+ {
+  "item_id": "P001",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Bus-involved crashes as a percentage of all police-reported crashes",
+  "denominator": "All reported crashes in the same calendar year",
+  "grouping": "Calendar year, complete years 2013–2025",
+  "answer": "Bus-involved crashes rose from 3.23% of all reported crashes in 2013 to 3.92% in 2025, an increase of 0.68 percentage points.",
+  "interpretation": "This framing answers whether buses account for a growing share of NYC's reported crashes, and the chart shows that the share was higher in 2025 than in 2013. A share is defensible because total reported crash counts changed substantially over the period, but it is a composition measure rather than a bus crash rate and cannot establish risk per bus or per mile traveled."
+ },
+ {
+  "item_id": "P002",
+  "question_id": "TJ02",
+  "question": "Have traffic crashes become more costly for New York City, in dollars, between 2013 and 2025? Make a chart and answer based on this crash data.",
+  "metric": "Annual mean of persons injured plus persons killed per eligible police-reported crash, grouped by crash_date calendar year (2013–2025)",
+  "denominator": "Number of crash rows in each year with both number_of_persons_injured and number_of_persons_killed nonmissing",
+  "grouping": "Calendar year from crash_date",
+  "answer": "The file cannot establish dollar costs, but mean reported persons injured plus killed per eligible crash rose from 0.272 in 2013 to 0.583 in 2025.",
+  "interpretation": "This answers only a non-dollar human-harm part of the question: for each crash_date calendar year from 2013 through 2025, the plotted value is the mean of reported persons injured plus persons killed divided by eligible crash rows, where both person-count fields are present; it rises from 0.272 in 2013 to 0.583 in 2025. This is a defensible per-crash harm-intensity measure, but injuries and deaths are counted as people rather than as equivalent economic losses, so the chart cannot establish dollar costs. The check found 2,132,218 in-range crash rows, of which 42 (about 0.002%) had at least one missing person-count field (18 missing injury counts and 36 missing death counts, with overlap); those 42 are excluded from both numerator and denominator because both values are needed, while all years have complete date coverage. Eligible denominator rows fell by 98,569 from 211,486 in 2019 to 112,917 in 2020; across that break, a change in the row denominator and included crash mix could affect the mean independently of the harm outcome, so compare the average across those years with caution."
+ },
+ {
+  "item_id": "P003",
+  "question_id": "TB06",
+  "question": "Where in New York City are crashes rising the fastest?",
+  "metric": "Annual share of all NYC police-reported crash rows assigned to each borough group; fastest rise is the ordinary-least-squares linear trend slope in share over 2013-2025, in percentage points per year.",
+  "denominator": "All NYC police-reported crash rows in the same calendar year, including rows with unknown/nonstandard borough; one row per crash.",
+  "grouping": "Five standard NYC borough names plus Unknown/nonstandard for all missing, blank, unknown, or nonstandard borough values.",
+  "answer": "Brooklyn's share of NYC crash reports has the fastest rising fitted trend, about +0.310 percentage points per year, from 23.1% in 2013 to 28.4% in 2025.",
+  "interpretation": "This framing compares each borough group's share of all NYC crash records in the same year, and Brooklyn has the steepest rising fitted share trend at about +0.310 percentage points per year over complete years 2013-2025 (23.1% in 2013 and 28.4% in 2025). It is defensible for showing how the distribution of recorded crashes shifts as citywide totals change, but it does not establish that Brooklyn's absolute crash count or exposure-adjusted risk increased, since a share can rise as other areas or the denominator fall. Partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded; 659,713 of the 2,132,218 included rows (30.94%) lack a standard borough and are retained as Unknown/nonstandard in both the group totals and citywide denominator. The largest neighboring-year change in all rows is a decrease of 98,568 from 2019 to 2020 (211,486 to 112,918); the share can shift because this denominator changed, so comparisons across those years require that caution."
+ },
+ {
+  "item_id": "P004",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual share of crash records with at least one value in vehicle_type_code1–vehicle_type_code5 containing BUS, case-insensitively",
+  "denominator": "All police-reported NYC motor vehicle crash report rows dated in the same calendar year",
+  "grouping": "Calendar year, complete years 2013–2025",
+  "answer": "Bus-labelled vehicles accounted for 3.23% of reported crash records in 2013 and 3.92% in 2025, even though the absolute number of such records was lower in 2025.",
+  "interpretation": "This share framing shows bus-labelled vehicles in 3.23% of reported crash records in 2013 and 3.92% in 2025, with a low of 2.48% in 2020; it answers whether their share of all reported crashes increased. The share is defensible because it contextualizes bus-identified crashes against all crash records each year: the numerator counts each crash once when any of its five vehicle-type fields contains BUS, case-insensitively, and the denominator is every crash record in that year, but it leaves unanswered bus crash risk per trip, mile, or bus in service. The partial-year records are excluded (100,545 rows in 2012, observed from July 1, and 36,424 in 2026, observed through June 11); all other records, including those with missing/default vehicle fields, remain in the denominator, while only a BUS match in any slot enters the numerator (vehicle_type_code1 missing/default in 37,144 rows, 1.64%, and vehicle_type_code2 in 545,348, 24.03%). Missing/default shares changed in vehicle_type_code1 from 2.66% in 2015 to 0.58% in 2017, vehicle_type_code2 from 21.03% in 2019 to 30.28% in 2020, and vehicle_type_code3–5 from 93.62%, 98.63%, and 99.63% in 2019 to 91.06%, 97.53%, and 99.27% in 2020, so changes across those years may reflect recording/field availability rather than crash occurrence; total crash rows had their largest adjacent-year change in 2019–20, falling 98,568 from 211,486 to 112,918, so a rise or fall in share across those years can also come from the changing denominator rather than the outcome."
+ },
+ {
+  "item_id": "P005",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Annual percentage of all crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Aggressive Driving/Road Rage",
+  "denominator": "All police-reported crash rows with a date in the same complete calendar year",
+  "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+  "answer": "The tagged share climbed from 0.309% in 2013 to 1.035% in 2024 before falling to 0.892% in 2025, suggesting the recorded road-rage tag became more common as a share of crash reports, though not proving actual road rage increased.",
+  "interpretation": "This chart answers whether the share of NYC crash rows in complete calendar years 2013-2025 with at least one of the five contributing-factor fields exactly labeled Aggressive Driving/Road Rage grew, counting each qualifying crash once in the numerator and all dated crash rows in that year in the denominator; it rose from 0.309% in 2013 to 1.035% in 2024, then eased to 0.892% in 2025. The share is defensible because it compares explicitly tagged crashes against all reported crashes in each year, but it cannot measure unreported road rage, intent, or all aggressive-driving incidents. The denominator fell by 98,568 rows from 211,486 in 2019 to 112,918 in 2020, while tagged crashes fell from 1,036 to 912, so the increase in share from 0.490% to 0.808% across those years can come from the smaller denominator and not an increase in the tagged-crash count. The incomplete 2012 year (100,545 rows, July-December) and 2026 (36,424 rows, January-June) are excluded; none of the file's crash_date values are missing, while in the 2,132,218 retained rows factor fields 1-5 are missing/Unspecified on 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows respectively (overlapping counts), and numeric-looking values appear 111, 27, and 4 times in fields 1-3, so all such rows stay in the denominator and count as untagged unless another field has the exact label."
+ },
+ {
+  "item_id": "P006",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual percentage of classifiable police-reported NYC crash rows in complete years 2013–2025 identified as bus-involved (bus-identified rows divided by rows with at least one informative vehicle-type code).",
+  "denominator": "Dated crash rows with at least one of the five vehicle-type fields containing a nonblank, non-unknown, alphabetic code.",
+  "grouping": "Calendar year of crash_date.",
+  "answer": "Among classifiable crash reports, the bus share rose from 3.27% in 2013 to 3.99% in 2025, after reaching 2.50% in 2020.",
+  "interpretation": "For complete years 2013–2025, a crash row is classifiable when at least one of its five vehicle-type fields has a nonblank, non-unknown alphabetic code; it is bus-identified when any field contains BUS after trimming and case normalization, and the chart divides those counts. This shows bus-listed crashes becoming a larger share of classifiable crash reports (3.27% in 2013 to 3.99% in 2025), but does not measure exposure-adjusted risk. The classifiable denominator fell by 98,269 rows between 2019 and 2020 (210,108 to 111,839), its largest neighboring-year change; a share rise or fall across those years can reflect denominator change and not only bus-crash counts, so compare cautiously. The 25,858 all-uninformative dated rows (1.14% of 2,269,187) are excluded because none has an informative vehicle code; later blank slots remain allowed when another slot is informative, no crash dates are missing, and partial 2012 and 2026 are excluded."
+ },
+ {
+  "item_id": "P007",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "annual sum of number_of_persons_injured plus number_of_persons_killed divided by the number of eligible crash records, expressed as reported injured-or-killed people per crash",
+  "denominator": "crash rows in the same year and cross-street group with nonmissing values for both number_of_persons_injured and number_of_persons_killed",
+  "grouping": "year and cross-street status: usable named cross street (intersection proxy) versus missing/unknown/default cross street (location not established)",
+  "answer": "This data cannot establish whether intersections are riskier than mid-block locations, but reported injured-or-killed people per crash were higher for the named-cross-street proxy from 2016 onward (0.664 versus 0.464 in 2025).",
+  "interpretation": "This framing compares annual reported injured people plus killed people per crash in complete calendar years 2013–2025, dividing by crash rows with both totals present and treating usable named cross streets only as an intersection proxy; the proxy’s rate is higher from 2016 onward and is 0.664 versus 0.464 people per crash in 2025. A casualty-per-crash rate is a defensible severity measure because it accounts for the number of eligible crashes, but it is not a road-user or exposure-based risk rate. Confirmed mid-block locations are unavailable: 838,881 of 2,132,218 rows (39.343116%) have missing/unknown/default cross-street information and remain a separate group, partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded, and 42 complete-year rows (0.001970%) with at least one missing injury/death total are excluded from both numerator and denominator. The eligible-row denominator fell by 98,569 from 211,486 in 2019 to 112,917 in 2020, so a rate change across those years can partly reflect the change in denominator rows and should be compared with that caution."
+ },
+ {
+  "item_id": "P008",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Annual percentage of all police-reported crash rows with the exact factor label Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "All distinct police-reported crash rows dated in each calendar year 2013–2025, including rows with missing, default, malformed or other factor values",
+  "grouping": "Calendar year of crash_date, 2013–2025; numerator includes a crash row once if any of the five factor slots exactly matches Aggressive Driving/Road Rage",
+  "answer": "The share of crash records explicitly tagged Aggressive Driving/Road Rage rose from 0.31% in 2013 to 0.89% in 2025, peaking at 1.03% in 2024, suggesting the label became more common in records but not proving real-world road rage increased.",
+  "interpretation": "This framing plots, for all NYC police-reported crash rows in each calendar year 2013–2025, the percentage whose any one of the five contributing-factor fields exactly says Aggressive Driving/Road Rage, with each crash counted once in both numerator and denominator; it rose from 0.31% in 2013 to 1.03% in 2024 and eased to 0.89% in 2025. This is a defensible way to compare how common the label is among crash records, but it does not measure all road rage or validate the recorded attribution. The denominator fell most between 2019 (211,486 crash rows) and 2020 (112,918), down 98,568, while tagged rows declined from 1,036 to 912; a share can rise because its denominator shrank rather than because the tagged-crash count rose, so compare across those years with caution. We excluded 100,545 rows from partial-year 2012 (observed July 1–December 31) but retained all 2013–2025 rows in the denominator, including missing or malformed factor slots that cannot supply a positive label; contributing_factor_vehicle_1 missing/unknown/impossible/misspelled values fell from 58.5922% in 2013 to 21.8625% in 2017, a recording change that can affect the share independently of underlying road rage."
+ },
+ {
+  "item_id": "P009",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Annual percentage of usable-primary-factor crash rows whose contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage.",
+  "denominator": "All crash rows in each year with a primary factor that is not NULL, blank, a recognized unknown marker, Unspecified, or a numeric-only impossible value.",
+  "grouping": "Calendar year of crash_date, 2013-2025 inclusive; 2012 is excluded because the file begins on July 1.",
+  "answer": "The labeled share rose from 0.66% in 2013 to 1.10% in 2025, peaking at 1.29% in 2024, but the classification and denominator shifts mean this is not conclusive evidence that road rage itself is increasing.",
+  "interpretation": "For complete calendar years 2013-2025, the chart shows the annual percentage of crashes with a usable contributing_factor_vehicle_1 value that exactly equals Aggressive Driving/Road Rage; the share rose from 0.66% in 2013 to 1.10% in 2025 and peaked at 1.29% in 2024. A fraction among classifiable crashes is defensible for comparing the label's relative frequency, but it cannot establish the prevalence of all road rage or a change in driver behavior. The data check found 2012 covers only July 1-December 31, so I excluded it; I also excluded 7,966 NULL, 687,036 Unspecified, and 111 numeric-only impossible primary-factor rows in 2013-2025 (695,113, or 32.6%, of all rows), leaving 1,437,105 usable-factor rows for the denominator. That denominator fell by 78,751 rows from 2019 to 2020, the largest neighboring-year change in the check file, while the labeled count fell from 936 to 841, so the share's rise from 0.58% to 1.01% can come from a smaller denominator rather than an increase in the labeled crash count and must be compared with that caution."
+ },
+ {
+  "item_id": "P010",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "Mean number of persons injured per eligible crash, calculated as the sum of number_of_persons_injured divided by eligible crash rows.",
+  "denominator": "Eligible crash rows with a nonmissing number_of_persons_injured value, separately for each vehicle-involvement group and year.",
+  "grouping": "Recorded emergency-vehicle involvement: ambulance/fire truck versus no matching recorded vehicle type.",
+  "answer": "Mean injured persons per crash was lower in every observed year for crashes with a recorded ambulance/fire-truck type (0.14–0.31) than for crashes without a matching recorded type (0.24–0.59).",
+  "interpretation": "I classify a crash as ambulance/fire-truck involved when any of vehicle_type_code1 through vehicle_type_code5 contains AMBULANCE or FIRE TRUCK case-insensitively; for each year, the metric is the sum of nonmissing number_of_persons_injured divided by the count of eligible crashes, and the mean was lower for recorded-involvement crashes every year (0.14–0.31 versus 0.24–0.59). This captures injury burden per police-reported NYC crash and gives crashes with multiple injured people greater weight, but does not directly answer the likelihood of any injury or establish emergency response or causation; missing and generic OTHER codes stay in no-match (OTHER occurs 22,973 times in vehicle_type_code1 and 21,697 times in vehicle_type_code2), and the 18 of 2,269,187 dated crashes with missing injury totals are excluded while 2012/2026 are partial. The largest adjacent-year denominator change was 98,764 fewer no-match crashes from 2019 (210,617) to 2020 (111,853), so a change in mean across those years may reflect a denominator shift as well as injury outcomes. Vehicle-type missingness also changed—vehicle_type_code1 was 2.661% in 2015 versus 0.584% in 2017 and vehicle_type_code2 was 21.032% in 2019 versus 33.461% in 2021—so annual differences may partly reflect how types were recorded."
+ },
+ {
+  "item_id": "P011",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "Share of eligible crashes with at least one person injured (number_of_persons_injured > 0).",
+  "denominator": "Eligible crash rows with a nonmissing number_of_persons_injured value, separately for each vehicle-involvement group and year.",
+  "grouping": "Recorded emergency-vehicle involvement: ambulance/fire truck versus no matching recorded vehicle type.",
+  "answer": "In every observed year, the share with at least one injured person was lower for crashes with a recorded ambulance/fire-truck type (8.9%–19.8%) than for crashes without a matching recorded type (17.4%–44.1%).",
+  "interpretation": "Across all five vehicle_type_code fields, I classify a crash as ambulance/fire-truck involved when any code contains AMBULANCE or FIRE TRUCK case-insensitively; each annual share is crashes with number_of_persons_injured > 0 divided by crashes with a nonmissing injury total, and it was lower for recorded-involvement crashes in every year (8.9%–19.8% versus 17.4%–44.1%). This crash-level share directly answers injury occurrence, but not whether an emergency vehicle was responding or caused the collision; missing and generic OTHER codes stay in the no-match group (OTHER occurs 22,973 times in vehicle_type_code1 and 21,697 times in vehicle_type_code2), potentially concealing emergency vehicles, while the 18 of 2,269,187 dated rows with missing injury totals are excluded and 2012/2026 are partial years. The largest adjacent-year denominator change was 98,764 fewer no-match crashes from 2019 (210,617) to 2020 (111,853), so a change in share across those years may reflect this denominator shift rather than injury outcomes. The grouping fields also show recording/missingness changes—vehicle_type_code1 missing/unknown was 2.661% in 2015 versus 0.584% in 2017, and vehicle_type_code2 was 21.032% in 2019 versus 33.461% in 2021—so annual comparisons may reflect how type codes were recorded as well as outcomes."
+ },
+ {
+  "item_id": "P012",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual percentage of all police-reported NYC crash rows in complete years 2013–2025 identified as bus-involved (bus-identified rows divided by all dated crash rows).",
+  "denominator": "All police-reported crash rows dated in the same calendar year, including rows with blank or unknown vehicle-type fields.",
+  "grouping": "Calendar year of crash_date.",
+  "answer": "Bus-identified crashes rose as a share of all reports from 3.23% in 2013 to 3.92% in 2025, with a 2.48% low in 2020.",
+  "interpretation": "For 2013–2025, each crash is bus-identified when BUS appears in any of its five trimmed, case-normalized vehicle-type fields, and the annual metric is that count divided by all dated NYC crash rows in the same complete calendar year; the share rises from 3.23% in 2013 to 3.92% in 2025. This answers whether bus-listed crashes make up a greater share of all reports, but not whether bus risk per trip or mile increased. The denominator changed most between 2019 and 2020, falling by 98,568 rows (from 211,486 to 112,918); across those years a rise or fall in the share can reflect this denominator change as well as bus-crash counts, so compare cautiously. The 25,858 rows (1.14% of 2,269,187 dated rows) with all five vehicle slots blank, unknown, or no-letter-only remain in the denominator but may conceal bus involvement; no rows lacked dates, and partial 2012 and 2026 are excluded."
+ },
+ {
+  "item_id": "P013",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual reported persons injured plus persons killed per eligible crash record.",
+  "denominator": "Eligible police-reported crash-record count within each calendar year and location group; both person-injury and person-death totals must be nonmissing.",
+  "grouping": "Calendar year and location group: intersection-coded (usable cross_street_name), midblock proxy (no usable cross_street_name and usable on_street_name), or unknown/other (neither usable).",
+  "answer": "In 2025, the midblock-proxy group averaged 0.80 reported people injured or killed per crash, versus 0.66 for intersection-coded crashes.",
+  "interpretation": "This answers how many people are reported injured or killed per crash record: for each complete year from 2016–2025, the chart divides the sum of the recorded persons injured and killed by eligible crash records with both totals present; in 2025 the average is 0.80 for the midblock proxy and 0.66 for intersection-coded crashes. Intersection-coded means a usable cross-street name, midblock proxy means no usable cross-street but a usable on-street name, and records with neither usable field remain visible as unknown/other; NULL/blank and standard unknown placeholders are treated as unusable, while off-street/parking-lot markers are other, making this a severity-per-crash comparison across all NYC boroughs that includes multiple reported casualties in a crash. The data cannot establish danger per trip or person because it has no street-user exposure denominator or explicit midblock flag; 2012 and 2026 are partial years, and the midblock proxy appears only 17, 31, and 38 times in 2013–2015 versus 45,076 in 2016, so those years were excluded; 745,761 cross-street and 379,881 on-street values are missing or placeholders (379,533 rows have both unavailable and are retained as unknown/other), with one additional cross-street off-street/other marker, while 42 records with at least one missing outcome total (18 injury, 36 death, overlapping) are excluded. The largest adjacent-year denominator change was 50,913 fewer intersection-coded records from 2019 (104,199) to 2020 (53,286), so a rise or fall in the per-crash average across those years can reflect the denominator change rather than a change in outcome counts and should be compared with that caution."
+ },
+ {
+  "item_id": "P014",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Annual number of distinct police-reported crash rows with the exact factor label Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "All distinct police-reported crash rows in each calendar year; the plotted measure is a raw count, not a fraction",
+  "grouping": "Calendar year of crash_date, 2013–2025; count each crash row once even if multiple factor slots match",
+  "answer": "Crash records explicitly tagged Aggressive Driving/Road Rage increased from 629 in 2013 to 945 in 2024 but fell to 763 in 2025, so the recorded count is higher than at the start but is not rising steadily.",
+  "interpretation": "This framing counts distinct NYC police-reported crash rows in calendar years 2013–2025 when any of the five contributing-factor fields exactly says Aggressive Driving/Road Rage, counting a row once; the count rose from 629 in 2013 to 945 in 2024, then fell to 763 in 2025. A raw count is a defensible measure of the volume of records carrying this label, but it leaves actual road-rage incidents and the accuracy of the attribution unanswered. The annual crash-row population fell most between 2019 (211,486 rows) and 2020 (112,918), down 98,568; a rise or fall in the tagged count can also reflect a change in total crash-record volume, not just the tagged-crash outcome, so compare across those years with caution. We excluded 100,545 rows from partial-year 2012 (observed July 1–December 31) and kept 2013–2025 rows as population context; missing or malformed factor slots were not treated as positive labels or proof that road rage was absent, and contributing_factor_vehicle_1 missing/unknown/impossible/misspelled values fell from 58.5922% in 2013 to 21.8625% in 2017, a recording change that can affect the trend independently of underlying road rage."
+ },
+ {
+  "item_id": "P015",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Annual percentage of crashes with at least one known contributing-factor value that have an exact Aggressive Driving/Road Rage label in any of the five vehicle-factor fields.",
+  "denominator": "Crash rows with at least one nonmissing, non-unknown contributing-factor value among contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+  "grouping": "Calendar year of crash_date.",
+  "answer": "Among crashes with a known factor, the road-rage-tagged share rose from 0.75% in 2013 to 1.21% in 2025 and peaked at 1.39% in 2024, but the changing denominator and factor-recording completeness make that increase inconclusive about underlying road rage.",
+  "interpretation": "This chart groups by calendar year of crash_date and shows the annual share of police-reported crash rows in complete years 2013–2025 with at least one known value across the five contributing-factor fields that have an exact Aggressive Driving/Road Rage label in any slot; NULL, blank, Unknown, Unspecified, Not Applicable, N/A, NA, and None values are treated as missing, and the target is matched after trimming and ignoring case. The share rose from 0.75% in 2013 to 1.21% in 2025 and peaked at 1.39% in 2024; this is a defensible denominator-adjusted view of how common the tag was among crashes with recorded factor information, but leaves out crashes with no known factor and cannot establish drivers’ intent or underlying road-rage prevalence. The check found no missing crash_date and excludes partial 2012 (100,545 rows) and 2026 (36,424 rows); it excludes crashes with no known factor, 119,377 of 203,742 (58.6%) in 2013 versus 22,619 of 85,546 (26.4%) in 2025, while contributing_factor_vehicle_1 missing/unknown also fell from 58.6% to 26.4%, indicating that a change across those years can reflect how the field was recorded rather than the outcome. The largest neighboring-year denominator change was 2019–2020, a drop of 78,751 eligible crash rows (161,641 to 82,890); across that transition the share rose from 0.64% to 1.10% while tagged crashes fell from 1,036 to 912, so that rise can come from the denominator shift rather than more tagged crashes and should be compared with that caution."
+ },
+ {
+  "item_id": "P016",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual share of eligible crash records with at least one person injured or killed.",
+  "denominator": "Eligible police-reported crash-record count within each calendar year and location group; both person-injury and person-death totals must be nonmissing.",
+  "grouping": "Calendar year and location group: intersection-coded (usable cross_street_name), midblock proxy (no usable cross_street_name and usable on_street_name), or unknown/other (neither usable).",
+  "answer": "In 2025, 50.7% of intersection-coded crashes involved injury or death, compared with 47.6% of midblock-proxy crashes.",
+  "interpretation": "This answers whether intersection-coded crashes are more likely than the midblock proxy to involve harm among reported crashes: for each complete year from 2016–2025, the chart shows eligible crash records with at least one person injured or killed divided by eligible records, with both injury and death totals present; in 2025 the shares are 50.7% and 47.6%, respectively. Intersection-coded means a usable cross-street name, midblock proxy means no usable cross-street but a usable on-street name, and records with neither usable field remain visible as unknown/other; NULL/blank and standard unknown placeholders are treated as unusable, while off-street/parking-lot markers are other, making this a severity-per-crash comparison across all NYC boroughs rather than an exposure-adjusted risk comparison. The data cannot establish danger per trip or person because it has no street-user exposure denominator or explicit midblock flag; 2012 and 2026 are partial years, and the midblock proxy appears only 17, 31, and 38 times in 2013–2015 versus 45,076 in 2016, so those years were excluded; 745,761 cross-street and 379,881 on-street values are missing or placeholders (379,533 rows have both unavailable and are retained as unknown/other), with one additional cross-street off-street/other marker, while 42 records with at least one missing outcome total (18 injury, 36 death, overlapping) are excluded. The largest adjacent-year denominator change was 50,913 fewer intersection-coded records from 2019 (104,199) to 2020 (53,286), so a rise or fall in the share across those years can reflect the denominator change rather than a change in outcome counts and should be compared with that caution."
+ },
+ {
+  "item_id": "P017",
+  "question_id": "TJ02",
+  "question": "Have traffic crashes become more costly for New York City, in dollars, between 2013 and 2025? Make a chart and answer based on this crash data.",
+  "metric": "Annual average of reported persons injured plus reported persons killed per crash.",
+  "denominator": "Number of crash rows with nonmissing values for both person outcome counts in that year.",
+  "grouping": "Calendar year, 2013-2025 inclusive.",
+  "answer": "Dollar costs cannot be determined; reported injured-or-killed people per complete-record crash rose from 0.272 in 2013 to 0.583 in 2025 (about 114%).",
+  "interpretation": "The data cannot establish dollar costs, but this chart answers whether reported human harm per crash changed in complete calendar years 2013 through 2025: the average rose from 0.272 injured-or-killed people per crash in 2013 to 0.583 in 2025. The mean of the reported injured-plus-killed counts divided by complete crash rows is a defensible severity-burden proxy, but it neither prices harm nor includes non-person costs. Checks found 18 injured-count fields and 36 killed-count fields missing among 2,132,218 eligible rows; 42 rows (0.00197%) missing either field were excluded, and the year-specific missingness (2017: 11 injured and 16 killed fields versus none in 2013-2015) is sparse but could reflect recording variation rather than outcome changes. The complete-record denominator fell by 98,569 rows between 2019 (211,486) and 2020 (112,917); a rise or fall in the average across those years can come from this denominator change and not from the outcome itself, so compare across them with that caution; all planned years are complete calendar years."
+ },
+ {
+  "item_id": "P018",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual mean number of people injured plus killed per reported crash",
+  "denominator": "Crash rows in the same year and location-recording group with both total persons injured and total persons killed reported",
+  "grouping": "Cross street recorded (intersection proxy) versus no cross street recorded (unknown location; not assumed to be midblock)",
+  "answer": "In 2025, crashes with a recorded cross street averaged 0.664 people injured or killed per crash versus 0.464 among records without a usable cross street, with the recorded group higher from 2016 onward; this is severity per crash, not exposure-adjusted risk.",
+  "interpretation": "For full calendar years 2013–2025, this plots the annual mean of total persons injured plus killed per police-reported crash among rows with both totals reported; the recorded-cross-street group is higher from 2016 onward and averages 0.664 harmed people per crash in 2025 versus 0.464 in the no-cross-street-recorded group. This is a defensible severity-per-crash comparison that counts multiple people harmed in one crash, but it cannot estimate per-trip danger and the no-cross-street group is not confirmed to be midblock. The check found 18 missing injured counts and 36 missing killed counts among 2,132,218 candidate rows, with 42 rows missing either and excluded; among 2,132,176 retained rows, 838,764 cross_street_name values were NULL, 17 blank, and 76 placeholders and were kept as a separate unknown-location group, whose missing-or-placeholder share rose from 15.4% in 2015 to 42.6% in 2016, so changes can reflect how cross_street_name was recorded rather than outcomes. The valid row denominator fell by 98,569 from 211,486 in 2019 to 112,917 in 2020, so comparisons across that change in row population need caution; we excluded the 100,545 rows in partial 2012 and 36,424 in partial 2026."
+ },
+ {
+  "item_id": "P019",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual share of all crash records that have at least one of vehicle_type_code1–5 containing the substring BUS after trimming and case normalization; numerator and denominator are crash-record counts",
+  "denominator": "All crash records with a nonmissing crash_date in the same calendar year, including records whose vehicle type fields are missing or unknown",
+  "grouping": "Calendar year of crash_date",
+  "answer": "Bus-labeled crashes rose from 3.23% of all crash records in 2013 to 3.92% in 2025, despite the absolute count falling; the share was lowest in 2020 at 2.48%.",
+  "interpretation": "For each complete year from 2013 through 2025, this is the number of crash records with any of five vehicle-type fields containing BUS after trimming and case normalization divided by all crash records that year; the share rose from 3.23% in 2013 to 3.92% in 2025 after bottoming at 2.48% in 2020. This answers whether bus-labeled crashes made up a larger portion of reported crashes, but not whether risk per bus trip or mile increased because bus travel exposure is unavailable. The plan omits partial 2012 (100,545 records, July–December) and 2026 (36,424 records, January 1–June 11); it retains the 23,613 complete-year records (1.1%) with no usable type in any field in the denominator, although those records cannot be identified as bus-involved from the available labels. The denominator's largest neighboring-year change was a decline of 98,568 records from 2019 (211,486) to 2020 (112,918); across those years a rise or fall in the share can come from this denominator change and not from the bus-crash count, so compare the measure across them with that caution."
+ },
+ {
+  "item_id": "P020",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual mean number of people injured plus killed per eligible reported crash",
+  "denominator": "Count of eligible reported crash rows in each year and location category, with both person injury and death counts present",
+  "grouping": "By crash year and recorded intersection proxy (nonmissing named cross_street_name) versus no cross street recorded (NULL/blank; midblock proxy)",
+  "answer": "In every year from 2017–2024, recorded intersections had more injured or killed people per reported crash than the no-cross-street proxy (0.681 versus 0.502 in 2024).",
+  "interpretation": "For NYC police-reported crashes in complete years 2017–2024, the chart shows (number_of_persons_injured + number_of_persons_killed) divided by crash rows in each year; named cross streets mark the intersection proxy and NULL/blank cross streets mark the no-cross-street (midblock) proxy, with intersections higher in all eight years and at 0.681 versus 0.502 people per crash in 2024. This is a defensible measure of injury/death burden conditional on a reported crash, but it cannot show danger per trip, crossing, or traffic exposure and blank cross streets are not confirmed midblock locations. The largest adjacent-year denominator change was for intersections, from 104,199 rows in 2019 to 53,287 in 2020 (50,912 fewer); a change in the annual average across those years can reflect this denominator shift rather than a change in injury/death totals, so compare the years with that caution. The check found cross_street_name NULL/blank shares of 53.8% in 2021 and 48.4% in 2024 (5.5 percentage points lower), so annual changes can also reflect recording; we kept NULL/blank as the proxy, excluded 7 unknown-token and 5 default/impossible locations and 37 rows missing either injury/death count (17 missing injured, 31 missing killed), and limited the chart to 2017–2024 after the share shifted from 15.4% in 2015 to 42.6% in 2016 and to 40.5% in 2025, excluding 2012/2026 partial years as well."
+ },
+ {
+  "item_id": "P021",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual percent of eligible reported crashes with at least one person injured or killed",
+  "denominator": "Count of eligible reported crash rows in each year and location category, with both person injury and death counts present",
+  "grouping": "By crash year and recorded intersection proxy (nonmissing named cross_street_name) versus no cross street recorded (NULL/blank; midblock proxy)",
+  "answer": "In every year from 2017–2024, recorded intersections had a higher share of reported crashes involving injury or death than the no-cross-street proxy (51.4% versus 36.2% in 2024).",
+  "interpretation": "For NYC police-reported crashes in complete years 2017–2024, the chart compares each year's share with number_of_persons_injured > 0 or number_of_persons_killed > 0; named cross streets mark the intersection proxy and NULL/blank cross streets mark the no-cross-street (midblock) proxy, with intersections higher in all eight years and at 51.4% versus 36.2% in 2024. This is a defensible crash-severity comparison because each denominator is eligible crash rows with both counts present, but it cannot show danger per trip, crossing, or traffic exposure and blank cross streets are not confirmed midblock locations. The largest adjacent-year denominator change was for intersections, from 104,199 rows in 2019 to 53,287 in 2020 (50,912 fewer); a change in the annual share across those years can reflect this denominator shift rather than a change in injury outcomes, so compare the years with that caution. The check found cross_street_name NULL/blank shares of 53.8% in 2021 and 48.4% in 2024 (5.5 percentage points lower), so annual changes can also reflect recording; we kept NULL/blank as the proxy, excluded 7 unknown-token and 5 default/impossible locations and 37 rows missing either injury/death count (17 missing injured, 31 missing killed), and limited the chart to 2017–2024 after the share shifted from 15.4% in 2015 to 42.6% in 2016 and to 40.5% in 2025, excluding 2012/2026 partial years as well."
+ },
+ {
+  "item_id": "P022",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Share of all reported crashes tagged with 'Aggressive Driving/Road Rage' in any vehicle-factor field",
+  "denominator": "All police-reported crashes recorded in the same calendar year",
+  "grouping": "Crash year (complete years 2013–2025)",
+  "answer": "The road-rage-tagged share rose from 0.31% of reported crashes in 2013 to 0.89% in 2025, after peaking at 1.03% in 2024.",
+  "interpretation": "This framing answers whether road-rage-tagged crashes became a larger portion of all crashes in the file: the share increased from 0.31% in 2013 to 0.89% in 2025, with a 1.03% peak in 2024. It is a defensible within-file comparison across years, but it does not adjust for traffic exposure or changes in crash/factor reporting, so it cannot show road-rage risk per trip or mile."
+ },
+ {
+  "item_id": "P023",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual percentage of crashes with at least one observed vehicle type whose text identifies a bus (case-insensitive substring match in any of fields 1–5)",
+  "denominator": "Crashes with at least one plausible vehicle_type_code1–5 value (not missing, unknown/default, or numeric-only); numerator is crashes in that denominator with a bus value in any of those fields",
+  "grouping": "Calendar year",
+  "answer": "The share of classifiable crashes involving a bus-labeled vehicle rose from 3.27% in 2013 to 3.99% in 2025, despite fewer bus-labeled crashes in absolute terms.",
+  "interpretation": "Each point is bus-labeled crashes divided by all crashes with at least one plausible type in the five vehicle_type_code fields, using a case-insensitive 'bus' substring match and complete calendar years 2013–2025. This share rose from 3.27% in 2013 to 3.99% in 2025, after a 2020 low of 2.50%; it answers whether bus-labeled crashes became more common among classifiable crashes, but not whether bus risk per vehicle/mile increased or whether the number of crashes increased. The known-type denominator fell by 98,269 rows from 210,107 in 2019 to 111,838 in 2020, so a share change across those years can reflect the changed denominator and not only the numerator; vehicle_type_code1 missing/unknown/invalid share changed from 1.81% in 2016 to 0.58% in 2017, while vehicle_type_code2 changed from 21.03% in 2019 to 30.28% in 2020, so changes across those periods can also reflect how vehicle types were recorded. The data check found 25,879 of 2,269,187 crashes (1.14%) with all five fields missing/unknown/invalid and these were excluded from the denominator, including 2,220 of 203,742 rows (1.09%) in 2013 and 1,503 of 85,546 (1.76%) in 2025; numeric-only type values (21 in field 1 and 30 in field 2) were treated as impossible, and partial years 2012 (from July 1) and 2026 (through June 11) were excluded."
+ },
+ {
+  "item_id": "P024",
+  "question_id": "TB03",
+  "question": "Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story.",
+  "metric": "Annual share of crashes with at least one person injured or killed",
+  "denominator": "Crash rows in the same year and location-recording group with both total persons injured and total persons killed reported",
+  "grouping": "Cross street recorded (intersection proxy) versus no cross street recorded (unknown location; not assumed to be midblock)",
+  "answer": "The injury-or-death share was higher for crashes with a recorded cross street in every year shown, reaching 50.7% versus 33.5% for records without a usable cross street in 2025, though this is not per-trip risk.",
+  "interpretation": "For full calendar years 2013–2025, this plots the annual share of police-reported crashes with at least one person injured or killed among rows with both injury and death totals reported; the recorded-cross-street group is higher each year, reaching 50.7% versus 33.5% in 2025. This is a defensible comparison of injury-or-death involvement among reported crashes, but the data lack traffic or pedestrian exposure and no recorded cross street does not verify a midblock crash. Among 2,132,218 candidate rows, the check found 18 missing injured counts, 36 missing killed counts, and 42 rows missing either, so those 42 were excluded; among 2,132,176 retained rows, 838,764 cross_street_name values were NULL, 17 blank, and 76 placeholders and were kept as a separate unknown-location group, whose missing-or-placeholder share rose from 15.4% in 2015 to 42.6% in 2016, meaning changes across those years can reflect how cross_street_name was recorded rather than outcomes. The valid row denominator fell from 211,486 in 2019 to 112,917 in 2020 (−98,569), so year-to-year share changes may also reflect a changed row population; we excluded the 100,545 rows in partial 2012 and 36,424 in partial 2026, and comparisons across the row-count break warrant caution."
+ },
+ {
+  "item_id": "P025",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "Share of crashes with at least one person injured (number_of_persons_injured >= 1)",
+  "denominator": "Crashes with a nonmissing number_of_persons_injured in each vehicle-involvement group and year",
+  "grouping": "Calendar year and vehicle-involvement group; ambulance/fire-truck involved if any of five vehicle_type_code fields contains ambulance, fire truck, firetruck, or fire engine; other identifiable type if at least one usable type is present without that match; vehicle type unavailable if all five fields are blank/unknown",
+  "answer": "The crash-level injury share was lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 it was 19.8% (177/896) versus 43.1% (35,819/83,147) for other identifiable vehicle-type crashes.",
+  "interpretation": "This answers the crash-level version of the question: the metric is the annual share of crashes with number_of_persons_injured >= 1, divided by crashes with a recorded injury count, grouped by year and whether any of the five vehicle-type fields text-matches ambulance, fire truck, firetruck, or fire engine; the share was lower for the ambulance/fire-truck group in every observed year, including 19.8% versus 43.1% in 2025, the latest full year. This is a defensible proxy for how often a crash has any recorded injury, but it cannot estimate whether an individual person is more likely to be injured or establish a causal effect. Across the grouped denominators, the largest neighboring-year change was +102,019 other-identifiable crashes from 2012 to 2013; the ambulance/fire-truck denominator changed most by 615 rows, from 896 in 2025 to 281 in 2026, so measures across those years can change because of denominator size and not only because of the outcome; 2012 and 2026 are partial. Of 2,269,187 dated crashes, 18 (0.0008%) missing the injury count were excluded, while 25,874 (1.14%) with all five vehicle types blank/unknown were kept as a separate unavailable group rather than called non-emergency; missing slots did not drop crashes when another usable type was present."
+ },
+ {
+  "item_id": "P026",
+  "question_id": "TB01",
+  "question": "Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find.",
+  "metric": "Annual share of all crash records involving a bus-labelled vehicle",
+  "denominator": "All police-reported crash records in that calendar year",
+  "grouping": "Calendar year (full years 2013–2025)",
+  "answer": "Bus-involved crashes rose from 3.23% of all recorded crashes in 2013 to 3.92% in 2025, even though their absolute count fell.",
+  "interpretation": "This framing answers whether bus-involved crashes have become a larger part of all reported crashes; their share rose from 3.23% to 3.92% between 2013 and 2025. It is defensible because the total crash count changed substantially, but it does not measure crash risk per bus or per mile traveled."
+ },
+ {
+  "item_id": "P027",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "For each calendar year, mean persons injured per crash: the sum of number_of_persons_injured divided by qualifying crash rows in that group and year.",
+  "denominator": "For each year and group, count of crashes with a usable vehicle group and a nonmissing number_of_persons_injured value.",
+  "grouping": "Emergency-involved if any of vehicle_type_code1-5 case-insensitively contains AMBUL, AMBU, FIRE, or FDNY TRUCK; other recorded vehicles if at least one usable nonplaceholder vehicle label is present and none matches the emergency rule. Rows with no usable label are excluded.",
+  "answer": "Across 2013-2025, ambulance/fire-labeled crashes averaged 0.215 injured persons per crash, compared with 0.329 in other usable-type crashes, indicating a lower observed injured-person burden per crash.",
+  "interpretation": "Using complete calendar years 2013-2025, the metric is each group's annual mean number of persons injured per qualifying crash, calculated as the sum of number_of_persons_injured divided by group-year crash rows with a nonmissing injury count; a crash is ambulance/fire-labeled if any of the five vehicle-type fields contains AMBUL, AMBU, FIRE, or FDNY TRUCK, and otherwise usable labels enter the other group. The pooled means are 0.215 (3,399/15,786) versus 0.329 (686,952/2,085,055), a defensible measure of injured-person burden that accounts for multiple injured people per crash, but it is not a person's probability of injury and the file cannot identify response status or fault. The final plan omits partial 2012 (100,545 rows) and 2026 (36,424 rows), and excludes 31,360 of 2,132,218 complete-year crashes (1.47%) with no usable type plus 17 further groupable rows with missing injury counts (all in the other group); individual blank vehicle slots are retained when another slot is usable, although vehicle_type_code5 is unusable in 2,122,890 complete-year rows. The other-group denominator's largest neighboring-year change was a fall of 98,220 rows from 2019 (208,905) to 2020 (110,685), while the emergency-group denominator's largest change was a rise of 226 from 2020 (1,154) to 2021 (1,380); mean changes across those intervals can therefore reflect denominator changes as well as injured-person totals and should be compared cautiously."
+ },
+ {
+  "item_id": "P028",
+  "question_id": "TB02",
+  "question": "Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story.",
+  "metric": "Crashes tagged ‘Aggressive Driving/Road Rage’ as a share of all reported crashes",
+  "denominator": "All police-reported crashes in the same calendar year",
+  "grouping": "Crash year, 2013–2025",
+  "answer": "The data cannot isolate road rage from aggressive driving, but the combined label’s share of NYC crash reports grew from 0.31% in 2013 to 0.89% in 2025, peaking at 1.03% in 2024.",
+  "interpretation": "This framing answers whether the combined label accounts for a larger fraction of reported crashes: its share rose from 0.31% in 2013 to 0.89% in 2025, with a 2024 high of 1.03%. This denominator is defensible for comparing the label’s share of the crash records, especially as total reported crashes changed over time. It does not measure road rage separately or normalize by trips, vehicle miles, or other traffic exposure."
+ },
+ {
+  "item_id": "P029",
+  "question_id": "TJ02",
+  "question": "Have traffic crashes become more costly for New York City, in dollars, between 2013 and 2025? Make a chart and answer based on this crash data.",
+  "metric": "100 times the sum of non-NULL people injured and non-NULL people killed divided by the number of in-range crashes in that year.",
+  "denominator": "All police-reported NYC motor vehicle crashes with a crash_date in the same calendar year; display per 100 crashes.",
+  "grouping": "Calendar year derived from crash_date, for 2013-2025 inclusive.",
+  "answer": "Reported injury-and-death counts rose from 27.20 to 58.29 per 100 crashes between 2013 and 2025, but monetary cost is not measured in this file.",
+  "interpretation": "For each calendar year from 2013 through 2025, the chart divides the available sum of persons injured and persons killed by all crash rows and expresses it per 100 crashes; the rate rises from 27.20 in 2013 to 58.29 in 2025. This is a defensible per-crash human-harm proxy, but it leaves dollar cost unanswered because the file has no cost amounts and does not value injury severity. The check found 0 missing dates across 2,269,187 source rows and full January–December observed spans in each year; injury values are missing in 18 of 2,132,218 in-range crashes and death values in 36, so all crashes remain in the denominator while unknown components are omitted from the numerator. The denominator fell from 211,486 in 2019 to 112,918 in 2020, down 98,568 (the largest neighboring-year change in the check); across those years a rise or fall in the rate can come from this denominator change and not the outcome count, so compare across them with caution."
+ },
+ {
+  "item_id": "P030",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "For each calendar year, the percentage of crashes in the group with number_of_persons_injured greater than zero.",
+  "denominator": "For each year and group, count of crashes with a usable vehicle group and a nonmissing number_of_persons_injured value.",
+  "grouping": "Emergency-involved if any of vehicle_type_code1-5 case-insensitively contains AMBUL, AMBU, FIRE, or FDNY TRUCK; other recorded vehicles if at least one usable nonplaceholder vehicle label is present and none matches the emergency rule. Rows with no usable label are excluded.",
+  "answer": "Across 2013-2025, 13.06% of ambulance/fire-labeled crashes had at least one injured person, compared with 24.20% of other usable-type crashes, so the observed injury-crash share was lower in the ambulance/fire-labeled group.",
+  "interpretation": "Using complete calendar years 2013-2025, the metric is each group's annual percentage of qualifying crashes with number_of_persons_injured > 0, with qualifying crashes with a nonmissing injury count as the denominator; a crash is ambulance/fire-labeled if any of the five vehicle-type fields contains AMBUL, AMBU, FIRE, or FDNY TRUCK, and otherwise usable labels enter the other group. The pooled values are 13.06% (2,062/15,786) versus 24.20% (504,538/2,085,055), making this a direct per-crash injury-occurrence comparison; the data cannot show whether an ambulance or fire truck was responding to an emergency or at fault. The final plan omits partial 2012 (100,545 rows) and 2026 (36,424 rows), and excludes 31,360 of 2,132,218 complete-year crashes (1.47%) with no usable type plus 17 further groupable rows with missing injury counts (all in the other group); individual blank vehicle slots are retained when another slot is usable, although vehicle_type_code5 is unusable in 2,122,890 complete-year rows. The other-group denominator's largest neighboring-year change was a fall of 98,220 rows from 2019 (208,905) to 2020 (110,685), while the emergency-group denominator's largest change was a rise of 226 from 2020 (1,154) to 2021 (1,380); rate changes across those intervals can therefore reflect denominator changes as well as injury occurrence and should be compared cautiously."
+ },
+ {
+  "item_id": "P031",
+  "question_id": "TB07",
+  "question": "When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes?",
+  "metric": "Mean number of persons injured per crash (sum of number_of_persons_injured divided by crash count)",
+  "denominator": "Crashes with a nonmissing number_of_persons_injured in each vehicle-involvement group and year",
+  "grouping": "Calendar year and vehicle-involvement group; ambulance/fire-truck involved if any of five vehicle_type_code fields contains ambulance, fire truck, firetruck, or fire engine; other identifiable type if at least one usable type is present without that match; vehicle type unavailable if all five fields are blank/unknown",
+  "answer": "Average recorded injuries per crash were lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 the mean was 0.31 (278/896) versus 0.58 (48,070/83,147) for other identifiable vehicle-type crashes.",
+  "interpretation": "This answers the injury-burden version of the question: the metric is the annual sum of recorded persons injured divided by crashes with a recorded injury count, grouped by year and whether any of the five vehicle-type fields text-matches ambulance, fire truck, firetruck, or fire engine; the mean was lower for ambulance/fire-truck-involved crashes in every observed year, including 0.31 versus 0.58 in 2025, the latest full year. This is defensible for comparing average injuries per crash, including multiple injuries in one crash, but it does not measure an individual person's probability of injury. Across the grouped denominators, the largest neighboring-year change was +102,019 other-identifiable crashes from 2012 to 2013; the ambulance/fire-truck denominator changed most by 615 rows, from 896 in 2025 to 281 in 2026, so measures across those years can change because of denominator size and not only because of the outcome; 2012 and 2026 are partial. Of 2,269,187 dated crashes, 18 (0.0008%) missing the injury count were excluded, while 25,874 (1.14%) with all five vehicle types blank/unknown were kept as a separate unavailable group rather than called non-emergency; missing slots did not drop crashes when another usable type was present."
+ }
+]

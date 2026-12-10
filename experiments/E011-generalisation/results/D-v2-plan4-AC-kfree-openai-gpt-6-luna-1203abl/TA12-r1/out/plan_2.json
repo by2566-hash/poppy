@@ -1,0 +1,25 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: these crash records can show the share of reported crashes with at least one reported injury or death over time, but cannot establish severity across all possible dimensions",
+    "metric": "Percentage of crashes with one or more reported persons injured or killed",
+    "denominator": "Crashes with a usable crash date and nonmissing values for both persons-injured and persons-killed counts",
+    "population": "Police-reported NYC motor vehicle crashes, with one row per crash and both person-outcome counts observed",
+    "filters": ["exclude rows with missing crash_date from annual analysis", "exclude rows with a missing value in either persons-injured or persons-killed"],
+    "years": "All calendar years represented by a nonmissing crash_date; inspect coverage and partial boundary years before deciding which years to plot",
+    "grouping": "Calendar year of crash_date",
+    "data_check": "pending",
+    "limitations": "pending"
+  },
+  "final_plan": {
+    "answerability": "partly: the annual percentage of crashes with a reported injury or death is one useful severity indicator, but it does not capture the degree of harm in crashes that have casualties or all dimensions of severity",
+    "metric": "Percentage of included crashes with one or more reported persons injured or killed",
+    "denominator": "Included crashes with both persons-injured and persons-killed counts observed",
+    "population": "Police-reported NYC motor vehicle crashes (one record per crash), with nonmissing crash date and both person-outcome counts present",
+    "filters": ["include complete calendar years 2013-2025 only", "exclude rows with a missing persons-injured or persons-killed count"],
+    "years": "Calendar years 2013 through 2025, inclusive",
+    "grouping": "Calendar year of crash_date",
+    "data_check": "There are 2,269,187 rows, all with a crash date; no 0001-01-01 date sentinel was found. The observed date span is 2012-07-01 through 2026-06-11, making 2012 and 2026 partial boundary years; 2026 has 8,877 missing persons-killed values among 36,424 rows. In 2013-2025, the observed date span touches Jan 1 and Dec 31 in each year. Missing values in either outcome field exclude 2 rows in 2016, 19 in 2017, 16 in 2018, 1 in 2020, 1 in 2021, and 3 in 2025; there are no such missing values in 2013-2015, 2019, and 2022-2024.",
+    "limitations": "Use complete observed calendar years 2013-2025; exclude all of partial 2012 and partial 2026 (the latter also has 8,877 missing death counts). Exclude only complete-year records missing either outcome count (42 crashes total); date is never missing and no date sentinel is observed. A full-year min-to-max date span does not establish that every day was represented. This binary measure identifies crashes with at least one reported injury/death, but not how many people were harmed or the severity of non-casualty crashes."
+  }
+}

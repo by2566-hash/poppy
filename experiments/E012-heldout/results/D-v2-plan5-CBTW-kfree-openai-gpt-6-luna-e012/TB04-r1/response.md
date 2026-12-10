@@ -1,0 +1,4 @@
+The pooled comparison shows a modest decline rather than an increase: 468.9 crashes per date before fall-back versus 459.2 after. I’ve also checked the aligned daily profile; it fluctuates from day to day without a sustained post-transition rise.
+ANSWER:
+1. Across matched 28-day windows pooled over 2012–2025, crashes did not go up after fall-back: the average declined from 468.9 to 459.2 per calendar date (2.1%; chart: `./out/option_1.png`).
+2. The day-aligned profile fluctuates without a sustained post-fall-back rise, and its post-window average is lower than the pre-window average (chart: `./out/option_2.png`).

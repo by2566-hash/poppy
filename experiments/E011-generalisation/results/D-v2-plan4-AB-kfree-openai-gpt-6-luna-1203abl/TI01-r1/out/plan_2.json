@@ -1,0 +1,50 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "question_support": "partly: the data cannot compare safety per trip because it has no trips or vehicle-mile exposure; it can compare reported injured-plus-killed persons per category-involved crash.",
+    "metric": "annual mean number of persons injured plus persons killed per category-involved crash",
+    "denominator": "category-involved crash rows with nonmissing injured- and killed-person counts",
+    "population": "police-reported NYC crash rows from 2013 through 2025 with a taxi or private-car-proxy vehicle code in any of vehicle_type_code1 through vehicle_type_code5; crashes can belong to both groups",
+    "filters": "crash_date year 2013-2025; category determined from trimmed, case-insensitive exact codes in any of the five vehicle type columns; taxi = Taxi; private-car proxy = Sedan or Station Wagon/Sport Utility Vehicle; per-crash casualties = number_of_persons_injured + number_of_persons_killed",
+    "years": "calendar years 2013-2025 inclusive",
+    "grouping": "year and vehicle category (Taxi; private-car proxy)"
+  },
+  "data_check": {
+    "facts": {
+      "crashes_in_2013_2025_window": 2132218,
+      "year_coverage": "All years 2013-2025 have observed dates from January 1 through December 31.",
+      "taxi_group_crash_rows": 136657,
+      "private_car_proxy_crash_rows": 1936862,
+      "crashes_in_both_groups": 81020,
+      "crashes_with_neither_target_code": 139719,
+      "share_with_neither_target_code": "6.552754%",
+      "all_five_vehicle_slots_missing_or_unknown": 23591,
+      "taxi_rows_missing_injured_count": 2,
+      "taxi_rows_missing_killed_count": 4,
+      "taxi_rows_missing_either_outcome": 5,
+      "private_proxy_rows_missing_injured_count": 14,
+      "private_proxy_rows_missing_killed_count": 25,
+      "private_proxy_rows_missing_either_outcome": 29,
+      "vehicle_slot_missing_or_unknown_rows_by_group": {
+        "taxi_code1_to_code5": [283, 15133, 127329, 134512, 136028],
+        "private_proxy_code1_to_code5": [7178, 410384, 1792613, 1903277, 1927507]
+      },
+      "vehicle_slot_unknown_word_or_default_rows_by_group": {
+        "taxi_code1_to_code5": [283, 1619, 113, 29, 4],
+        "private_proxy_code1_to_code5": [7178, 60503, 2625, 474, 77]
+      },
+      "legacy_code_evidence": "In 2013-2015, PASSENGER VEHICLE appeared in 444034 crash rows and SPORT UTILITY / STATION WAGON in 228302, while SEDAN and STATION WAGON/SPORT UTILITY VEHICLE appeared in only 193 and 140 rows respectively."
+    },
+    "meaning_and_decisions": "The source spans all 13 calendar years by observed dates. The initial private-car mapping was too narrow for 2013-2015 because the code labels used then differed; expand the proxy mapping to include PASSENGER VEHICLE, SPORT UTILITY / STATION WAGON, 2 DR SEDAN, 4 DR SEDAN and CONVERTIBLE as well as the later Sedan and Station Wagon/Sport Utility Vehicle labels. Missing/unknown vehicle-slot counts in facts are field-level counts and overlap; the high counts in slots 3-5 largely reflect unused slots. Keep rows when any slot matches a target code despite other blank or unknown slots. Keep taxi and private-proxy groups separate but disclose that 81020 crash rows are in both. Exclude 5 taxi-group rows and 29 private-proxy-group rows from the outcome denominator because at least one outcome count is missing; this is 0.0037% and 0.0015% of their respective group rows. Exclude from the two plotted groups the 139719 rows (6.552754% of the window) that match neither target code, including 23591 rows with all five vehicle slots missing or unknown; retain them as unmatched for audit, not as either group. The data has no codebook in the supplied description to validate every other vehicle label."
+  },
+  "final_plan": {
+    "question_support": "partly: crash records cannot establish whether a taxi trip is safer than a private-car trip because trips and vehicle-mile exposure are absent; this framing compares injured-plus-killed persons per crash row coded to each vehicle proxy.",
+    "metric": "annual mean number of persons injured plus persons killed per category-involved crash",
+    "denominator": "category-involved crash rows with both number_of_persons_injured and number_of_persons_killed present; exclude rows missing either count",
+    "population": "Police-reported NYC crash rows dated 2013-2025; category groups include a crash when any of its five vehicle_type_code fields matches the group; the same crash may be in both groups",
+    "filters": "years 2013-2025 inclusive; trim and uppercase vehicle codes; taxi = TAXI; private-car proxy = SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, PASSENGER VEHICLE, SPORT UTILITY / STATION WAGON, 2 DR SEDAN, 4 DR SEDAN or CONVERTIBLE; per-crash casualties = number_of_persons_injured + number_of_persons_killed",
+    "years": "calendar years 2013-2025 inclusive; observed dates cover January 1 through December 31 in every year",
+    "grouping": "year and vehicle-code proxy (Taxi; private-car proxy)",
+    "limitations": "Not a per-trip or per-mile safety comparison, because no travel exposure is present. Vehicle codes are proxies rather than proof of private ownership or trip status; the two groups overlap in 81020 crash rows. 139719 rows (6.552754%) match neither target group, including 23591 with all five vehicle slots missing or unknown. Exclude 5 taxi-group rows and 29 private-proxy-group rows with at least one missing outcome count. The observed date range spans full calendar years but does not establish complete reporting."
+  }
+}

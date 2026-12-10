@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crashes where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Unsafe Speed; count each crash once.",
+      "denominator": "None; the metric is the annual number of qualifying crash rows.",
+      "grouping": "Calendar year derived from crash_date, for complete years 2013-2025.",
+      "chart_type": "line chart",
+      "reason": "A raw count directly shows whether the number of reported crash events labeled Unsafe Speed changed over time.",
+      "probability": 0.3,
+      "answer": "Crashes labeled Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, with a peak of 4,452 in 2021, so the recorded count was higher by 2025 despite falling from its peak.",
+      "interpretation": "This chart counts each police-reported NYC crash once by calendar year from 2013 through 2025 when any of its five contributing-factor fields exactly equals Unsafe Speed; the count rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021. This is a defensible measure of police-recorded crash frequency, but it cannot show all speeding involvement or that speed caused a crash; the abrupt rise from 338 in 2015 to 3,803 in 2016 is unexplained and may reflect reporting or classification changes. The chart leaves actual speeding prevalence and traffic exposure unanswered; 2026 is omitted as partial (36,424 rows through June 11), and total crash rows fell most between 2019 (211,486) and 2020 (112,918), a 98,568 decline, so raw counts should be read with annual crash-volume context. Among the included 2,132,218 crash rows, slot-wise missing/unknown counts in factor fields 1-5 were 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 (exact Unspecified counts: 687,036, 1,495,174, 144,122, 33,484, and 9,198); I kept those records but they are not tagged speed unless another slot matches, and numeric-only labels (111/27/4) or the misspelling Illnes (1,963/50/1) likewise remain unclassified."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Unsafe Speed.",
+      "denominator": "All police-reported crash rows dated in the same complete calendar year, including rows with unknown or malformed factor values.",
+      "grouping": "Calendar year derived from crash_date, for complete years 2013-2025.",
+      "chart_type": "line chart",
+      "reason": "The share adjusts the recorded Unsafe Speed crash count for year-to-year changes in total reported crash volume.",
+      "probability": 0.45,
+      "answer": "The share of crashes labeled Unsafe Speed increased from 0.11% in 2013 to 3.89% in 2025, after peaking at 4.49% in 2023.",
+      "interpretation": "This chart divides crashes with an exact Unsafe Speed label in any of five contributing-factor fields by all police-reported NYC crash rows in each complete calendar year from 2013 through 2025; the share rose from 0.11% in 2013 to 3.89% in 2025 and peaked at 4.49% in 2023. This is a defensible way to account for changes in crash volume, but it is not a measure of all speeding or proof that speed caused the crashes; the jump from 0.16% in 2015 to 1.65% in 2016 is unexplained and may reflect reporting or classification changes. The file leaves actual speeding prevalence and exposure unanswered, and 2026 is excluded because it is partial (36,424 rows through June 11); the denominator fell most from 211,486 rows in 2019 to 112,918 in 2020, a decrease of 98,568, so across those years a share change can come from the denominator change even without a change in the tagged-crash count, and should be compared with caution. In the 2,132,218 included rows, slot-wise missing/unknown counts in factor fields 1-5 were 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 (exact Unspecified: 687,036, 1,495,174, 144,122, 33,484, and 9,198); I kept those rows in the denominator but did not classify them as speed without an exact match in another slot, and numeric-only (111/27/4) or misspelled Illnes (1,963/50/1) labels likewise remain unclassified."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of all known recorded persons injured plus killed in crashes where any of the five contributing-factor fields exactly equals Unsafe Speed.",
+      "denominator": "Sum of non-NULL number_of_persons_injured plus non-NULL number_of_persons_killed across all crashes in the same calendar year.",
+      "grouping": "Calendar year derived from crash_date, for complete years 2013-2025.",
+      "chart_type": "line chart",
+      "reason": "The casualty share frames the issue by the recorded injury and death burden, rather than crash frequency alone.",
+      "probability": 0.25,
+      "answer": "The share of recorded injuries and deaths in crashes labeled Unsafe Speed rose from 0.13% in 2013 to 5.73% in 2025, after peaking at 6.59% in 2023.",
+      "interpretation": "This chart sums known injuries and deaths in crashes with an exact Unsafe Speed label in any of five factor fields and divides by all known injuries and deaths for each complete calendar year from 2013 through 2025; the share rose from 0.13% in 2013 to 5.73% in 2025 and peaked at 6.59% in 2023. This is a defensible severity-burden framing, but a casualty is counted because it occurred in a labeled crash, not because the data establish speeding caused the injury or death, and the sharp 2015-2016 increase is unexplained and may reflect reporting or classification changes. It does not measure actual speeding rates or isolate speed-caused harm; 2026 is partial (36,424 rows through June 11) and excluded, while NULL injury values in 18 rows and NULL killed values in 36 rows are omitted from their respective sums rather than treated as zero. Slot-wise missing/unknown counts in factor fields 1-5 were 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 (exact Unspecified: 687,036, 1,495,174, 144,122, 33,484, and 9,198); those records were kept but are not classified as speed absent another exact match, and numeric-only (111/27/4) or misspelled Illnes (1,963/50/1) labels are also unclassified."
+    }
+  ]
+}

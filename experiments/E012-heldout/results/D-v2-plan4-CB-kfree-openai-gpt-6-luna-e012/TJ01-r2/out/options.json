@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Sum of number_of_pedestrians_killed by calendar year, counting recorded pedestrian deaths in dated crash rows",
+      "denominator": "None; annual count of recorded pedestrian deaths, not a likelihood or rate",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly shows the volume of reported pedestrian deaths, which is useful context when age-specific likelihood is unavailable.",
+      "probability": 0.2,
+      "answer": "The data show 176 reported pedestrian deaths in 2013 and 119 in 2025, but they cannot determine whether older pedestrians were more likely to die because age is not recorded.",
+      "interpretation": "The older-versus-younger comparison cannot be answered because the dataset has no pedestrian age; this line instead plots the annual sum of recorded pedestrian deaths across all dated police-reported crash rows in each full calendar year from 2013 through 2025, with no denominator, and the count falls from 176 in 2013 to 119 in 2025. An annual fatality count is a defensible measure of reported fatality burden, but it is not a likelihood or age-group comparison. The check finds zero missing crash dates and zero missing pedestrian-killed values among 2,132,218 rows, so no rows are dropped or counted differently and all 13 full calendar years are included. Crash-row counts fall by 98,568 between 2019 (211,486) and 2020 (112,918), so changes in the annual count can reflect a change in the number of crash records as well as the number of deaths."
+    },
+    {
+      "id": 2,
+      "metric": "100 × sum(number_of_pedestrians_killed) / [sum(number_of_pedestrians_killed) + sum(number_of_pedestrians_injured)] by calendar year",
+      "denominator": "Summed reported pedestrian deaths plus summed reported pedestrian injuries in that year's dated crash rows; this is a casualty count, not all pedestrians or age-specific exposure",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "The fatal share among reported pedestrian casualties is a useful conditional severity measure when the data do not identify pedestrians by age or measure exposure.",
+      "probability": 0.5,
+      "answer": "Fatalities were 1.45% of reported pedestrian casualties in 2013 and 1.29% in 2025, with a 1.73% peak in 2021, but the data cannot compare age-specific likelihood.",
+      "interpretation": "The file cannot show whether older pedestrians had a higher death likelihood, but this line shows, for all dated crash rows in each full calendar year from 2013 through 2025, 100 times summed pedestrian deaths divided by summed pedestrian deaths plus injuries; the share was 1.29% in 2025 and peaked at 1.73% in 2021. This is a defensible fatality share among reported pedestrian casualties, not a death risk among all pedestrians or a comparison by age. The check finds zero missing crash dates and zero missing values for either pedestrian outcome among 2,132,218 rows, so no rows are excluded or counted differently and every full year is retained. Crash-row counts decrease by 98,568 from 211,486 in 2019 to 112,918 in 2020; that change in source-record volume is relevant context for annual comparisons even though the measure's denominator is pedestrian casualties, not crash rows."
+    },
+    {
+      "id": 3,
+      "metric": "100 × sum(number_of_pedestrians_killed) / sum(number_of_persons_killed) by calendar year",
+      "denominator": "Sum of number_of_persons_killed on rows with both required death values present; these are reported crash deaths, not pedestrians at risk or age-specific exposure",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "The pedestrian share of all reported crash deaths places pedestrian fatalities in the context of the overall fatality mix.",
+      "probability": 0.3,
+      "answer": "Pedestrians made up 59.3% of reported crash deaths in 2013 and 52.0% in 2025 (the annual range was 37.5%–60.6%), but age-specific likelihood is unavailable.",
+      "interpretation": "Age-specific likelihood cannot be determined; instead, for each full calendar year from 2013 through 2025, this line plots 100 times summed pedestrian deaths divided by summed deaths of all persons, using dated crash rows with both death values present, and the pedestrian share was 52.0% in 2025. This is a defensible description of the pedestrian portion of reported crash deaths, but it is neither a pedestrian death rate nor a comparison of older and younger pedestrians. The check finds zero missing dates and zero missing pedestrian-death values, but 36 of 2,132,218 dated rows (about 0.0017%) lack total-person-death values; those 36 are excluded from numerator and denominator, leaving 2,132,182 complete rows across all 13 full years. Crash-row counts decrease by 98,568 from 2019 (211,486) to 2020 (112,918), and the absent age and pedestrian-exposure fields remain the key limitations."
+    }
+  ]
+}

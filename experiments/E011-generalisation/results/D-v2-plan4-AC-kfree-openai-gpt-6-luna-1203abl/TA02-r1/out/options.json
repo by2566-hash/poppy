@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of police-reported crashes with at least one person injured or killed per calendar day",
+      "denominator": "Calendar days in 2013-2025 inclusive, separately grouped as weekend days (Saturday and Sunday) or weekdays (Monday through Friday)",
+      "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday through Friday), derived from crash_date",
+      "chart_type": "bar chart",
+      "reason": "A broad crash-level harm proxy is a direct way to compare the daily burden of crashes that caused at least one reported injury or death.",
+      "probability": 0.5,
+      "answer": "This data can answer only partly: using a crash with at least one reported injury or death as a broad proxy, the mean was 114.12 qualifying crashes per weekday and 102.27 per weekend day in 2013-2025.",
+      "interpretation": "This only partly answers whether weekends are worse: the chart compares the mean daily count of NYC police-reported crashes with at least one person injured or killed, with 114.12 on weekdays and 102.27 on weekend days during 2013-2025. This is a defensible broad crash-burden proxy because each crash is counted once if either reported count is positive, and the denominator is calendar days (weekends are Saturday-Sunday; weekdays are Monday-Friday). It leaves unanswered whether crashes are more severe or riskier, since injury severity and traffic exposure are not recorded. The check found 2012 and 2026 had partial observed coverage (100,545 and 36,424 rows, respectively), so I excluded those boundary years; it also found 42 of 2,132,218 retained-year rows with one or both counts missing (18 missing injured, 36 missing killed, overlapping), which I excluded rather than classify as zero."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of people reported injured or killed in crashes per calendar day",
+      "denominator": "Calendar days in 2013-2025 inclusive, separately grouped as weekend days (Saturday and Sunday) or weekdays (Monday through Friday)",
+      "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday through Friday), derived from crash_date",
+      "chart_type": "bar chart",
+      "reason": "Counting people rather than crashes captures the reported human-harm burden when crashes can involve multiple injured or killed people.",
+      "probability": 0.3,
+      "answer": "This data can answer only partly: reported people injured plus killed averaged 151.18 per weekday and 146.64 per weekend day in 2013-2025.",
+      "interpretation": "This only partly answers whether weekends are worse: the chart compares the mean daily number of people reported injured plus killed in NYC police-reported crashes, with 151.18 on weekdays and 146.64 on weekend days during 2013-2025. The metric sums both reported person counts across crashes and divides by calendar days (weekends are Saturday-Sunday; weekdays are Monday-Friday), making it a defensible measure of reported human-harm burden while allowing multiple people per crash. It leaves unanswered injury severity and risk per trip or vehicle-mile because those measures and traffic exposure are unavailable. The check found 2012 and 2026 had partial observed coverage (100,545 and 36,424 rows, respectively), so I excluded those boundary years; it also found 42 of 2,132,218 retained-year rows with one or both counts missing (18 missing injured, 36 missing killed, overlapping), which I excluded rather than impute."
+    },
+    {
+      "id": 3,
+      "metric": "Mean number of crashes with at least one reported death per calendar day",
+      "denominator": "Calendar days in 2013-2025 inclusive, separately grouped as weekend days (Saturday and Sunday) or weekdays (Monday through Friday)",
+      "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday through Friday), derived from crash_date",
+      "chart_type": "bar chart",
+      "reason": "A fatal-crash-only measure gives a focused, unambiguous view of the most severe outcome recorded in this file.",
+      "probability": 0.2,
+      "answer": "This data can answer only partly: crashes with at least one reported death averaged 0.663 per weekday and 0.754 per weekend day in 2013-2025.",
+      "interpretation": "This only partly answers whether weekends are worse: the chart compares mean fatal crashes per calendar day, with 0.663 on weekdays and 0.754 on weekend days during 2013-2025. A fatal crash is a crash with at least one reported death; weekends are Saturday-Sunday, weekdays are Monday-Friday, and the denominator is calendar days, making this a defensible measure of the fatal subset. It leaves unanswered serious nonfatal crash frequency and risk per trip or vehicle-mile because injury severity and traffic exposure are unavailable. The check found 2012 and 2026 had partial observed coverage (100,545 and 36,424 rows, respectively), so I excluded those boundary years; it also found 36 of 2,132,218 retained-year rows with the persons-killed count missing, which I excluded rather than treat as nonfatal."
+    }
+  ]
+}

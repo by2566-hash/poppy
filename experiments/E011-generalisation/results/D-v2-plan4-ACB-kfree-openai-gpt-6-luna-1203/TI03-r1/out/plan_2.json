@@ -1,0 +1,35 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer_question": "partly: there is no weather or exposure information, so this cannot identify rain or estimate crash risk; this framing uses reported slippery-pavement contributing factors as a limited proxy for conditions that could accompany rain",
+    "metric": "annual percentage of eligible crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 recorded as 'Pavement Slippery' (case-insensitive after trimming whitespace)",
+    "denominator": "eligible crash rows per year: all police-reported crash rows with at least one usable reported contributing factor among vehicle factors 1-5",
+    "population": "NYC police-reported motor vehicle crashes with crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31", "exclude rows with no usable reported value in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5"],
+    "years": "2013-2025 inclusive, calendar years",
+    "grouping": "calendar year derived from crash_date"
+  },
+  "data_check": {
+    "check_file": "./out/check_2.csv",
+    "facts_and_decisions": [
+      "There are 2,132,218 crash rows in 2013-2025; all 13 years have full January 1-December 31 coverage.",
+      "There are 1,437,216 eligible rows and 695,002 rows with no usable factor value in any of the five vehicle-factor columns; exclude the latter as planned. The excluded share is 32.6% of all rows in the date range.",
+      "The factor-column check counts NULL, blank, and recognized unknown labels as missing/unknown, and counts 'Unspecified' separately as the default. Across all date-range rows, missing/unknown counts for vehicle factors 1-5 are 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441; 'Unspecified' counts are 687,036, 1,495,174, 144,122, 33,484, and 9,198. These are per-column cell counts and overlap across rows.",
+      "Among eligible rows, missing/unknown cells remain common in later factor slots (1,316,635 for factor 3, 1,408,715 for factor 4, and 1,429,210 for factor 5); factor 1 and factor 2 have 0 and 151,828 missing/unknown cells, respectively. Factor-2 'Unspecified' appears in 997,510 eligible rows. These do not remove an otherwise eligible crash when another slot contains a usable value.",
+      "Eligible denominator counts by year are recorded in check_2.csv. The largest adjacent-year change is a decrease of 78,751 eligible rows from 2019 (161,641) to 2020 (82,890)."
+    ],
+    "what_this_means": "The selected denominator is restricted to crashes with at least one nonblank, non-unknown, non-'Unspecified' factor value, so it excludes 695,002 rows (32.6%) and counts the remaining 1,437,216. Other factor slots may still be missing or marked 'Unspecified'; a crash stays eligible if any slot is usable. The large change in eligible records between 2019 and 2020 means annual percentages can shift with denominator composition/size, independently of how many records carry the selected factor label.",
+    "decisions": ["Exclude rows with no usable factor value in any of the five slots; disclose the excluded count/share and per-slot missing/default concentration.", "Keep eligible rows even when other factor slots are NULL or 'Unspecified'; test the selected label across all five slots."],
+    "changes": "Clarified that a factor is usable only if it is nonblank and not a recognized unknown token or 'Unspecified'; defined label matching as case-insensitive after trimming whitespace. The filter and label search use the same five vehicle-factor columns."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: no weather/rainfall field or non-crash traffic/travel-exposure denominator is available, so the data cannot identify rainy crashes or determine rain's effect on crash risk; this is only a proxy description of crashes with a reported 'Pavement Slippery' contributing factor",
+    "metric": "annual percentage = 100 × eligible crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Pavement Slippery' after trimming whitespace and case-insensitive comparison, divided by eligible crash rows",
+    "denominator": "eligible crash rows in each calendar year: police-reported crash rows with at least one of vehicle factors 1-5 outside the unusable set {NULL, blank, Unknown, Not Reported, Not Applicable, N/A, None, Unspecified}",
+    "population": "police-reported NYC motor vehicle crashes with a non-NULL crash_date in calendar years 2013 through 2025 and at least one usable reported vehicle contributing-factor value",
+    "filters": ["crash_date is from 2013-01-01 inclusive through 2026-01-01 exclusive", "exclude rows where all five vehicle contributing-factor values are missing/unknown or 'Unspecified'"],
+    "years": "2013-2025 inclusive; all 13 years have full January 1-December 31 date coverage",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "This is a contributing-factor proxy, not a rain indicator: 'Pavement Slippery' is not specific to rain and contributing-factor records do not measure weather exposure or causal risk. The denominator excludes 695,002 of 2,132,218 dated crash rows (32.6%) with no usable factor in any of five slots; NULL/unknown and 'Unspecified' cells remain common in later slots even among eligible rows. Eligible rows fall by 78,751 between 2019 and 2020, so percentage comparisons across those years require caution because denominator size/composition changed."
+  }
+}

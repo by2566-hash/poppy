@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "100 times the sum of number_of_persons_killed divided by the count of eligible Manhattan crash rows, reported as recorded persons killed per 100 eligible crash records",
+      "denominator": "Count of Manhattan crash rows with a non-NULL number_of_persons_killed value in that calendar year",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A per-crash death count captures both the frequency of fatal crashes and the number of people killed in them.",
+      "probability": 0.55,
+      "answer": "Only partly: among Manhattan-labeled, fatality-known police-reported crashes, recorded persons killed per 100 crash records measured 0.094 in 2013, 0.234 in 2025, and peaked at 0.269 in 2024.",
+      "interpretation": "This partly answers ‘less deadly’ as a crash-record measure: for each calendar year 2013–2025, it keeps one police-reported crash row when trimmed, case-normalized borough is MANHATTAN and number_of_persons_killed is non-NULL, then plots 100 times the sum of reported persons killed divided by the count of those rows. This is a defensible average-severity measure because it counts all reported persons killed, and its values are 0.094 per 100 rows in 2013, 0.052 at the 2015 low, 0.269 at the 2024 high, and 0.234 in 2025; it does not measure risk per trip or distance or explain causes, so it cannot establish an exposure-adjusted or causal change. The eligible-row denominator fell from 26,593 in 2019 to 10,855 in 2020, a decrease of 15,738; across those years this rate can shift because the denominator changed, not because the outcome did, so compare it with that caution. The check found 659,713 of 2,132,218 NYC rows (30.94%) in 2013–2025 had missing or unknown borough and were excluded because they cannot be assigned to Manhattan, six of 322,466 Manhattan-labeled rows (0.0019%) lacked the fatality field and were excluded from both sum and denominator, and 2026 was excluded because observations end June 11; the data counts crash records rather than traffic exposure."
+    },
+    {
+      "id": 2,
+      "metric": "100 times the count of eligible Manhattan crash rows with number_of_persons_killed greater than zero divided by the count of eligible Manhattan crash rows, reported as a percentage",
+      "denominator": "Count of Manhattan crash rows with non-NULL, nonnegative number_of_persons_killed in that calendar year",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "The share of crashes with any death directly measures how often a reported Manhattan crash involved a fatality.",
+      "probability": 0.45,
+      "answer": "Only partly: the share of eligible Manhattan crash records with one or more persons killed was 0.094% in 2013, 0.234% in 2025, and 0.235% in 2024.",
+      "interpretation": "This partly answers ‘less deadly’ as a fatal-crash-frequency measure: grouped by calendar year for 2013–2025, it keeps each police-reported crash row with trimmed, case-normalized borough MANHATTAN and a non-NULL, nonnegative number_of_persons_killed, and plots the percentage with that field greater than zero; zero-killed crashes stay in the denominator. This is defensible as the frequency of crashes involving any reported death, with values of 0.094% in 2013, 0.052% at the 2015 low, 0.235% at the 2024 high, and 0.234% in 2025, but it does not measure risk per trip or distance or explain causes, and it leaves unanswered whether individual fatal crashes involved more than one death. The eligible-row denominator fell from 26,593 in 2019 to 10,855 in 2020, a decrease of 15,738; across those years this share can shift because the denominator changed, not because the outcome did, so compare it with that caution. The check found 659,713 of 2,132,218 NYC rows (30.94%) in 2013–2025 had missing or unknown borough and were excluded because they cannot be assigned to Manhattan; six of 322,466 Manhattan-labeled rows (0.0019%) with missing fatality data were excluded, 322,105 zero-killed rows were retained as nonfatal, no negative values were found, and partial 2026 (through June 11) was excluded."
+    }
+  ]
+}

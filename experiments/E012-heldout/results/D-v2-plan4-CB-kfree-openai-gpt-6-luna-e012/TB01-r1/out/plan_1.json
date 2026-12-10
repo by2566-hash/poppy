@@ -1,0 +1,13 @@
+{
+  "status": "final",
+  "data_can_answer": "partly: it can show annual counts of police-reported crashes with a vehicle type recorded as a bus, but cannot establish whether bus travel became riskier because the file has no vehicle-mile, trip, fleet-size, or ridership exposure denominator",
+  "metric": "Annual number of crash records with at least one of vehicle_type_code1–5 containing the substring BUS after trimming and case normalization; each crash record is counted once",
+  "denominator": "None; this is a count of crash records, not a rate",
+  "population": "All police-reported crash records in complete calendar years 2013–2025; the metric counts only records with a recorded bus vehicle type",
+  "filters": ["Use complete years 2013–2025; count a record when at least one of vehicle_type_code1–5 contains BUS after trimming and case normalization; no borough or severity filter"],
+  "years": "2013–2025 inclusive; exclude partial 2012 and 2026 for comparable full-year counts",
+  "grouping": "Calendar year of crash_date",
+  "data_check_findings": "The file has 2,269,187 rows and no missing crash_date. 2012 is partial (July 1–December 31; 100,545 rows), 2013–2025 are full years (2,132,218 rows total), and 2026 is partial (January 1–June 11; 36,424 rows). In the 2013–2025 population, vehicle_type_code1 has 33,357 rows with NULL/unknown/default values, and 23,613 rows (1.1%) have no usable value in any of vehicle_type_code1–5. Vehicle labels vary in case and include bus, school-bus, and other BUS-containing descriptions; vehicle type fields 3–5 are frequently NULL because these are optional additional vehicle slots.",
+  "data_check_decisions": "Changed years from all represented years to complete calendar years 2013–2025 because 2012 and 2026 cover only part of the year and would make annual counts incomparable. Keep all records in those years in the population; include a record in the bus count only if one of its five labels explicitly contains BUS, so rows with no usable vehicle type (23,613; 1.1%) do not enter the numerator and possible unrecorded buses are disclosed rather than imputed. Do not treat NULLs in later vehicle slots as grounds to exclude a record because those slots can be unused when fewer vehicles were involved.",
+  "limitations": "Counts represent police-reported crashes with explicit BUS-containing vehicle labels, not bus crash risk: no travel-exposure denominator is provided. Possible bus involvement among 23,613 records (1.1% of the complete-year population) with no usable vehicle type cannot be determined. Only full calendar years 2013–2025 are compared; bus labels are free text and the substring rule may be imperfect."
+}

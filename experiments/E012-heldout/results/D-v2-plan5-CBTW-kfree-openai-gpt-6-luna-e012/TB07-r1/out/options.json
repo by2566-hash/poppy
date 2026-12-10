@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Percentage of classified crashes with at least one person injured (number_of_persons_injured > 0)",
+      "denominator": "Classified crashes with nonmissing number_of_persons_injured, separately within each involvement group",
+      "grouping": "Ambulance/fire-department-code involved vs. other classified crashes; case-insensitive match of AMB, FIRE or FDNY in any vehicle_type_code1-5; other group requires at least one usable code and no such match",
+      "chart_type": "Two-group bar chart of injury-crash percentages",
+      "reason": "This directly measures how often a crash in each group involved at least one reported injury, matching the likelihood wording of the question.",
+      "probability": 0.65,
+      "answer": "In complete calendar years 2013–2025, 13.15% of ambulance/fire-department-code crashes had an injured person versus 24.18% of other classified crashes, so they were less likely by this crash-level measure.",
+      "interpretation": "For complete calendar years 2013–2025, this answers the crash-level likelihood question: 13.15% of crashes with AMB, FIRE or FDNY text in any of vehicle_type_code1-5 had number_of_persons_injured > 0, compared with 24.18% of other classified crashes, a difference of 11.03 percentage points lower for the first group. The denominator is classified crashes with a nonmissing injury count, and this percentage is a defensible measure of whether a crash involved any reported injury, but it cannot establish causation, identify who was injured, or isolate actual ambulances/fire trucks from other FDNY-coded vehicles. The check found 2012 was partial (100,545 rows, July–December) and 2026 partial (36,424 rows, January–June 11), so both were excluded; 23,591 complete-year crashes with no usable vehicle codes were also excluded, where usable means not null, blank, unknown-like or a punctuation placeholder, while OTHER codes and partially missing slots with another usable code were retained; 17 classified crashes with missing injury counts were omitted (18 such rows in the complete-year population, one already unclassifiable). Vehicle_type_code1 missing/default share was 5.2041% in 2013, 0.5818% in 2017 and 1.7581% in 2025, so pooled group assignment may reflect recording differences; the other-group crash rows fell by 98,178 from 208,833 in 2019 to 110,655 in 2020 (overall crash rows fell by 98,568), meaning a year-specific percentage can move with its row-count denominator rather than injury outcomes and should be read with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of recorded persons injured per classified crash",
+      "denominator": "Classified crashes with nonmissing number_of_persons_injured, separately within each involvement group",
+      "grouping": "Ambulance/fire-department-code involved vs. other classified crashes; case-insensitive match of AMB, FIRE or FDNY in any vehicle_type_code1-5; other group requires at least one usable code and no such match",
+      "chart_type": "Two-group bar chart of mean injured persons per crash",
+      "reason": "This captures the injury burden per crash, including crashes with multiple injured people, which the binary likelihood metric does not distinguish.",
+      "probability": 0.35,
+      "answer": "In complete calendar years 2013–2025, ambulance/fire-department-code crashes averaged 0.216 injured persons per crash versus 0.329 in other classified crashes, so their recorded injury burden per crash was lower.",
+      "interpretation": "For complete calendar years 2013–2025, this compares the average recorded injured-person count in crashes with AMB, FIRE or FDNY text in any of vehicle_type_code1-5 (0.216 per crash) with other classified crashes (0.329 per crash). The denominator is classified crashes with a nonmissing number_of_persons_injured, and the mean is defensible as an injury-burden measure that includes multiple injured people in a crash, but it does not directly estimate a person’s chance of injury, establish causation, identify who was injured, or isolate actual ambulances/fire trucks from other FDNY-coded vehicles. The check found 2012 was partial (100,545 rows, July–December) and 2026 partial (36,424 rows, January–June 11), so both were excluded; 23,591 complete-year crashes with no usable vehicle codes were also excluded, where usable means not null, blank, unknown-like or a punctuation placeholder, while OTHER codes and partially missing slots with another usable code were retained; 17 classified crashes with missing injury counts were omitted (18 such rows in the complete-year population, one already unclassifiable). Vehicle_type_code1 missing/default share was 5.2041% in 2013, 0.5818% in 2017 and 1.7581% in 2025, so pooled group assignment may reflect recording differences; the other-group crash rows fell by 98,178 from 208,833 in 2019 to 110,655 in 2020 (overall crash rows fell by 98,568), meaning a year-specific mean could move with its row-count denominator rather than injury outcomes and should be read with that caution."
+    }
+  ]
+}

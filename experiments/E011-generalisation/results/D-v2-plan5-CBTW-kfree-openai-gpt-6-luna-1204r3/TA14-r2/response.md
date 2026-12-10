@@ -1,0 +1,6 @@
+The file contains complete years from 2013–2025; 2012 and 2026 are partial, so I’m leaving those out of year-to-year comparisons. The vehicle codes show a notable discontinuity: truck-coded crash rows jump from 7,008 in 2015 to 21,729 in 2016, while the recorded truck labels become much more varied, so the trend needs to be read with that classification caveat.
+The three planned views are calculated: fatal-crash counts and deaths are higher at the 2025 endpoint than in 2013, while the fatal-crash share also rises overall but peaks in 2024. I’ve saved the charts and tables and am checking the final JSON and the reported figures against those files.
+ANSWER:
+Truck-coded fatal crashes rose from 5 in 2013 to 26 in 2025 and peaked at 48 in 2024, though changing vehicle codes make the long-run count comparison uncertain.
+The fatal-crash share among truck-coded crashes increased from 0.08% in 2013 to 0.29% in 2025, peaking at 0.52% in 2024, with comparability limited by changing vehicle codes.
+Reported deaths in truck-coded crashes rose from 5 in 2013 to 26 in 2025 and peaked at 52 in 2024, but this counts all deaths in those crashes, not deaths caused by trucks.

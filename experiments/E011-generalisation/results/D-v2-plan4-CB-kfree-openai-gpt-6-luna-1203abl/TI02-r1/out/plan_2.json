@@ -1,0 +1,19 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer_question": "partly: crash data can show the annual pattern of police-reported crashes by recorded borough in 2013–2025, but it cannot establish which borough has the highest crash rate per resident because no borough population denominator is supplied",
+  "metric": "annual share of police-reported crash rows by recorded borough, calculated as borough-group crash rows divided by all crash rows in that calendar year, multiplied by 100",
+  "denominator": "all crash rows with crash_date in that calendar year, including rows with missing borough",
+  "population": "all crash rows with crash_date in calendar years 2013 through 2025 inclusive; each row represents one police-reported crash",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+  "years": "2013–2025 inclusive",
+  "grouping": "calendar year and recorded borough, with the five recognized NYC borough names kept separately and missing/unrecognized values grouped as Borough not recorded / other",
+  "chart_type": "multi-line chart of annual crash-record shares by borough",
+  "data_check_and_decisions": {
+    "period_coverage": "There are 2,132,218 dated crash rows in 2013–2025, with rows in every year and observed dates from January 1 through December 31 in each year; no partial years are indicated by the observed endpoints. Annual row counts are recorded in check_2.csv. The largest neighboring-year denominator change is a drop of 98,568 rows from 2019 (211,486) to 2020 (112,918).",
+    "filter_column_check": "The file has 0 NULL crash_date rows, which cannot be assigned to the requested years and are excluded by the period filter.",
+    "group_column_check": "Among in-period rows, borough is NULL for 659,713 (30.9%); 0 rows have empty/whitespace, unknown/default-label, or unrecognized borough values. Keep all NULL borough rows and show them as Borough not recorded / other; do not assign them to any borough.",
+    "population_decision": "Revised the initial annual-count framing to a share of each year's total crash rows because row volumes vary greatly between years, making within-year composition a useful alternative comparison. Divide each group count by that year's all-row total, including NULL borough rows; no borough or year rows are dropped. This does not supply a resident denominator, so do not calculate or claim a per-resident rate."
+  },
+  "limitations": "This chart compares each recorded borough group's share of annual police-reported crash rows, not crashes per resident. Borough is absent for 659,713 in-period rows (30.9%), shown separately, and the supplied data has no borough resident-population denominators; annual totals also change substantially, including from 211,486 rows in 2019 to 112,918 in 2020."
+}

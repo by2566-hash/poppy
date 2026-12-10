@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: crash records can compare the share of taxi-involved and coded private-car-involved crashes with a reported injury or death, but cannot establish which is safer per trip because the data contain no trip counts or distance/time exposure",
+    "metric": "Percentage of crash records involving the vehicle group that report at least one person injured or killed (number_of_persons_injured + number_of_persons_killed > 0)",
+    "denominator": "Unique crash records involving the group with both total-person injury and death fields present",
+    "population": "One crash record per group per year; a crash involving both a taxi and a coded private car appears in both groups",
+    "filters": [
+      "crash_date from 2013-01-01 through 2025-12-31",
+      "a taxi or private passenger car is identified in any of vehicle_type_code1 through vehicle_type_code5 using normalized exact type labels",
+      "exclude records with either total-person injury/death field missing from outcome denominator"
+    ],
+    "years": "Calendar years 2013 through 2025, subject to actual file coverage",
+    "grouping": "Calendar year and vehicle group (taxi; coded private passenger car)",
+    "vehicle_group_definition": "Taxi is an exact normalized TAXI label. Coded private passenger car is an exact normalized PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, or SPORT UTILITY / STATION WAGON label; labels that cannot be confidently assigned are not classified.",
+    "limitations": "To be completed after the plan-scoped data check. Crash data cannot support safety per trip or exposure-adjusted comparisons; vehicle labels and total-person outcome fields may be incomplete."
+  },
+  "data_check_interpretation": {
+    "coverage": "crash_date has no NULL rows in the file, and every year from 2013 through 2025 has records from January 1 through December 31, so no planned year is partial.",
+    "vehicle_code_quality": "Across the requested years, missing/unknown code-slot counts are vehicle_type_code1=33,357, code2=511,073, code3=1,986,490, code4=2,098,501, and code5=2,122,845; default/unknown counts are 16,869, 71,278, 2,828, 501, and 82 respectively. The slot-level counts overlap and later slots are often unused. On the selected populations, code1 missing/unknown counts are 283 taxi and 7,197 private-car crash rows; the other slot-specific counts are also in check_1.csv. These gaps can leave crashes unclassified, but do not invalidate a match found in another slot.",
+    "outcome_completeness": "Five taxi-group crash rows and 15 private-car-group crash rows are excluded because at least one total-person outcome field is NULL (taxi field missing counts: injured 2, killed 4; private-car counts: injured 6, killed 13; counts overlap). Each year has complete calendar coverage.",
+    "group_overlap": "59,220 crash records in 2013-2025 match both vehicle groups and are counted in both cohorts; comparisons are of group-involved crash records, not mutually exclusive crash sets."
+  },
+  "decisions": {
+    "vehicle_codes": "Keep only records with an exact normalized match to one of the planned labels in any of the five type-code slots. Do not infer the group for missing, unknown, or other labels; disclose that the result represents coded matches and may omit mislabelled or unrecognized private cars/taxis.",
+    "missing_outcomes": "Exclude the 5 taxi-group and 15 private-car-group records with either total-person outcome field missing from both numerator and denominator; do not impute.",
+    "overlap": "Count a record in each group when both labels occur, and disclose the overlap.",
+    "dates": "Keep all requested years because the check shows full-year coverage."
+  },
+  "final_plan": {
+    "answerability": "Partly. This is a comparison of reported crash severity, not safety per trip; trip counts, distance and time exposure are unavailable.",
+    "metric": "For each group-year, 100 times the number of crash records with (number_of_persons_injured + number_of_persons_killed) > 0 divided by the number of eligible group-involved crash records.",
+    "denominator": "Number of unique crash records involving the group with both total-person injury and death fields non-NULL.",
+    "population": "One crash record per group per year. The group is present if any of vehicle_type_code1-5 exactly matches the group labels after trimming whitespace and case normalization. Records matching both groups count once in each cohort. Eligible records represent crashes, not vehicle trips; the outcome concerns everyone in the crash, not only the coded vehicle's occupants.",
+    "filters": ["crash_date in calendar years 2013-2025 inclusive", "taxi exact normalized label TAXI, or private-car exact normalized labels PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, SPORT UTILITY / STATION WAGON in any of five vehicle type slots", "exclude a group-record from numerator and denominator if either total-person injury or death count is NULL"],
+    "years": "2013-2025 inclusive; each has full January 1-December 31 date coverage in the file.",
+    "grouping": "Calendar year and coded vehicle group (taxi or private passenger car).",
+    "limitations": "This crash-level severity share cannot establish safety per trip or exposure-adjusted risk. Private-car membership is an explicit proxy based on the listed exact vehicle labels, so other/unrecognized code labels are excluded; 59,220 crashes appear in both cohorts. Five taxi-group and 15 private-car-group records are omitted for missing outcome fields. The recorded outcome applies to all people in the crash, not necessarily the taxi/private-car occupants."
+  }
+}

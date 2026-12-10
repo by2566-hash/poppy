@@ -1,0 +1,3 @@
+The file description has no weather or road-exposure data, so it cannot establish whether rain changed crash risk. I’ll make the limitation explicit and check whether annual crash counts offer a useful, narrower view of what this dataset can show.
+The scoped check found 2,132,218 dated crash rows in 2013–2025, with observed dates reaching both ends of each calendar year. I’m using annual reported-crash counts as the only defensible chart from these fields; they describe record volume, not rain-related risk.
+ANSWER: This crash file cannot determine whether rain raised NYC crash risk; it records 231,564 police-reported crash rows in 2018 and 85,546 in 2025 (annual-count chart: `out/option_1.png`).

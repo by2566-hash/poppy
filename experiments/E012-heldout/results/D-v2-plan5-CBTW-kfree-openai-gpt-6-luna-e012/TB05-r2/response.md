@@ -1,0 +1,2 @@
+The file spans July 2012 through June 11, 2026. I’m narrowing both comparisons to 2013–2025: 2012 has no January–June records, while 2026 stops before June ends and 24.37% of its dated rows lack a reported killed count.
+ANSWER: The total-count chart ([option 1](out/option_1.png)) shows 2024 had the most reported deaths in January–June among the fully covered years, with 139 (2021: 135). The per-crash chart ([option 2](out/option_2.png)) shows 2024 highest at 3.05 reported persons killed per 1,000 crash records (2023: 2.59).

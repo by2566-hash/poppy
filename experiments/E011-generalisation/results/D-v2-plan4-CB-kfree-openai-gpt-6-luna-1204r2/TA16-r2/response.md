@@ -1,0 +1,5 @@
+I’ll compare annual counts of crashes with an alcohol-involvement factor and their share of all crashes. The classification will use the recorded contributing-factor fields, so I’ll check how often those fields are missing or unspecified before finalizing the plans.
+The date check found partial edge years: the file starts July 1, 2012, and ends June 11, 2026. I’ve set both framings to compare complete years 2013–2025, retaining all crashes in those years while treating “Alcohol Involvement” as a recorded factor label rather than proof of causation.
+ANSWER:
+By annual count, crashes with a recorded “Alcohol Involvement” factor did not fall from 1,593 in 2013 to 1,705 in 2025, though they were below the 2016 peak of 2,769.
+By share of all reported crashes, recorded alcohol involvement rose from 0.78% in 2013 to 1.99% in 2025, peaking at 2.03% in 2024.

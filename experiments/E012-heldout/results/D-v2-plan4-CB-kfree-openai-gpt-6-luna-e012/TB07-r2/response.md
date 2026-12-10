@@ -1,0 +1,4 @@
+I found that the file spans part of 2012 and part of 2026, with complete calendar years in between. The vehicle-type field also uses abbreviated and catch-all labels, so I’m checking those explicitly before fixing the emergency-vehicle grouping.
+ANSWER:
+1. Across 2013–2025, 13.06% of ambulance/fire-labeled crashes had at least one injured person, compared with 24.20% of other usable-type crashes, so the observed injury-crash share was lower in the ambulance/fire-labeled group.
+2. Across 2013–2025, ambulance/fire-labeled crashes averaged 0.215 injured persons per crash, compared with 0.329 in other usable-type crashes, indicating a lower observed injured-person burden per crash.

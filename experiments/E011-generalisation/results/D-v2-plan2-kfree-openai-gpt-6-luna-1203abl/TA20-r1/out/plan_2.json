@@ -1,0 +1,33 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: identifies Manhattan street names with the highest reported fatality burden, but not per-mile or per-trip risk",
+    "metric": "number of persons killed in police-reported crashes",
+    "denominator": "persons killed reported in the selected Manhattan crash records; a count, not a rate",
+    "population": "one row per police-reported crash in Manhattan, with deaths aggregated using number_of_persons_killed",
+    "filters": ["borough is Manhattan", "street name is usable for grouping"],
+    "years": "all calendar years present in the file, with partial boundary years to be identified in the data check",
+    "grouping": "on_street_name"
+  },
+  "data_check": {
+    "file": "check_2.csv",
+    "facts_meaning_and_decisions": [
+      "The initial all-years scope contains 348485 Manhattan crashes; 2012 has 20720 rows from July 1 through December 31 and 2026 has 5299 rows from January 1 through June 11. These partial boundary years were excluded, leaving 322466 crashes across 13 complete years, 2013-2025.",
+      "Among the final 322466 crashes, 69574 on_street_name values are NULL, one is blank, and none match the recognized unknown/default tokens (21.6% missing/blank). Keep those 69575 crashes and show them together as a distinct 'Street not recorded' group.",
+      "Impossible street-name values cannot be counted from the supplied columns because no reference list of valid street names is available.",
+      "number_of_persons_killed is NULL on 6 of 322466 final-period crashes (about 0.002%); the initial all-years check found 1382 such rows. Keep the final-period crash records in the population, but omit the six unknown death values from the death sum rather than assuming they are zero; disclose this small coverage gap.",
+      "Borough is complete by construction of the Manhattan population filter; normalize case and surrounding spaces when applying it."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: describes cumulative reported deaths attributed to Manhattan street names, but cannot estimate danger per mile, trip, or person",
+    "metric": "sum of number_of_persons_killed (known reported persons killed)",
+    "denominator": "known reported persons killed in the selected Manhattan crash records; a count, not a rate",
+    "population": "one row per police-reported crash with borough case/space-normalized to Manhattan and crash_date in 2013-2025; sum only non-NULL number_of_persons_killed values",
+    "filters": ["upper(trim(borough)) = MANHATTAN", "crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "complete calendar years 2013-2025",
+    "grouping": "trimmed on_street_name; NULL, blank, or recognized unknown/default tokens are one 'Street not recorded' group",
+    "missing_data_decision": "Keep the 322466 crash records, show the 69575 missing/blank street names as their own group, and let the sum omit the 6 NULL death values rather than treating them as zero.",
+    "limitations": "This is cumulative reported fatality burden, not exposure-adjusted risk; street-name fields do not identify a consistent street segment, and no reference list is available to validate impossible street-name values. Six crash rows lack a death count. Complete years are 2013-2025; partial 2012 and 2026 are excluded."
+  }
+}

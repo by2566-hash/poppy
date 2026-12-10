@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual cyclist casualties: sum of number_of_cyclist_injured and number_of_cyclist_killed across Queens crash rows.",
+      "denominator": "None; this is an annual count of recorded people, with no cyclist-exposure denominator.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025; borough normalized by trimming whitespace and ignoring case to Queens.",
+      "chart_type": "Line chart",
+      "reason": "A direct annual count is useful for a local story about the recorded human toll while clearly remaining an unadjusted count.",
+      "probability": 0.58,
+      "answer": "This file answers only part of whether Queens is getting safer: its annual count of reported cyclist injuries and deaths ranged from 626 in 2018 to 950 in 2025, without measuring risk per cycling trip.",
+      "interpretation": "This file answers only part of whether Queens is getting safer for cyclists because it records police-reported harm but has no cyclist-trip or exposure denominator. The chart counts, for each complete calendar year from 2013 through 2025, cyclist injuries plus cyclist deaths in crash rows whose borough label is normalized to Queens; the annual count ranges from 626 in 2018 to 950 in 2025. This is a defensible measure of the recorded human toll, but it leaves unanswered how risky cycling is per trip and does not capture unreported crashes. The check excludes partial 2012 (19,138 Queens crash rows) and 2026 (7,070), normalizes case/spacing for all 422,409 Queens-labeled rows, excludes missing/unknown borough records (17,031–88,053 citywide rows per complete year before the Queens filter), and found 0 missing cyclist injury/death values in the dated Queens population."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of Queens crash rows with at least one cyclist injury or death, defined by number_of_cyclist_injured > 0 or number_of_cyclist_killed > 0.",
+      "denominator": "All police-reported crash rows with borough normalized to Queens in that calendar year.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025; borough normalized by trimming whitespace and ignoring case to Queens.",
+      "chart_type": "Line chart",
+      "reason": "The share contextualizes cyclist-harm crash records against the volume of all police-reported Queens crashes, while making its denominator explicit.",
+      "probability": 0.42,
+      "answer": "This file answers only part of whether Queens is getting safer: cyclist-harm crashes made up 1.49% of Queens crash rows in 2018 and 5.19% in 2025, but this is not risk per cycling trip.",
+      "interpretation": "This file answers only part of whether Queens is getting safer for cyclists because police crash records do not measure cyclist exposure. The chart shows, for complete calendar years 2013-2025, the share of all normalized-Queens crash rows with at least one cyclist injured or killed (either cyclist outcome field greater than zero), ranging from 1.49% in 2018 to 5.19% in 2025. This share is a defensible way to contextualize cyclist-harm crash rows within all reported Queens crashes, but it is not a cyclist-risk rate; the denominator fell by 19,198 rows between neighboring years 2019 (39,865) and 2020 (20,667), the largest such change, so a rise or fall in the share across those years can come from that denominator change rather than the cyclist outcome and should be compared with caution. The check excludes partial 2012 (19,138 Queens crash rows) and 2026 (7,070), normalizes case/spacing for all 422,409 Queens-labeled rows, excludes missing/unknown borough records (17,031–88,053 citywide rows per complete year before the Queens filter), and found 0 missing cyclist injury/death values in the dated Queens population."
+    }
+  ]
+}

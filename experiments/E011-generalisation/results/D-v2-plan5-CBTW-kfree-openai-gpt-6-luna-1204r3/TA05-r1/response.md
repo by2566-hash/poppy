@@ -1,0 +1,5 @@
+The checks support three distinct crash-level comparisons: injury-crash share, fatal-crash share, and mean injured people per crash. The vehicle groups overlap when both types are reported, and the file has no travel-exposure or vehicle-specific injury attribution, so these measure reported crash outcomes rather than inherent vehicle risk.
+ANSWER:
+- [Injury-crash share](./out/option_1.png): 23.39% of SUV-reported crashes and 25.79% of regular-car-reported crashes involved an injury, a 2.40 percentage-point higher share for regular-car-reported crashes.
+- [Fatal-crash share](./out/option_2.png): 0.133% of SUV-reported crashes and 0.104% of regular-car-reported crashes involved a death, about 0.028 percentage points higher for SUV-reported crashes.
+- [Mean injured people per crash](./out/option_3.png): SUV-reported crashes averaged 0.337 injured people versus 0.368 for regular-car-reported crashes, about 0.030 fewer per crash.

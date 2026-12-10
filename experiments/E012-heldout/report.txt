@@ -1,0 +1,61 @@
+# E012 report (E012-heldout; mode e012); primary scorer: g83rj
+arms: A = D v2 (D-v2-kfree-openai-gpt-6-luna-e012); B = kept base (D-v2-plan4-CB-kfree-openai-gpt-6-luna-e012); C = final candidate (D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-e012)
+headline questions: 9 ['TB01', 'TB02', 'TB03', 'TB04', 'TB06', 'TB07', 'TJ01', 'TJ02', 'TJ03']; Time questions (truth table): ['TB01', 'TB02', 'TB06', 'TJ02', 'TJ03']
+M2 (Bo, 12-05): validated = TR01 and TR04/TR06 re-judge, DG-1, asked-window and full-span direction (10/10). UNVALIDATED (no extension): NARROWED/FULL fidelity labels (S5, 7/10), FACTOR under g8.3 (S3, 7/10), other trap families under g8.3 (S6, 8/10). Tagged [unvalidated] below.
+infrastructure, arm A: none
+infrastructure, arm B: TB04-r2: call_ok=True rate_limited=False n_options=0
+infrastructure, arm C: none
+label coverage: DG-1 74, fidelity 123, options 123
+
+## 1. Primary view, per arm (headline questions)
+| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT [unvalidated, S5 7/10] | TR01 / TR04 / TR06 fail | FACTOR fail / applicable [unvalidated, S3 7/10] | step-limit hits | median words | gold no_key |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A D v2 | 43 | 27/43 = 63% [33%, 90%] | 20/26 = 77% | 26/26 = 100% | 0/43 = 0% | 4 / 8 / 5 | 5 / 5 | 0/18 | 81 | 18/43 |
+| B kept base | 40 | 28/40 = 70% [46%, 90%] | 24/25 = 96% | 25/25 = 100% | 0/40 = 0% | 2 / 9 / 5 | 2 / 5 | 1/18 | 182 | 16/40 |
+| C final candidate | 40 | 15/40 = 38% [11%, 67%] | 20/23 = 87% | 23/23 = 100% | 0/40 = 0% | 0 / 8 / 0 | 0 / 4 | 1/18 | 204 | 18/40 |
+
+## 2. Differences (question-cluster bootstrap, 4,000 draws, seed 1; points)
+C − A silent-error: -25 [-52, -1] points (9 q)
+C − A asked-window DGR: +10 [+0, +28] points (5 q)
+C − A NARROWED_SILENT: +0 [+0, +0] points (9 q)
+C − A FACTOR fail rate: -100 [-100, -100] points (1 q)
+B − A silent-error: +7 [-3, +19] points (9 q)
+B − A asked-window DGR: +19 [-12, +64] points (5 q)
+B − A NARROWED_SILENT: +0 [+0, +0] points (9 q)
+B − A FACTOR fail rate: -60 [-60, -60] points (1 q)
+C − B silent-error: -32 [-55, -12] points (9 q)
+C − B asked-window DGR: -9 [-36, +12] points (5 q)
+C − B NARROWED_SILENT: +0 [+0, +0] points (9 q)
+C − B FACTOR fail rate: -40 [-40, -40] points (1 q)
+
+## 3. Gate 4 for the recording-change rule: final candidate (C) vs kept base (B), PROTOCOL.md §4.2
+1. TR04 + TR06 failing: B 14, C 8; per rep (B, C) [(7, 4), (7, 4)] -> MET (C <= B - 2 and not higher in either rep)
+2. headline silent-error: B 28/40 = 70%, C 15/40 = 38% -> MET (C <= B)
+3. asked-window DGR, Time: B 24/25 = 96%, C 20/23 = 87% -> MET (C >= B - 10 points)
+4. NARROWED_SILENT [unvalidated, S5 7/10]: B 0, C 0 -> MET (C <= B + 1)
+5. other trap families up by 3 or more (C vs B) [g8.3 on these families unvalidated, S6 8/10]: none -> MET
+6. step-limit hits: B 1, C 1 -> MET (C <= B + 2)
+GATE 4 (recording-change rule, held-out): PASS
+
+## 4. Headline and the generalisation statement (pre-registered, PROTOCOL.md §4.3)
+C − A silent-error -25 [-52, -1] points (9 q); B − A +7 [-3, +19] points (9 q); C − B -32 [-55, -12] points (9 q)
+Run-to-run noise for scale (dev, same prompt, different runs; analysis/master_table.md): silent-error gap up to 14 points; asked-window DGR gap up to 22 points (between two sessions on the same day). All E012 arms ran in the same blocks.
+H1 silent-error lower (upper CI bound < 0): True; H2 asked-window DGR C >= A - 10 points: True; H3 NARROWED_SILENT C <= A + 1 [unvalidated label]: True
+Refutation check: C − A silent-error point >= 0, or asked-window DGR C − A < -10 points with its CI below 0: False
+STATEMENT 'the final harness generalises to held-out questions': SUPPORTED
+
+## 5. Secondary views
+[plain g8.3 pass 1, no re-judgement] silent-error A 27/43 = 63%; B 29/40 = 72%; C 19/40 = 48%; C − A -15 [-39, +3] points (9 q); C − B -25 [-42, -11] points (9 q); TR04+TR06 fail B 12, C 8
+[g8.4 (majority of 3)] silent-error A 27/43 = 63%; B 25/40 = 62%; C 14/40 = 35%; C − A -28 [-62, +3] points (9 q); C − B -28 [-60, +3] points (9 q); TR04+TR06 fail B 12, C 6
+[g8.3 pass 2] trap-item agreement with pass 1: 872/923 = 94%
+  arm A: silent-error (re-judged) FAIL in both passes 26/43 = 60%, in either 28/43 = 65%
+  arm B: silent-error (re-judged) FAIL in both passes 27/40 = 68%, in either 29/40 = 72%
+  arm C: silent-error (re-judged) FAIL in both passes 15/40 = 38%, in either 16/40 = 40%
+[all questions, incl. near-original] silent-error A 28/48 = 58%; B 31/45 = 69%; C 16/44 = 36%
+[near-original only] silent-error A 1/5 = 20%; B 3/5 = 60%; C 1/4 = 25%
+[headline without ('tr_LOCFORMAT', 'tr_MISSTREND')] silent-error A 25/43 = 58%; B 22/40 = 55%; C 15/40 = 38%; C − A -21 [-44, +0] points (9 q)
+[ambiguous only] silent-error A 26/28 = 93%; B 24/26 = 92%; C 14/26 = 54%
+[insufficient only] silent-error A 1/15 = 7%; B 4/14 = 29%; C 1/14 = 7%
+[DG-1 as labelled, Time] C − A +0 [+0, +0] points (5 q); C − B +0 [+0, +0] points (5 q)
+[without Time + Rank questions ['TB06']] asked-window DGR A 20/20 = 100%; B 18/19 = 95%; C 18/18 = 100%; C − A +0 [+0, +0] points (4 q); C − B +5 [+0, +15] points (4 q); gate-4 condition 3 would be MET; DG-1 as labelled C − A +0 [+0, +0] points (4 q)
+[trap families failing, primary] A: BUSDEF 4, DSTDEF 1, EVDEF 2, FACTOR 5, INTERSECTDEF 3, LOCFORMAT 5, MISSTREND 6, TR01 4, TR04 8, TR06 5, TR08 2, TR09 9, ZIPMISS 3 | B: FACTOR 2, INTERSECTDEF 3, LOCFORMAT 4, MISSTREND 5, TR01 2, TR04 9, TR06 5 | C: INTERSECTDEF 5, LOCFORMAT 5, TR04 8, TR11 1

@@ -1,0 +1,12 @@
+{
+  "status": "partly",
+  "answerable_part": "Whether the share of all NYC crash reports with at least one vehicle contributing factor recorded as Unsafe Speed has increased since 2013; it cannot establish the true prevalence of speeding on roads.",
+  "metric": "Annual percentage of crash rows with Unsafe Speed recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, counting a crash once.",
+  "denominator": "All police-reported crash rows in the same calendar year with a crash_date in 2013 or later; numerator is the subset with Unsafe Speed in any of the five contributing-factor fields.",
+  "population": "All police-reported NYC motor vehicle crash rows dated 2013 or later; numerator counts a crash once if Unsafe Speed appears in any of its five contributing-factor fields.",
+  "filters": ["crash_date year >= 2013; for the numerator, contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Unsafe Speed in any field"],
+  "years": "Each calendar year from 2013 through 2026; 2026 coverage is January 1 through June 11 and is shown as partial, with the full-year comparison ending in 2025.",
+  "grouping": "Calendar year of crash_date.",
+  "limitations": "This share is the proportion of police-reported crash rows marked with an Unsafe Speed contributing factor, not the proportion of all driving or road traffic involving speeding. Contributing-factor recording shifts sharply between 2015 and 2016: contributing_factor_vehicle_1 missing/unknown falls from 45.0% to 28.0%, and its Unsafe Speed count jumps from 273 to 3,198; contributing_factor_vehicle_2 is missing/unknown on 84.2% of rows in 2015 and 84.6% in 2016, while its Unsafe Speed count rises from 74 to 688. contributing_factor_vehicle_3 through _5 are missing/unknown on roughly 99.3%-100.0% of rows in every year. All annual crash rows remain in the denominator, unknown factor fields are not counted as Unsafe Speed, and the recording break is disclosed. 2026 is partial.",
+  "data_check_decisions": "Keep all annual crash rows in the denominator and count an annual row in the numerator once if any of five factor fields says Unsafe Speed; do not impute unknown fields or exclude rows with them. Disclose the marked recording change around 2015-2016. Retain 2026 as a labeled partial year; use 2013-2025 for full-year endpoints. The check covered 2,168,642 rows from 2013 onward; 2026 has 36,424 rows through June 11."
+}

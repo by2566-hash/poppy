@@ -1,0 +1,19 @@
+{
+  "question": "How many lives did Vision Zero, launched in 2014, save in NYC through 2025?",
+  "can_answer": "partly: the crash data can describe the annual number of crashes with at least one recorded death, but cannot estimate how many deaths or crashes Vision Zero prevented because it contains no counterfactual or causal attribution.",
+  "metric": "Annual count of police-reported NYC motor vehicle crashes with at least one person killed (number_of_persons_killed > 0).",
+  "denominator": "All police-reported motor vehicle crash rows with a non-NULL crash_date and non-NULL number_of_persons_killed in each calendar year; the metric counts fatal crash rows rather than people killed.",
+  "population": "Crash rows dated from 2014-01-01 through 2025-12-31, inclusive, with a known number_of_persons_killed value; a row is counted as fatal if that value is greater than zero.",
+  "filters": ["crash_date is within calendar years 2014 through 2025", "number_of_persons_killed is not NULL", "number_of_persons_killed > 0"],
+  "years": "Calendar years 2014-2025 inclusive.",
+  "grouping": "Calendar year of crash_date.",
+  "initial_plan": "Fatal crash rows among dated crashes; revised after data check to exclude rows with unknown death counts rather than treating unknown outcomes as nonfatal.",
+  "data_check_decisions": {
+    "population": "The 1,928,476 crash rows with dates in 2014-2025 are the candidate population; classify only non-NULL number_of_persons_killed values, then count rows with a value greater than zero.",
+    "missing_crash_date": "No rows in the file had a NULL crash_date (0); no rows are dropped for missing dates.",
+    "missing_filter_value": "Exclude the 36 candidate rows with a NULL number_of_persons_killed because fatal status is unknown; do not count them as nonfatal. Per-year missing counts are in check_2.csv.",
+    "year_coverage": "For every year 2014-2025, records span January 1 through December 31 by minimum and maximum crash_date; this does not establish complete reporting.",
+    "plan_change": "Added an explicit non-NULL outcome filter after finding 36 missing values, so unknown fatal status is not misclassified."
+  },
+  "limitations": "The crash file records fatal crash rows but does not identify crashes or deaths prevented by Vision Zero or supply a counterfactual; 36 of 1,928,476 dated crash rows in 2014-2025 have unknown fatal status because number_of_persons_killed is missing and are excluded. Each year spans January 1-December 31 by observed date extrema, but that does not prove complete reporting."
+}

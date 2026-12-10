@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the data can compare the share of reported crashes with an injury or death by weekday versus weekend, but it lacks injury severity and traffic-exposure measures",
+    "metric": "share of reported crash rows with at least one person injured or killed",
+    "denominator": "all police-reported crash rows with valid crash_date and known injury/death counts in each weekday/weekend group",
+    "population": "police-reported motor vehicle crash rows with a valid crash_date and known injury/death counts, in all years represented in the file",
+    "filters": ["valid crash_date", "number_of_persons_injured and number_of_persons_killed both known", "serious proxy is at least one of those counts greater than zero"],
+    "years": "all years represented in the file, determined during the prescribed data check",
+    "grouping": "weekend (Saturday-Sunday) versus weekday (Monday-Friday), based on crash_date"
+  },
+  "data_check": {
+    "facts": "Crash dates cover 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years, while 2013-2025 are complete by endpoints. Across all represented years there are 0 missing/unusable dates, 0 impossible typed dates, and 0 rows at the checked date defaults (1900-01-01 or 1970-01-01). In 2013-2025, 42 rows have at least one required injury/death count missing (18 injury-field missing rows and 36 death-field missing rows, with overlap), out of 2,132,218 dated crash rows; 2,132,176 have both counts available. In 2026, 8,877 of 36,424 crash rows lack the death count.",
+    "decisions": "Keep complete years 2013-2025 only; exclude the partial endpoint years 2012 and 2026 to avoid partial-period and incomplete-current-year reporting, especially the 2026 death-field missingness. Exclude the 42 rows from 2013-2025 with either required outcome count missing because injury/fatal status cannot be classified; retain all other rows in the eligible crash denominator, whether or not an injury/death occurred. Valid typed dates have no missing, impossible, or checked default values, so all remaining rows can be grouped by weekday/weekend.",
+    "plan_change": "Changed the year range from all represented years to complete calendar years 2013-2025 based on endpoint coverage and substantial 2026 death-count missingness."
+  },
+  "final_plan": {
+    "can_answer": "partly: compare how often reported crashes involve any injury or death among reported crashes on weekends versus weekdays; this does not measure injury severity beyond this proxy or traffic-adjusted risk",
+    "metric": "share of eligible police-reported crash rows with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "all police-reported crash rows with valid dates and both injury/death counts known, within each weekday/weekend group during 2013-2025",
+    "population": "police-reported motor vehicle crash rows dated in complete years 2013-2025 with known number_of_persons_injured and number_of_persons_killed; each row is one crash",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows missing either required injury/death count", "injury/fatal proxy is either count greater than zero"],
+    "years": "2013-2025 inclusive (complete calendar years by observed endpoints)",
+    "grouping": "weekend (Saturday-Sunday) versus weekday (Monday-Friday), assigned from crash_date",
+    "limitations": "This is conditional severity among reported crashes, not crash frequency per calendar day or danger per trip/person; the outcome is only any reported injury/death, and 2012 and 2026 are excluded as partial years while 42 otherwise in-range rows with missing outcome counts are excluded."
+  }
+}

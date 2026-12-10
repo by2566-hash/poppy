@@ -1,0 +1,6 @@
+I’ll compare November crashes before and after the clock change using defensible time windows, check the relevant years and time fields for data-quality shifts, then save the charts, supporting files, and conclusions.
+The date field is a true `DATE`, and the planned comparison windows have dates available across 2012–2025. The file’s first year is partial overall (starting July 2012), but its November comparison window is present; I’ll retain that year and exclude the partial 2026 year. The date checks show no missing or sentinel dates assignable to the planned years.
+The pooled comparison is essentially flat to slightly lower after the change: 469.4 reported crashes per day before versus 465.5 after across 98 dates on each side. The year-by-year chart is mixed but shows a lower after-window count in most years; I’m finalizing the reporting language with the time-window and data-coverage caveats.
+ANSWER:
+1. In the year-by-year comparison, crashes averaged 465.5 per day after fall-back versus 469.4 before, with lower counts in 10 of 14 years—a descriptive count comparison, not evidence of causation ([chart](out/option_1.png)).
+2. Pooling 98 dates on each side, crashes averaged 465.5 per day after versus 469.4 before, about 3.9 fewer per day—not an observed increase, though this count comparison does not establish causation ([chart](out/option_2.png)).

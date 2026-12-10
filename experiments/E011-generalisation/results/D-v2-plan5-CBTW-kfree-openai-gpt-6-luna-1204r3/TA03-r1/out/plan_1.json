@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "yes: annual counts of reported crashes with a speeding-related contributing factor can show whether such crash reports became more numerous, but not whether speeding's underlying prevalence or causal role changed",
+    "metric": "Annual number of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Unsafe Speed'",
+    "denominator": "Crash rows; this is a count, not a rate",
+    "population": "All police-reported NYC motor-vehicle crash rows dated 2013 or later; a crash is counted once if any of its five factor fields is 'Unsafe Speed'",
+    "filters": ["crash_date year >= 2013"],
+    "years": "Calendar years 2013 through the latest year present in the file; identify partial years in the data check",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "facts": "There are 0 null crash dates. Calendar-year coverage runs from 2013-01-01 through 2025-12-31 for each of 2013–2025; 2026 only runs through 2026-06-11 and has 36,424 rows. Across all five factor fields, 'Unspecified' and NULL are common, especially fields 3–5, and the share missing in any form varies sharply by year in contributing_factor_vehicle_1: 45.04% in 2015 versus 27.96% in 2016; the Unsafe Speed category in that field changes from 273 rows to 3,198. Other fields are more stable in missing shares: factor 2 is roughly 84–90% missing, while factors 3–5 are typically over 99% missing.",
+    "meaning_and_decisions": "Keep all crash rows in the annual count; missing or 'Unspecified' factor entries are not counted as a recorded speeding factor, so the metric counts documented Unsafe Speed reports, not all crashes in which speeding may have played a role. Retain all five factor fields to capture any listed slot, and disclose that factor 1 is recorded differently across years. Exclude 2026 because the file covers only part of that calendar year; this changes the initial year span to 2013–2025.",
+    "denominator_check": "Yearly all-crash row counts vary substantially; 2019 has 211,486 rows and 2020 has 112,918, a decline of 98,568 adjacent-year rows, which can affect comparisons of counts."
+  },
+  "final_plan": {
+    "answerability": "yes, for trends in police-reported crashes where at least one contributing-factor field records Unsafe Speed; not for the prevalence or causal role of speeding across all NYC road use",
+    "metric": "Annual count of distinct crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals 'Unsafe Speed'",
+    "denominator": "No rate denominator; the chart counts qualifying crash rows",
+    "population": "All police-reported NYC motor-vehicle crashes in complete calendar years 2013–2025; each crash row is counted at most once",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "Complete calendar years 2013–2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date",
+    "classification": "Qualifying crash if any of the five contributing-factor fields is exactly 'Unsafe Speed'; NULL, blank, and 'Unspecified' factor fields do not qualify",
+    "limitations": "Factor fields have substantial unknown/unspecified entries, and contributing_factor_vehicle_1 recording changed sharply between 2015 and 2016: its missing-in-any-form share fell from 45.04% to 27.96%, while Unsafe Speed entries rose from 273 to 3,198. The chart therefore tracks reported factor classifications and cannot separate changes in speeding from changes in recording. The 2026 data are partial and excluded. The annual population of all crash reports also changes: rows fall by 98,568 between 2019 and 2020, which can influence counts independently of the metric's prevalence."
+  }
+}

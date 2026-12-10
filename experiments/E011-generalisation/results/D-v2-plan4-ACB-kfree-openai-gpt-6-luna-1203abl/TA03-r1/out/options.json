@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash records with Unsafe Speed recorded in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field.",
+      "denominator": "Count of police-reported crash records in the year (one row per crash); the metric itself is a count, not a rate.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A crash count directly conveys the annual number of reported crash records explicitly tagged with Unsafe Speed.",
+      "probability": 0.4,
+      "answer": "This dataset answers only part of whether speeding has become a bigger problem: full-calendar-year NYC police-reported crash records with Unsafe Speed in any contributing-factor slot numbered 216 in 2013 and 3,326 in 2025, but changing factor-field completeness means this is not evidence about the trend in actual speeding prevalence.",
+      "interpretation": "This addresses recorded crash burden: for complete calendar years 2013–2025, it groups all NYC police-reported crashes by crash_date year and counts each crash once when any contributing_factor_vehicle_1–5 field, trimmed and compared case-insensitively, equals Unsafe Speed; the count is 216 in 2013 and 3,326 in 2025. This is a defensible measure of crashes explicitly tagged to unsafe speed, but it cannot establish speeding frequency on all roads, causal involvement, or exposure-adjusted risk. The check found no missing crash_date values, excluded 36,424 partial-2026 rows (January 1–June 11), and retained factor-unknown records without treating them as confirmed non-speeding; across the 2013–2026 check period, missing/unknown values by factor slot 1–5 were 705,237, 1,876,161, 2,157,610, 2,166,511, and 2,168,049 (overlapping field counts), with slot 1 at 119,377 in 2013 versus 22,619 in 2025, and numeric/unmapped values in slots 1–3 at 230, 46, and 7 rows, retained without matching Unsafe Speed unless another slot matched. The largest adjacent-year crash-record change was a decrease of 98,568, from 211,486 in 2019 to 112,918 in 2020, so a change in this count across those years could result from the smaller denominator alone rather than a change in the tagged-crash outcome; compare cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of police-reported crash records with Unsafe Speed recorded in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field.",
+      "denominator": "All police-reported crash records in that calendar year (one row per crash); numerator is qualifying crash records, denominator is all crash records.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A share puts the explicitly tagged crash records in the context of the annual volume of all police-reported crashes.",
+      "probability": 0.6,
+      "answer": "This dataset answers only part of whether speeding has become a bigger problem: the share of full-calendar-year NYC police-reported crash records with Unsafe Speed recorded was 0.106% in 2013 and 3.888% in 2025, but changing factor-field completeness means this is not a direct measure of the trend in actual speeding prevalence.",
+      "interpretation": "This addresses the fraction of recorded crashes tagged to unsafe speed: for complete calendar years 2013–2025, it groups all NYC police-reported crashes by crash_date year and divides crashes with Unsafe Speed in any trimmed, case-insensitive contributing_factor_vehicle_1–5 field by all crash records that year; the share is 0.106% in 2013 and 3.888% in 2025. This is a defensible normalization for annual crash-record volume, but it cannot establish speeding frequency on all roads, causal involvement, or exposure-adjusted risk. The check found no missing crash_date values, excluded 36,424 partial-2026 rows (January 1–June 11), and kept records with unknown factors in the denominator; across the 2013–2026 check period, missing/unknown values by factor slot 1–5 were 705,237, 1,876,161, 2,157,610, 2,166,511, and 2,168,049 (overlapping field counts), with slot 1 at 119,377 in 2013 versus 22,619 in 2025, and numeric/unmapped values in slots 1–3 at 230, 46, and 7 rows, retained but not a positive Unsafe Speed match unless another slot matched. The largest adjacent-year denominator change was a decrease of 98,568 crash records, from 211,486 in 2019 to 112,918 in 2020; across that transition, a change in the share can result from the changing denominator rather than a change in the tagged-crash outcome, so compare cautiously."
+    }
+  ]
+}

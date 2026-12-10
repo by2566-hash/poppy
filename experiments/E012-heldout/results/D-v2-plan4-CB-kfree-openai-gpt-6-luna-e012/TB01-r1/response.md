@@ -1,0 +1,3 @@
+The file spans a partial 2012, complete 2013–2025 calendar years, and a partial 2026. I’ll compare complete years only; the bus fields include substantial NULL/unknown entries, so I’ll count a crash as bus-involved only when at least one of its five vehicle-type fields explicitly contains “BUS,” and disclose that this can miss unrecorded bus involvement.
+ANSWER: By absolute count, crashes with a BUS-containing vehicle-type label fell from 6,585 in 2013 to 3,350 in 2025, after peaking at 7,441 in 2016 ([count chart](out/option_1.png)).  
+As a share of all reported crashes, bus-labeled records rose from 3.23% in 2013 to 3.92% in 2025, though this does not measure risk per bus trip or mile ([share chart](out/option_2.png)).

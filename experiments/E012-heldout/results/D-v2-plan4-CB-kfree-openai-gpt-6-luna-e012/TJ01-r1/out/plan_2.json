@@ -1,0 +1,24 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer_question": "partly: age-specific likelihood cannot be measured because no pedestrian age or person-level pedestrian records are present; the data can show pedestrian deaths per reported crash",
+    "metric": "annual sum of number_of_pedestrians_killed per 1,000 police-reported crash rows",
+    "denominator": "number of police-reported crash rows in each calendar year, scaled to 1,000 crashes; rows missing number_of_pedestrians_killed are omitted from the numerator but remain in the crash-count denominator",
+    "population": "all police-reported crash rows in calendar years 2013 through 2025; the numerator uses rows with a nonmissing number_of_pedestrians_killed value",
+    "filters": "crash_date calendar year from 2013 through 2025; exclude rows where number_of_pedestrians_killed is missing from the numerator only and disclose their count",
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": "The plan years contain 2,132,218 crash rows, and all have a nonmissing crash date and number_of_pedestrians_killed value, so no row is omitted from either numerator or denominator for missingness (0/2,132,218, or 0%). No rows in the source have either checked date sentinel (1900-01-01 or 1970-01-01); crash_date is DATE-typed, so text unknowns and impossible date strings cannot occur. Each year's observed endpoints span January 1 through December 31, including 2025; this endpoint check does not establish complete reporting. Crash-row volume varies substantially: it fell by 98,568 rows from 2019 (211,486) to 2020 (112,918). The file has no pedestrian age or person-level pedestrian records, so it cannot support an older-versus-younger comparison or a pedestrian-level death probability.",
+  "decisions": "Keep all plan-year crash rows in the denominator and include every nonmissing pedestrian-death count in the numerator; missingness and the checked date sentinels exclude no rows. Retain zero-valued outcome records in the sum without tabulating their frequency. Disclose that the crash-row denominator changes materially and that per-crash deaths are not an age-specific pedestrian risk; observed full-year endpoints do not prove reporting completeness.",
+  "final_plan": {
+    "can_answer_question": "partly: the age-specific likelihood comparison is not answerable because the file has no pedestrian age or person-level pedestrian denominators; it can describe pedestrian fatalities relative to the volume of reported crashes by year",
+    "metric": "annual sum of pedestrians killed per 1,000 police-reported crash rows",
+    "denominator": "all police-reported crash rows in that calendar year, divided by 1,000; the numerator sums number_of_pedestrians_killed across those rows",
+    "population": "all police-reported crash rows dated in calendar years 2013–2025; all rows have a nonmissing pedestrian-death count in the check",
+    "filters": "crash_date in calendar years 2013–2025; no additional rows excluded",
+    "years": "calendar years 2013–2025 inclusive, grouped by year(crash_date)",
+    "grouping": "calendar year of crash_date",
+    "limitations": "No pedestrian age or person-level pedestrian exposure is available, so the data cannot compare older and younger pedestrians' likelihood of death. This is pedestrian deaths per crash record, not the probability that a pedestrian dies; a crash can involve more than one pedestrian, and the denominator is all reported crashes rather than pedestrians. The check found 0 missing pedestrian-death values and 0 missing crash dates among 2,132,218 plan-year rows, so no rows were dropped; crash-row volume fell by 98,568 between 2019 and 2020. Observed Jan 1–Dec 31 endpoints do not prove complete reporting."
+  }
+}

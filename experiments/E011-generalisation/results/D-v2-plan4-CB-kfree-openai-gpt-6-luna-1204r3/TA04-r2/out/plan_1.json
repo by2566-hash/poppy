@@ -1,0 +1,37 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: can track crashes with a reported contributing factor indicating driver inattention/distraction, but cannot establish all distracted driving or causation",
+    "metric": "Annual count of crashes with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Not applicable; this is a count of qualifying crash rows",
+    "population": "Police-reported motor vehicle crash rows in NYC, counting a crash once if any of the five contributing-factor fields is exactly Driver Inattention/Distraction",
+    "filters": ["Any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Driver Inattention/Distraction", "Use complete calendar years only; determine boundary-year completeness in the data check"],
+    "years": "All calendar years in the file, with partial boundary years to be identified and omitted",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "facts": {
+      "complete_calendar_years_by_date_bounds": "2013-2025; 2,132,218 crash rows total across these years",
+      "partial_years": "2012 covers 2012-07-01 through 2012-12-31 (100,545 rows) and 2026 covers 2026-01-01 through 2026-06-11 (36,424 rows); crash_date has 0 missing values",
+      "factor_missing_or_unknown_rows_in_complete_years": {
+        "contributing_factor_vehicle_1": 695113,
+        "contributing_factor_vehicle_2": 1844367,
+        "contributing_factor_vehicle_3": 2121460,
+        "contributing_factor_vehicle_4": 2130140,
+        "contributing_factor_vehicle_5": 2131639,
+        "all_five_fields": 695099
+      },
+      "factor_default_detail": "Unspecified accounts for 687,036 vehicle_1 values; numeric strings 1 or 80, which are not factor labels, occur in vehicle_1/2/3 for 111/27/4 rows. Other fields are also heavily unspecified or blank/null. The per-field figures overlap and are not additive."
+    },
+    "meaning_and_decisions": "Exclude partial 2012 and 2026 because their year totals are not comparable with full years. Do not drop crashes for missing, Unspecified, or numeric-code factor values: count a row only when at least one field explicitly records Driver Inattention/Distraction, and treat a row with all five fields missing/unknown as not identified as distracted (not as proof that distraction was absent). The 695,099 fully unclassifiable rows are retained in the source population but cannot enter this reported-factor count."
+  },
+  "final_plan": {
+    "can_answer": "partly: measure the annual count of crashes explicitly reported with Driver Inattention/Distraction as a contributing factor, not all distracted driving or causation",
+    "metric": "Count of unique crash rows per calendar year with exact Driver Inattention/Distraction in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5; each crash counted once",
+    "denominator": "Not applicable; annual qualifying crash-row count",
+    "population": "All police-reported NYC motor vehicle crash rows in complete calendar years 2013-2025; numerator includes only rows with at least one explicitly matching factor",
+    "filters": ["Calendar year is 2013 through 2025", "At least one of the five contributing-factor fields equals Driver Inattention/Distraction"],
+    "years": "Complete calendar years 2013-2025; omit 2012 and 2026 as partial by date bounds",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Contributing factors are police-reported crash-level fields, so this tracks explicitly reported Driver Inattention/Distraction rather than the full prevalence or cause of distracted driving. In the included years, 695,099 of 2,132,218 rows (32.6%) have all five factor fields missing, blank, Unspecified, or numeric code 1/80; retain them but they are not counted as reported distraction. Partial 2012 and 2026 are excluded; year completeness is judged by first and last dates only, not by verifying every date within a year."
+  }
+}

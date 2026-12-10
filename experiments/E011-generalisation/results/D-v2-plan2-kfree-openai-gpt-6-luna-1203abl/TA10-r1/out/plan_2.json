@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "yes, as the share of police-reported crash records with a motorcycle-type vehicle recorded; this does not measure motorcycle use or risk per rider/mile.",
+    "metric": "Annual share of police-reported crash records with at least one vehicle_type_code1..vehicle_type_code5 value identifying a motorcycle, moped, or motorized scooter.",
+    "denominator": "All police-reported crash records with a nonmissing crash_date in that calendar year.",
+    "population": "One record per police-reported NYC motor vehicle crash with a nonmissing crash_date; numerator records have at least one motorcycle-type vehicle label, denominator includes all crash records.",
+    "filters": ["crash_date is present", "numerator: at least one of vehicle_type_code1..vehicle_type_code5 identifies a motorcycle, moped, or motorized scooter; recognize labels containing MOTORCYCLE, MOTORBIKE, MOPED, or SCOOTER, case-insensitively"],
+    "years": "Every calendar year represented by a nonmissing crash_date in the file; endpoint years will be assessed for partial-year coverage.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "scope": "The initial population of all crash records with a nonmissing crash_date, plus the candidate vehicle-type columns used to identify a motorcycle-involved crash.",
+    "facts": "The file covers 2012-07-01 through 2026-06-11: 2012 and 2026 do not span full calendar years; 2013-2025 do. There are 2,132,218 records in 2013-2025; 0 records lack crash_date. In those complete years, vehicle_type_code1..5 have 33,356; 511,068; 1,986,490; 2,098,501; and 2,122,845 NULL/empty/unknown-word slots, respectively, and 20,257; 19,141; 915; 172; and 45 'OTHER'/'OTHER VEHICLE' slots. The fields also use separate MOTORCYCLE/MOTORBIKE and MOPED/SCOOTER label families. Across 2013-2025, 122,605 records have at least one unknown or other label without an explicit motorcycle/motorbike label; separately, 31,323 records have no usable type label in any slot. The schema has no controlled vehicle-type codebook with which to independently validate impossible category values. These missing-slot counts are field-level and do not imply the entire crash has an unknown vehicle type, since later slots can be empty when a crash has fewer vehicles.",
+    "interpretation_and_decisions": "Exclude 2012 (100,545 records, July 1-Dec 31 only) and 2026 (36,424 records, Jan 1-Jun 11 only) from both numerator and denominator to compare full years. Narrow the initial vehicle-type definition to explicit MOTORCYCLE or MOTORBIKE text; exclude MOPED and SCOOTER labels because the data records them as distinct categories and scooter labels can include e-scooters. Keep all complete-year crash records in the denominator. The 122,605 complete-year records with unknown/other labels and no explicit motorcycle/motorbike label are not in the numerator but remain in the denominator; separately, the 31,323 records with no usable type label in any slot also remain in the denominator; disclose possible under-identification. Keep NULL/empty slots rather than dropping a crash because they commonly represent unused later vehicle slots."
+  },
+  "final_plan": {
+    "answerability": "Yes, for the share of police-reported crash records with an explicitly motorcycle- or motorbike-coded vehicle; not for motorcycle risk per rider, distance traveled, or total motorcycle use.",
+    "metric": "Annual share (percent) of police-reported NYC crash records with at least one of vehicle_type_code1..vehicle_type_code5 containing MOTORCYCLE or MOTORBIKE, case-insensitively.",
+    "denominator": "All police-reported crash records with a crash_date in the same complete calendar year.",
+    "population": "Police-reported crash records dated within complete calendar years 2013-2025. Numerator is distinct records with an explicit motorcycle/motorbike label; a record with multiple matching slots counts once.",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31 inclusive", "numerator: at least one of vehicle_type_code1..vehicle_type_code5 contains MOTORCYCLE or MOTORBIKE, case-insensitively"],
+    "years": "2013-2025, full calendar years; exclude partial 2012 and 2026.",
+    "grouping": "Calendar year of crash_date.",
+    "chart_type": "Line chart with one point per year.",
+    "limitations": "The share is relative to all reported crashes, not a motorcycle-exposure rate. The 122,605 complete-year records with unknown/other labels and no explicit motorcycle/motorbike label, and separately the 31,323 records with no usable type label in any slot, stay in the denominator but not the numerator and may conceal additional motorcycle crashes; field-level blanks are common in unused vehicle slots. The file has no controlled codebook to validate all vehicle-type values."
+  }
+}

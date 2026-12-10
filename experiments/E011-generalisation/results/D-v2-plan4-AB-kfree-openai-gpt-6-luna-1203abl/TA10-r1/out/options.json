@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 containing MOTORCYCLE after trimming and case normalization.",
+      "denominator": "All police-reported crash rows in the year form the source population; the plotted metric is an unadjusted count, not a rate.",
+      "grouping": "Calendar year, 2013-2025 inclusive (complete years only).",
+      "chart_type": "Bar chart",
+      "reason": "A raw annual count is a direct and news-friendly measure of the number of reported crashes identified as involving motorcycles.",
+      "probability": 0.35,
+      "answer": "This data answers the question only partly: the annual count of NYC police reports with at least one of the five vehicle-type fields containing MOTORCYCLE was 2,194 in 2013, reached a low of 1,515 in 2020, and stood at 2,028 in 2025; this is a report count, not a motorcycle-risk rate.",
+      "interpretation": "This dataset answers the question only partly: for complete calendar years 2013-2025, the chart counts NYC police-reported crash rows with any of vehicle_type_code1 through vehicle_type_code5 containing MOTORCYCLE after trimming and case normalization, with all crash reports forming the annual source population. A raw count is defensible because it directly describes the annual volume of police-reported crashes identified by this type-code rule, but it is not adjusted for motorcycle travel or reporting changes. The data cannot establish whether per-rider or per-trip risk grew, and total report rows fell by 98,568 between 2019 (211,486) and 2020 (112,918), so a count change across those years can reflect the changed report-pool denominator rather than an outcome change and should be compared with caution. The check excluded partial 2012 and 2026 (136,969 rows, with file bounds 2012-07-01 to 2026-06-11) and retained 2,132,218 complete-year reports; the five vehicle-type columns have 33,274, 510,609, 1,986,478, 2,098,498, and 2,122,844 NULL/blank/recognized-unknown entries respectively (overlapping rows), while 23,590 reports have all five fields missing or unknown and 122,821 have at least one default label, so these stay in the source population but are not counted as motorcycles absent a positive code; impossible free-text labels cannot be assessed without a code reference."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all police-reported crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 containing MOTORCYCLE after trimming and case normalization.",
+      "denominator": "All police-reported crash rows in the same calendar year, including rows with missing, unknown, default, or otherwise unrecognized vehicle type codes.",
+      "grouping": "Calendar year, 2013-2025 inclusive (complete years only).",
+      "chart_type": "Line chart",
+      "reason": "The share of all reported crashes gives context for changes in the overall volume of crash reports while keeping the population tied to reported crashes.",
+      "probability": 0.65,
+      "answer": "This data answers the question only partly: reports identified as motorcycle-involved accounted for 0.92% of all NYC crash reports in 2019, 1.34% in 2020, and 2.37% in 2025; this is a share of reports, not risk per motorcycle trip.",
+      "interpretation": "This dataset answers the question only partly: for complete calendar years 2013-2025, the chart shows the percentage of all NYC police-reported crash rows whose five vehicle-type fields include MOTORCYCLE after trimming and case normalization, with every crash report—including type-code unknowns—in the denominator. This share is a defensible way to compare motorcycle-identified reports with the annual pool of reported crashes, rather than treating the raw count as the only context. It cannot establish risk per motorcycle trip or explain why the share differs by year; total report rows fell by 98,568 between 2019 (211,486) and 2020 (112,918), so a share change across those years can reflect this denominator change rather than an outcome change and should be compared with caution. The check excluded partial 2012 and 2026 (136,969 denominator rows, with file bounds 2012-07-01 to 2026-06-11) and retained 2,132,218 complete-year reports; the five vehicle-type columns have 33,274, 510,609, 1,986,478, 2,098,498, and 2,122,844 NULL/blank/recognized-unknown entries respectively (overlapping rows), while 23,590 reports have all five fields missing or unknown and 122,821 have at least one default label, which remain in the denominator but do not enter the numerator absent a positive motorcycle code; impossible free-text labels cannot be assessed without a code reference."
+    }
+  ]
+}

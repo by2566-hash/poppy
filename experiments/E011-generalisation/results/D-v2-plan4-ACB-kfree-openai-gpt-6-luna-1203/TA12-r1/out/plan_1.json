@@ -1,0 +1,37 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: reported casualty involvement in police-reported crashes over time, not latent severity or risk for all travel",
+    "metric": "Annual share of crash rows with at least one reported person injured or killed",
+    "denominator": "Crash rows per calendar year with valid, nonnegative injury and death counts",
+    "population": "Police-reported NYC motor vehicle crashes; one row per crash",
+    "filters": ["All years represented in crash_date, pending boundary-year review", "Exclude rows with null or negative counts in either injury or death column"],
+    "years": "All represented calendar years, pending boundary-year review",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "check_file": "check_1.csv",
+    "findings": [
+      "crash_date had 0 missing rows, 0 rows before 1900, and 0 rows at each checked exact-date default candidate (0001-01-01, 1900-01-01, 1970-01-01, 2000-01-01); the file spans 2012-07-01 through 2026-06-11.",
+      "2012 covers 2012-07-01 through 2012-12-31 (100545 rows), and 2026 covers 2026-01-01 through 2026-06-11 (36424 rows), so neither is a full calendar-year span.",
+      "The date span for 2013-2025 reaches January 1 and December 31 in each year; source-record completeness is not independently verifiable.",
+      "In 2013-2025, 17 rows have missing or impossible number_of_persons_injured and 33 have missing or impossible number_of_persons_killed; 42 distinct rows have at least one of the two unavailable and fail the complete-case filter.",
+      "The partial 2026 period has 8877 missing or impossible killed counts among 36424 rows; the injury count has none missing there."
+    ],
+    "decisions": [
+      "Exclude 2012 and 2026 from annual comparisons because their represented date spans cover only part of each calendar year; use 2013-2025.",
+      "Exclude rows with null or negative values in either summed/classified outcome count. This leaves the crash rows with both counts observed and nonnegative; disclose 42 such exclusions in 2013-2025.",
+      "Keep crash_date for year grouping because no missing, pre-1900, or tested exact-date default values were found; disclose that reaching calendar boundaries does not prove that source records are complete."
+    ],
+    "plan_change": "Narrowed the initial all-years period to 2013-2025 after the check identified partial boundary years; made complete, nonnegative outcome counts an explicit eligible-row condition."
+  },
+  "final_plan": {
+    "can_answer": "partly: this measures reported injury-or-death involvement among police-reported crashes, not the severity of unreported crashes or risk per trip or distance traveled",
+    "metric": "For each calendar year, the share of eligible crash rows with number_of_persons_injured + number_of_persons_killed greater than zero",
+    "denominator": "Eligible crash rows per year with non-null, nonnegative values in both number_of_persons_injured and number_of_persons_killed",
+    "population": "Police-reported NYC motor vehicle crashes; one row per crash",
+    "filters": ["Calendar years 2013-2025 inclusive", "Exclude partial calendar years 2012 and 2026", "Exclude rows missing or having negative injury or death counts"],
+    "years": "2013-2025 inclusive; each year’s observed date span reaches January 1 and December 31, though source-record completeness is not independently verifiable",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is a complete-case measure of reported casualty involvement in police-reported crashes, not a measure of all-crash severity or risk per trip/distance. It excludes partial boundary years and 42 rows with missing or impossible outcome counts during 2013-2025; the date spans reach calendar boundaries but do not independently establish record completeness."
+  }
+}

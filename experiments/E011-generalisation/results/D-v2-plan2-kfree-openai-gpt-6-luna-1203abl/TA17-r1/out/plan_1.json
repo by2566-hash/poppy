@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "status": "final",
+  "can_answer": "partly: crash records can compare recorded crash frequency on year-end holiday dates with other dates, but cannot measure road-user exposure or establish causal danger",
+  "metric": "police-reported crashes per calendar day",
+  "denominator": "number of calendar days in each date group across included full calendar years",
+  "population": "all police-reported crashes with a usable crash_date in calendar years fully covered by the file",
+  "filters": ["exclude rows with missing or unusable crash_date", "include only calendar years with full January 1 through December 31 coverage"],
+  "years": "2013 through 2025 inclusive; exclude 2012 and 2026 because coverage starts July 1, 2012 and ends June 11, 2026",
+  "grouping": "year-end holiday dates (December 24 through December 31 plus January 1) versus all other calendar dates",
+  "data_check_meaning_and_decisions": "The DATE column has 0 missing rows and 0 rows at the checked sentinel dates (0001-01-01, 1900-01-01, 1970-01-01, 9999-12-31); its type excludes empty strings, unknown words, and impossible dates. Years 2013-2025 have January 1 through December 31 dates; 2012 is partial (100,545 dated rows, July 1-December 31) and 2026 is partial (36,424 dated rows, January 1-June 11). Keep all dated rows in complete years and exclude all rows from partial years, so the final population has 2,132,218 crash records. No plan change.",
+  "limitations": "This is recorded crashes per calendar day, not exposure-adjusted road risk, because traffic volume and miles traveled are absent. The holiday window is a calendar-date proxy (December 24-31 plus January 1); complete-year coverage is restricted to 2013-2025, excluding partial 2012 and 2026."
+}

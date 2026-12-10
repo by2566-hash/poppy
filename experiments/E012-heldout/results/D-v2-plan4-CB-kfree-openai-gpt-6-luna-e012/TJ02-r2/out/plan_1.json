@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer_question": "no: the file has no dollar cost, property-damage amount, or other monetary measure; it can show how the number of police-reported crashes changed as non-dollar context",
+    "metric": "annual count of police-reported crash rows",
+    "denominator": "one row per police-reported crash; the metric is a count, not a rate",
+    "population": "all crash rows with crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date is in 2013–2025"],
+    "years": "2013–2025 inclusive, calendar year from crash_date",
+    "grouping": "calendar year from crash_date"
+  },
+  "data_check": {
+    "facts": "check_1.csv reports 0 NULL crash dates; crash_date is stored as DATE, so non-NULL empty, unknown, or unparseable strings are not representable. All 13 target years are present from January 1 through December 31. Annual row counts are in check_1.csv.",
+    "meaning_and_decision": "No target-year rows are dropped or counted differently: retain all dated crash rows in 2013–2025. There are no partial years or date values requiring a separate unknown group. The metric remains a crash-record count and cannot answer dollar cost or severity."
+  },
+  "final_plan": {
+    "can_answer_question": "no: this file contains no dollar-cost or property-damage measure; this framing answers only how reported crash counts changed as context",
+    "metric": "annual count of police-reported motor vehicle crash rows",
+    "denominator": "one row per police-reported crash; the plotted count is the number of rows in that year, with no separate rate denominator",
+    "population": "all crash rows dated from January 1, 2013 through December 31, 2025",
+    "filters": ["crash_date in 2013–2025"],
+    "years": "calendar years 2013–2025 inclusive",
+    "grouping": "calendar year from crash_date",
+    "limitations": "Crash counts are not dollar costs, crash severity, or total social costs. The data check found no missing dates and complete calendar-year coverage for every target year."
+  }
+}

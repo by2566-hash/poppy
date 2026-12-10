@@ -1,0 +1,3 @@
+ANSWER:
+1. In every observed year, at least one person was injured in a smaller share of crashes with a recorded ambulance/fire-truck type (8.9%–19.8%) than of crashes without a matching recorded type (17.4%–44.1%).
+2. Mean injuries per crash were also lower in every observed year for crashes with a recorded ambulance/fire-truck type (0.14–0.31) than for crashes without a matching recorded type (0.24–0.59).

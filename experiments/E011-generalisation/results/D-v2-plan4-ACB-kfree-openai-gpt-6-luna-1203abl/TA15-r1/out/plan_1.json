@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can compare recorded pedestrian casualties by time category, but cannot establish pedestrian exposure-adjusted danger or risk per pedestrian trip",
+    "metric": "count of recorded pedestrian casualties, calculated as pedestrian injuries plus pedestrian deaths",
+    "denominator": "no rate denominator; sum of pedestrian outcome counts across qualifying crash rows",
+    "population": "police-reported NYC motor vehicle crash rows with usable crash_date, crash_time, and nonmissing pedestrian injury/death fields",
+    "filters": ["complete calendar years represented in the file, to be identified from the date coverage check"],
+    "years": "all years represented in the file initially; revise to complete calendar years after checking date coverage",
+    "grouping": "four mutually exclusive cells: weekend (Saturday/Sunday calendar dates) or weekday (Monday-Friday), crossed with late night (22:00-04:59) or other hours (05:00-21:59); late night is assigned using the crash's calendar date and clock hour"
+  },
+  "data_check_interpretation": {
+    "facts": "The file has 2,269,187 rows, with no missing/sentinel crash dates or missing crash times; pedestrian injury and death fields are nonmissing on all 2,132,218 rows in complete years 2013-2025. The file only covers 2012-07-01 through 2012-12-31 in 2012 and 2026-01-01 through 2026-06-11 in 2026, so those two partial years contribute 136,969 rows. There are 23,787 midnight timestamps in the final-year population.",
+    "decisions": "Exclude the 136,969 rows in partial years 2012 and 2026 so the comparison uses only complete calendar years. Keep all rows in 2013-2025; no date, time, pedestrian-injury, or pedestrian-death rows are dropped for missing or sentinel values. Keep midnight timestamps and disclose that they may be legitimate or defaulted; the typed time field cannot distinguish those cases.",
+    "changes": "After the check, narrow the years from all represented years to complete years 2013-2025; retain the planned time categories and casualty-count metric."
+  },
+  "final_plan": {
+    "can_answer": "partly: describes the distribution of recorded pedestrian casualties among crash time categories, but cannot establish pedestrian exposure-adjusted danger or risk per pedestrian trip",
+    "metric": "total number of recorded pedestrian casualties: sum of number_of_pedestrians_injured plus number_of_pedestrians_killed",
+    "denominator": "no rate denominator; sum across qualifying crash rows",
+    "population": "police-reported NYC motor vehicle crash rows dated in complete calendar years 2013-2025 with nonmissing crash_date, crash_time, pedestrian injury count, and pedestrian death count",
+    "filters": ["crash_date in 2013-01-01 through 2025-12-31", "retain midnight times; exclude only rows missing a required date, time, or pedestrian outcome field"],
+    "years": "2013-2025 inclusive (complete calendar years only)",
+    "grouping": "four mutually exclusive cells: weekend (Saturday/Sunday calendar dates) or weekday (Monday-Friday), crossed with late night (22:00-04:59) or other hours (05:00-21:59); classify by the crash's calendar date and clock hour",
+    "limitations": "This is an absolute count of casualties in police-reported crashes, not a rate per pedestrian or pedestrian-trip exposure, so it cannot establish which time is most dangerous in terms of individual risk. 2012 and 2026 are partial years and excluded (136,969 rows total); all required fields are complete among final-year rows. 23,787 midnight timestamps are retained because midnight is valid and cannot be distinguished from a possible default."
+  }
+}

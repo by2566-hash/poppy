@@ -1,0 +1,3 @@
+ANSWER:
+This data answers only partly: among NYC police-reported crashes in complete years 2013–2025, the annual count with alcohol recorded in a contributing-factor field was 1,593 in 2013, peaked at 2,769 in 2016, and was 1,705 in 2025.
+This data answers only partly: the share of NYC police-reported crash rows with alcohol recorded in a contributing-factor field was 0.78% in 2013, peaked at 2.03% in 2024, and was 1.99% in 2025.

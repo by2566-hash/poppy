@@ -1,0 +1,26 @@
+{
+  "framing_id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file can compare reported crash counts in the Manhattan borough proxy, but cannot measure crash risk per vehicle or isolate the toll zone",
+    "metric": "Number of police-reported crashes per calendar month",
+    "denominator": "No exposure denominator; raw crash count",
+    "population": "Crash records dated in 2024 or 2025 with borough equal to Manhattan",
+    "filters": ["crash_date in calendar years 2024 or 2025", "borough is Manhattan"],
+    "years": [2024, 2025],
+    "grouping": ["calendar year", "calendar month"]
+  },
+  "data_check_interpretation": {
+    "findings": "The file has records spanning January 1 through December 31 in both 2024 and 2025, with all 12 months represented. Among 176,862 records dated in these years, 43,116 (24.38%) have a missing, unknown, or nonstandard borough value; these cannot be assigned to Manhattan and are excluded by the exact Manhattan filter. The Manhattan proxy population contains 11,903 rows in 2024 and 13,229 in 2025.",
+    "decision": "Keep only records whose borough is explicitly Manhattan and disclose the excluded borough-unknown/nonstandard records; no change to the initial year or month grouping."
+  },
+  "final_plan": {
+    "answerability": "partly: this file supports a comparison of reported crash counts for Manhattan borough records, but not per-vehicle risk or a toll-zone-specific estimate",
+    "metric": "Number of police-reported crash records per calendar month",
+    "denominator": "No exposure denominator; raw count, with one record per reported crash",
+    "population": "Police-reported crash records dated in complete calendar years 2024 and 2025 whose borough value is explicitly Manhattan",
+    "filters": ["crash_date from 2024-01-01 through 2025-12-31", "trimmed borough value equals Manhattan, case-insensitively"],
+    "years": [2024, 2025],
+    "grouping": ["calendar year", "calendar month"],
+    "limitations": "Manhattan borough is a broad proxy rather than the toll-zone geography, and no vehicle exposure is available to calculate crashes per vehicle. The 43,116 records (24.38%) in the planned years with missing, unknown, or nonstandard borough values are excluded because their geography cannot be assigned; records span January 1 through December 31 with all 12 months represented in both years."
+  }
+}

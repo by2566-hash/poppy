@@ -1,0 +1,4 @@
+I’ll use matched seven-day windows around each year’s U.S. clock-fallback date: one pooled before/after comparison and one year-by-year comparison, which can show whether an overall change is consistent across years. These describe associations around the date, not a causal effect of the clock change.
+I created the initial framing plans at `out/plan_1.json` and `out/plan_2.json`, but couldn’t read `data/crashes.parquet` or run the required data checks: access to the workspace is blocked for the execution tools. So I can’t produce reliable charts or conclusions without inventing results.
+
+Please make the workspace available to the analysis tools or provide the data in an accessible location, and I can finish the checks, charts, values files, and `options.json`.

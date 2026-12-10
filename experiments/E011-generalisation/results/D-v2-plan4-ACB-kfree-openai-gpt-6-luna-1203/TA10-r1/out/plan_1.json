@@ -1,0 +1,31 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show annual counts of police-reported crashes with a recorded motorcycle vehicle type, but it cannot establish whether motorcycle crashes are a growing societal problem or why counts change.",
+    "metric": "Number of distinct crash rows involving at least one recorded motorcycle.",
+    "denominator": "No rate denominator; annual count of crash rows.",
+    "population": "NYC police-reported motor vehicle crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 recorded as MOTORCYCLE after trimming whitespace and uppercasing.",
+    "filters": [
+      "Use every year represented by crash_date in the file.",
+      "A crash qualifies if any of vehicle_type_code1 through vehicle_type_code5 equals MOTORCYCLE after trimming whitespace and uppercasing; other vehicle codes and rows with no recorded motorcycle code do not qualify."
+    ],
+    "years": "All calendar years represented in crash_date; check whether the first and last years are partial.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": "See check_1.csv. The file spans 2012-07-01 to 2026-06-11, with 0 missing crash dates; 2012 and 2026 are partial boundary years. Before the motorcycle filter, vehicle_type_code1 through vehicle_type_code5 have 37,059, 544,847, 2,114,649, 2,233,538, and 2,259,293 rows, respectively, with NULL, blank, or common unknown/default markers (including UNKNOWN, UNSPECIFIED, NOT PROVIDED, NOT APPLICABLE, and N/A); no empty strings were found. These per-column counts overlap and are not counts of distinct crashes with unknown vehicle type. No controlled vocabulary is provided to identify other impossible code strings.",
+    "meaning_and_decisions": "No rows are lost to missing crash dates. Rows without an exact MOTORCYCLE value in any of the five type slots cannot be confirmed as motorcycle-involved; the sparse later slots mean their missingness is often just an unused vehicle slot, so these per-column counts cannot quantify the number of crashes whose motorcycle status is unknown. Keep all rows with an exact recorded MOTORCYCLE code, treat the rest as outside the identifiable population, and disclose this classification limit rather than assigning unknown rows to the motorcycle group. Exclude partial 2012 and 2026 from annual comparisons so each plotted year is a complete calendar year; the final period is 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "partly: the file can show annual counts of police-reported crashes with a recorded motorcycle vehicle type, but cannot establish whether motorcycle crashes are a growing societal problem or explain causes or underlying exposure.",
+    "metric": "Number of distinct crash rows involving at least one recorded motorcycle per complete calendar year.",
+    "denominator": "No denominator; raw annual crash-row count.",
+    "population": "NYC police-reported motor vehicle crashes dated 2013-2025 with at least one of vehicle_type_code1 through vehicle_type_code5 equal to MOTORCYCLE after trimming whitespace and uppercasing.",
+    "filters": [
+      "Keep complete calendar years 2013 through 2025; exclude partial 2012 and 2026.",
+      "A crash qualifies if any of the five vehicle type fields is MOTORCYCLE after trimming whitespace and uppercasing. Rows without a recorded motorcycle code in any field are not counted as motorcycle crashes; other vehicle codes are not treated as motorcycles."
+    ],
+    "years": "2013-2025 inclusive, complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "This is a count of police-reported crashes, not a population- or travel-exposure-adjusted rate and not proof that the problem's underlying risk changed. Motorcycle status requires an exact recorded MOTORCYCLE code in one of five vehicle slots; unclassified records cannot be assigned to this population. The file begins partway through 2012 and ends on 2026-06-11, so those partial boundary years are excluded."
+  }
+}

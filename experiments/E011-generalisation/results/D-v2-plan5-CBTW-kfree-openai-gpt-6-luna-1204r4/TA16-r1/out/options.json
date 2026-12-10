@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement after trimming whitespace and ignoring letter case; each crash counts once.",
+      "denominator": "Not applicable; this is an annual count.",
+      "grouping": "Calendar year of crash_date, complete years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly answers whether the number of NYC crash reports with alcohol recorded as a contributing factor has declined.",
+      "probability": 0.55,
+      "answer": "The reported-alcohol crash count rose from 1,593 in 2013 to 1,705 in 2025, although it fell from its 2016 peak of 2,769.",
+      "interpretation": "This framing answers whether the annual number went down: each police-reported crash is counted once if any of its five contributing-factor fields records Alcohol Involvement after trimming whitespace and ignoring letter case, and the complete-year series rises from 1,593 in 2013 to 1,705 in 2025 after peaking at 2,769 in 2016. It is defensible as a measure of reported crash burden, but it does not show alcohol-caused crashes, unreported events, or risk per trip/person. The check found only half of 2012 (starts July 1; 100,545 rows) and 2026 through June 11 (36,424 rows), so both partial years are excluded; all 2013–2025 rows remain, while NULL, Unspecified, or numeric-only factor values contribute only if another field has an affirmative alcohol match (factor 2 was 84.2% missing in 2015 and 84.6% in 2016; factors 3–5 were at least 99.3% missing). Contributing_factor_vehicle_1 missing/unknown/impossible share fell from 45.04% in 2015 to 28.00% in 2016, and its Pedestrian/Bicyclist/Other Pedestrian Error/Confusion label count rose from 33 to 1,404, so some change across those years may reflect recording rather than the underlying outcome; the comparison is retained with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows with Alcohol Involvement recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 after trimming whitespace and ignoring letter case; each crash counts once in the numerator.",
+      "denominator": "All police-reported motor-vehicle crash rows in complete calendar years 2013–2025, including rows with missing, Unspecified, or numeric-coded contributing factors.",
+      "grouping": "Calendar year of crash_date, complete years 2013–2025.",
+      "chart_type": "Line chart",
+      "reason": "A share accounts for how the total number of police-reported crashes changes from year to year.",
+      "probability": 0.45,
+      "answer": "The share with alcohol recorded increased from 0.78% of crash rows in 2013 to 1.99% in 2025, peaking at 2.03% in 2024.",
+      "interpretation": "This framing answers whether alcohol-recorded crashes became less common among reported crashes: it counts each crash once when any of the five factor fields records Alcohol Involvement after trimming whitespace and ignoring letter case, divided by all crash rows in that year, and the share rises from 0.78% in 2013 to 1.99% in 2025 (peaking at 2.03% in 2024). This is defensible as a composition measure among police-reported crashes, but it cannot show alcohol causation, unreported crashes, or risk per trip/person. The denominator fell from 211,486 rows in 2019 to 112,918 in 2020, a decrease of 98,568; across those years a rise or fall in the share can come from this denominator change and not just alcohol-recorded crashes, so compare cautiously. The check excludes partial 2012 (starts July 1; 100,545 rows) and 2026 (through June 11; 36,424 rows), retains all complete-year rows in the denominator, and counts missing/Unspecified/numeric-only factors as no positive match unless another field matches; contributing_factor_vehicle_1 missing/unknown/impossible share changed from 45.04% in 2015 to 28.00% in 2016 and its factor-label count rose from 33 to 1,404 rows, so recording changes may also affect the comparison."
+    }
+  ]
+}

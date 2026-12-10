@@ -1,0 +1,4 @@
+I’m using two distinct definitions: the annual count of crashes with at least two reported vehicle-type codes, and the share of coded crashes meeting that threshold. Both are proxies because the file has no separate vehicle-count field; the checks will quantify missing or unknown codes before I finalize either plan.
+ANSWER:
+1. This file answers the question only partly: the proxy count—crashes with at least two recognized reported vehicle-type codes—was 160,628 in 2013, peaked at 184,753 in 2017, and was 56,115 in 2025, but the codes cannot establish actual vehicle counts.
+2. This file answers the question only partly: among crashes with at least one recognized type code, the proxy share with two or more was 79.71% in 2013, peaked at 80.49% in 2016, and was 66.77% in 2025, but the codes cannot confirm actual vehicle counts.

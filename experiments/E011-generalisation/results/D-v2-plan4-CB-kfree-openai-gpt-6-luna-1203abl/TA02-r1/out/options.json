@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crashes with at least one person injured or killed, divided by calendar days of that day type in the year",
+      "denominator": "Calendar days from the first through last observed crash_date in each year, split into Monday-Friday weekdays and Saturday-Sunday weekends",
+      "grouping": "Calendar year and day type: weekend is Saturday or Sunday; weekday is Monday through Friday",
+      "chart_type": "Annual two-series line chart",
+      "reason": "A per-calendar-day count measures the relative burden of serious crashes without treating the five weekdays and two weekend days as equal exposure periods.",
+      "probability": 0.45,
+      "answer": "Weekdays had more injury- or death-involved crashes per calendar day in every year from 2012 through 2025, including 105.9 weekday versus 93.9 weekend crashes per day in 2025.",
+      "interpretation": "Here serious means a crash with at least one recorded person injured or killed, and the metric is these crash records per calendar day within each year, grouped as weekdays (Monday-Friday) or weekends (Saturday-Sunday) for 2012-2025; 2012 uses July-December dates and 2013-2025 have full-year date bounds. Weekdays had a higher per-day count in every year, including 105.9 versus 93.9 in 2025. This measures police-reported crash burden per calendar day, but cannot establish crash risk per trip or mile or distinguish clinical injury severity because those data are absent. The check found 42 rows in 2012-2025 with either injury/death field missing and they were excluded; all 36,424 2026 rows were excluded because the file covers only January 1-June 11 and 8,877 lack the death count, while no invalid dates or negative outcome counts were found."
+    },
+    {
+      "id": 2,
+      "metric": "Share of eligible police-reported crash rows with at least one person injured or killed",
+      "denominator": "All police-reported crash rows in the same year and day type with valid dates and nonmissing, nonnegative number_of_persons_injured and number_of_persons_killed",
+      "grouping": "Calendar year and day type: weekend is Saturday or Sunday; weekday is Monday through Friday",
+      "chart_type": "Annual two-series line chart",
+      "reason": "The serious-crash share compares the likelihood that a reported crash involves injury or death while accounting for the different number of reported crashes on each day type.",
+      "probability": 0.55,
+      "answer": "Weekend crashes had a higher injury-or-death share in every year from 2012 through 2021, but weekday crashes had the higher share from 2022 through 2025 (44.3% versus 42.1% in 2025).",
+      "interpretation": "Here serious means at least one recorded person injured or killed, and eligible means a valid-dated crash row with both recorded injury and death counts present and nonnegative; the metric is the share of eligible crashes in each year and day type, with weekdays Monday-Friday, weekends Saturday-Sunday, and years 2012-2025 (2012 covers July-December). The weekend share was higher in each year 2012-2021, while weekdays were higher in 2022-2025, reaching 44.3% versus 42.1% in 2025. This conditional share addresses whether a reported crash involved any injury or death, but does not establish crash risk per trip or mile or clinical injury severity. The check excluded 42 rows in 2012-2025 with either injury/death field missing and all 36,424 rows in partial 2026 (January 1-June 11; 8,877 lack the death count); no negative counts or invalid dates were found, and the largest neighboring-year row-denominator change was weekdays from 74,732 in 2012 to 151,903 in 2013 (+77,171), so a change across those years can come from this denominator change and not from the outcome, and should be compared with that caution."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: compare average reported people injured or killed per crash by cross-street recording status, but cannot estimate danger per trip or identify midblock crashes with certainty",
+    "metric": "mean number of people injured plus killed per reported crash",
+    "denominator": "crash rows with nonmissing number_of_persons_injured and number_of_persons_killed in the location group",
+    "population": "all crash rows in the file across all years present, classified by whether cross_street_name was recorded",
+    "filters": [],
+    "years": "all calendar years present in the file",
+    "grouping": "cross_street_name recorded versus not recorded; unrecorded includes NULL, blank, and placeholder values and is not assumed to mean midblock"
+  },
+  "data_check": {
+    "facts_file": "check_3.csv",
+    "meaning": "The file has full observed calendar spans for 2013-2025, but only July-December 2012 and January-June 11, 2026. Among the 2,132,218 2013-2025 candidate rows, number_of_persons_injured is missing on 18 and number_of_persons_killed on 36; 42 rows have at least one missing count and are excluded. In the 2,132,176 retained rows, cross_street_name is NULL on 838,764, blank on 17, and a recognized nonblank placeholder on 76. The location field's missing-or-placeholder share shifts from 15.4% in 2015 to 42.6% in 2016, indicating different recording across years. Annual population rows fall by 98,569 from 2019 to 2020.",
+    "decisions": {
+      "crash_date": "exclude partial calendar years 2012 and 2026; retain full calendar years 2013-2025",
+      "cross_street_name": "show missing-or-placeholder values in their own location-recording group; do not equate them with midblock",
+      "injury_and_death_counts": "exclude the 42 rows with either outcome count missing so each retained crash has a known combined casualty count; retain known zeros",
+      "change_from_initial_plan": "revise the all-years period to full calendar years 2013-2025 and explicitly exclude outcome-missing records"
+    }
+  },
+  "final_plan": {
+    "can_answer": "partly: compares casualty severity per reported crash by location-recording proxy, but does not measure per-trip danger or directly identify midblock crashes",
+    "metric": "annual mean number of people injured plus killed per reported crash",
+    "denominator": "crash rows in the same year and location-recording group with both total injury and death counts reported",
+    "population": "police-reported crash rows dated 2013-2025 with both outcome counts nonmissing",
+    "filters": ["retain only full calendar years 2013-2025", "exclude rows missing either total persons injured or total persons killed", "classify NULL, blank, and placeholder cross_street_name values as no cross street recorded"],
+    "years": "2013-2025, inclusive",
+    "grouping": "cross street recorded (intersection proxy) versus no cross street recorded (unknown location; not assumed to be midblock)",
+    "limitations": "The measure is average reported people injured plus killed per crash, not per-trip risk; traffic and pedestrian exposure are unavailable. No cross street recorded does not establish a midblock location. The location field's missing-or-placeholder share changes from 15.4% in 2015 to 42.6% in 2016, and annual crash rows fall by 98,569 from 2019 to 2020, so yearly comparisons need caution. Forty-two rows with a missing outcome count are excluded; partial 2012 and 2026 are excluded."
+  }
+}

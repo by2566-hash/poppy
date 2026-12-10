@@ -1,0 +1,6 @@
+I’ll check the dataset’s coverage and age-related fields first. The supplied schema does not list pedestrian age, so I’ll verify whether the file can directly answer the age comparison and then produce defensible charts for what it can measure.
+There’s no age or age-group column in the supplied schema, so the requested older-versus-younger comparison cannot be measured directly. I’ve set up two contextual framings the data does support: yearly pedestrian death counts, and deaths as a share of recorded pedestrian casualties; I’m checking coverage and field completeness before calculating either outcome.
+The checks confirm the requested dates are all covered, both pedestrian injury/death fields are complete, and 2025 is a full year in this file. Crash-row volume fell by 98,568 between 2019 and 2020, so I’ll make that context explicit for the annual death-count chart; the second chart’s denominator is pedestrian casualties, not crash rows.
+ANSWER:
+1. Annual pedestrian deaths ranged from 176 in 2013 to 101 in 2020 and were 119 in 2025, but the data has no age field, so it cannot show whether older pedestrians were more likely to die ([chart](out/option_1.png)).
+2. The share of reported pedestrian casualties who were killed ranged from 1.09% in 2018 to 1.73% in 2021 and was 1.29% in 2025, but it cannot establish an age difference ([chart](out/option_2.png)).

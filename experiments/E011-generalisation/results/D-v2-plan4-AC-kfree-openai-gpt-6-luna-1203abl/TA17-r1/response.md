@@ -1,0 +1,5 @@
+The file spans mid-2012 through mid-2026, so I’m restricting comparisons to the 13 complete calendar years, 2013–2025. I’m using three distinct lenses: crash frequency per day, casualty involvement per crash, and casualty counts per crash; all remain limited because the data has no travel-exposure denominator.
+ANSWER:
+This data answers only part of the danger question: on December 24–January 1 dates in 2013–2025, NYC averaged 353.4 police-reported crashes per calendar day, compared with 451.5 on all other dates.
+This data answers only part of the danger question: the mean was 0.348 reported persons injured or killed per crash on December 24–January 1 dates, versus 0.333 on all other dates.
+This data answers only part of the danger question: 24.88% of crashes on December 24–January 1 dates involved at least one reported injury or death, compared with 24.65% on all other dates.

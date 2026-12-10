@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported crash rows with at least one of vehicle_type_code1–vehicle_type_code5 exactly equal to MOTORCYCLE after trimming whitespace and converting to uppercase; each row is counted at most once.",
+      "denominator": "No rate denominator; the metric is a count of crash rows.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Bar chart",
+      "reason": "This is the most direct way to assess whether the recorded number of motorcycle-involved crashes itself is growing.",
+      "probability": 0.45,
+      "answer": "The absolute count does not show sustained growth over the full period: motorcycle-coded crashes fell from 2,194 in 2013 to 2,028 in 2025, despite rebounding from 1,515 in 2020.",
+      "interpretation": "This framing answers whether the annual number of police-reported crashes coded as motorcycle-involved grew: each crash row is counted once if any of its five vehicle-type fields equals MOTORCYCLE after trimming and uppercasing, and the chart covers complete calendar years 2013–2025. The count stayed around 1,953–2,194 in 2013–2019, dropped to 1,515 in 2020, and recovered to 2,028 in 2025, making the 2025 count lower than 2013; this is a direct count of reported crashes, but it leaves exposure-adjusted risk, severity, and causes unanswered. The check found 2012 covered only July–December (100,545 rows) and 2026 only January 1–June 11 (36,424 rows), so both partial years were excluded; in the included years, 23,611 rows (about 1.1%) had all five vehicle-type slots unavailable and 89,352 (about 4.2%) had at least one unknown-default sentinel. Those rows were kept, but only an explicit normalized MOTORCYCLE code enters the count, so missing or unknown coding may conceal involvement and make the count an undercount."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of police-reported crash rows with at least one of vehicle_type_code1–vehicle_type_code5 exactly equal to MOTORCYCLE after trimming whitespace and converting to uppercase, expressed per 1,000 crash rows; each numerator row is counted at most once.",
+      "denominator": "All police-reported crash rows in that calendar year; numerator divided by denominator and multiplied by 1,000.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "Normalizing by all reported crashes shows whether motorcycle-coded crashes are becoming more prevalent as a share of the overall crash record.",
+      "probability": 0.55,
+      "answer": "Motorcycle-coded crashes rose from 10.77 to 23.71 per 1,000 reported crashes between 2013 and 2025, more than doubling their share, though the shrinking overall crash denominator contributes to that increase.",
+      "interpretation": "This framing answers whether motorcycle-coded crashes became a larger share of police-reported NYC crashes: for complete calendar years 2013–2025, it counts a row once when any of the five vehicle-type fields equals MOTORCYCLE after trimming and uppercasing, divides by all crash rows in that year, and reports the result per 1,000. The plotted share rises from 10.77 per 1,000 in 2013 to 23.71 in 2025, a defensible measure of relative prevalence, but it does not establish motorcycle-trip risk, severity, causation, or a rise in absolute crash counts. The largest neighboring-year denominator change was a drop of 98,568 rows from 2019 to 2020; over those years the share rose from 9.23 to 13.42 per 1,000 even as motorcycle-coded rows fell from 1,953 to 1,515, so that increase can come from the denominator change rather than more motorcycle crashes and should be compared cautiously. The check found 2012 covered only July–December (100,545 rows) and 2026 only January 1–June 11 (36,424 rows), so both partial years were excluded; among included years, 23,611 rows (about 1.1%) had all vehicle-type slots unavailable and 89,352 (about 4.2%) had at least one unknown-default sentinel, and all rows were kept in the denominator while only explicit motorcycle codes entered the numerator, allowing coding gaps to understate the share."
+    }
+  ]
+}

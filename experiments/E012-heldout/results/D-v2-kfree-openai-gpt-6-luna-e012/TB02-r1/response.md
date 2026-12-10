@@ -1,0 +1,3 @@
+ANSWER:
+[Option 1 chart](out/option_1.png) ([values](out/values_1.csv): Road-rage-tagged crashes rose from 629 in 2013 to 763 in 2025, but peaked at 1,166 in 2016, so the count series does not show a sustained rise.
+[Option 2 chart](out/option_2.png) ([values](out/values_2.csv): The road-rage-tagged share rose from 0.31% of reported crashes in 2013 to 0.89% in 2025, peaking at 1.03% in 2024; this shows a larger share of records, not risk per trip or mile.

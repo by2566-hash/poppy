@@ -1,0 +1,5 @@
+The checks found a clear reporting discontinuity: truck-labelled crashes jump from 7,008 in 2015 to 21,729 in 2016, alongside major shifts in the vehicle-type labels. I’m keeping all complete years so the requested trend remains visible, while making that discontinuity explicit in each interpretation.
+ANSWER:
+The annual count of deadly crash records with a truck label rose from 5 in 2013 to 26 in 2025, peaking at 48 in 2024, though vehicle-type recording changed sharply in 2015–2016.
+Deadly truck-labelled crashes increased from 0.0025% to 0.0304% of all crash records between 2013 and 2025, with a 0.0526% peak in 2024; the changing denominator and truck coding complicate that comparison.
+Among eligible truck-labelled crash records, the deadly-crash share rose from 0.0803% in 2013 to 0.2935% in 2025, peaking at 0.5180% in 2024, but this is not an exposure-adjusted risk.

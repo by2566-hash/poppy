@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare reported casualty totals across seasons, but it has no travel or population exposure denominator and cannot establish which season is intrinsically most dangerous per trip or per person exposed",
+    "metric": "Reported people injured plus people killed in motor-vehicle crashes, summed across the season",
+    "denominator": "None; an aggregate count of reported casualties",
+    "population": "All police-reported NYC motor-vehicle crash rows with usable crash dates in calendar years represented in the file",
+    "filters": ["Exclude rows with missing or invalid crash_date", "Initially include all years represented in the file; reassess boundary-year coverage in the data check"],
+    "years": "All years represented by crash_date, subject to the boundary-year completeness review",
+    "grouping": "Meteorological season by crash month: winter December-February, spring March-May, summer June-August, fall September-November; aggregate across selected years",
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"],
+    "data_check": null,
+    "limitations": null
+  },
+  "data_check": {
+    "facts": "check_1.csv: 0 missing crash dates, 0 listed default dates, 0 dates with year outside 1900-2026; usable dates run 2012-07-01 through 2026-06-11. The observed boundary coverage is partial in 2012 (100,545 rows; July-December only) and 2026 (36,424 rows; January-June only), so exclude both years and retain complete Jan-Dec boundary years 2013-2025. In those retained years, 18 rows lack number_of_persons_injured, 36 lack number_of_persons_killed, and 42 distinct rows lack at least one of the two summed outcomes; exclude those 42 rather than treating unknown outcomes as zero. The remaining population is 2,132,176 crash rows. All retained dates can be assigned to a month-based season.",
+    "decisions": "Keep all rows in complete calendar years with both summed outcomes present; disclose exclusion of the 2012 and 2026 partial boundary years and 42 rows with a missing summed outcome. No missing, default, or invalid dates were found."
+  },
+  "final_plan": {
+    "answerability": "partly: compares recorded casualty burden by season, but cannot identify intrinsic danger per trip, distance traveled, or person exposed because exposure is not in the data",
+    "metric": "Total reported persons injured plus reported persons killed across all retained crashes assigned to each meteorological season",
+    "denominator": "None; seasonal aggregate number of reported casualties",
+    "population": "Police-reported NYC crashes dated in complete calendar years 2013-2025, with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "filters": ["Keep crash_date years 2013-2025 inclusive", "Require nonmissing number_of_persons_injured and number_of_persons_killed", "No borough or location filter"],
+    "years": "Complete calendar years 2013-2025 inclusive",
+    "grouping": "Meteorological season from crash month: winter December-February, spring March-May, summer June-August, fall September-November; sum each season across all 13 retained years",
+    "chart_type": "Bar chart of seasonal casualty totals",
+    "limitations": "This is reported casualty burden, not risk per trip, distance, or person exposed. The file begins partway through 2012 and ends partway through 2026, so those boundary years (100,545 and 36,424 date-usable rows respectively) are excluded; 42 rows in retained years with either summed outcome missing are also excluded."
+  }
+}

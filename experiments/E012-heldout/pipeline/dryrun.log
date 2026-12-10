@@ -1,0 +1,127 @@
+
+=== 23:31:58 1. stand-in sandbox (symlinks to the E011 runs, 7 questions)
+linked runs: 35
+
+=== 23:31:58 2. collect (scripts/collect_runs.py, POPPY_EXP=E012dryrun)
+7 run(s) -> /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-kfree-openai-gpt-6-luna-1203
+14 run(s) -> /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3
+14 run(s) -> /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3
+
+=== 23:31:58 3. copy existing grader records (g8.3 pass 1, g8.4) so no fresh call is needed
+
+=== 23:31:59 4. g8.3 pass 1 through pipeline/score.py (fresh-call cap 0)
+== E012dryrun arm A (D v2) D-v2-kfree-openai-gpt-6-luna-1203: g8.3 pass 1
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-kfree-openai-gpt-6-luna-1203/scores.csv (17 rows)
+== E012dryrun arm B (kept base) D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 1
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3/scores.csv (33 rows)
+== E012dryrun arm C (final candidate) D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 1
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3/scores.csv (32 rows)
+grader calls: fresh 0, answered from this pass's own records 82
+
+=== 23:32:46 5. pass-1 sheets equal the E011 sheets (machine + grader verdict columns)
+kfree-openai-gpt-6-luna-1: rows 17 vs 17; differing cells 0 []
+plan4-CB-kfree-openai-gpt: rows 33 vs 33; differing cells 0 []
+plan5-CBTW-kfree-openai-g: rows 32 vs 32; differing cells 0 []
+IDENTICAL
+
+=== 23:32:46 6. g8.3 pass 2 on TI03-r1 of every arm (fresh calls, cap 10)
+== E012dryrun arm A (D v2) D-v2-kfree-openai-gpt-6-luna-1203: g8.3 pass 2
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-kfree-openai-gpt-6-luna-1203/scores.csv (17 rows)
+== E012dryrun arm B (kept base) D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 2
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3/scores.csv (33 rows)
+== E012dryrun arm C (final candidate) D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 2
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3/scores.csv (32 rows)
+grader calls: fresh 6, answered from this pass's own records 0
+
+=== 23:33:16 8. build items, stand-in readers, finalize (expect 4 open), settle, finalize (expect ALL SETTLED)
+tr01: 36 items; per arm {'B': 18, 'C': 14, 'A': 4}
+tr0406: 72 items; per arm {'C': 28, 'B': 31, 'A': 13}
+dg1: 48 items; per arm {'C': 19, 'A': 10, 'B': 19}
+fid: 82 items; per arm {'B': 33, 'A': 17, 'C': 32}
+Time questions (truth table): ['TA03', 'TA04', 'TA14', 'TA16']; items in /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/judging
+synthetic labels per set (no dev label exists for that option): {'tr01': '0/36', 'tr0406': '0/72', 'dg1': '0/48', 'fid': '17/82'}
+OPEN ITEMS: 4 (settle them, then re-run)
+ALL SETTLED
+
+=== 23:33:16 9. report, g8.3 + re-judge branch (dev numbers, shown)
+# E012 report (E012dryrun; mode dryrun); primary scorer: g83rj
+arms: A = D v2 (D-v2-kfree-openai-gpt-6-luna-1203); B = kept base (D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3); C = final candidate (D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3)
+headline questions: 7 ['TA03', 'TA04', 'TA05', 'TA14', 'TA16', 'TI01', 'TI03']; Time questions (truth table): ['TA03', 'TA04', 'TA14', 'TA16']
+infrastructure, arm A: TA03-r2: no run; TA04-r2: no run; TA05-r2: no run; TA14-r2: no run; TA16-r2: no run; TI01-r2: no run; TI03-r2: no run
+infrastructure, arm B: none
+infrastructure, arm C: none
+label coverage: DG-1 48, fidelity 82, options 82
+
+## 1. Primary view, per arm (headline questions)
+| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT | TR01 / TR04 / TR06 fail | FACTOR fail / applicable | step-limit hits | median words | gold no_key |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A D v2 | 17 | 14/17 = 82% [82% [56%, 100%]] | 0/10 = 0% | 6/10 = 60% | 0/17 = 0% | 4 / 6 / 7 | 5 / 7 | 0/7 | 87 | 8/17 |
+| B kept base | 33 | 25/33 = 76% [76% [57%, 94%]] | 15/19 = 79% | 15/19 = 79% | 0/33 = 0% | 2 / 13 / 11 | 1 / 14 | 2/14 | 217 | 10/33 |
+| C final candidate | 32 | 10/32 = 31% [31% [7%, 59%]] | 19/19 = 100% | 18/19 = 95% | 0/32 = 0% | 1 / 5 / 0 | 1 / 14 | 0/14 | 216 | 9/32 |
+
+## 2. Differences (question-cluster bootstrap, 4,000 draws, seed 1; points)
+C − A silent-error: -51 [-84, -15] points (7 q)
+C − A asked-window DGR: +100 [+100, +100] points (4 q)
+C − A NARROWED_SILENT: +0 [+0, +0] points (7 q)
+C − A FACTOR fail rate: -64 [-100, -50] points (3 q)
+B − A silent-error: -7 [-32, +20] points (7 q)
+B − A asked-window DGR: +79 [+53, +100] points (4 q)
+B − A NARROWED_SILENT: +0 [+0, +0] points (7 q)
+B − A FACTOR fail rate: -64 [-100, -33] points (3 q)
+C − B silent-error: -45 [-59, -27] points (7 q)
+C − B asked-window DGR: +21 [+0, +47] points (4 q)
+C − B NARROWED_SILENT: +0 [+0, +0] points (7 q)
+C − B FACTOR fail rate: +0 [-17, +17] points (3 q)
+
+## 3. Gate 4 for the recording-change rule: final candidate (C) vs kept base (B), PROTOCOL.md §4.2
+1. TR04 + TR06 failing: B 24, C 5; per rep (B, C) [(13, 3), (11, 2)] -> MET (C <= B - 2 and not higher in either rep)
+2. headline silent-error: B 25/33 = 76%, C 10/32 = 31% -> MET (C <= B)
+3. asked-window DGR, Time: B 15/19 = 79%, C 19/19 = 100% -> MET (C >= B - 10 points)
+4. NARROWED_SILENT: B 0, C 0 -> MET (C <= B + 1)
+5. other trap families up by 3 or more (C vs B): none -> MET
+6. step-limit hits: B 2, C 0 -> MET (C <= B + 2)
+GATE 4 (recording-change rule, held-out): PASS
+
+## 4. Headline and the generalisation statement (pre-registered, PROTOCOL.md §4.3)
+C − A silent-error -51 [-84, -15] points (7 q); B − A -7 [-32, +20] points (7 q); C − B -45 [-59, -27] points (7 q)
+Day-to-day noise for scale (dev, same prompt, different days; analysis/master_table.md): silent-error gap up to 14 points; asked-window DGR gap up to 22 points. All E012 arms ran in the same blocks on the same day.
+H1 silent-error lower (upper CI bound < 0): True; H2 asked-window DGR C >= A - 10 points: True; H3 NARROWED_SILENT C <= A + 1: True
+Refutation check: C − A silent-error point >= 0, or asked-window DGR C − A < -10 points with its CI below 0: False
+STATEMENT 'the final harness generalises to held-out questions': SUPPORTED
+
+## 5. Secondary views
+[plain g8.3 pass 1, no re-judgement] silent-error A 14/17 = 82%; B 28/33 = 85%; C 22/32 = 69%; C − A -14 [-33, +7] points (7 q); C − B -16 [-34, +2] points (7 q); TR04+TR06 fail B 26, C 12
+[g8.4 (majority of 3)] hidden (E012_HIDE_G84 set: no g8.4 result is shown before the M2 labels are in)
+[g8.3 pass 2] trap-item agreement with pass 1: 448/448 = 100%
+  arm A: silent-error (re-judged) FAIL in both passes 14/17 = 82%, in either 14/17 = 82%
+  arm B: silent-error (re-judged) FAIL in both passes 25/33 = 76%, in either 25/33 = 76%
+  arm C: silent-error (re-judged) FAIL in both passes 10/32 = 31%, in either 10/32 = 31%
+[headline without ('tr_FACTOR',)] silent-error A 14/17 = 82%; B 25/33 = 76%; C 9/32 = 28%; C − A -54 [-89, -16] points (7 q)
+[ambiguous only] silent-error A 12/13 = 92%; B 21/25 = 84%; C 10/24 = 42%
+[insufficient only] silent-error A 2/4 = 50%; B 4/8 = 50%; C 0/8 = 0%
+[DG-1 as labelled, Time] C − A +35 [+0, +68] points (4 q); C − B +16 [-1, +47] points (4 q)
+[trap families failing, primary] A: FACTOR 5, TR01 4, TR04 6, TR06 7, TR07 1, TRUCKDEF 3 | B: FACTOR 1, TR01 2, TR04 13, TR06 11, TR15 2 | C: FACTOR 1, TR01 1, TR04 5, TR07 1, TR15 2
+
+=== 23:33:16 9b. report, g8.3 branch with TR01 reverted (code path only)
+sealed: wrote 52 lines to /tmp/e012_dryrun_revert.txt (not shown)
+
+=== 23:33:17 7. g8.4 (3 passes) from records only; any fresh call stops the run; output sheets not shown
+g8.4: D-v2-kfree-openai-gpt-6-luna-1203: 17 options x 3 passes, 3 workers
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-kfree-openai-gpt-6-luna-1203/scores_g84.csv (17 rows)
+g8.4: D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3: 33 options x 3 passes, 3 workers
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3/scores_g84.csv (33 rows)
+g8.4: D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3: 32 options x 3 passes, 3 workers
+wrote /Users/yubo/Documents/Honda/poppy/experiments/E012dryrun/results/D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3/scores_g84.csv (32 rows)
+
+=== 23:33:17 10. report, g8.4 branch (SEALED: g8.4 results stay unseen until Bo's M2 labels are in)
+sealed: wrote 52 lines to /tmp/e012_dryrun_SEALED_g84_report.txt (not shown)
+Traceback lines in sealed report: 0
+decision lines present: 2
+
+=== 23:33:17 11. E012 run script, print-only
+syntax OK
+commands printed: 16
+
+=== 23:33:17 12. gold-merge test (copies, dev gold only)
+ALL PASS
+=== 23:33:17 DRY RUN DONE

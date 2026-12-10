@@ -1,0 +1,21 @@
+{
+  "id": 1,
+  "stage": "final_plan",
+  "answerability": "no: the file contains NYC crashes only, so it cannot establish whether NYC deaths fell faster than deaths in other large US cities; it can describe NYC's annual recorded death totals",
+  "metric": "Annual sum of number_of_persons_killed, interpreted as recorded persons killed in NYC crashes",
+  "denominator": "None; total count of recorded deaths, with no population or exposure denominator",
+  "population": "Crashes with crash_date in calendar years 2013–2025 inclusive and a nonmissing number_of_persons_killed value; missing outcome records are not treated as zero",
+  "filters": ["crash_date year is 2013 through 2025 inclusive", "number_of_persons_killed is nonmissing for inclusion in the reported outcome sum"],
+  "years": "2013–2025 inclusive; all 13 requested years have coverage from January 1 through December 31",
+  "grouping": "Calendar year of crash_date",
+  "outcome_columns_to_sum": ["number_of_persons_killed"],
+  "data_check": {
+    "facts": "check_1.csv",
+    "date_missing": 0,
+    "exact_date_sentinels": 0,
+    "partial_requested_years": "none",
+    "missing_outcome_rows": 36,
+    "decision": "Exclude the 36 crashes with missing number_of_persons_killed from the outcome sum; do not count them as zero. Keep all other in-window crashes."
+  },
+  "limitations": "NYC-only, so no comparison with other large US cities is possible; the 36 crashes with missing person-death counts cannot contribute to the annual total. Counts are not adjusted for population, travel, or crash volume."
+}

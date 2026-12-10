@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percentage of crashes involving the vehicle category with at least one person injured or killed.",
+      "denominator": "For each category-year, crash rows with at least one matching vehicle code and nonmissing number_of_persons_injured and number_of_persons_killed.",
+      "grouping": "Calendar year; SUV-coded group versus regular passenger-car-coded group, with overlapping crashes counted in both.",
+      "chart_type": "Line chart",
+      "reason": "A harm-crash share compares how often reported crashes involve injury or death without conflating that likelihood with the groups' raw crash counts.",
+      "probability": 0.4,
+      "answer": "In 2025, 41.6% of SUV-coded crashes had an injury or death, compared with 40.7% of regular passenger-car-coded crashes.",
+      "interpretation": "This framing answers whether crashes involving each coded type more often included any recorded harm: the 2025 shares are 41.6% for SUV-coded crashes and 40.7% for regular passenger-car-coded crashes, with the plotted series close through 2019 and higher after 2020. A harm crash means at least one person injured or killed, divided by group-year crash rows with both person counts present; category labels are SUV/SPORT UTILITY (including combined station-wagon labels) versus SEDAN/PASSENGER VEHICLE or exact CAR, over complete years 2013-2025, and a crash in both groups is counted in both. This prevalence framing captures occurrence per crash but cannot establish vehicle-specific or per-mile danger or causation because the data has no vehicle-to-person outcome link or exposure, and the common SUV label includes station wagons. The check excludes partial 2012 (90,015 category-involved rows) and 2026 (31,890), 29 complete-year category rows missing either injury or death count (14 injury-field and 25 death-field missings, with overlap), and 197,881 complete-year crashes matching neither group; it retains rows with blank vehicle slots when another slot identifies a group (vehicle_type_code5 was missing/unknown in 1,924,985 category-population rows) and counts 439,505 crashes with both types in both groups, while the largest adjacent denominator change was 2019-2020: -59,029 SUV-coded and -62,035 passenger-car-coded rows, so a rise or fall across those years may reflect denominator/composition change rather than the outcome and is compared cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "Annual mean number of persons injured per crash involving the vehicle category.",
+      "denominator": "For each category-year, crash rows with at least one matching vehicle code and a nonmissing number_of_persons_injured value.",
+      "grouping": "Calendar year; SUV-coded group versus regular passenger-car-coded group, with overlapping crashes counted in both.",
+      "chart_type": "Line chart",
+      "reason": "The mean number injured per crash reflects multiple injuries in one collision, unlike a measure that only marks whether any harm occurred.",
+      "probability": 0.35,
+      "answer": "In 2025, SUV-coded crashes averaged 0.590 injured persons per crash, versus 0.571 for regular passenger-car-coded crashes.",
+      "interpretation": "This framing answers how many people were injured on average in crashes involving each coded type: in 2025 the SUV-coded mean was 0.590 persons per crash versus 0.571 for passenger-car-coded crashes. The metric sums number_of_persons_injured over each group-year's matching crashes and divides by those crashes with a reported injury count; groups use SUV/SPORT UTILITY (including combined station-wagon labels) versus SEDAN/PASSENGER VEHICLE or exact CAR, cover complete years 2013-2025, and may overlap. It is defensible because it reflects the number of people hurt rather than only whether a crash had any injury, but it cannot identify which vehicle caused injuries or compare risk per mile; station wagons appear in common SUV codes. The check excludes partial 2012 (90,015 category-involved rows) and 2026 (31,890), 14 complete-year category crashes missing the injury count (9 SUV-coded and 6 passenger-car-coded, one shared), and 197,881 crashes matching neither group; it keeps rows with a blank vehicle slot when another slot identifies group (vehicle_type_code5 was missing/unknown in 1,924,985 category-population rows) and counts 439,505 overlapping crashes in both groups, while the largest neighboring denominator change was 2019-2020: -59,029 SUV-coded and -62,035 passenger-car-coded rows, so a rise or fall across those years may reflect denominator/composition change rather than the outcome and is compared cautiously."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of crashes involving the vehicle category with at least one person killed.",
+      "denominator": "For each category-year, crash rows with at least one matching vehicle code and a nonmissing number_of_persons_killed value.",
+      "grouping": "Calendar year; SUV-coded group versus regular passenger-car-coded group, with overlapping crashes counted in both.",
+      "chart_type": "Line chart",
+      "reason": "A fatal-crash share isolates the most severe recorded outcome and is a direct, though crash-level, indicator of harm severity.",
+      "probability": 0.25,
+      "answer": "In 2025, 0.255% of SUV-coded crashes and 0.149% of regular passenger-car-coded crashes involved a death.",
+      "interpretation": "This framing focuses on the most severe outcome the crash data records: in 2025, a death was recorded in 0.255% of SUV-coded crashes and 0.149% of passenger-car-coded crashes. A fatal crash means at least one person killed, divided by category-year crashes with a nonmissing death count; the vehicle categories are SUV/SPORT UTILITY (including combined station-wagon labels) versus SEDAN/PASSENGER VEHICLE or exact CAR, over complete calendar years 2013-2025, with crashes in both groups counted in both. This is a defensible severity comparison but not vehicle-specific or per-mile danger or a causal estimate because deaths are not linked to a particular vehicle and exposure is absent; common SUV labels also combine station wagons. The check excludes partial 2012 (90,015 category-involved rows) and 2026 (31,890), 25 complete-year category rows missing the death count (13 SUV-coded and 13 passenger-car-coded, one shared), and 197,881 crashes matching neither group; rows with blank slots are retained if another slot identifies group (vehicle_type_code5 was missing/unknown in 1,924,985 category-population rows), 439,505 crashes with both types are counted in both groups, and the largest adjacent denominator change was 2019-2020: -59,029 SUV-coded and -62,035 passenger-car-coded rows, so a rise or fall across those years may reflect denominator/composition change rather than the outcome and is compared cautiously."
+    }
+  ]
+}

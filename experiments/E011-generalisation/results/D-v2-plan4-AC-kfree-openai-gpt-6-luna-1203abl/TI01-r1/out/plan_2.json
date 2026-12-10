@@ -1,0 +1,25 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "answerability": "partly: can compare crash-level person-injury counts per involved crash in crashes carrying the listed codes during 2013–2016, but cannot estimate safety per trip because trip counts/exposure are absent, cannot identify private ownership from PASSENGER VEHICLE, and cannot attribute crash injuries to a particular vehicle in a multi-vehicle crash",
+  "metric": "mean number of persons injured per crash involving the vehicle class",
+  "denominator": "for each class and calendar year, crashes in 2013–2016 with at least one matching code in vehicle_type_code1–vehicle_type_code5 and nonmissing number_of_persons_injured; one crash may be in both class denominators",
+  "population": "NYC police-reported crashes dated 2013–2016 with at least one code exactly equal to TAXI or PASSENGER VEHICLE after trimming and case normalization; plot class groups separately, allowing overlap",
+  "filters": ["crash_date from 2013-01-01 through 2016-12-31", "per class, include a crash if any of vehicle_type_code1–vehicle_type_code5 exactly normalizes to TAXI or PASSENGER VEHICLE, respectively", "exclude a crash from the mean if number_of_persons_injured is NULL; no such rows occur in the final period population"],
+  "years": "complete calendar years 2013–2016 inclusive; shortened from the requested 2013–2025 after the check found no exact PASSENGER VEHICLE codes in 2017–2025",
+  "grouping": "vehicle class (exact normalized TAXI; exact normalized PASSENGER VEHICLE as a limited proxy for private car), then calendar year",
+  "outcome_definition": "sum number_of_persons_injured within class-year, divided by included crash count; the value is whole-crash injuries, not injuries attributed to a vehicle class",
+  "initial_plan": {
+    "answerability": "partly: compare crash-level person-injury counts per involved crash for crashes involving the listed vehicle classes, but not safety per trip or injuries attributable to one vehicle",
+    "years": "calendar years 2013–2025 inclusive",
+    "metric": "mean number of persons injured per crash involving the vehicle class",
+    "grouping": "exact normalized TAXI or PASSENGER VEHICLE code, by calendar year"
+  },
+  "change_after_data_check": "Shortened the comparison period to 2013–2016 because the check found zero exact normalized PASSENGER VEHICLE-coded crashes in every year 2017–2025; retaining those years would leave no passenger-vehicle group to compare.",
+  "data_check_findings": {
+    "rows": "The original 2013–2025 window has 2,132,218 crashes; 589,524 contain either exact target code. The 2013–2016 final window has 857,329 crashes, of which 512,840 contain either target code. Each year 2013–2016 is covered from January 1 through December 31.",
+    "class_codes": "Exact normalized PASSENGER VEHICLE appears in 147,932, 145,401, 150,701, and 28,033 crashes in 2013, 2014, 2015, and 2016 respectively, then in zero crashes in every year 2017–2025. Exact normalized TAXI appears in all years. Therefore the final comparison is restricted to 2013–2016; it does not cover the full requested period.",
+    "missingness_and_decisions": "In the final 2013–2016 candidate population, number_of_persons_injured is missing in zero rows, so none are excluded for missingness. It is missing in 2 candidate rows across 2013–2025; those rows are outside the final years. Vehicle-type slots 1–5 have NULL/empty counts of 16,393, 439,278, 1,983,647, 2,097,997, and 2,122,762 among all 2,132,218 period rows; unknown/default-token counts are 16,965, 71,806, 2,843, 504, and 83. Empty later slots are treated as absent/unclassifiable slots, not separate vehicle classes; rows qualify when any slot matches. Other and unknown codes do not qualify for either exact class group. The schema gives no finite valid-code vocabulary, so non-target codes cannot be called impossible; the exact-code filter excludes them from both groups."
+  },
+  "limitations": "The data contain crashes, not trips, vehicle miles, or passenger exposure, so mean injuries per crash is not per-trip safety. PASSENGER VEHICLE is not proof of private ownership; the class code occurs in 2013–2016 only. Outcomes describe the whole crash, so a multi-vehicle crash involving both codes is included in both groups and its injuries cannot be attributed to either vehicle. The comparison excludes all crashes without either exact code."
+}

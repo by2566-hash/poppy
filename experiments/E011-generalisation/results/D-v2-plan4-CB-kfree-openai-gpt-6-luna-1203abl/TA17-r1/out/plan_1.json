@@ -1,0 +1,16 @@
+{
+  "id": 1,
+  "status": "final",
+  "answerability": "partly: this can compare reported crash frequency per calendar day during a defined year-end holiday period with other dates, but the file cannot measure crash risk per trip or distance traveled because traffic exposure is absent.",
+  "metric": "reported motor-vehicle crashes per calendar day",
+  "denominator": "calendar days in the corresponding period of each complete calendar year; every eligible date counts, including dates with no crash row as zero crashes",
+  "population": "all police-reported motor-vehicle crashes with valid crash_date values in complete calendar years 2013–2025",
+  "filters": ["exclude years not covered from January 1 through December 31", "year-end holiday dates are December 24–31 and January 1 within each calendar year; all other dates are non-holiday"],
+  "years": "2013–2025 inclusive",
+  "grouping": ["calendar year", "year-end holiday dates versus other dates"],
+  "data_check": {
+    "facts": "The file's valid dates range from 2012-07-01 to 2026-06-11; years 2013–2025 have Jan 1–Dec 31 date coverage, while 2012 and 2026 are partial. There are 0 NULL crash dates, 0 checked default sentinel dates, and 0 impossible dates (the source column is DATE typed). The eligible complete-year population is 2,132,218 crashes.",
+    "decision": "Exclude all rows from partial years 2012 and 2026; retain every row in 2013–2025. No rows are excluded for crash_date quality."
+  },
+  "limitations": "The analysis measures reported crashes per calendar day, not risk per vehicle trip or distance; it assumes dates covered between the observed Jan 1 and Dec 31 boundaries are represented adequately, and changes in reporting or travel volume may affect the comparison. Holiday dates are operationally defined as Dec 24–31 and Jan 1, not identified from an official holiday calendar."
+}

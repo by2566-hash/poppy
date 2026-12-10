@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can show annual counts of crashes in which at least one person was killed and at least one vehicle type code explicitly contains TRUCK; it cannot establish truck exposure or a causal trend",
+    "metric": "annual count of police-reported crashes with an explicitly truck-coded vehicle and at least one person killed",
+    "denominator": "none; this is a crash count",
+    "population": "all police-reported NYC motor-vehicle crash rows within the planned years",
+    "filters": ["crash_date year initially considered 2012-2026", "any vehicle_type_code1-5 contains TRUCK case-insensitively", "number_of_persons_killed > 0"],
+    "years": "initially 2012-2026 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "file": "./out/check_1.csv",
+    "facts_and_decisions": [
+      "2012 covers only 2012-07-01 through 2012-12-31 (100545 rows in that partial-year candidate); 2026 covers only 2026-01-01 through 2026-06-11 (36424 rows). Exclude both incomplete years and use complete calendar years 2013-2025.",
+      "There are 2132218 crash rows in final years; number_of_persons_killed is missing on 36. Exclude those 36 rows from identifying fatal crashes; do not impute them.",
+      "Across the final-year crash population, 122824 rows (5.76%) have at least one UNKNOWN, UNSPECIFIED, NOT REPORTED, NOT ENTERED, N/A, NA, NONE, or OTHER vehicle code. Keep rows and disclose: truck means an explicit code containing TRUCK, so unknown/default codes are not counted as positive truck matches and may hide truck involvement.",
+      "NULL/blank slot counts for vehicle_type_code1-5 are 16393, 439278, 1983647, 2097997, and 2122762; keep these rows because later vehicle slots are commonly unused. Do not treat a blank unused slot as a missing crash."
+    ],
+    "change": "The initial 2012-2026 range is narrowed to complete years 2013-2025 because the file covers only part of 2012 and 2026."
+  },
+  "final_plan": {
+    "can_answer": "partly: counts of police-reported crashes with a recorded truck code and at least one reported person killed can be compared; truck exposure, causal explanations, and trucks omitted by coding cannot be established",
+    "metric": "annual count of police-reported NYC crashes with any vehicle_type_code1-5 containing TRUCK case-insensitively and number_of_persons_killed > 0; count each crash row once",
+    "denominator": "none; raw crash-row count",
+    "population": "police-reported NYC motor-vehicle crashes dated 2013-01-01 through 2025-12-31; crash rows with missing number_of_persons_killed are excluded from the fatal-crash count",
+    "filters": ["complete calendar years 2013-2025", "at least one of vehicle_type_code1-5 contains TRUCK case-insensitively", "number_of_persons_killed > 0; missing values excluded"],
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year of crash_date",
+    "limitations": "2012 and 2026 are omitted because they are partial years. Of 2132218 rows in 2013-2025, 36 have missing number_of_persons_killed and are excluded. A truck is identified only by an explicit vehicle type code containing TRUCK; 122824 rows (5.76%) have at least one unknown/default vehicle code, which is retained but cannot establish that those rows are non-truck. Blank later vehicle slots are retained as structurally unused. This is a count of recorded crashes, not a truck-exposure-adjusted rate, and reporting/coding may change over time."
+  }
+}

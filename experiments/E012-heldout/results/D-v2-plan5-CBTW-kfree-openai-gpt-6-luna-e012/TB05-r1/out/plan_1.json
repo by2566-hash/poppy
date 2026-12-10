@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "yes: the data records the number of persons killed in each police-reported crash and its date, so it can compare first-half fatalities by year.",
+    "metric": "Total persons killed in crashes dated January 1 through June 30, inclusive, by calendar year; sum number_of_persons_killed.",
+    "denominator": "No rate denominator; each eligible crash row contributes its reported number_of_persons_killed to the annual total.",
+    "population": "All police-reported motor vehicle crash rows dated January 1 through June 30, inclusive, in each year represented in the file.",
+    "filters": ["crash_date is within January 1-June 30 of the crash's calendar year"],
+    "years": "All calendar years represented in the file with first-half crash dates; check file coverage and completeness for each year.",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "coverage": "The file has no rows dated Jan 1-Jun 30, 2012 (the file starts July 1, 2012), and 2026 runs only through June 11, 2026. Exclude 2012 and 2026 from the year comparison so every plotted year has a complete first half; retain 2013-2025, whose observed date ranges span Jan 1-Jun 30.",
+    "missing_or_default_values": "crash_date has 0 NULL rows, is stored as DATE (so impossible values cannot be stored), and none of the checked sentinel dates occur. Among eligible 2013-2025 first-half rows, number_of_persons_killed is NULL in 21 rows (2016: 2; 2017: 11; 2018: 5; 2020: 1; 2025: 2); keep these crash rows and disclose that summation omits their unknown fatality values. 2026 also has 8877 rows with NULL number_of_persons_killed among its 36424 January-June rows, but the whole year is excluded for incomplete date coverage.",
+    "population_size_context": "The largest adjacent-year change in first-half population rows among included years is a decrease from 106686 in 2019 to 57090 in 2020 (49596 fewer rows). This is a change in the count of police-reported crash rows available to contribute to each annual total.",
+    "decisions": {
+      "crash_date": "Exclude years without complete Jan 1-Jun 30 coverage (2012 and 2026); keep complete years 2013-2025.",
+      "number_of_persons_killed": "Keep eligible crash rows with NULL outcome values and disclose that their death counts are unknown and omitted by summation."
+    },
+    "changes": "Narrowed the initial all-years comparison to complete first halves in 2013-2025; excluded 2012 (coverage begins July 1) and 2026 (coverage ends June 11)."
+  },
+  "final_plan": {
+    "answerability": "yes, for the highest total of reported persons killed across all road-user types in complete first-half periods.",
+    "metric": "Annual total of known reported persons killed in police-reported motor vehicle crashes dated January 1 through June 30, inclusive; sum number_of_persons_killed, with NULL values omitted.",
+    "denominator": "No rate denominator; each eligible crash row contributes its non-NULL reported number_of_persons_killed.",
+    "population": "All police-reported NYC motor vehicle crash rows dated January 1-June 30 in complete observed first-half years 2013-2025; keep rows with NULL number_of_persons_killed in the crash population, but their unknown outcome values do not contribute to the sum.",
+    "filters": ["crash_date is January 1-June 30 inclusive", "calendar year is 2013-2025 inclusive"],
+    "years": "2013-2025 inclusive; 2012 has no first-half rows because file coverage starts July 1, and 2026 is incomplete through June 11.",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The file describes police-reported crashes and reported deaths, not all deaths independent of reporting. 21 eligible crash rows have NULL number_of_persons_killed, and their unknown death counts are omitted. The first-half crash-row count fell by 49596 from 106686 in 2019 to 57090 in 2020, so changes in annual totals can reflect how many crash rows there were as well as deaths per crash. 2012 and 2026 are not compared because their first-half coverage is incomplete or absent."
+  }
+}

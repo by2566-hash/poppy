@@ -1,0 +1,4 @@
+The checks confirm complete calendar-date coverage for each year, but not complete reporting. The vehicle labels identify taxis and passenger-vehicle/body-type proxies—not private ownership—so the final comparison will be explicitly limited to exclusive taxi-coded versus passenger-car-proxy-coded crash records.
+ANSWER:
+Under the injury-burden framing ([chart](out/option_1.png)), taxi-coded-only crashes had 34.09 reported injured persons per 100 crashes versus 32.31 for passenger-car-proxy-coded-only crashes, but this crash data cannot establish which trip is safer.
+Under the casualty-occurrence framing ([chart](out/option_2.png)), at least one injury or death was reported in 29.50% of taxi-coded-only crashes versus 23.45% of passenger-car-proxy-coded-only crashes, but this also does not establish per-trip safety.

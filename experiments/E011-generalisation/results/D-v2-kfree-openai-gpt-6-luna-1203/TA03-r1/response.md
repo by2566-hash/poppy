@@ -1,0 +1,4 @@
+The file records “Unsafe Speed” as a crash contributing factor, so I’ll use that as the observable proxy. It supports yearly counts and the share of reported crashes carrying that label, but not speeding prevalence across all NYC road travel; 2026 is partial, so comparisons will use complete years through 2025.
+ANSWER:
+Reported crashes coded “Unsafe Speed” rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021; the abrupt 2016 jump means these records alone cannot show whether speeding itself became more prevalent ([chart](out/option_1.png), [values](out/values_1.csv)).
+The share of crash reports coded “Unsafe Speed” rose from 0.106% in 2013 to 3.888% in 2025, peaking at 4.485% in 2023, but the sharp 2016 break leaves open whether this reflects crash circumstances or reporting changes ([chart](out/option_2.png), [values](out/values_2.csv)).

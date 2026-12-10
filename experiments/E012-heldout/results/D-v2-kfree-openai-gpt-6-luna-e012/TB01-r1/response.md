@@ -1,0 +1,3 @@
+ANSWER:
+1. [Annual count chart](./out/option_1.png): Crash records identifying a bus-labelled vehicle fell from 6,585 in 2013 to 3,350 in 2025 (about 49% lower), but this does not measure risk per bus or per mile traveled.
+2. [Share chart](./out/option_2.png): Bus-involved crashes rose from 3.23% to 3.92% of all recorded crashes between 2013 and 2025, even as the absolute count fell; this share does not measure bus-specific crash risk.

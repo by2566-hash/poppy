@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: this can show the share of crashes with known contributing-factor information that list Unsafe Speed, but cannot establish all speeding events or causal responsibility",
+    "metric": "annual share of eligible crashes with Unsafe Speed recorded in at least one of the five contributing-factor fields",
+    "denominator": "all crash rows in the year with at least one known contributing-factor entry",
+    "population": "NYC police-reported crashes dated 2013 onward with at least one known contributing-factor entry",
+    "filters": ["crash_date year >= 2013", "at least one factor field has a nonblank, non-sentinel reported value"],
+    "years": "calendar years from 2013 onward; use full calendar years only, as established by the data check",
+    "grouping": "calendar year of crash_date; numerator is crashes with Unsafe Speed recorded in any factor slot"
+  },
+  "data_check_interpretation": {
+    "facts": "From 2013 onward there are 2,168,642 dated crash rows; 1,463,405 have at least one known factor entry and 705,237 (32.5%) do not. There are no rows with crash_date missing. Per-slot missing/unknown/blank/Unspecified counts are in check_2.csv; they overlap across fields. The observed range is Jan 1 through Dec 31 for 2013-2025, but 2026 ends June 11 and is partial. The check treats blank, NULL, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing and literal Null as unavailable; other factor strings are treated as reported values, since no complete allowed-value catalog is supplied.",
+    "decisions": "No rows are excluded for missing dates. Exclude rows with no known factor entry because the file cannot classify their speeding factor status; exclude partial 2026 and use 2013-2025. Factor-slot missing/default counts are not additive because slots overlap."
+  },
+  "final_plan": {
+    "answerability": "partly: estimates the recorded share among crashes with known factor data, not the share of all crashes involving speeding or causal responsibility",
+    "metric": "annual share of eligible crashes where any of the five contributing-factor fields equals Unsafe Speed",
+    "denominator": "all crash rows in that year with at least one known contributing-factor entry",
+    "population": "crash_date in 2013-2025 and at least one contributing-factor field contains a known reported value",
+    "filters": ["exclude rows without a date or before 2013", "exclude rows with no known factor entry (NULL, blank, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing or literal Null are unavailable)", "exclude 2026 as partial", "numerator: any factor slot equals Unsafe Speed"],
+    "years": "complete calendar years 2013-2025; 2026 excluded because the file ends June 11",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is a share of crashes with known factor information and relies on police-recorded contributing factors; it does not show all speeding or prove causation. 705,237 of 2,168,642 dated rows from 2013 onward (32.5%) have no known factor entry and are excluded. 2026 is partial and excluded."
+  }
+}

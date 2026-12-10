@@ -1,0 +1,23 @@
+{
+  "initial_plan": {
+    "answerability": "Partly: the file can identify reported alcohol involvement in contributing_factor_vehicle_1 through contributing_factor_vehicle_5, but not prove alcohol caused a crash or measure unreported crashes.",
+    "metric": "Annual count of crash rows where any of the five contributing-factor fields is Alcohol Involvement after trimming whitespace and ignoring letter case.",
+    "denominator": "Not applicable; this is a count, not a rate.",
+    "population": "All police-reported motor-vehicle crash rows in the file; a crash is counted once even if alcohol appears in multiple factor fields.",
+    "filters": "All years represented in the file; complete calendar years in the final comparison, with alcohol identified by normalized exact match in any factor field.",
+    "years": "All years represented in the file; boundary-year completeness to be checked.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "final_plan": {
+    "answerability": "Partly: it measures reported alcohol-involved crash rows, not alcohol-caused crashes, unreported crashes, or crashes per trip/person.",
+    "metric": "Annual count of crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement after trimming whitespace and ignoring letter case; each crash counts once.",
+    "denominator": "Not applicable; this is an annual count.",
+    "population": "All police-reported motor-vehicle crash rows in complete calendar years 2013–2025; rows with missing, Unspecified, or numeric-coded factor values remain in the population, but count in the alcohol total only if another factor field explicitly matches Alcohol Involvement.",
+    "filters": "Use crash_date years 2013 through 2025. A crash is alcohol-identified when any of the five factor fields has a normalized exact match for Alcohol Involvement. Do not discard rows for missing/unknown factor fields; they cannot supply an affirmative match unless another field does.",
+    "years": "Complete calendar years 2013–2025. Exclude 2012 (file coverage starts July 1; 100,545 rows) and 2026 (coverage ends June 11; 36,424 rows).",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_interpretation": "The file has 2,269,187 rows over 2012-07-01 to 2026-06-11. Factor fields have substantial Unspecified/NULL/impossible numeric-coded values: factor 1 missing share was 45.04% in 2015 and 28.00% in 2016, while factor 2 was roughly 84–90% missing and factors 3–5 roughly 99.3–100% missing across the full years. Factor 1 has 33 rows with the label Pedestrian/Bicyclist/Other Pedestrian Error/Confusion in 2015 and 1,404 in 2016. These support a recording/taxonomy change around 2016 and limit trend comparability. Numeric-only factor values occur in 2016 and 2026; 2026 is excluded as partial and numeric values are treated as missing/impossible, not as factor labels.",
+    "decisions": "Exclude partial calendar years 2012 and 2026; retain all rows in complete years, including rows with NULL, Unspecified, or numeric-only factor values. Count only affirmative alcohol matches, so unknown/nonmatching rows do not enter the reported alcohol count and may conceal alcohol involvement. Keep the 2015–2016 comparison but disclose the observed factor_1 missing-share drop (45.04% to 28.00%) and factor-label count change (33 to 1,404); do not restrict the trend to a shorter period.",
+    "limitations": "The measure is an administrative count of crashes with alcohol recorded as a contributing factor, not a count of proven alcohol-caused crashes. Unknown factors can hide alcohol involvement; recording of contributing_factor_vehicle_1 changed markedly between 2015 and 2016. Annual crash volume and exposure to driving are not controlled, and partial years are omitted."
+  }
+}

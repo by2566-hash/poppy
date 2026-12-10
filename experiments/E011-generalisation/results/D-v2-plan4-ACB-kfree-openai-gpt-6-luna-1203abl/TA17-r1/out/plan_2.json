@@ -1,0 +1,12 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the file can compare injury burden per crash on a defined year-end holiday window with other dates, but it has no traffic-volume or travel-exposure denominator and cannot establish individual road-user risk or causation",
+  "metric": "reported persons injured per police-reported crash with a nonmissing persons-injured count, pooled across the included years",
+  "denominator": "police-reported crash rows with a nonmissing number_of_persons_injured value in the relevant date group, pooled over 2013–2025",
+  "population": "police-reported motor vehicle crashes dated in complete calendar years 2013–2025 with a reported persons-injured count",
+  "filters": ["include calendar years 2013–2025, whose observed crash dates span January 1 through December 31", "classify December 24–31 and January 1 in each calendar year as the year-end holiday window; classify all remaining calendar dates as other dates", "exclude crash rows whose number_of_persons_injured is missing from both the numerator and denominator"],
+  "years": "2013–2025 inclusive",
+  "grouping": ["year-end holiday window (December 24–January 1, inclusive, within each calendar year) versus other dates, pooled over 2013–2025"],
+  "data_check_decisions": "The initial all-years scope was narrowed to complete calendar years 2013–2025 because 2012 covers only July 1–December 31 (100,545 dated rows) and 2026 covers only January 1–June 11 (36,424 dated rows). Crash_date has 0 missing rows and 0 rows at checked sentinels 0001-01-01, 1900-01-01, or 1970-01-01. In the retained years, 18 rows have a missing persons-injured count (0 in the holiday window and 18 on other dates); exclude them from this measure rather than treating missing as zero. Keep reported zero values as valid values.",
+  "limitations": "This describes injury severity among police-reported crashes, not risk per trip or vehicle mile. The file has no traffic volume or travel-exposure denominator and does not identify official holidays."
+}

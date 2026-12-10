@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean reported motor-vehicle crashes per calendar day by meteorological season across 2013-2025",
+      "denominator": "Calendar days in the season across the 13 eligible full calendar years",
+      "grouping": "Meteorological season by month within calendar year: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November.",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst could interpret danger as how often police-reported crashes occur, standardized for season length.",
+      "probability": 0.34,
+      "answer": "Summer has the highest reported crash frequency at 461.4 crashes per calendar day, narrowly above fall at 461.1.",
+      "interpretation": "Across 2013-2025 police-reported crash rows, seasons are meteorological months assigned within calendar year (winter Dec-Feb, spring Mar-May, summer Jun-Aug, fall Sep-Nov), and the metric is crashes divided by calendar days in each season; summer is narrowly highest at 461.4 per day versus fall at 461.1. Crash frequency is a defensible measure of how often reported crashes occur, with the denominator accounting for differing season lengths. It cannot establish risk per trip, person, vehicle, or mile because traffic exposure is not in this data. The check file shows 0 missing crash dates and 0 checked default dates; 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June) are excluded as partial, while all 2,132,218 dated crashes in 2013-2025 are retained; the boundary-month check confirms January and December records but not every intervening date."
+    },
+    {
+      "id": 2,
+      "metric": "Percentage of eligible reported crashes with at least one person injured or killed, by meteorological season",
+      "denominator": "Eligible reported crashes with nonmissing values in both number_of_persons_injured and number_of_persons_killed",
+      "grouping": "Meteorological season by month within calendar year: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November.",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst could define danger as the proportion of reported crashes that involve recorded injury or death.",
+      "probability": 0.33,
+      "answer": "Summer is not highest by this severity measure: 25.78% of eligible summer crashes involved injury or death, compared with 25.84% in fall.",
+      "interpretation": "For 2013-2025 police-reported crashes, seasons are meteorological months assigned within calendar year (winter Dec-Feb, spring Mar-May, summer Jun-Aug, fall Sep-Nov); the metric is the percentage of crashes with both total injury and death fields present where at least one of those counts is greater than zero, and fall leads at 25.84% versus summer at 25.78%. This is defensible as a severity-oriented comparison of the share of crashes with recorded human harm, rather than just crash frequency. It does not measure the chance of being harmed per trip, person, vehicle, or mile, and the small fall-summer difference is descriptive. The check file shows 18 missing injury counts (0.0008%) and 36 missing death counts (0.0017%) in 2013-2025; these can overlap, and 42 of 2,132,218 rows (0.0020%) lack at least one value and are excluded from numerator and denominator, leaving 2,132,176 eligible crashes, while partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded and no dates were missing or at a checked default."
+    },
+    {
+      "id": 3,
+      "metric": "Mean recorded persons injured plus persons killed per calendar day by meteorological season across 2013-2025",
+      "denominator": "Calendar days in the season across the 13 eligible full calendar years",
+      "grouping": "Meteorological season by month within calendar year: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November.",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst could focus on the seasonal volume of human harm, counting people rather than crash incidents.",
+      "probability": 0.33,
+      "answer": "Summer has the highest recorded number of injured and killed people at 163.8 per calendar day, versus 159.6 in fall.",
+      "interpretation": "Across 2013-2025 police-reported crashes with both total outcome counts present, seasons are meteorological months assigned within calendar year (winter Dec-Feb, spring Mar-May, summer Jun-Aug, fall Sep-Nov); the metric sums persons injured and persons killed and divides by calendar days in each season, with summer highest at 163.8 people per day versus fall at 159.6. Counting recorded people harmed is a defensible human-impact framing because it captures the number of affected people, including multiple people in one crash. It still cannot compare personal risk per trip, person exposed, vehicle, or mile because exposure is unavailable, and reported counts are not the same as population risk. The check file shows 18 missing injury counts (0.0008%) and 36 missing death counts (0.0017%) in 2013-2025; these can overlap, and 42 of 2,132,218 rows (0.0020%) lack at least one value and are excluded from the sum, leaving 2,132,176 eligible crashes, while partial 2012 (100,545 rows) and 2026 (36,424 rows) are excluded and no dates were missing or at a checked default."
+    }
+  ]
+}

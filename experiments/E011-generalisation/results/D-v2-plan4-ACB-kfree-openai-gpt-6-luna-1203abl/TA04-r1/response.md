@@ -1,0 +1,5 @@
+The data check supports three useful views: the annual count, the share of all reported crashes, and the share among crashes with a usable recorded factor. I’ve excluded the partial boundary years (2012 and 2026); the recorded-factor fields have substantial missing/“Unspecified” values, which I’ll disclose in each interpretation.
+ANSWER:
+This data cannot determine whether actual distracted driving is getting worse; police reports attributed 23,634 crashes to Driver Inattention/Distraction in 2013, a peak of 60,304 in 2018, and 22,353 in 2025.
+This data cannot determine whether actual distracted driving is getting worse; recorded distraction attributions were 11.60% of all crashes in 2013, peaked at 27.54% in 2019, and were 26.13% in 2025.
+This data cannot determine whether actual distracted driving is getting worse; among crashes with a usable contributing factor, recorded distraction attributions were 28.01% in 2013, peaked at 36.58% in 2020, and were 35.61% in 2025.

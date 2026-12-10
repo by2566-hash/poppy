@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "reported pedestrians injured plus pedestrians killed per calendar-hour occurrence",
+      "denominator": "number of calendar-hour occurrences in each weekend-status by clock-hour group across complete calendar years 2013-2025",
+      "grouping": "weekend means Saturday/Sunday crash dates and weekday means Monday-Friday; crossed with clock hours 0-23; late night is 22:00-04:59",
+      "chart_type": "two-series hourly line chart",
+      "reason": "A calendar-hour denominator makes reported pedestrian casualty burden comparable between weekday and weekend hours, which represent different numbers of hours across the calendar.",
+      "probability": 0.55,
+      "answer": "By reported casualty burden per calendar hour, no: Saturday/Sunday late night (22:00-04:59) averaged 670 pedestrian injuries and deaths per 1,000 hour occurrences, below other weekend hours (985) and the weekday 17:00 peak (2,456).",
+      "interpretation": "The chart answers which hours have the highest reported pedestrian casualty burden per hour opportunity: weekend means Saturday/Sunday crash dates and late night means 22:00-04:59; it shows 670 injured-plus-killed pedestrians per 1,000 weekend late-night calendar-hour occurrences, compared with 985 for other weekend hours and a 2,456 weekday 17:00 hourly peak. This is a defensible time-normalized measure of NYC police-reported injury burden, summing pedestrian injuries and deaths over complete calendar years 2013-2025 and dividing by calendar-hour occurrences, but it cannot measure individual risk or pedestrian exposure. The check excludes partial-year 2012 and 2026 (100,545 and 36,424 crash rows) and found no missing crash dates, times, or pedestrian outcome values in selected years; 00:00 rows are kept but flagged as possibly default-coded because counts jump from 24 in 2015 to 2,895 in 2016 and 3,819 in 2017."
+    },
+    {
+      "id": 2,
+      "metric": "share of pedestrian-casualty crashes in which at least one pedestrian was killed",
+      "denominator": "number of police-reported crashes with at least one pedestrian injured or killed in each weekend-status by clock-hour group",
+      "grouping": "weekend means Saturday/Sunday crash dates and weekday means Monday-Friday; crossed with clock hours 0-23; late night is 22:00-04:59",
+      "chart_type": "two-series hourly line chart",
+      "reason": "The conditional fatality share measures severity among crashes with a pedestrian casualty, a distinct and defensible meaning of danger from overall crash burden.",
+      "probability": 0.45,
+      "answer": "On conditional fatality severity, the weekend late-night block has the highest broad-period share at 2.84%, but the highest hourly bin is weekend 05:00 at 6.33%, so the data do not establish late-night weekend hours as unambiguously most dangerous.",
+      "interpretation": "The chart addresses conditional severity rather than pedestrian exposure: among complete-year 2013-2025 crashes with at least one pedestrian injury or death, 2.84% of Saturday/Sunday 22:00-04:59 crashes had a pedestrian death, above 2.50% for weekday late night and 1.26% for other weekend hours; weekend 05:00 is the single-hour peak at 6.33% (21/332). This is defensible as the share of casualty-involved crashes with at least one pedestrian killed, grouped by crash-date weekday (weekend is Saturday/Sunday) and clock hour, but it cannot determine fatality or crash risk per pedestrian or trip. The row denominator fell most between 2019 and 2020, by 3,756 (10,297 to 6,541 casualty crashes); because the plotted share pools crash rows, a rise or fall across those years can come from this denominator shift rather than fatal outcomes alone, so comparisons spanning them need that caution. The check excludes 5,749 and 3,766 casualty-involved rows in partial 2012 and 2026, found no missing date/time/injury/death values or negative counts in selected years, and keeps 00:00 rows despite possible default coding (0 in 2015, 148 in 2016, 189 in 2017)."
+    }
+  ]
+}

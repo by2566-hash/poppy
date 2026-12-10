@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the file can show annual counts of crashes with at least one reported death and a vehicle type explicitly coded with the text TRUCK, but cannot establish all truck involvement or explain why the count changes",
+    "metric": "Annual number of police-reported crash rows with at least one person killed and at least one vehicle_type_code1–5 containing TRUCK (case-insensitive after trimming)",
+    "denominator": "None; this is an annual crash count, with one row per crash",
+    "population": "All crash rows with a usable crash_date in calendar years represented in the file; within that scope, count rows meeting the truck-code and fatal-crash definitions",
+    "filters": ["Use all years represented by crash_date, with the data check to identify partial years", "Truck involvement means any of vehicle_type_code1–5 contains TRUCK, case-insensitive after trimming", "Fatal crash means number_of_persons_killed is greater than zero; rows with that outcome missing cannot be classified"],
+    "years": "All calendar years represented by crash_date; reconsider partial edge years after the data check",
+    "grouping": "Calendar year of crash_date",
+    "check_scope": "Check year coverage and row counts by year; check all five vehicle type columns for missing/unknown/default values on all rows in the planned years before applying the truck filter; check number_of_persons_killed missingness among truck-coded rows. Do not tabulate death values in the check."
+  },
+  "final_plan": {
+    "can_answer": "partly: reports counts over time for crashes with at least one person killed and a vehicle type explicitly containing TRUCK; it cannot establish all truck involvement, whether trucks have become more dangerous per exposure, or why counts change",
+    "metric": "Annual count of crashes with at least one reported person killed and at least one of vehicle_type_code1–5 containing the literal text TRUCK (case-insensitive after trimming)",
+    "denominator": "Not applicable (raw annual crash count)",
+    "population": "Police-reported crash rows dated in complete calendar years 2013–2025 that have an explicit TRUCK substring in one or more of vehicle_type_code1–5 and a nonmissing number_of_persons_killed; a fatal crash is defined as number_of_persons_killed > 0",
+    "filters": ["Include complete calendar years 2013–2025 only", "Truck involvement is an explicit TRUCK substring in any of the five vehicle type fields, case-insensitive after trimming", "Exclude truck-coded rows with missing number_of_persons_killed because fatality status cannot be classified"],
+    "years": "2013–2025 inclusive; omit partial 2012 and 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The first and last file years are partial, so 2012 and 2026 are omitted. There are 0 missing crash dates. Across all crashes in 2013–2025, 36 rows have missing number_of_persons_killed; 3 are truck-coded (2 in 2018 and 1 in 2025) and are excluded because fatality status is unknown. The five free-text vehicle fields have NULL/blank/unknown/default-marker row counts summed over years of 33,452, 511,545, 1,986,492, 2,098,501, and 2,122,845 respectively; later slots are often unused, and unknown or nonstandard codes can mean truck involvement is missed. No controlled vehicle-code reference list is available to objectively count impossible strings, and literal TRUCK classification misses synonyms, abbreviations, or misspellings. This is not a measure per mile, trip, vehicle, or exposure, and changes in reporting/coding cannot be separated from changes in crashes."
+  },
+  "data_check_decisions": {
+    "year_scope": "Changed from all observed years to complete years 2013–2025 because 2012 only spans 2012-07-01–2012-12-31 (100,545 rows) and 2026 only spans 2026-01-01–2026-06-11 (36,424 rows).",
+    "missing_outcome": "Exclude truck-coded crash rows with missing number_of_persons_killed (2 in 2018 and 1 in 2025); all included years otherwise have zero such rows.",
+    "vehicle_codes": "Retain the explicit literal-TRUCK rule and disclose unknown/free-text limitations; do not treat an empty later vehicle slot as an unknown crash-level vehicle or classify unvalidated codes as impossible."
+  }
+}

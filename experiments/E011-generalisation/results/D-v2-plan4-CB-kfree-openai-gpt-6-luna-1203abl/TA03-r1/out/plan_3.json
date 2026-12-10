@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: this can show reported injuries in crashes where Unsafe Speed is listed, but cannot prove speeding caused those injuries or count unreported crashes",
+    "metric": "annual sum of number_of_persons_injured in crashes with Unsafe Speed recorded in at least one of the five contributing-factor fields",
+    "denominator": "no rate denominator; sum of people reported injured in speed-recorded crashes",
+    "population": "NYC police-reported crashes dated 2013 onward with at least one known contributing-factor entry and a recorded number_of_persons_injured",
+    "filters": ["crash_date year >= 2013", "at least one factor field has a nonblank, non-sentinel reported value", "any factor slot equals Unsafe Speed", "number_of_persons_injured is recorded"],
+    "years": "calendar years from 2013 onward; use full calendar years only, as established by the data check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "facts": "From 2013 onward there are 2,168,642 dated crash rows; 1,463,405 have at least one known factor entry and 705,237 (32.5%) do not. There are no rows with crash_date missing. Per-slot missing/unknown/blank/Unspecified counts are in check_3.csv; they overlap across fields. Among 41,273 speed-recorded crash rows checked for injury missingness (2013 onward, including partial 2026), 0 have number_of_persons_injured missing; check_3.csv gives speed-recorded population and injury-missing row counts for each year. The observed range is Jan 1 through Dec 31 for 2013-2025, but 2026 ends June 11 and is partial. The check treats blank, NULL, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing and literal Null as unavailable; other factor strings are treated as reported values, since no complete allowed-value catalog is supplied.",
+    "decisions": "No rows are excluded for missing dates. Exclude rows with no known factor entry, rows with missing injury count, and partial 2026; use complete years 2013-2025. No injury rows are excluded for missing injury count in the checked speed-recorded population. Factor-slot missing/default counts are not additive because slots overlap."
+  },
+  "final_plan": {
+    "answerability": "partly: measures people reported injured in crashes listing Unsafe Speed, not injuries proven caused by speeding",
+    "metric": "annual sum of number_of_persons_injured in eligible crashes where any of the five contributing-factor fields equals Unsafe Speed",
+    "denominator": "none; total recorded persons injured in the eligible speed-recorded crash rows",
+    "population": "crash_date in 2013-2025, at least one known contributing-factor entry, Unsafe Speed in any factor slot, and number_of_persons_injured recorded",
+    "filters": ["exclude rows without a date or before 2013", "exclude rows with no known factor entry (NULL, blank, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing or literal Null are unavailable)", "exclude 2026 as partial", "include only rows with recorded number_of_persons_injured", "speed-recorded means any factor slot equals Unsafe Speed"],
+    "years": "complete calendar years 2013-2025; 2026 excluded because the file ends June 11",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Injuries are counts in crashes that list Unsafe Speed, not proof of injuries caused by speeding; the file only covers police-reported crashes. 705,237 of 2,168,642 dated rows from 2013 onward (32.5%) have no known factor entry and are excluded. Among 41,273 speed-recorded rows checked (including partial 2026), none has a missing injury count. 2026 is partial and excluded."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer_question": "no: the file has neither daily weather observations nor non-crash travel exposure, so it cannot estimate whether rain raised crash risk; this framing shows only the annual volume of reported crashes as context",
+    "metric": "annual count of police-reported crash rows",
+    "denominator": "count of crash rows (not a risk denominator)",
+    "population": "one row per police-reported motor vehicle crash in NYC",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "2013 through 2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "findings": "There are 2,132,218 dated crash rows in 2013–2025 and zero rows with a missing crash_date in the file. Every calendar year has observed dates from January 1 through December 31, so none is partial by its observed date endpoints. Adjacent annual row counts change most from 2019 to 2020, falling by 98,568 rows.",
+    "decision": "Keep all dated crash rows in the specified years; no rows are removed for missing dates. Annual counts remain counts of reported crash rows, not crash risk."
+  },
+  "final_plan": {
+    "can_answer_question": "no: no weather or travel-exposure information is present; show annual reported crash volume as context only",
+    "metric": "annual count of police-reported crash rows",
+    "denominator": "count of crash rows; this is not an exposure or risk denominator",
+    "population": "all one-row-per-crash police-reported motor vehicle crashes in NYC with crash_date in 2013–2025 inclusive",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "2013 through 2025 inclusive; observed date endpoints cover every calendar year and there are 0 missing crash_date rows in the file",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Annual counts measure crash-record volume, not risk. The largest adjacent-year change in the population denominator is a decrease of 98,568 rows from 2019 to 2020; comparisons across that break need caution. This dataset cannot attribute changes to rain or adjust for road-user exposure."
+  }
+}

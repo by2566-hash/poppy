@@ -1,0 +1,4 @@
+I’ll treat “crash rate per resident” as crashes divided by borough population, while checking whether the supplied crash file itself contains any population denominator (it does not, per the schema). I’ll therefore build only defensible framings this data can support and make the denominator limitation explicit.
+ANSWER:
+The per-resident rate cannot be determined from this file; by total reported crash records across the five recognized boroughs in 2013–2025, Brooklyn was highest with 473,801 ([chart](out/option_1.png)).
+The per-resident rate cannot be determined from this file; Brooklyn had the largest share of all annual crash records among recognized boroughs in each year from 2013 through 2025 ([chart](out/option_2.png)).

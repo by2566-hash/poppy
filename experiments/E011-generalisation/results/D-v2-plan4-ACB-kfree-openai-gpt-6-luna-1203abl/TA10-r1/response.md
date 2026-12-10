@@ -1,0 +1,4 @@
+The file spans 2012-07-01 through 2026-06-11, so I’m using the fully covered calendar years 2013–2025. The vehicle-type fields contain substantial blanks/unknowns; I’m framing both charts as trends in crashes with a *recorded* `MOTORCYCLE` code, so neither implies a complete count of all motorcycle crashes or a change in risk per rider.
+ANSWER:
+Only partly: recorded-MOTORCYCLE crash records numbered 2,194 in 2013, 1,515 in 2020, and 2,028 in 2025, but this count is neither complete motorcycle-crash incidence nor a risk rate.
+Only partly: exact MOTORCYCLE-coded records made up 1.08% of dated crash records in 2013, 0.90% in 2018, and 2.37% in 2025, a crash-record share rather than a motorcycle-risk measure.

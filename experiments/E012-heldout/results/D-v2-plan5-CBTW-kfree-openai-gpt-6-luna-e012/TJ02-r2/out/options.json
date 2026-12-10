@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crash rows per calendar year",
+      "denominator": "No denominator; annual count of rows",
+      "grouping": "Calendar year derived from crash_date, 2013–2025 inclusive",
+      "chart_type": "Annual line chart",
+      "reason": "A careful analyst may use crash volume as the most direct available indicator of how many crashes occurred, while recognizing it is not a monetary cost measure.",
+      "probability": 0.30,
+      "answer": "Police-reported crashes fell from 203,742 in 2013 to 85,546 in 2025, a decline of 118,196; the dataset cannot establish whether dollar costs rose.",
+      "interpretation": "This file cannot answer whether dollar costs rose; the chart counts all police-reported crash rows with a recorded crash_date in 2013–2025, grouped by calendar year, and shows 203,742 in 2013 versus 85,546 in 2025, down 118,196. Crash count is a defensible measure of crash volume, but it leaves injury severity, damage, valuation, and monetary costs unanswered. The largest neighboring-year change in rows was a decrease of 98,568 from 2019 (211,486) to 2020 (112,918), so a change in this count reflects crash volume and cannot by itself establish a change in per-crash costs. The check found 0 missing crash dates and 0 rows at the checked default dates within the target-year window; every target year has date bounds from January 1 through December 31, so no target-year rows were excluded."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of nonmissing number_of_persons_injured values across eligible crash rows per calendar year; NULL outcome values are omitted, not treated as zero",
+      "denominator": "No denominator; annual sum of reported injured persons",
+      "grouping": "Calendar year derived from crash_date, 2013–2025 inclusive",
+      "chart_type": "Annual line chart",
+      "reason": "A careful analyst may treat the annual injury total as a direct, non-monetary indicator of reported human harm associated with crashes.",
+      "probability": 0.45,
+      "answer": "Reported injuries decreased from 55,128 in 2013 to 49,634 in 2025, a decline of 5,494, though these data do not measure dollar costs.",
+      "interpretation": "The file cannot answer whether dollar costs rose; this chart sums nonmissing number_of_persons_injured values across police-reported crash rows with crash_date in 2013–2025, by calendar year, and shows 55,128 in 2013 versus 49,634 in 2025, down 5,494. The annual total is a defensible reported human-harm proxy, but it leaves monetary valuation, property damage, medical expenses, and harm per crash unanswered. Crash-row volume fell by 98,568 from 2019 (211,486) to 2020 (112,918), so a change in aggregate injuries can reflect a change in crash volume as well as injury outcomes. The check found 18 rows with unknown injury counts—1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021—which were omitted from the sums rather than treated as zero; 0 crash dates were missing, no checked default dates fell within the target-year window, and every target year had January 1–December 31 date bounds."
+    },
+    {
+      "id": 3,
+      "metric": "Sum of nonmissing number_of_persons_killed values across eligible crash rows per calendar year; NULL outcome values are omitted, not treated as zero",
+      "denominator": "No denominator; annual sum of reported deaths",
+      "grouping": "Calendar year derived from crash_date, 2013–2025 inclusive",
+      "chart_type": "Annual line chart",
+      "reason": "A careful analyst may examine deaths separately as a severe-harm indicator that is not hidden within broader injury totals.",
+      "probability": 0.25,
+      "answer": "Reported deaths decreased from 297 in 2013 to 229 in 2025, a decline of 68, but this dataset cannot show whether dollar costs rose.",
+      "interpretation": "The file cannot answer whether dollar costs rose; this chart sums nonmissing number_of_persons_killed values across police-reported crash rows with crash_date in 2013–2025, by calendar year, and shows 297 in 2013 versus 229 in 2025, down 68. Deaths are a defensible severe-harm proxy, but this framing leaves nonfatal injuries, property damage, monetary valuation, and dollar costs unanswered. Crash-row volume fell by 98,568 from 2019 (211,486) to 2020 (112,918), so changes in annual deaths can reflect crash volume as well as fatal outcomes. The check found 36 rows with unknown death counts—2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025—which were omitted from the sums rather than treated as zero; 0 crash dates were missing, no checked default dates fell within the target-year window, and every target year had January 1–December 31 date bounds."
+    }
+  ]
+}

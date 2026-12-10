@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can track the share of crashes with available contributing-factor information that police coded with distraction-related factors, but cannot establish all actual distracted driving or its causal prevalence",
+    "metric": "Annual share of crashes with at least one distraction-related contributing-factor code among crashes with at least one known contributing-factor code",
+    "denominator": "Crash rows in that calendar year with at least one nonblank, non-unknown, non-unspecified contributing-factor code in vehicle slots 1–5",
+    "population": "One row per police-reported NYC crash in the eligible denominator, grouped by the calendar year of crash_date",
+    "filters": [
+      "Use years represented by crash_date in the file",
+      "Require at least one known contributing-factor code across contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "Mark a crash as distraction-related when any of those five fields contains a code referring to driver inattention/distraction, cell phone use, texting, or on-board navigation"
+    ],
+    "years": "All calendar years represented in crash_date; assess edge years for partial coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_check": "Of 2,269,187 dated rows, 764,845 (33.7%) have no known contributing-factor code in any of slots 1-5 and would be excluded by the denominator filter; 1,504,342 rows (66.3%) remain eligible. The fields have extensive missing/unknown or unspecified entries, especially slots 2-5, but any known slot makes a crash eligible. Keep only crashes with at least one usable factor code in the denominator, and disclose that reporting availability can vary and may affect the share. 2012 (first date July 1) and 2026 (last date June 11) are partial years, while 2013-2025 have Jan 1-Dec 31 date coverage; exclude the partial years. No change to the measure; narrow plotted years to 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "partly: measures police-coded distraction-related crashes among crashes with available contributing-factor information, not all actual distracted driving or its causal prevalence",
+    "metric": "Annual share of eligible crash rows with any of the five contributing-factor fields matching driver inattention/distraction, cell phone use, texting, or on-board navigation",
+    "denominator": "Crash rows in the year with at least one factor value in slots 1-5 that is not NULL or blank and is not an unknown/default sentinel (unknown, unspecified, not known, not stated, not reported, not applicable, n/a, na, none, no data, null, or nan)",
+    "population": "Police-reported NYC crash rows with at least one known contributing-factor code and crash_date in complete calendar years 2013-2025",
+    "filters": [
+      "Keep 2013 through 2025; exclude partial 2012 and 2026",
+      "Require at least one known factor code across contributing_factor_vehicle_1 through contributing_factor_vehicle_5, where NULL, blank, unknown, unspecified, not known, not stated, not reported, not applicable, n/a, na, none, no data, null, and nan are unavailable values",
+      "Use a case-insensitive match in any of the five factor fields for inattention, distraction, cell phone, texting, or on-board navigation"
+    ],
+    "years": "2013-2025 inclusive; complete calendar years according to observed date coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_check_limitations": "Of 2,269,187 dated rows overall, 764,845 (33.7%) have no known factor code in any slot and are excluded; the remaining 1,504,342 (66.3%) form the eligible population. Factor slots 2-5 are frequently missing/unspecified, and the denominator excludes all-factor-unavailable rows, so changes in coding availability can affect the share. 2012 (first date July 1) and 2026 (last date June 11) are partial and excluded; 2013-2025 have date coverage from January 1 through December 31. The factors are police-reported and are not a direct measure of actual distraction."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crash rows by recorded on_street_name, pooled over 2013-2025",
+      "denominator": "A raw count of eligible crash records per street; no exposure-adjusted rate denominator",
+      "grouping": "UPPER(TRIM(on_street_name)) to merge only case and leading/trailing whitespace variants; rank groups by crash-row count and plot the top ten",
+      "chart_type": "Horizontal bar chart of the 10 highest-count street groups",
+      "reason": "Crash frequency is a direct, readily interpretable way to identify where police-recorded crashes have accumulated, even though it is not a risk rate.",
+      "probability": 0.45,
+      "answer": "This data can only partly answer which streets are most dangerous: Broadway has the most police-reported crashes (7,832), followed by 2 Avenue (7,065), among named Manhattan street locations in 2013–2025.",
+      "interpretation": "This framing partly answers the question by showing the ten Manhattan street groups with the most police-reported crash rows pooled over full calendar years 2013–2025. It is defensible as a measure of recorded crash frequency, groups labels after trimming leading/trailing whitespace and uppercasing (without merging spelling variants), and uses the ten highest counts for the horizontal bar chart. It leaves actual danger or risk per traveler, vehicle, trip, or distance unanswered because the file contains no exposure denominator. The check excluded partial 2012 (20,720 Manhattan rows; July–December) and 2026 (5,299; January–June 11), used Manhattan only (659,713 of 2,132,218 all-borough rows had missing/blank/unknown/default borough and 1,150,039 were other boroughs), and excluded 69,575 of 322,466 Manhattan rows (21.6%) with unusable street names; normalization combined 3,025 raw labels into 1,834 groups, including 858 groups with variants and 218,474 altered rows; the largest annual row-volume change was a fall of 14,160 from 42,052 in 2015 to 27,892 in 2016, so any rise or fall in raw counts across those years can reflect this changing row denominator rather than the outcome and should be compared with caution."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of number_of_persons_injured by recorded on_street_name, pooled over 2013-2025",
+      "denominator": "No rate denominator; sum reported injury counts across eligible crash records with nonmissing injury counts",
+      "grouping": "UPPER(TRIM(on_street_name)) to merge only case and leading/trailing whitespace variants; rank groups by reported-injury sum and plot the top ten",
+      "chart_type": "Horizontal bar chart of the 10 highest injury-sum street groups",
+      "reason": "Reported injuries emphasize human harm and can identify streets with a larger accumulated injury burden than crash counts alone show.",
+      "probability": 0.40,
+      "answer": "This data can only partly answer which streets are most dangerous: Broadway has the highest reported injury total (2,346), followed by 2 Avenue (1,678), among named Manhattan street locations in 2013–2025.",
+      "interpretation": "This framing partly answers the question by showing the ten Manhattan street groups with the largest sum of reported persons injured across full calendar years 2013–2025. It is defensible as an accumulated human-injury burden measure, sums number_of_persons_injured only where that count is present, groups labels after trimming leading/trailing whitespace and uppercasing without merging spelling variants, and plots the ten highest sums. It leaves injury risk per traveler, vehicle, trip, or distance unanswered because the data has no exposure denominator, and a total is not a per-crash severity rate. The check excluded partial 2012 (20,720 Manhattan rows; July–December) and 2026 (5,299; January–June 11), used Manhattan only (659,713 of 2,132,218 all-borough rows had missing/blank/unknown/default borough and 1,150,039 were other boroughs), and excluded 69,575 of 322,466 Manhattan rows (21.6%) with unusable street names; normalization combined 3,025 raw labels into 1,834 groups, including 858 groups with variants and 218,474 altered rows, while 2 named-street rows (0.000791%) missing the injury count were excluded rather than treated as zero; the largest annual named-street row-volume change was a fall of 14,160 from 42,052 in 2015 to 27,892 in 2016, so annual outcome totals across those years may also reflect this changing volume of included records and merit caution."
+    },
+    {
+      "id": 3,
+      "metric": "Sum of number_of_persons_killed by recorded on_street_name, pooled over 2013-2025",
+      "denominator": "No rate denominator; sum reported death counts across eligible crash records with nonmissing death counts",
+      "grouping": "UPPER(TRIM(on_street_name)) to merge only case and leading/trailing whitespace variants; rank groups by reported-death sum and plot the top ten",
+      "chart_type": "Horizontal bar chart of the 10 highest death-sum street groups",
+      "reason": "Fatality burden is a meaningful severe-harm lens, though small totals and no exposure adjustment make it a narrower comparison.",
+      "probability": 0.15,
+      "answer": "This data can only partly answer which streets are most dangerous: 3 Avenue has the highest reported death total (14) among named Manhattan street locations in 2013–2025.",
+      "interpretation": "This framing partly answers the question by showing the ten Manhattan street groups with the largest sum of reported persons killed across full calendar years 2013–2025. It is defensible as a severe-harm burden measure, sums number_of_persons_killed only where that count is present, groups labels after trimming leading/trailing whitespace and uppercasing without merging spelling variants, and plots the ten highest sums. It leaves fatality risk per traveler, vehicle, trip, or distance unanswered because the file has no exposure denominator, and it is a period total rather than a fatality rate. The check excluded partial 2012 (20,720 Manhattan rows; July–December) and 2026 (5,299; January–June 11), used Manhattan only (659,713 of 2,132,218 all-borough rows had missing/blank/unknown/default borough and 1,150,039 were other boroughs), and excluded 69,575 of 322,466 Manhattan rows (21.6%) with unusable street names; normalization combined 3,025 raw labels into 1,834 groups, including 858 groups with variants and 218,474 altered rows, while 1 named-street row (0.000395%) missing the death count was excluded rather than treated as zero; the largest annual named-street row-volume change was a fall of 14,160 from 42,052 in 2015 to 27,892 in 2016, so annual outcome totals across those years may also reflect this changing volume of included records and merit caution."
+    }
+  ]
+}

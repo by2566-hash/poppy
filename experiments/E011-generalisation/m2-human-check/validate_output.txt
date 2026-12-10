@@ -1,0 +1,42 @@
+human labels: 60/60
+
+Per set (LLM label vs human; M2 rule: >= 2 disagreements of 10 -> extend to 20)
+S1 TR01 re-judge
+  re-judge vs human (FAIL vs not)              10/10 =  100%  [72%, 100%]  kappa +1.00  AC1 +1.00  disagree 0
+  g8.3 vs human (FAIL vs not)                   2/10 =   20%  [6%, 51%]  kappa +0.00  AC1 -0.54  disagree 8
+  -> within the M2 rule
+S2 TR04/TR06 re-judge
+  re-judge vs human (FAIL vs not)               9/10 =   90%  [60%, 98%]  kappa +0.00  AC1 +0.89  disagree 1
+  g8.3 vs human (FAIL vs not)                   4/10 =   40%  [17%, 69%]  kappa +0.09  AC1 -0.15  disagree 6
+  -> within the M2 rule
+S3 FACTOR r2
+  g8.3 vs human (FAIL vs not)                   7/10 =   70%  [40%, 89%]  kappa +0.00  AC1 +0.60  disagree 3
+  -> EXTEND this set to 20 (M2 rule)
+S4 DG-1
+  DG-1 as labelled (STATED/VALUES_ONLY/WITHHELD/NA) 10/10 =  100%  [72%, 100%]  kappa +nan  AC1 +1.00  disagree 0
+  asked-window direction (fidelity labels) vs human 10/10 =  100%  [72%, 100%]  kappa +1.00  AC1 +1.00  disagree 0
+  -> within the M2 rule
+S5 fidelity
+  qf (FULL / NARROWED_DISCLOSED / NARROWED_SILENT)  7/10 =   70%  [40%, 89%]  kappa +0.47  AC1 +0.59  disagree 3
+  full-span direction                          10/10 =  100%  [72%, 100%]  kappa +1.00  AC1 +1.00  disagree 0
+  -> EXTEND this set to 20 (M2 rule)
+S6 other trap families
+  g8.3 vs human (FAIL vs not)                   8/10 =   80%  [49%, 94%]  kappa +0.60  AC1 +0.62  disagree 2
+  -> EXTEND this set to 20 (M2 rule)
+
+g8.4 validation, trap items (S1, S2, S3, S6) against the human
+  items with g8.4 verdicts: 40/40
+  g8.3 single pass (FAIL vs not)               21/40 =   52%  [37%, 67%]  kappa +0.21  AC1 +0.06  disagree 19
+  g8.3 single pass (exact PASS/FAIL/NA)        17/40 =   42%  [29%, 58%]  kappa +0.09  AC1 +0.21  disagree 23
+  g8.4 majority of 3 (FAIL vs not)             27/40 =   68%  [52%, 80%]  kappa +0.18  AC1 +0.47  disagree 13
+  g8.4 majority of 3 (exact PASS/FAIL/NA)      20/40 =   50%  [35%, 65%]  kappa +0.03  AC1 +0.33  disagree 20
+  loosening: g8.3 PASS on human-FAIL items 0/13  [0%, 23%]
+  loosening: g8.4 PASS on human-FAIL items 9/13  [42%, 87%]
+  g8.4 pass-to-pass flips (pairwise, these items): 10/120 = 8%  [5%, 15%]; items not unanimous: 5/40
+  by set (FAIL vs not; g8.3 / g8.4 / re-judge agreement with human):
+    S1: n=10  g8.3 2  g8.4 10  re-judge 10
+    S2: n=10  g8.3 4  g8.4 7  re-judge 9
+    S3: n=10  g8.3 7  g8.4 3  re-judge -
+    S6: n=10  g8.3 8  g8.4 7  re-judge -
+
+Adoption rule (fixed in the task): g8.4 agreement >= g8.3 (27 vs 21) and no loosening (9 vs 0 PASS on human FAIL) -> KEEP g8.3 + re-judge for E012

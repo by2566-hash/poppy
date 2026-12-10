@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: this can show the annual number of crash records with an explicitly recorded alcohol-involvement contributing factor, but not every crash involving alcohol or alcohol causation",
+    "metric": "Annual count of crash records where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 explicitly mentions alcohol involvement",
+    "denominator": "None for the absolute count; each qualifying crash record contributes one",
+    "population": "All police-reported NYC motor vehicle crash records in the file; count each collision_id/crash row once if any of the five vehicle contributing-factor fields matches the explicit alcohol-involvement criterion",
+    "filters": ["Use all years represented in the file, retaining complete calendar years only if the file's endpoints are partial", "Alcohol flag is case-insensitive text containing 'alcohol' in any of the five contributing-factor fields; missing factors do not qualify but do not exclude a row"],
+    "years": "All calendar years present in crash_date, subject to excluding incomplete endpoint years after the coverage check",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "population_and_years": "The checked file contains 2,132,218 crash rows across the final complete years 2013–2025. crash_date is present for all rows. 2012 has 100,545 rows from 2012-07-01 through 2012-12-31 and 2026 has 36,424 rows from 2026-01-01 through 2026-06-11, so both are partial calendar years.",
+    "field_quality": "Within 2013–2025, contributing_factor_vehicle_1 has 695,002 missing-like values (687,036 'Unspecified'); vehicle_2 has 1,844,340 (1,495,174 'Unspecified'); vehicle_3 has 2,121,456 (144,122 'Unspecified'); vehicle_4 has 2,130,140 (33,484 'Unspecified'); and vehicle_5 has 2,131,639 (9,198 'Unspecified'). The remaining missing-like entries are NULL; there are no blank strings or other checked unknown labels. These field counts overlap and are not counts of distinct crashes.",
+    "meaning_and_decisions": "Exclude the 2012 and 2026 rows because they cover only parts of those calendar years; no rows are excluded for missing dates. Keep all 2013–2025 rows, including those with NULL or 'Unspecified' factor fields. Count a row only when at least one available factor explicitly contains 'alcohol'; rows with no such match are not proof of no alcohol involvement. The high missing/default factor counts mean the plotted count is limited to recorded explicit alcohol mentions and can miss unrecorded involvement. No other unknown labels appeared in the checked fields.",
+    "changed_from_initial_plan": "The coverage check established that 2012 and 2026 are partial; the initial conditional endpoint-year rule is now concretely set to retain only 2013–2025."
+  },
+  "final_plan": {
+    "can_answer": "partly: charts annual crash-record counts with an explicit alcohol-involvement mention, but cannot determine all alcohol-involved crashes or alcohol causation",
+    "metric": "Count, once per crash row, where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the case-insensitive text 'alcohol'",
+    "denominator": "None for the absolute count; one qualifying crash row contributes one",
+    "population": "All crash rows with crash_date in complete calendar years 2013–2025, with the alcohol-mention rule applied; 2,132,218 total rows are available across those years",
+    "filters": ["Include 2013-01-01 through 2025-12-31 only", "Do not filter on missing factor values; only an explicit alcohol text match qualifies for the count"],
+    "years": "Complete calendar years 2013–2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Contributing-factor fields are frequently missing or defaulted to 'Unspecified' (the per-field counts for 2013–2025 are in data_check); these rows are retained but do not qualify unless another field explicitly mentions alcohol, so counts reflect recorded mentions and may understate involvement. This measure cannot establish alcohol causation or all alcohol-involved crashes."
+  }
+}

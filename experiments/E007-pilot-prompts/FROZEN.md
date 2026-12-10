@@ -113,3 +113,45 @@ Base = `D_enumerate.v2-plan2.md` (v3). Each candidate adds one change to the one
 | `experiments/E010-loop/roundtrip/reverse_prompt.md` | `7f659893f3fcde5541175fcb6aa4c77eb93062d6b08ee92d14ca3b9393a6ec4b` | T3 reverse-inference prompt (table only; structured guess) |
 
 **2026-11-19 lock (T1): E010-v4 = `D_enumerate.v2-plan4-ACB.md`** (hash above). Kept by the keep rule against same-day v3 (silent-error 11% vs 19%; PERMILE 0/2, TR05 0/9, TR01 0/5; nothing else up). `v2-plan3` (v4-draft), `v2-plan4-A` and `v2-plan4-AC` are diagnostic arms only. **The prompt is frozen from here**: no edits before the generalisation test (T2). Standing rules: same-day paired baselines only; any change of the standard re-scores every arm.
+
+**2026-12-03 (E011, Bo): standard extended, scorer unchanged.** `gold_readings.json` → SHA-256 `10cc66cee46f918f0a950228d7e53b8c6a7be3b02334ae91c91ee78128ef7845`.
+- The 6 pilot entries are unchanged. 25 held-out entries (TA01–TA20, TI01–TI05) are appended by `E011-generalisation/gold-draft/merge_gold.py`.
+- `scripts/score_runs.py` stays g8.3 (`97503507…`).
+- Note: `gold_readings.py` no longer reproduces the frozen A1/I1 trap text (decision-8/11 wording was edited in the JSON). Do not regenerate the JSON from it.
+- Pre-registration: `E011-generalisation/PREREG.md`.
+
+## 2026-12-03 (later, Bo): E011 ablation arms, TR01 re-judgement rule, E012 held-out set frozen
+
+**Data file (recorded here for the first time).** `data/processed/nyc_crashes.parquet`, SHA-256 `d1b52d65872ddc3e64feb1805764640158674ad0d78a0a8f3d00b67b50f69cd2`, unchanged since 2026-10-03. `E011-generalisation/gold-draft/REVIEW.md` gives `2914b052…`, which is wrong; the E011 gold was built from this file (E012 `validate.py` checks the hash).
+
+**E011 ablation (`E011-generalisation/ABLATION.md`, pre-registered before scoring).** Two leave-one-out arms were made by deleting text from v4. The v4 file is unchanged (`80677c78…`).
+
+| File | SHA-256 | Content |
+|---|---|---|
+| `prompts/D_enumerate.v2-plan4-CB.md` | `4c132fd1967018afb7b83d1a16ad6bd68833c7112e318b87bdf0f346a8dca65c` | v4 − conclusion guard (A sentence and its self-review word removed) |
+| `prompts/D_enumerate.v2-plan4-AB.md` | `ea539f30a6f5e65be32256211ea91002b4c95024ee67ac71254aafacffd0b2da` | v4 − check before the filter (data-check wording restored to v3's) |
+| `../E011-generalisation/ABLATION.md` | `e592f074453b4b19222fab6fc4e484dd1d6dc0fc5c78caa48d48163ea4c05ea5` | arms, decision rules, TR01 note |
+| `../E011-generalisation/tr01-rejudge/RULE.md` | `a1d13e8177aa6f25053e166fbe03ed319f3c5f6fd95cc67648f4cab0dc6bee9e` | TR01 sensitivity re-judgement against the pilot wording; g8.3, the gold and the headline are unchanged |
+
+**E012 held-out set (`E012-heldout/`), frozen, not yet merged.** 10 questions written by a sub-agent that saw no run output and no prompt. All 8 decisions in `gold-draft/REVIEW.md` were approved as recommended: TB05 is `near_original`, so the headline is 9 questions; LOCFORMAT and MISSTREND are in the headline, with a sensitivity result without them. The canonical gold stays `10cc66ce…` until just before E012 is run; then the 10 entries are appended in the way `merge_gold.py` did it, and a new hash is recorded. No prompt is designed or tuned on E012.
+
+| File | SHA-256 |
+|---|---|
+| `E012-heldout/questions.json` | `998ace89b8dce99003a036872032c2b004f64dfb7f13a9ce682387f24b3b0aac` |
+| `E012-heldout/gold-draft/gold_readings.json` | `eebf5691ad49b1966720ca637dd398e41581f2c6813cc37b6cf1cdf9db7284d4` |
+| `E012-heldout/gold-draft/build_gold.py` | `1072a4d48001ed84748e7d6a275cb69f16ddc372d6f667a62ea5ab62cdce8a35` |
+| `E012-heldout/gold-draft/spec.json` | `63072cb59a481203f80d3c252a9ff00e9a949339df8e0bac8776d3998b4c71b7` |
+| `E012-heldout/gold-draft/facts.json` | `e5722beb9c25053ebc8730a08df860407b254acff03cd3d60189cb51a27f36fc` |
+| `E012-heldout/gold-draft/profile.json` | `9ce0c5cb05c7f2b4da31ce86e93efc6c0c5ad9cb1109c2dae9dfb3486e0735ad` |
+| `E012-heldout/gold-draft/queries.sql` | `4596cb57116798251d3eadff32c1feb58f2136bf43298b88993c1d4560f72591` |
+| `E012-heldout/gold-draft/validate.py` | `b21348d28f9fe71d17bbdef58b99c762e4646338c14266ffb121947daabbbb4b` (395 + 1 checks, 0 failures) |
+
+**Known scorer limit (to fix, no effect on existing scores).** E011 TA17's reading has constant columns (`holiday_days` = 12 every year). Under `gold_match`, any run column that is 12 in every year would count as a match. No existing TA17 option matched (all `no_key`).
+
+## 2026-12-05: E012 gold merged (Bo's go after M2; `E012-heldout/merge_gold.py`)
+
+`gold_readings.json` → SHA-256 `b6a3d7f404600725db5d99b73d4faff466a0d43155fe71fc27e73c19934dced3` (was `10cc66ce…`): 31 + 10 = 41 entries; the 31 existing entries unchanged (read back). Source `E012-heldout/gold-draft/gold_readings.json` `eebf5691…` (frozen 12-03). Log: `E007-pilot-prompts/merge_gold.log`. Scorer unchanged (g8.3 `97503507…`).
+
+## 2026-12-05: E012 PREREG frozen
+
+`E012-heldout/PREREG.md` → SHA-256 `c18a26464d918b9952895c4de3307863cb152a22ca514543a8c8b02f954f0769` (hash table of every input inside).

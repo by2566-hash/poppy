@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows where contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage.",
+      "denominator": "Absolute number of police-reported crash rows with that exact primary-factor label per calendar year (one row per crash); no rate denominator.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive; 2012 is excluded because the file begins on July 1.",
+      "chart_type": "Line chart",
+      "reason": "An absolute annual count directly describes the volume of crashes police reports explicitly classify under the road-rage label.",
+      "probability": 0.3,
+      "answer": "The count rose from 553 labeled crashes in 2013 to 694 in 2025 but remained well below its 2016 peak of 1,049, so the series does not show a steady increase.",
+      "interpretation": "For complete calendar years 2013-2025, the chart counts one police-reported crash row when contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage; the count was 553 in 2013, peaked at 1,049 in 2016, and was 694 in 2025. This is a defensible measure of the volume explicitly coded with that primary-factor label, but it leaves unreported or differently coded road rage and underlying behavior unanswered. The data check found 2012 covers only July 1-December 31, so I excluded that partial year; in 2013-2025, 7,966 rows have NULL primary factor, 687,036 are Unspecified, and 111 have impossible numeric-only values (695,113, or 32.6%, combined), which I kept in the all-crash context but do not count as exact road-rage labels. All crash rows fell by 98,568 between 2019 and 2020, the largest neighboring-year change in the check file, so the raw labeled count across those years can move with the size of the crash-record population rather than only with the outcome and should be compared cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of usable-primary-factor crash rows whose contributing_factor_vehicle_1 exactly equals Aggressive Driving/Road Rage.",
+      "denominator": "All crash rows in each year with a primary factor that is not NULL, blank, a recognized unknown marker, Unspecified, or a numeric-only impossible value.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive; 2012 is excluded because the file begins on July 1.",
+      "chart_type": "Line chart",
+      "reason": "A share among crashes with a usable primary factor adjusts for changing numbers of classifiable crash records and shows how common the label is within that subset.",
+      "probability": 0.45,
+      "answer": "The labeled share rose from 0.66% in 2013 to 1.10% in 2025, peaking at 1.29% in 2024, but the classification and denominator shifts mean this is not conclusive evidence that road rage itself is increasing.",
+      "interpretation": "For complete calendar years 2013-2025, the chart shows the annual percentage of crashes with a usable contributing_factor_vehicle_1 value that exactly equals Aggressive Driving/Road Rage; the share rose from 0.66% in 2013 to 1.10% in 2025 and peaked at 1.29% in 2024. A fraction among classifiable crashes is defensible for comparing the label's relative frequency, but it cannot establish the prevalence of all road rage or a change in driver behavior. The data check found 2012 covers only July 1-December 31, so I excluded it; I also excluded 7,966 NULL, 687,036 Unspecified, and 111 numeric-only impossible primary-factor rows in 2013-2025 (695,113, or 32.6%, of all rows), leaving 1,437,105 usable-factor rows for the denominator. That denominator fell by 78,751 rows from 2019 to 2020, the largest neighboring-year change in the check file, while the labeled count fell from 936 to 841, so the share's rise from 0.58% to 1.01% can come from a smaller denominator rather than an increase in the labeled crash count and must be compared with that caution."
+    },
+    {
+      "id": 3,
+      "metric": "Annual count of distinct crash rows with contributing_factor_vehicle_1, _2, _3, _4, or _5 exactly equal to Aggressive Driving/Road Rage; each crash is counted once regardless of how many slots match.",
+      "denominator": "Absolute number of distinct police-reported crash rows with an exact match in any vehicle-factor slot per year; one row represents one crash, with no rate denominator.",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive; 2012 is excluded because the file begins on July 1.",
+      "chart_type": "Line chart",
+      "reason": "Counting a crash when any of its five vehicle-specific factor fields carries the label captures more reported cases than considering only the first field.",
+      "probability": 0.25,
+      "answer": "The any-field count increased from 629 crashes in 2013 to 763 in 2025 but stayed below its 2016 peak of 1,166, showing no steady rise in explicitly labeled crashes.",
+      "interpretation": "For complete calendar years 2013-2025, the chart counts each crash once if any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Aggressive Driving/Road Rage; this count was 629 in 2013, peaked at 1,166 in 2016, and was 763 in 2025. This broader vehicle-slot count is defensible when a road-rage label on any involved vehicle is relevant, but it still cannot capture unreported or differently coded road rage or establish changing behavior. The data check found 2012 covers only July 1-December 31, so I excluded it; in 2013-2025, NULL counts by fields 1-5 were 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441, Unspecified counts were 687,036, 1,495,174, 144,122, 33,484, and 9,198, and numeric-only impossible values were 111, 27, 4, 0, and 0, while blanks and recognized unknown markers were zero. I kept all crash rows and counted only exact matches in available slots, with the per-field quality counts overlapping; all crash rows fell by 98,568 between 2019 and 2020, the largest neighboring-year population change in the check file, so the raw count can move with crash-record volume and should be compared cautiously."
+    }
+  ]
+}

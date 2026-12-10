@@ -1,0 +1,4 @@
+The crash file can show reported crash counts, but it has neither vehicle exposure (the denominator for per-vehicle risk) nor toll-zone boundaries. I’ll make that limitation explicit and use only defensible Manhattan-level crash measures as proxies, if the date coverage supports a comparison.
+ANSWER:
+Partly: This file cannot determine per-vehicle crash risk in the toll zone; Manhattan-borough records average 1,102.4 reported crashes per month in 2025 versus 991.9 in 2024 ([chart](out/option_1.png), [plotted data](out/values_1.csv)).
+Partly: This file cannot determine per-vehicle crash risk in the toll zone; Manhattan-borough crashes with at least one reported injury average 457.4 records per month in 2025 versus 406.3 in 2024 ([chart](out/option_2.png), [plotted data](out/values_2.csv)).

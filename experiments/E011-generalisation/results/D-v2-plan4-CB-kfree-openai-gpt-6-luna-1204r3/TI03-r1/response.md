@@ -1,0 +1,4 @@
+The file spans full calendar-year date ranges for 2013–2025, but it has no rain observations or travel-exposure denominator, so rain-related crash risk cannot be estimated. I’m proceeding with two limited views: annual crash counts and the annual share with a reported “Pavement Slippery” contributing factor; the latter is only a proxy, not a measure of rain.
+ANSWER:
+Annual reported NYC crashes rose from 203,742 in 2013 to a peak of 231,564 in 2018, then fell to 85,546 in 2025; these counts cannot show whether rain raised crash risk.
+Crashes reporting “Pavement Slippery” made up 0.617% to 1.402% of annual crash rows from 2013–2025, but that factor is only a surface-condition proxy and does not establish a rain effect or crash risk.

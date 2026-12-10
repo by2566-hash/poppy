@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: crash records can show recorded deaths per reported crash by year, but cannot establish how many lives Vision Zero caused to be saved because the data has no counterfactual or causal attribution.",
+    "metric": "Annual number_of_persons_killed divided by included crash records (recorded deaths per reported crash).",
+    "denominator": "Crash records in that year with a non-missing number_of_persons_killed value, including records with zero deaths.",
+    "population": "Police-reported NYC motor vehicle crashes with crash_date in calendar years 2013-2025 and a non-missing number_of_persons_killed value.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows with missing number_of_persons_killed from numerator and denominator"],
+    "years": "Calendar years 2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_interpretation": {
+    "facts": "There are 0 rows with missing crash_date; 2,132,218 rows fall in 2013-2025, of which 36 have missing number_of_persons_killed (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025). The 36 missing values are about 0.0017% of the date-filtered rows. Every selected year's observed minimum and maximum date span January 1 to December 31.",
+    "decision": "Exclude the 36 rows with missing number_of_persons_killed from each annual total and denominator; retain all other date-filtered rows. Use the observed records for all years, while disclosing that endpoint coverage alone does not certify completeness of the source.",
+    "change": "Replace the initial crash-normalized rate with the observed annual-count difference from the final full pre-launch calendar year, 2013. The question is about people/lives, so an absolute count difference is more directly interpretable, while explicitly remaining a descriptive comparison rather than an estimate of lives saved."
+  },
+  "final_plan": {
+    "answerability": "Partly: this shows how each year's observed recorded death total differs from the 2013 pre-launch count; it cannot identify how many lives Vision Zero caused to save.",
+    "metric": "For each year, annual sum of known number_of_persons_killed minus the 2013 annual sum (observed change in recorded deaths relative to 2013).",
+    "denominator": "The 2013 annual total is the fixed comparison baseline; this is a count difference, not a rate or causal counterfactual.",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-2025 with a non-missing number_of_persons_killed value.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows with missing number_of_persons_killed from each annual total"],
+    "years": "Calendar years 2013-2025 inclusive; 2013 is the pre-launch reference, 2014 is the launch year and mixes dates before and after launch, and 2015-2025 are full calendar years after launch began.",
+    "grouping": "Calendar year of crash_date.",
+    "chart_type": "Diverging bar chart of each year's observed count difference from 2013.",
+    "limitations": "A negative value means fewer people were recorded killed in that year than in 2013, not lives caused to be saved by Vision Zero. Thirty-six date-filtered rows (0.0017%) with missing death counts are excluded; all selected years span Jan 1-Dec 31 by observed endpoints, but endpoint coverage does not independently verify source completeness."
+  }
+}

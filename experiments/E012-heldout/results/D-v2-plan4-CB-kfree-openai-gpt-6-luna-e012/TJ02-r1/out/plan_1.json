@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file has no dollar costs, so it cannot establish whether crashes became more costly in dollars; it can show the annual reported injury-and-death burden as a non-monetary proxy.",
+    "metric": "Annual total people injured plus people killed in police-reported crashes.",
+    "denominator": "None; this is an annual sum across crashes, not a rate.",
+    "population": "All police-reported NYC motor vehicle crashes with a crash_date in calendar years 2013 through 2025 inclusive.",
+    "filters": ["crash_date is in 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive; determine from data checks whether either endpoint year is partial.",
+    "grouping": "Calendar year derived from crash_date."
+  },
+  "data_check_and_decisions": {
+    "findings": "The source has 2,269,187 rows and no NULL crash_date values. Each year from 2013 through 2025 has rows spanning January 1 through December 31, so no included year is partial by its observed date span. Of the 2,132,218 crashes in those years, number_of_persons_injured is missing in 18 rows and number_of_persons_killed is missing in 36 rows.",
+    "decisions": "Keep all in-range crash rows. Use the non-NULL available values in each injury/death sum (do not replace missing counts with zero); disclose that the annual total can omit unknown outcomes. The date column is a typed DATE, with NULL as its missing encoding; no rows are dropped for a missing date. The data check does not show dollar costs, so this remains a non-monetary proxy.",
+    "changes": "No changes to years, population, metric, or grouping. The outcome sums will use available non-NULL values and carry the missing-outcome limitation."
+  },
+  "final_plan": {
+    "answerability": "partly: dollar cost is unavailable; this plan shows annual reported injury-and-death burden as a non-monetary proxy.",
+    "metric": "Annual total of non-NULL number_of_persons_injured plus non-NULL number_of_persons_killed across crashes.",
+    "denominator": "None; annual aggregate count of reported injured and killed people.",
+    "population": "All police-reported NYC motor vehicle crashes dated from 2013-01-01 through 2025-12-31, inclusive.",
+    "filters": ["crash_date >= 2013-01-01 and crash_date < 2026-01-01; do not exclude crashes with a missing injury/death measure"],
+    "years": "Calendar years 2013-2025 inclusive; all have observed dates from January 1 to December 31.",
+    "grouping": "Calendar year derived from crash_date.",
+    "limitations": "No monetary cost fields are present. Injury and death values are summed separately using available non-NULL values, so rows with missing outcome counts remain in the population but their unknown component is omitted; there are 18 rows missing persons injured and 36 missing persons killed. Full observed date spans do not establish that every within-year date is represented."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "partly",
+  "answerable_part": "The file can show annual recorded pedestrian, cyclist, and motorist deaths in NYC from 2013 through 2025, but cannot compare NYC with other US cities or determine whether NYC fell faster.",
+  "metric": "Annual sum by recorded road-user group: number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed.",
+  "denominator": "None; each plotted series is an annual count, not a rate.",
+  "population": "All police-reported NYC crash rows dated 2013-01-01 through 2025-12-31; each series sums its corresponding recorded road-user death field.",
+  "filters": ["crash_date calendar year is 2013-2025"],
+  "years": "2013-2025 inclusive; observed minimum and maximum crash dates span every calendar year in the interval.",
+  "grouping": "Calendar year and recorded road-user group: pedestrians, cyclists, and motorists.",
+  "data_check": {
+    "population_rows": 2132218,
+    "outcome_missing_rows": {"number_of_pedestrians_killed": 0, "number_of_cyclist_killed": 0, "number_of_motorist_killed": 0},
+    "date_coverage": "Each year has observations from January 1 through December 31; this date-bound check does not independently establish reporting completeness.",
+    "decisions": "Keep all dated crash rows for all three group sums; none of the three group outcome fields are missing in the plan-year rows."
+  },
+  "limitations": "Only NYC is represented, so the comparison with other large US cities is not answerable. These are unadjusted counts in the three recorded road-user categories, not population- or travel-exposure rates. Date bounds span full calendar years but do not independently establish reporting completeness.",
+  "changes_from_initial_plan": "No metric, population, years, or grouping changes; the data check found no missing values in the three planned road-user outcome fields, so all dated rows remain in each series.",
+  "initial_plan": {
+    "metric": "Annual sums of number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed.",
+    "denominator": "None; annual count within each road-user group.",
+    "population": "NYC crashes dated 2013-2025.",
+    "grouping": "Calendar year and road-user group: pedestrians, cyclists, motorists."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "Partly: the file can compare reported persons injured or killed per classified crash record, but it cannot establish per-trip or per-person risk at intersections versus midblock because traffic and pedestrian exposure are absent.",
+    "metric": "Reported casualties per crash: sum of persons injured and persons killed divided by classified crash records.",
+    "denominator": "Number of classified crash records in each location group and calendar year.",
+    "population": "Police-reported NYC motor vehicle crash records in all calendar years represented in the file; location group based on cross_street_name and on_street_name.",
+    "filters": "No borough filter. Normalize whitespace and known unknown-value tokens in street-name fields; classify a nonmissing cross street as intersection, and a missing cross street with a nonmissing on-street as midblock; retain records without enough street information as an unknown/other location group.",
+    "years": "All calendar years represented in the file; inspect coverage and exclude any incomplete boundary calendar year in the final plan.",
+    "grouping": "Calendar year and location group (intersection, midblock, or unknown/other)."
+  },
+  "data_check_and_decisions": {
+    "coverage": "The file has 2012–2026. Observed dates span only 2012-07-01–2012-12-31 and 2026-01-01–2026-06-11 in the boundary years; exclude both. The final period is 2016–2025, further narrowed from the initial plan because the midblock proxy has only 17, 31, and 38 eligible records in 2013, 2014, and 2015, then 45,076 in 2016, indicating poor comparability in the earlier years for this location grouping.",
+    "location_fields": "In 2016–2025, cross_street_name is NULL/blank/unknown-placeholder in 745,761 rows (745,689 NULL/blank); on_street_name is NULL/blank/unknown-placeholder in 379,881 rows (379,879 NULL/blank). An additional cross-street value is an off-street/other marker, which is treated as unusable for this grouping. These are grouping fields, so retain their absence as classification information: a usable cross-street name means intersection-coded; no usable cross-street with a usable on-street name means midblock proxy; no usable value in either is an unknown/other group. There are 379,533 rows with both location fields missing/placeholder; keep them in the unknown/other group rather than silently dropping them. The proxy is not an explicit midblock flag and can include unrecorded cross streets or other location types.",
+    "outcome_fields": "In the final period number_of_persons_injured is missing for 18 rows and number_of_persons_killed for 36 rows; 42 rows have either field missing. Exclude those 42 because a complete casualty total cannot be computed; analyze the remaining records only.",
+    "final_decisions": "Exclude partial 2012 and 2026 and, due the sharp early coverage discontinuity in the midblock proxy, 2013–2015. Keep unknown/other location as its own group. Exclude 42 rows with either outcome field missing. The final population is therefore complete-outcome police-reported crash records in 2016–2025 assigned to one of the three location groups."
+  },
+  "final_plan": {
+    "answerability": "Partly: compares the reported persons injured or killed per crash record for intersection-coded crashes and crashes with no cross-street recorded but an on-street recorded (a midblock proxy); cannot establish per-trip or per-person danger because street-user exposure and explicit midblock classification are absent.",
+    "metric": "Annual number of reported persons injured plus persons killed per eligible crash record, where eligible means both person-injury and person-death counts are nonmissing.",
+    "denominator": "Eligible crash-record count within each calendar year and location group; records missing either injury/death total are excluded.",
+    "population": "Police-reported NYC motor vehicle crash records from 2016 through 2025 with nonmissing number_of_persons_injured and number_of_persons_killed; every retained crash is in an intersection-coded, midblock-proxy, or unknown/other location group.",
+    "filters": "No borough filter. Exclude 2012, 2013–2015, and 2026; exclude records missing either outcome field. Trim street fields and treat NULL, blank, standard unknown/missing placeholders (unknown, unk, unspecified, n/a, na, none, not provided, not known, null, not available, not entered, not applicable, no street, no name, no cross street, 0, -, ?) and literal off-street/parking-lot markers as unusable for intersection/midblock grouping. Keep location unknown/other as its own group.",
+    "years": "Complete calendar years 2016–2025.",
+    "grouping": "Calendar year and location group: intersection-coded (usable cross_street_name), midblock proxy (no usable cross_street_name and usable on_street_name), and unknown/other (neither usable).",
+    "limitations": "The file has no explicit intersection/midblock label or street-user exposure denominator, so this is casualty counts per reported crash, not comparative per-trip risk; the midblock category is only a street-field proxy. The proxy is poorly represented in 2013–2015 (17–38 rows per year versus 45,076 in 2016), motivating the 2016 start, and location-field coverage may still change over time. In 2016–2025 the location fields are NULL/blank/placeholder in 745,761 cross-street rows and 379,881 on-street rows, with one additional off-street/other cross-street marker; 379,533 records have both unavailable and remain visible as unknown/other. Exclude 42 records (18 with missing injury count, 36 with missing death count, with overlap) because a complete casualty total cannot be computed."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly labeled Unsafe Speed after trimming and case normalization",
+      "denominator": "Not a rate; annual count of qualifying crash rows",
+      "grouping": "Calendar year of crash_date, full years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "Absolute counts show the scale of crash reports carrying the factor label, regardless of changes in overall crash volume.",
+      "probability": 0.35,
+      "answer": "Only partly: crashes with an Unsafe Speed factor recorded rose from 216 in 2013 to 3,326 in 2025, but these are recorded crash attributions rather than a measure of speeding prevalence.",
+      "interpretation": "Only partly: among full-calendar-year 2013-2025 NYC police-reported crash rows, the annual count with an Unsafe Speed factor recorded rose from 216 in 2013 to 3,326 in 2025, with a large step from 338 in 2015 to 3,803 in 2016. Each crash is counted once when any of its five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals Unsafe Speed; no separate Speeding label appears, so this is a defensible trend in recorded crash attribution but leaves actual speeding prevalence and unrecorded cases unanswered. The largest neighboring-year population change was a decline of 98,568 crash rows from 211,486 in 2019 to 112,918 in 2020; annual counts can shift with the size of the reported-crash population as well as with the number carrying the label, so compare those years with that caution. The plan uses full years 2013-2025, excludes 36,424 partial-2026 rows, and keeps all 2,132,218 otherwise eligible crashes: 695,002 (32.6%) have all five factor fields missing/unknown/default-coded and are treated as having no recorded Unsafe Speed label, while zero crash dates are missing."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all included crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly labeled Unsafe Speed after trimming and case normalization",
+      "denominator": "All police-reported crash rows with non-null crash_date in the same calendar year; missing factor fields remain in the denominator",
+      "grouping": "Calendar year of crash_date, full years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "A share compares recorded Unsafe Speed attributions with all reported crashes, providing context when the annual crash count changes.",
+      "probability": 0.65,
+      "answer": "Only partly: the share of crashes with an Unsafe Speed factor recorded rose from 0.11% in 2013 to 3.89% in 2025, but it does not measure speeding prevalence on NYC roads.",
+      "interpretation": "Only partly: among full-calendar-year 2013-2025 NYC police-reported crashes, the share with an Unsafe Speed factor recorded rose from 0.11% in 2013 to 3.89% in 2025 and peaked at 4.49% in 2023. Each crash is counted once when any of its five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals Unsafe Speed, and the denominator is all crash rows in that calendar year; no separate Speeding label appears, making this a defensible share of recorded crash attributions while leaving actual speeding prevalence and unrecorded cases unanswered. The denominator's largest neighboring-year change was a decline of 98,568 crash rows from 211,486 in 2019 to 112,918 in 2020, so a rise or fall in the share across those years can come from this denominator change and not from the Unsafe Speed crash count alone. The plan uses full years 2013-2025, excludes 36,424 partial-2026 rows, and keeps all 2,132,218 otherwise eligible crashes in the denominator: 695,002 (32.6%) have all five factor fields missing/unknown/default-coded and count as having no recorded Unsafe Speed label, while zero crash dates are missing."
+    }
+  ]
+}

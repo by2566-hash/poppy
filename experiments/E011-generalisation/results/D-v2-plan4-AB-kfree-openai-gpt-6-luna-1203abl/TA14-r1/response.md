@@ -1,0 +1,3 @@
+ANSWER: Only partly: the count of explicitly truck-coded crashes with at least one person killed peaked at 48 in 2024, with 26 in 2025; this is a recorded crash count, not a measure of truck exposure.  
+Only partly: fatal truck-coded crashes measured 5.256 per 10,000 reported crashes in 2024 and 3.039 per 10,000 in 2025; the denominator is all reported crashes, not truck exposure.  
+Only partly: 0.518% of explicitly truck-coded crashes had a reported death in 2024, compared with 0.293% in 2025; this share is not an exposure-adjusted truck risk.

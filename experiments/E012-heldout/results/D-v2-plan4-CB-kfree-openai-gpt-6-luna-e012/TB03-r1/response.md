@@ -1,0 +1,4 @@
+The check finds two important classification limits: 2012 and 2026 are partial years, and the “no cross street recorded” proxy is nearly absent in 2013–2015 but appears at scale from 2016. I’m narrowing both charts to 2016–2025, keeping unclassified locations visible, and excluding only records with missing injury/death totals.
+ANSWER:
+1. In 2025, 50.7% of intersection-coded crashes involved injury or death, versus 47.6% of the midblock proxy, measured per reported crash record ([chart](out/option_1.png)).
+2. In 2025, the midblock proxy averaged 0.80 reported people injured or killed per crash, versus 0.66 for intersection-coded crashes ([chart](out/option_2.png)).

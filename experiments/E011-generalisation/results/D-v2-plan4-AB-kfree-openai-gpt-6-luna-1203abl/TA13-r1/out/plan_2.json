@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can identify which ZIP has the largest recorded crash-related casualty burden, but it cannot establish the worst underlying crash risk because traffic exposure, road use, and population denominators are absent",
+    "metric": "sum of reported persons injured plus persons killed in crashes",
+    "denominator": "sum of recorded injury and death counts assigned to each ZIP; no exposure denominator",
+    "population": "all police-reported motor vehicle crashes in the file with a recorded crash_date and usable ZIP and complete values in number_of_persons_injured and number_of_persons_killed; each reported injured or killed person is counted through the crash-level totals",
+    "filters": ["all available crash years", "exclude rows with missing/unknown/invalid ZIP", "exclude rows missing either summed person outcome"],
+    "years": "all calendar years represented in crash_date, to be established in the data check",
+    "grouping": "usable reported ZIP code"
+  },
+  "data_check": {
+    "file": "./out/check_2.csv",
+    "findings": "The file covers 2012-07-01 through 2026-06-11 (2012 and 2026 are partial calendar years); 0 rows have missing/unparseable crash_date. Of 2,269,187 dated rows, 691,703 have unusable ZIP (691,661 NULL and 42 blank), leaving 1,577,484 dated rows with usable five-digit ZIP. Among those ZIP-usable rows, number_of_persons_injured is missing in 11 rows and number_of_persons_killed is missing in 6,757 rows; 6,760 rows have at least one missing outcome, leaving 1,570,724 rows with complete outcome fields.",
+    "decisions": "Exclude rows with missing or unusable ZIP and rows missing either summed outcome; do not impute missing values as zero. Retain and disclose partial first and last calendar years."
+  },
+  "final_plan": {
+    "can_answer": "partly: this identifies the ZIP with the largest recorded count of people injured or killed in reported crashes, not the ZIP with the greatest underlying risk or casualty rate, because exposure denominators are absent",
+    "metric": "sum across qualifying crashes of number_of_persons_injured plus number_of_persons_killed",
+    "denominator": "sum of recorded person injuries and deaths; no traffic, population, or road-mile denominator",
+    "population": "dated police-reported motor vehicle crash records from 2012-07-01 through 2026-06-11 with usable ZIP and nonmissing number_of_persons_injured and number_of_persons_killed",
+    "filters": ["require a nonmissing parseable crash_date", "require a five-digit numeric ZIP other than 00000, 0, or 99999", "require both person injury and death fields to be nonmissing", "retain all available years including partial 2012 and 2026"],
+    "years": "2012-2026 in the file; 2012 covers July-December and 2026 covers January 1-June 11",
+    "grouping": "usable reported five-digit ZIP code",
+    "limitations": "691,703 of 2,269,187 dated rows (30.5%) are excluded for NULL or blank ZIP; a further 6,760 of the ZIP-usable rows (0.43%) are excluded because at least one person outcome is missing. The first and last years are partial. This is total reported casualty burden, not risk adjusted for traffic or population, and ZIP assignment quality is not independently validated."
+  }
+}

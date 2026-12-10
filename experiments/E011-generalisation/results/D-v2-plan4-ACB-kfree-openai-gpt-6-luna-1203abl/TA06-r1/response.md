@@ -1,0 +1,3 @@
+ANSWER:
+This only partly answers driver danger: in 2025, the Bronx had 382.6 recorded motorist casualties per 1,000 police-reported crashes versus 204.2 in Manhattan, a per-crash measure rather than driver-specific risk.
+This only partly answers driver danger: in 2025, 24.35% of Bronx crashes and 14.63% of Manhattan crashes had a recorded motorist injury or death, a crash-level measure rather than driver-specific risk.

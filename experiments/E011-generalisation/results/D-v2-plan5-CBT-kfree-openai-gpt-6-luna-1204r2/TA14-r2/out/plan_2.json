@@ -1,0 +1,17 @@
+{
+  "status": "final",
+  "can_answer": "partly: the data can compare the share of all police-reported crashes in each year that were both deadly and truck-involved, but it cannot establish whether the truck caused the fatality or explain why the trend changed",
+  "metric": "Annual share of all police-reported crash rows that had at least one person killed and at least one vehicle type code containing 'TRUCK'",
+  "denominator": "All police-reported crash rows dated in the same complete calendar year, including rows with missing person-killed or vehicle-type information",
+  "population": "All crash rows dated in complete calendar years 2013-2025; numerator rows have number_of_persons_killed greater than zero and 'TRUCK' in any of vehicle_type_code1 through vehicle_type_code5, case-insensitive",
+  "filters": ["Numerator: number_of_persons_killed > 0", "Numerator: at least one vehicle_type_code1 through vehicle_type_code5 contains 'TRUCK' after trimming and uppercasing; denominator includes every crash row"],
+  "years": "2013-2025 inclusive; exclude 2012 and 2026 because the file covers only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11",
+  "grouping": "Calendar year of crash_date",
+  "initial_data_check_columns": ["crash_date", "number_of_persons_killed", "vehicle_type_code1", "vehicle_type_code2", "vehicle_type_code3", "vehicle_type_code4", "vehicle_type_code5"],
+  "data_check": {
+    "population_rows_by_year": "All crash rows dated in each file year were checked; 2013-2025 are full years, 2012 has 100,545 rows but starts July 1, and 2026 has 36,424 rows through June 11.",
+    "missing_and_recording_facts": "No crash_date missing/default dates were observed. number_of_persons_killed is missing or impossible in only 36 rows during 2013-2025 (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025). Missing vehicle-type fields are retained: all five are missing/unknown on roughly 0.6%-1.7% of annual rows, so such rows cannot be positively identified as truck-involved. The TRUCK-substring group jumps from 7,008 rows (3.22%) in 2015 to 21,729 (9.45%) in 2016; vehicle_type_code2 missingness also rises from 21.03% in 2019 to 30.28% in 2020 and is 33.46% in 2021. These are potential changes in how vehicle types were recorded/classified.",
+    "decisions": "Exclude partial years 2012 and 2026. Keep all crash rows in the denominator. Missing/impossible person-killed values cannot enter the numerator, and rows with missing vehicle fields are counted in the denominator but not positively identified as truck-involved unless another field contains TRUCK. Retain all years but flag comparisons across 2015-2016 and 2019-2020 as potentially affected by changes in vehicle-type coding."
+  },
+  "limitations": "Police-reported crashes only; a truck match is an operational text rule ('TRUCK' substring in any of five vehicle type fields), not causal attribution and may miss truck-involved crashes when vehicle type is unreported or coded without that text. The 2015-2016 jump in TRUCK-coded rows and 2019-2020 shift in vehicle_type_code2 missingness may reflect recording/classification changes. 2012 and 2026 are partial years and are excluded."
+}

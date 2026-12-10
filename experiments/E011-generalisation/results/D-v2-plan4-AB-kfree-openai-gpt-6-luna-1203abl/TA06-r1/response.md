@@ -1,0 +1,5 @@
+I’ll frame “more dangerous” using defensible crash-data measures, first documenting plans and data-quality checks before calculating outcomes. I’ll then save the charts, values, and final options JSON.
+The checks found complete calendar years from 2013–2025, with 2012 and 2026 only partially covered; I’ll exclude those partial years. The borough field is missing/unknown on about 31% of full-year NYC records, and no Bronx/Manhattan records in the checked period are missing either motorist-outcome field.
+ANSWER:
+Partly: in 2025, motorist injury or death occurred in 24.35% of eligible reported Bronx crashes versus 14.63% of eligible reported Manhattan crashes; this is a crash-level comparison, not a driver-risk estimate.
+Partly: in 2025, there were 38.26 motorist casualties per 100 eligible reported Bronx crashes versus 20.42 per 100 eligible reported Manhattan crashes; this is not a driver-risk estimate.

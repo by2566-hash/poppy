@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Sum of persons injured and killed divided by crashes with complete injury and death fields, reported as persons harmed per crash.",
+      "denominator": "Crash rows with nonmissing values in both number_of_persons_injured and number_of_persons_killed.",
+      "grouping": "By season year (2013–2025) and period: Dec 24–Jan 1 holiday window, with Jan 1 assigned to the preceding season year, versus Jan 2–Dec 23 other days.",
+      "chart_type": "Two-series annual line chart.",
+      "reason": "A per-crash harm measure compares recorded crash severity rather than simply comparing how many crashes occurred in periods of very different lengths.",
+      "probability": 0.45,
+      "answer": "This dataset can only partly answer the question: in the defined Dec 24–Jan 1 window, recorded injured-plus-killed persons per crash exceeded the Jan 2–Dec 23 measure in 10 of 13 complete seasons, including 0.604 versus 0.594 in 2024.",
+      "interpretation": "This dataset can answer only part of “more dangerous”: for Dec 24–Jan 1 (assigning Jan 1 to the preceding season year), recorded injured-plus-killed persons per crash with both outcome fields present exceeded the Jan 2–Dec 23 rate in 10 of 13 complete seasons (2013–2025), with 0.604 versus 0.594 in 2024. This is a defensible observed-severity-per-crash comparison, but it does not establish risk per trip or vehicle-mile because traffic exposure is not in the file. Checks found 0 missing dates and no checked default-date sentinels; partial boundary calendar years 2012 and 2026 were omitted, and 42 of 2,132,066 selected crash rows (0.002%) were excluded for missing an injury or death field (18 missing injury values and 36 missing death values, with overlap); no outcomes were imputed. Complete-outcome denominator rows fell by 98,574 from 2019 to 2020, the largest neighbouring-year change; a rise or fall in the per-crash measure across those years could come from that denominator change rather than from the outcome total, so compare with caution."
+    },
+    {
+      "id": 2,
+      "metric": "Number of police-reported crashes divided by calendar days in the period, reported as crashes per 100 calendar days.",
+      "denominator": "Calendar days in the holiday or comparison period within each complete season year.",
+      "grouping": "By season year (2013–2025) and period: Dec 24–Jan 1 holiday window, with Jan 1 assigned to the preceding season year, versus Jan 2–Dec 23 other days.",
+      "chart_type": "Two-series annual line chart.",
+      "reason": "A calendar-day rate compares observed crash frequency while accounting for the unequal number of days in the holiday window and the rest of each season year.",
+      "probability": 0.55,
+      "answer": "This dataset can only partly answer the question: the defined Dec 24–Jan 1 window had fewer police-reported crashes per 100 calendar days than Jan 2–Dec 23 in each of the 13 complete seasons from 2013 through 2025.",
+      "interpretation": "This dataset can answer only part of “more dangerous”: with the holiday window defined as Dec 24–Jan 1 (Jan 1 assigned to the preceding season year) and other days as Jan 2–Dec 23, reported crashes per 100 calendar days were lower in the holiday window in all 13 complete seasons (2013–2025). This is a defensible calendar-day crash-frequency comparison (9 holiday days and 356 or 357 other days per season), but it does not measure risk per trip or vehicle-mile because the file has no travel-exposure denominator. Checks found 0 missing crash dates and no checked default-date sentinels; calendar years 2012 and 2026 are partial file-boundary years and were omitted, while all 2,132,066 date-valid crash rows in the selected seasons were retained. No injury or death fields are used or filtered, and DATE values cannot encode impossible calendar dates."
+    }
+  ]
+}

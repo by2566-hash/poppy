@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can show trends in crashes whose recorded contributing factors include alcohol involvement, but cannot establish all crashes where alcohol played a role or causality",
+    "metric": "Annual count of crashes with Alcohol Involvement recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Count of crash rows; one row represents one police-reported crash",
+    "population": "All police-reported crash rows with a usable crash_date in each calendar year; alcohol-related means at least one of the five contributing-factor fields exactly records Alcohol Involvement",
+    "filters": ["At least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement"],
+    "years": "All calendar years present in the file, based on crash_date",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_implications_and_decisions": {
+      "partial_years": "The file begins on 2012-07-01 and ends on 2026-06-11; exclude 2012 and 2026 because annual counts in those partial years are not comparable to complete years.",
+      "missing_factor_values": "Contributing-factor fields are often NULL or Unspecified. Do not infer that unknown factor values are alcohol-negative; count only crashes with an explicit Alcohol Involvement value in any field and disclose that this is recorded involvement.",
+      "date_rows": "There are no NULL crash dates or checked placeholder dates; dates outside 2013-2025 are excluded with the partial years.",
+      "decision": "Change the year range to complete calendar years 2013-2025. Keep factor-unknown rows out of the alcohol-coded count unless another factor field explicitly records Alcohol Involvement; disclose that this yields an explicit-record measure, not all alcohol-related crashes. The factor checks found 2,074 impossible/non-category values in vehicle factor 1, 77 in factor 2, and 5 in factor 3 (values '1', '80', or 'Illnes'); treat these as unknown for classification, but retain their crash rows in the reference population."
+  },
+  "final_plan": {
+      "can_answer": "partly: answers whether annual counts of police-reported crashes with alcohol explicitly recorded as a contributing factor have gone down; does not establish all alcohol-involved crashes or alcohol-caused crashes",
+      "metric": "Annual count of crash rows with a case-insensitive exact 'Alcohol Involvement' match (after trimming) in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows with non-NULL crash_date in each complete calendar year; the plotted metric is a count, not a rate",
+      "population": "Police-reported crashes with crash_date in 2013-2025; numerator/count consists of crashes with an explicit Alcohol Involvement match in at least one of the five contributing-factor fields",
+      "filters": ["Keep calendar years 2013 through 2025 inclusive", "Count a crash when any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trim and case normalization, exactly equals 'Alcohol Involvement'; blank, unknown, Unspecified, and invalid factor values do not match"],
+      "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+      "grouping": "Calendar year of crash_date",
+      "limitations": "The file's observed date span is 2012-07-01 to 2026-06-11; 2012 and 2026 are partial and excluded (136,969 crash rows: 100,545 in 2012 and 36,424 in 2026). All factor fields have substantial missing/unknown/Unspecified values, including 697,076 vehicle-1 entries and 2,131,639 vehicle-5 entries across 2013-2025; treat missing or invalid factor values as unknown rather than alcohol-negative, and count only explicit alcohol records. This measures police-recorded contributing-factor codes, not all alcohol-related or alcohol-caused crashes, and the file contains no exposure denominator."
+  }
+}

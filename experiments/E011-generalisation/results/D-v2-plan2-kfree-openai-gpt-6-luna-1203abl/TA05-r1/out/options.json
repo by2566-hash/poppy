@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of persons injured per crash involving the specified vehicle group",
+      "denominator": "Crash records involving at least one vehicle matching the group and with a nonmissing number_of_persons_injured value; each crash counted once within each group",
+      "grouping": "SUV-involved versus regular-car-involved crashes; membership is evaluated independently, so a crash involving both groups is included in both",
+      "chart_type": "bar chart",
+      "reason": "A mean injury count per crash directly compares injury burden while retaining crashes with no reported injuries in the denominator.",
+      "probability": 0.55,
+      "answer": "SUV-involved crashes averaged 0.337 people injured per crash versus 0.324 for regular-car-involved crashes in the available NYC police reports.",
+      "interpretation": "For NYC police-reported crashes dated 2012-07-01 through 2026-06-11, SUV involvement means any of the five vehicle labels matches SUV or SPORT UTILITY, and regular-car involvement means any label matches PASSENGER VEHICLE, SEDAN, COUPE, HATCHBACK, CAR, or 2 DR/4 DR; the mean persons injured per crash was 0.337 (342,795 injured persons / 1,016,167 crashes with a known injury count) for SUV-involved crashes and 0.324 (485,625 / 1,500,485) for regular-car-involved crashes. This is a defensible comparison of crash-level injury burden: crashes with zero injuries remain in each applicable denominator, membership is assessed independently, and crashes involving both groups are counted in both; it addresses injury burden but not per-mile or per-vehicle danger or causal attribution to a vehicle. The file covers only July-December 2012 and January-June 2026 at its boundaries, and those partial years are retained in the pooled comparison; 14 of the 2,056,249 union-population crashes have a missing injury count and are omitted from the applicable means (9 SUV-group and 6 car-group records, with one in both). Vehicle labels also have substantial NULL/default or unclassified entries within the union population (for example, 366,903 NULLs in vehicle_type_code2 and 1,900,357, 2,020,204, and 2,046,293 NULLs in codes 3-5); these slots are not separately filtered, and a crash qualifies only if at least one slot has a recognized group label."
+    },
+    {
+      "id": 2,
+      "metric": "Percentage of group-involved crashes with at least one person injured or killed",
+      "denominator": "Crash records involving at least one vehicle matching the group with nonmissing total-person injury and death counts; each crash counted once within each group",
+      "grouping": "SUV-involved versus regular-car-involved crashes; membership is evaluated independently, so a crash involving both groups is included in both",
+      "chart_type": "bar chart",
+      "reason": "The share of crashes with any casualty measures how often a matching crash involved harm, complementing an average that can be influenced by multi-person events.",
+      "probability": 0.45,
+      "answer": "A reported injury or death occurred in 23.4% of SUV-involved crashes and 22.7% of regular-car-involved crashes with complete outcome counts.",
+      "interpretation": "For NYC police-reported crashes dated 2012-07-01 through 2026-06-11, SUV involvement means any of the five vehicle labels matches SUV or SPORT UTILITY, and regular-car involvement means any label matches PASSENGER VEHICLE, SEDAN, COUPE, HATCHBACK, CAR, or 2 DR/4 DR; the share with at least one person injured or killed was 23.4% (237,080 / 1,012,958 complete-outcome crashes) for SUV-involved crashes and 22.7% (338,730 / 1,495,205) for regular-car-involved crashes. This is a defensible comparison of how often group-involved crashes have any recorded casualty, counting each crash once per applicable group and allowing group overlap; it does not estimate per-mile or per-vehicle danger or assign a crash outcome to one vehicle. The file covers only July-December 2012 and January-June 2026 at its boundaries, and those partial years are retained in the pooled comparison; 7,503 of the 2,056,249 union-population crashes have at least one missing required count and are excluded (3,218 SUV-group and 5,286 car-group records, with overlap), including 14 with a missing injury count and 7,499 with a missing death count. Vehicle labels also have substantial NULL/default or unclassified entries within the union population (for example, 366,903 NULLs in vehicle_type_code2 and 1,900,357, 2,020,204, and 2,046,293 NULLs in codes 3-5); these slots are not separately filtered, and a crash qualifies only if at least one slot has a recognized group label."
+    }
+  ]
+}

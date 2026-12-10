@@ -1,0 +1,4 @@
+The data covers full calendar dates from 2013–2025, with partial edge years 2012 and 2026. Rush-hour time is present throughout, but 15 rush-hour rows across 2017, 2018, 2020 and 2025 lack at least one outcome count; I’ll exclude those from both measures and report that exclusion.
+ANSWER:
+1. Partly: the share of valid rush-hour NYC crash rows involving reported injury or death was 19.2% in 2013, reached 44.8% in 2024, and was 44.6% in 2025 ([chart](out/option_1.png)).
+2. Partly: reported injuries plus deaths per 1,000 valid rush-hour crashes were 260.9 in 2013, reached 587.4 in 2024, and were 575.3 in 2025 ([chart](out/option_2.png)).

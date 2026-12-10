@@ -1,0 +1,3 @@
+The data cover 2012–2026, with 2012 and 2026 partial. I’m keeping crashes with no usable vehicle-type code as a separate group so they aren’t silently treated as non-emergency crashes; only the 18 records missing the injury measure will be excluded from the comparisons.
+ANSWER: The share of crashes with at least one recorded injury was lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 it was 19.8% versus 43.1% for crashes with other identifiable vehicle types.
+Average recorded injuries per crash were also lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 the mean was 0.31 versus 0.58 for crashes with other identifiable vehicle types.

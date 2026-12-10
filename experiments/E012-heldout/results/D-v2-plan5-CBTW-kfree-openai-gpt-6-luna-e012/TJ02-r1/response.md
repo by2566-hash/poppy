@@ -1,0 +1,6 @@
+The file has no dollar, repair-cost, property-damage, or valuation fields, so it cannot establish whether crash costs rose. I’ll make the limitation explicit and chart the closest supported trends—crash volume and crash harm measures—while checking their year coverage and data quality first.
+The data covers complete calendar years from 2013 through 2025. The row count does not measure dollars, but it can show crash frequency; the two casualty measures can show recorded human harm. The person-count columns have a small number of missing rows, so those framings will use complete person-count records and disclose the exclusions.
+ANSWER:
+1. [Crash-frequency chart](out/option_1.png): The data cannot show dollar costs, but reported crashes fell from 203,742 in 2013 to 85,546 in 2025, about 58.0%.
+2. [Injured-or-killed total chart](out/option_2.png): The data cannot show dollar costs, but the recorded total of people injured or killed fell from 55,425 to 49,859, about 10.0%.
+3. [People harmed per crash chart](out/option_3.png): The data cannot show dollar costs, but the average reported injured-or-killed people per complete-record crash rose from 0.272 to 0.583, about 114%.

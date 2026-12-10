@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "status": "partly: reported crashes can be compared, but safety per trip cannot be computed because trip exposure is absent",
+    "metric": "share of included crash records with at least one person injured or killed",
+    "denominator": "number of included crash records involving the selected vehicle label",
+    "population": "NYC police-reported crashes dated 2013-01-01 through 2025-12-31 with TAXI or PASSENGER VEHICLE in any of vehicle_type_code1 through vehicle_type_code5; a crash may appear in both categories",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "case-insensitive exact vehicle code TAXI or PASSENGER VEHICLE in any of the five vehicle type columns"],
+    "years": "calendar years 2013 through 2025 inclusive",
+    "grouping": "vehicle involvement category: TAXI and PASSENGER VEHICLE, selected independently so categories can overlap"
+  },
+  "data_check": {
+    "facts_file": "check_1.csv",
+    "date_check": "crash_date missing rows before year filtering: 0; every requested year is represented from Jan 1 through Dec 31.",
+    "meaning": "The literal PASSENGER VEHICLE label is present through 2016 but absent from all five vehicle type columns in 2017 (2016 counts: 20,889 in code1, 15,638 in code2, 1,254 in code3, 308 in code4, and 83 in code5; 2017 counts are zero in each). SEDAN counts across the same slots rise from 54,864 and 41,618 in the first two slots in 2016 to 113,311 and 85,693 in 2017, indicating a category-label change. Missing/unknown share in vehicle_type_code2 also rises from 21.0% in 2019 to 30.3% in 2020 and 34.4% in 2025. No date year is partial: each observed year starts Jan 1 and ends Dec 31. The outcome columns are missing on 0 taxi rows and 0 passenger-car/SUV/wagon rows in most years; the largest relevant gaps are 4 taxi and 10 passenger-car/SUV/wagon rows in 2018, plus 13 passenger-car/SUV/wagon rows in 2017 (see yearly details in check_1.csv). The file has no authoritative type-label validation list, so other malformed labels cannot be reliably classified."
+  },
+  "decision": {
+    "changed": "Replace the initial literal PASSENGER VEHICLE group with a harmonized passenger car/SUV/wagon code set: PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WA, SUV, and SW/SUV. Keep exact TAXI as the taxi group.",
+    "why": "The code-label shift from PASSENGER VEHICLE to SEDAN would otherwise remove the comparison group after 2016. The broader explicit set improves year coverage but cannot establish private ownership or use. Keep rows with missing type values in other slots whenever a selected label identifies the crash; crashes with no selected label are outside both populations. Exclude records with either required person outcome field missing; their counts are reported in check_1.csv."
+  },
+  "final_plan": {
+    "status": "partly: compare injury-or-death involvement in reported crashes involving the selected type-code groups; the file cannot answer safety per trip",
+    "metric": "percentage of included crash records with at least one person injured or killed, where a record qualifies if number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "included crash records with both number_of_persons_injured and number_of_persons_killed present, separately for each vehicle involvement category",
+    "population": "NYC police-reported crashes dated 2013-01-01 through 2025-12-31; taxi involvement means exact TAXI in any of five vehicle type code fields; passenger car/SUV/wagon involvement means any of PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WA, SUV, or SW/SUV in any of those fields. A crash can qualify for both categories. This is a code-label proxy, not confirmed private use or ownership.",
+    "filters": ["calendar dates 2013-01-01 through 2025-12-31", "case-insensitive exact match to the category code sets in any vehicle_type_code1 through vehicle_type_code5", "exclude a category's record when either required person injury/death input is missing"],
+    "years": "calendar years 2013 through 2025 inclusive; all represented years span Jan 1 to Dec 31 according to check_1.csv",
+    "grouping": "year and independently counted vehicle involvement category: TAXI or passenger car/SUV/wagon",
+    "limitations": "Not a per-trip safety rate: the data contain crashes but no trip counts, miles, time at risk, or vehicle-level casualty attribution. The code labels proxy for passenger-car/SUV/wagon involvement and do not certify private use or ownership. Vehicle type labels and missingness vary by year: PASSENGER VEHICLE appears in 2016 but not 2017, while SEDAN becomes more common; vehicle_type_code2 missing/unknown share rises from 21.0% in 2019 to 30.3% in 2020 and 34.4% in 2025. Category groups can overlap, and unmatched or unrecognized labels are not counted. Rows missing either required outcome input are excluded (see check_1.csv); no crash_date values are missing, and all years have full calendar coverage."
+  }
+}

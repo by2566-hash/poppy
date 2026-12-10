@@ -1,0 +1,6 @@
+I’ll treat “dangerous” as observed crash burden on Manhattan streets, with separate framings for crash frequency and injury/fatality burden. These records do not include traffic volume or street-user exposure, so they cannot support per-trip or per-mile risk comparisons.
+The data check shows that 71,778 of 348,485 Manhattan crashes have no usable on-street name, and the file ends mid-2026. I’m narrowing each comparison to complete calendar years (2013–2025) and keeping only named streets; the injury and death framings will also omit their few rows with missing outcome fields.
+ANSWER:
+- By reported crash count, Broadway leads Manhattan streets with 7,799 crashes from 2013–2025, followed by 2 Avenue (7,052) and 3 Avenue (5,010); these are not exposure-adjusted risk rates. [Chart](./out/option_1.png)
+- By reported injuries, Broadway leads with 2,336 people injured, followed by 2 Avenue (1,673) and 1 Avenue (1,319). [Chart](./out/option_2.png)
+- By reported deaths, 3 Avenue leads with 14 people killed; 1 Avenue, 8 Avenue, and Broadway follow tied at 11 each. [Chart](./out/option_3.png)

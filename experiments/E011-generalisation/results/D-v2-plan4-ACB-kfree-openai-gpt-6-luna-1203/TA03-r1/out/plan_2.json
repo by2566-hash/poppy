@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: police-reported crash records can show the share of reported crashes where a speed-related contributing-factor label is recorded, but cannot establish the broader prevalence of speeding on NYC roads or speeding in crashes where the factor is not recorded",
+    "metric": "annual percentage of police-reported crashes with at least one contributing-factor field labeled Speeding or Unsafe Speed",
+    "denominator": "all included police-reported crash rows with valid crash_date in the same year",
+    "population": "one row per police-reported NYC motor vehicle crash, using crashes with a valid crash_date in calendar years 2013 onward present in the file",
+    "filters": ["valid crash_date", "year >= 2013"],
+    "years": "all calendar years from 2013 onward represented in the file; assess incomplete boundary years in the data check",
+    "grouping": "calendar year of crash_date",
+    "speed_related_definition": "a crash qualifies when any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trimming and case normalization, exactly equals Speeding or Unsafe Speed"
+  },
+  "data_check": {
+    "facts": "The date-based population has 2,132,218 rows in full years 2013-2025; 2026 has 36,424 rows but only spans 2026-01-01 through 2026-06-11. No crash_date values are missing. The only target label found in 2013 onward is Unsafe Speed; Speeding is not a separate label. In 2013-2025, missing/unknown/default-coded counts are 695,002 for factor 1, 1,844,340 for factor 2, 2,121,456 for factor 3, 2,130,140 for factor 4, and 2,131,639 for factor 5; all five slots are missing/unknown/default-coded for 695,002 rows (32.6% of the population).",
+    "meaning_and_decisions": "The initial label definition is narrowed to exact Unsafe Speed because no Speeding label is present. The partial 2026 year is excluded rather than compared with full years. Missing factor values do not exclude crashes: all 695,002 rows with no usable factor in any slot remain in the denominator and count as no recorded Unsafe Speed label, so the share is a share of all reported crashes with known and unknown factors combined. Rows with only some factor slots missing remain eligible because a label in any one of the five slots qualifies."
+  },
+  "final_plan": {
+    "answerability": "partly: the data can measure the annual share of all police-reported crashes with an Unsafe Speed contributing-factor label recorded, but cannot establish the broader prevalence of speeding on NYC roads or speeding in crashes where the factor is not recorded",
+    "metric": "annual percentage of all included crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly labeled Unsafe Speed after trimming and case normalization",
+    "denominator": "all police-reported crash rows with non-null crash_date in the same calendar year (one row per crash); missing factor fields remain in the denominator",
+    "population": "one row per police-reported NYC motor vehicle crash with non-null crash_date in full calendar years 2013-2025",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive", "exclude partial 2026 and all other years"],
+    "years": "calendar years 2013-2025 inclusive; 2026 is excluded because the file covers only 2026-01-01 through 2026-06-11 (36,424 rows)",
+    "grouping": "calendar year of crash_date",
+    "speed_related_definition": "a crash qualifies once if any of the five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals Unsafe Speed; no Speeding label was found",
+    "missing_factor_decision": "keep all otherwise eligible crashes in the denominator, including rows with all five factor fields missing/unknown/default-coded; count those rows as having no recorded Unsafe Speed label and disclose that the metric reflects recorded attribution",
+    "limitations": "This is a share of police-reported crash records with a recorded Unsafe Speed attribution, not a measure of speeding prevalence or exposure on NYC roads. In 2013-2025, 695,002 of 2,132,218 crashes (32.6%) have all five contributing-factor fields missing/unknown/default-coded, and these remain in the denominator as crashes without a recorded Unsafe Speed label; factor slots 1-5 individually have 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 missing/unknown/default-coded values, respectively. The partial 2026 period is excluded."
+  }
+}

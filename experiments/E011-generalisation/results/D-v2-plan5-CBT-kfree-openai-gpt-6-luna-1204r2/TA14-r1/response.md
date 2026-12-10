@@ -1,0 +1,3 @@
+ANSWER: Counting crashes where any vehicle-type code contains “TRUCK,” fatal crashes rose from 16 in 2016 to 26 in 2025, fluctuating in between and peaking at 48 in 2024.
+Among truck-coded crashes with known fatality status, the fatal share rose from 0.074% in 2016 to 0.293% in 2025, peaking at 0.518% in 2024; it is not adjusted for truck traffic or exposure.
+Excluding pick-up-truck labels, fatal crashes involving other truck-coded vehicles rose from 9 in 2016 to 18 in 2025, after peaking at 32 in 2022.

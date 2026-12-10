@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows per calendar year.",
+      "denominator": "Annual count of eligible crash rows; this is a count, not a rate.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "Annual crash volume is the closest direct measure this crash-only file provides for the question's crash-occurrence component.",
+      "probability": 0.65,
+      "answer": "Police-reported crash counts peaked at 231,564 in 2018 and then declined to 85,546 in 2025, but these annual counts cannot show whether rain raised crash risk.",
+      "interpretation": "This chart counts one police-reported crash row per event with crash_date in each 2013–2025 calendar year; it peaks at 231,564 in 2018 and falls to 85,546 in 2025. This is a defensible measure of annual reported crash volume, but it cannot test whether rain raised risk because the file has no weather, traffic-exposure, or non-crash observations. The check found 0 missing crash dates among 2,132,218 rows and observed dates from January 1 through December 31 in each year, so all dated rows were retained; the largest adjacent-year row-count change was a decrease of 98,568 from 2019 to 2020, and a row-based measure can move across those years because of this denominator change rather than its per-crash outcome, so compare with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of recorded number_of_persons_injured per calendar year, excluding rows where that value is missing.",
+      "denominator": "No denominator; this is an annual total summed across eligible crash rows, not a rate.",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "Annual recorded injury totals provide a useful consequence-based view alongside crash volume, while remaining a clearly defined quantity in this dataset.",
+      "probability": 0.35,
+      "answer": "Recorded injured-person totals peaked at 61,940 in 2018, fell to 44,615 in 2020, and were 49,634 in 2025, but they cannot attribute changes to rain or estimate crash risk.",
+      "interpretation": "The plotted metric is the sum of recorded number_of_persons_injured for NYC crash rows with crash_date in each 2013–2025 calendar year, omitting rows whose injury count is missing; the total peaks at 61,940 in 2018, drops to 44,615 in 2020, and is 49,634 in 2025. This is a defensible view of injury burden in reported crashes, but it cannot show whether rain raised crash risk because the file has no weather, traffic-exposure, or non-crash comparison, and annual totals also vary with the number of crashes recorded. The check found 18 of 2,132,218 rows missing injury counts (1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021) and 0 missing crash dates; I excluded only those 18 from the sums and retained the other dated rows, whose annual count fell by 98,568 from 2019 to 2020."
+    }
+  ]
+}

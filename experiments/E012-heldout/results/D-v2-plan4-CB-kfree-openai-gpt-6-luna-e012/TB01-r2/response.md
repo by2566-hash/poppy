@@ -1,0 +1,6 @@
+I’ll use two distinct views: annual bus-involved crash counts, and the annual share of all crashes that involved a bus. I’ll define bus involvement from the five vehicle-type fields, then check coding quality and whether the endpoint years are partial before analyzing trends.
+The file covers 2012 through June 11, 2026; 2012 and 2026 are partial calendar years, so I’ll exclude both and compare complete years 2013–2025. Vehicle-type coding is blank/unknown in all five slots for 25,858 dated crashes (about 1.1%); I’ll disclose that limitation for bus identification and also include a share calculated only among rows with at least one informative vehicle code.
+ANSWER:
+1. [Annual crash-count chart](./out/option_1.png): Bus-listed crash reports declined from 6,585 in 2013 to 3,350 in 2025, after peaking at 7,441 in 2016; this is a count of reported crashes, not risk per bus trip or mile.
+2. [Share of all crash reports chart](./out/option_2.png): Bus-identified crashes rose from 3.23% of all reports in 2013 to 3.92% in 2025, though the share dipped to 2.48% in 2020.
+3. [Share among classifiable reports chart](./out/option_3.png): Among reports with at least one informative vehicle code, the bus share rose from 3.27% in 2013 to 3.99% in 2025, after dipping to 2.50% in 2020.

@@ -1,0 +1,5 @@
+I’ve set up three distinct measures: fatal-crash counts, the fatal share of identified truck crashes, and people killed in truck-involved crashes. I’m checking the period coverage and how consistently the vehicle-type fields identify trucks before calculating any outcomes.
+ANSWER:
+Among crashes with a recorded vehicle type containing “TRUCK,” fatal-crash counts rose from 5 in 2013 to 48 in 2024, then fell to 26 in 2025; the 7 recorded in partial 2026 and the sharp vehicle-code shift around 2016 warrant caution.
+Among identified truck crashes with known killed counts, the fatal share rose from 0.080% in 2013 to 0.518% in 2024, then fell to 0.293% in 2025 and 0.231% in partial 2026.
+Recorded deaths in identified truck crashes rose from 5 in 2013 to 52 in 2024, then fell to 26 in 2025 and 7 in partial 2026, with missing killed counts making the 2026 total incomplete.

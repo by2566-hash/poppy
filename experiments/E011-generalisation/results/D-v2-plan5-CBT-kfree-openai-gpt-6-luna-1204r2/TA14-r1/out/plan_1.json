@@ -1,0 +1,33 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can show whether the annual count of fatal crashes involving a truck has increased in the years represented, but not whether trucks caused those crashes or why any trend changed",
+    "metric": "Annual number of fatal crash rows involving at least one truck-coded vehicle; fatal means number_of_persons_killed > 0",
+    "denominator": "None; a count of crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash, in all calendar years represented in the file, with at least one of vehicle_type_code1 through vehicle_type_code5 containing the text TRUCK, case-insensitively",
+    "filters": ["At least one vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively", "Fatal crash: number_of_persons_killed > 0"],
+    "years": "All calendar years represented in the file; use calendar-year totals and identify partial endpoint years in the data check",
+    "grouping": "Calendar year"
+  },
+  "data_check": {
+    "facts_and_meaning": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. The vehicle-type vocabulary shifts sharply around 2016: broadly truck-matched crash rows increase from 7,008 in 2015 to 21,729 in 2016, while vehicle_type_code1/2 move from a few truck labels to many box-, tractor-, tow- and other truck labels; this looks like a change in vehicle-type recording, so exclude 2012-2015 from the trend. Within the retained years, vehicle_type_code2 missing/default share rises from 21.0217% in 2019 to 30.2600% in 2020, which can change whether a truck is identified in later vehicle slots; keep the years but disclose this comparability limitation. In the truck population, number_of_persons_killed is missing for 2 rows in 2018 and 1 row in 2025 (0 in other retained years), so exclude these 3 rows from fatality classification. The type fields are free-text and no canonical list is supplied; 15,978 rows in 2016-2025 have all five vehicle-type fields missing/default, so these cannot be identified as truck crashes unless another available code explicitly matches TRUCK. Keep such rows outside the truck population and disclose that truck counts omit them.",
+    "decisions": [
+      "Exclude the partial years 2012 and 2026.",
+      "Exclude 2012-2015 because the truck-type vocabulary and matched-row volume change sharply at 2016.",
+      "Exclude truck-involved rows with missing number_of_persons_killed from the fatal classification (2 in 2018 and 1 in 2025).",
+      "Keep 2016-2025 and disclose the vehicle_type_code2 missing/default-share increase from 21.0217% in 2019 to 30.2600% in 2020; this can affect classification across those years.",
+      "Keep rows with missing/default vehicle type values outside the truck set unless another available code matches TRUCK; disclose that 15,978 retained-year rows have all five vehicle-type fields missing/default and unknown types may be missed."
+    ],
+    "changes": "Narrowed the initial all-years plan to full calendar years 2016-2025, and made nonmissing number_of_persons_killed a required observation for the fatality measure, based on the partial-year, vehicle-code shift, and missing-outcome checks."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show the annual count trend in fatal crashes involving broadly truck-coded vehicles, but cannot establish causation or adjust for truck traffic/exposure",
+    "metric": "Annual count of fatal crash rows involving at least one vehicle code containing TRUCK, case-insensitively; fatal means number_of_persons_killed > 0",
+    "denominator": "None; annual count of crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash in calendar years 2016-2025 with at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK, case-insensitively, and a nonmissing number_of_persons_killed value",
+    "filters": ["Calendar year 2016-2025 inclusive", "At least one of vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively", "number_of_persons_killed is present; count as fatal only if greater than zero"],
+    "years": "Full calendar years 2016-2025; exclude partial 2012 and 2026 and the 2012-2015 period with vehicle-type coding differences",
+    "grouping": "Calendar year",
+    "limitations": "Truck means any vehicle-type text containing TRUCK and includes pick-up trucks, fire trucks, tow trucks and larger trucks; no canonical code list is supplied, and 15,978 rows in 2016-2025 have all five vehicle-type fields missing/default and cannot be classified as truck crashes. The 2019-2020 vehicle_type_code2 missing/default share rises from 21.0217% to 30.2600%, which may affect truck identification. Counts reflect police-reported crash rows, not truck-traffic-adjusted risk or causation."
+  }
+}

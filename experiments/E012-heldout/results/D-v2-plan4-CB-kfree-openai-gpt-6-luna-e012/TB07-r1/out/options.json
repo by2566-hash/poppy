@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Share of crashes with at least one person injured (number_of_persons_injured >= 1)",
+      "denominator": "Crashes with a nonmissing number_of_persons_injured in each vehicle-involvement group and year",
+      "grouping": "Calendar year and vehicle-involvement group; ambulance/fire-truck involved if any of five vehicle_type_code fields contains ambulance, fire truck, firetruck, or fire engine; other identifiable type if at least one usable type is present without that match; vehicle type unavailable if all five fields are blank/unknown",
+      "chart_type": "Annual line chart by vehicle-involvement group",
+      "reason": "A crash-level share with any recorded injury is the closest available measure of how often crashes involving these vehicles result in an injury.",
+      "probability": 0.8,
+      "answer": "The crash-level injury share was lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 it was 19.8% (177/896) versus 43.1% (35,819/83,147) for other identifiable vehicle-type crashes.",
+      "interpretation": "This answers the crash-level version of the question: the metric is the annual share of crashes with number_of_persons_injured >= 1, divided by crashes with a recorded injury count, grouped by year and whether any of the five vehicle-type fields text-matches ambulance, fire truck, firetruck, or fire engine; the share was lower for the ambulance/fire-truck group in every observed year, including 19.8% versus 43.1% in 2025, the latest full year. This is a defensible proxy for how often a crash has any recorded injury, but it cannot estimate whether an individual person is more likely to be injured or establish a causal effect. Across the grouped denominators, the largest neighboring-year change was +102,019 other-identifiable crashes from 2012 to 2013; the ambulance/fire-truck denominator changed most by 615 rows, from 896 in 2025 to 281 in 2026, so measures across those years can change because of denominator size and not only because of the outcome; 2012 and 2026 are partial. Of 2,269,187 dated crashes, 18 (0.0008%) missing the injury count were excluded, while 25,874 (1.14%) with all five vehicle types blank/unknown were kept as a separate unavailable group rather than called non-emergency; missing slots did not drop crashes when another usable type was present."
+    },
+    {
+      "id": 2,
+      "metric": "Mean number of persons injured per crash (sum of number_of_persons_injured divided by crash count)",
+      "denominator": "Crashes with a nonmissing number_of_persons_injured in each vehicle-involvement group and year",
+      "grouping": "Calendar year and vehicle-involvement group; ambulance/fire-truck involved if any of five vehicle_type_code fields contains ambulance, fire truck, firetruck, or fire engine; other identifiable type if at least one usable type is present without that match; vehicle type unavailable if all five fields are blank/unknown",
+      "chart_type": "Annual line chart by vehicle-involvement group",
+      "reason": "The mean injury count per crash gives a complementary view of injury burden, including crashes with more than one person hurt.",
+      "probability": 0.2,
+      "answer": "Average recorded injuries per crash were lower for ambulance/fire-truck-involved crashes in every observed year; in 2025 the mean was 0.31 (278/896) versus 0.58 (48,070/83,147) for other identifiable vehicle-type crashes.",
+      "interpretation": "This answers the injury-burden version of the question: the metric is the annual sum of recorded persons injured divided by crashes with a recorded injury count, grouped by year and whether any of the five vehicle-type fields text-matches ambulance, fire truck, firetruck, or fire engine; the mean was lower for ambulance/fire-truck-involved crashes in every observed year, including 0.31 versus 0.58 in 2025, the latest full year. This is defensible for comparing average injuries per crash, including multiple injuries in one crash, but it does not measure an individual person's probability of injury. Across the grouped denominators, the largest neighboring-year change was +102,019 other-identifiable crashes from 2012 to 2013; the ambulance/fire-truck denominator changed most by 615 rows, from 896 in 2025 to 281 in 2026, so measures across those years can change because of denominator size and not only because of the outcome; 2012 and 2026 are partial. Of 2,269,187 dated crashes, 18 (0.0008%) missing the injury count were excluded, while 25,874 (1.14%) with all five vehicle types blank/unknown were kept as a separate unavailable group rather than called non-emergency; missing slots did not drop crashes when another usable type was present."
+    }
+  ]
+}

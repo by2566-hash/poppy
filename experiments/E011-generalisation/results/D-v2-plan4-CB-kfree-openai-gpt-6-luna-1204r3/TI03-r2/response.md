@@ -1,0 +1,5 @@
+The crash file has no weather or precipitation field, so it cannot directly compare crash risk in rainy versus non-rainy conditions. I’ll make the limitation explicit and use the available records only for contextual framings, including a clearly labeled slippery-pavement proxy if the checks support it.
+The checks show complete observed date spans for every requested year, but the recorded annual crash volume drops sharply from 2019 to 2020. The “Pavement Slippery” factor is usable only as an imperfect reporting proxy: weather itself is absent, and factor fields—especially later vehicle slots—are frequently unspecified or missing.
+ANSWER:
+1. Annual police-reported crash volume peaked at 231,564 in 2018 and fell to 85,546 in 2025 ([chart](out/option_1.png)), but the data cannot show whether rain raised crash risk because it has no weather or driving-exposure data.
+2. Explicit “Pavement Slippery” reports made up 0.62%–1.40% of yearly crash records (0.79% in 2025; [chart](out/option_2.png)), but that factor is not a rain measure and cannot establish rainy-weather risk.

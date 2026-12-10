@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data records police-reported crash contributing factors, so it can track the fraction of reported crashes whose recorded contributing factor mentions alcohol, but it cannot establish all alcohol involvement or impairment prevalence.",
+    "metric": "annual share of crash rows with an alcohol-related contributing factor",
+    "denominator": "all police-reported crash rows in the same calendar year",
+    "population": "all police-reported NYC motor-vehicle crash rows in each calendar year; numerator rows are those where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains 'alcohol' (case-insensitive)",
+    "filters": ["For numerator classification, match 'alcohol' (case-insensitive) in any of the five contributing-factor fields; denominator includes all crash rows. Use all calendar years represented, subject to excluding incomplete calendar years identified in the data check."],
+    "years": "all calendar years in the file, then complete years only if the data check identifies partial years",
+    "grouping": "calendar year of crash_date",
+    "check_needed": "Check row coverage by year, partial years, missing/unknown/impossible/default contributing-factor values and alcohol-matching rows by year before finalizing the period and classification."
+  },
+  "data_check": {
+    "rows_and_coverage": "The file has 100,545 rows from 2012-07-01 through 2012-12-31 in 2012 and 36,424 rows from 2026-01-01 through 2026-06-11 in 2026; both endpoint years are partial and excluded. The retained years 2017-2025 each span Jan 1-Dec 31. The annual population sizes are recorded in check_1.csv/check_2.csv.",
+    "recording_and_classification": "All five factor columns use 'Unspecified' and NULL values. In 2017-2025, factor 1's missing/unspecified share rises from 21.76% to 26.44%; factor 2 ranges from 85.05% to 89.12% missing/unspecified, factor 3 from 99.31% to 99.57%, factor 4 from 99.84% to 99.93%, and factor 5 from 99.95% to 99.98%. The check also records value counts and alcohol matches by field and year. Alcohol missingness cannot be interpreted as absence of alcohol involvement.",
+    "meaning_and_decisions": "Every crash row in a selected year remains in the denominator, including rows with missing or 'Unspecified' factor values; numerator rows need at least one explicit alcohol match, while rows without such a match count as not recorded alcohol-related, not as affirmatively alcohol-free. The sharp earlier factor-1 completeness change (58.59% missing/unspecified in 2013 to 27.96% in 2016, then 21.76% in 2017) makes those years less comparable, so the period is changed to complete years 2017-2025; retain this period and disclose the remaining factor-1 completeness shift.",
+    "change_from_initial_plan": "Restricted the initial all-years period to complete years 2017-2025: 2012 and 2026 are incomplete, and 2013-2016 have a sharp factor-1 missing/unspecified recording shift relative to later years."
+  },
+  "final_plan": {
+    "answerability": "Partly: this estimates the share of police-reported crashes with alcohol explicitly recorded as a contributing factor, not the share of all crashes that truly involved alcohol or impairment.",
+    "metric": "Annual share (percent) of police-reported crash rows with any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value containing 'alcohol' (case-insensitive).",
+    "denominator": "All police-reported crash rows in the same calendar year, including rows with missing or 'Unspecified' contributing-factor values.",
+    "population": "All police-reported NYC motor-vehicle crash rows with crash_date in complete calendar years 2017-2025; numerator rows are each counted once even if multiple factor fields match.",
+    "filters": ["Include complete calendar years 2017 through 2025 only.", "Classify a numerator crash row when at least one of the five contributing-factor fields contains 'alcohol' case-insensitively; missing and 'Unspecified' values do not qualify by themselves."],
+    "years": "2017-2025 inclusive; complete calendar years only",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This share is of recorded alcohol-related crashes, not all true alcohol involvement. Factor fields are frequently missing or 'Unspecified'; in 2017-2025 the missing/unspecified share in factor 1 rises from 21.76% to 26.44% and the other factor fields are even more incomplete, so the measured share can change with recording completeness. Earlier years 2013-2016 are omitted because factor-1 missing/unspecified share changed sharply from 58.59% to 27.96%; 2012 and 2026 are omitted as partial years. The denominator is crash reports, not miles driven, trips, or another exposure measure."
+  }
+}

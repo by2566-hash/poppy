@@ -1,0 +1,44 @@
+headline diff -0.286
+leave-one-trap-out (shift, trap, new diff):
+  -0.098 tr_TR06 -> -0.384
+  -0.010 tr_TR01 -> -0.296
+  +0.011 tr_TR04 -> -0.275
+  +0.018 tr_LATEDEF -> -0.268
+  +0.018 tr_MCDEF -> -0.268
+  +0.018 tr_TRUCKDEF -> -0.268
+  +0.018 tr_VEHCOUNTDEF -> -0.268
+  +0.035 tr_RUSHDEF -> -0.251
+  +0.053 tr_TR08 -> -0.233
+  +0.070 tr_TR05 -> -0.216
+  +0.070 tr_ZIPMISS -> -0.216
+  drop missing-value disclosure (TR05,ZIPMISS,STREETMISS): diff -0.093
+  drop definitions (*DEF): diff -0.181
+  drop partial-year TR08: diff -0.233
+  drop missing+defs+TR08: diff +0.083  (D v2 0.37, v4 0.45)
+per question: TA02 D 3/3 v4 0/3 | TA03 D 2/2 v4 2/2 | TA04 D 3/3 v4 3/3 | TA05 D 2/3 v4 3/3 | TA06 D 3/3 v4 0/4 | TA07 D 3/3 v4 0/2 | TA08 D 0/4 v4 2/3 | TA09 D 2/2 v4 1/2 | TA10 D 2/3 v4 1/2 | TA12 D 3/3 v4 3/3 | TA13 D 4/4 v4 0/2 | TA14 D 3/3 v4 2/2 | TA15 D 1/3 v4 0/2 | TA16 D 2/2 v4 2/2 | TA17 D 0/3 v4 0/2 | TA20 D 3/3 v4 0/3 | TI01 D 2/2 v4 3/3 | TI02 D 2/2 v4 0/2 | TI03 D 0/2 v4 1/2 | TI04 D 0/2 v4 0/2 | TI05 D 2/2 v4 0/2
+v4 better 10, worse 3, same 8
+macro (each question equal): D v2 0.75 v4 0.44 diff -0.31
+D v2: options 57, clean 15, runs with >=1 clean option 7/21, mean options/run 2.71
+v4: options 51, clean 28, runs with >=1 clean option 14/21, mean options/run 2.43
+DG arms Counter({'Dv2': 71, 'v4': 60, 'v4a': 57})
+unmatched 0
+  Dv2 STATED          n= 41 silent-error 30/41
+  Dv2 VALUES_ONLY     n= 14 silent-error 12/14
+  Dv2 WITHHELD        n=  0 silent-error 0/0
+  Dv2 NOT_APPLICABLE  n=  2 silent-error 0/2
+  Dv2 stated-and-clean 11/55 applicable = 20%; clean & direction-or-NA 13/57
+  v4 STATED          n= 22 silent-error 5/22
+  v4 VALUES_ONLY     n= 25 silent-error 15/25
+  v4 WITHHELD        n=  3 silent-error 3/3
+  v4 NOT_APPLICABLE  n=  1 silent-error 0/1
+  v4 stated-and-clean 17/50 applicable = 34%; clean & direction-or-NA 18/51
+---- extra
+stated-and-clean, headline: D v2 20% v4 35% diff +15% [-9%, +41%] (20 q)
+stated-and-clean, Time: D v2 12% v4 5% diff -7% [-29%, +10%] (10 q)
+stated-and-clean, Groups: D v2 14% v4 40% diff +26% [-1%, +68%] (5 q)
+stated-and-clean, Rank: D v2 38% v4 83% diff +46% [-21%, +100%] (5 q)
+v4 11-19 vs D v2 12-03 (different day): D v2 42/57 = 74% | v4 27/47 = 57% | v4 − D v2 = -16% [95% CI -34%, +1%] (21 questions)
+D v2 TR15 applicable 0 TR13 applicable 0
+v4 TR15 applicable 0 TR13 applicable 0
+v4a TR15 applicable 3 TR13 applicable 3
+v4 failing options by trap set: [(('TR06',), 5), (('TR04',), 5), (('TR01',), 5), (('TR01', 'TR04'), 3), (('FACTOR', 'TR06'), 2), (('FACTOR', 'TR01', 'TR06'), 1), (('TR11',), 1), (('non-trap',), 1)]

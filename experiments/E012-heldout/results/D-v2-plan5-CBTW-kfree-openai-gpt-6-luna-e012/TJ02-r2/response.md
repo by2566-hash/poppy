@@ -1,0 +1,5 @@
+The dataset has no dollar-loss field, so it cannot establish whether monetary crash costs rose. I’m building complementary annual views of crash volume and recorded human harm, with the missing-value and year-coverage checks documented before calculating those outcomes.
+ANSWER:
+Crash-count framing: police-reported crashes fell from 203,742 in 2013 to 85,546 in 2025, so this volume measure declined but cannot show whether dollar costs rose ([chart](./out/option_1.png)).
+Injury framing: reported injuries fell from 55,128 to 49,634, a decline of 5,494, but these data do not measure monetary costs ([chart](./out/option_2.png)).
+Fatality framing: reported deaths fell from 297 to 229, a decline of 68, but this dataset cannot establish whether crashes became more costly in dollars ([chart](./out/option_3.png)).

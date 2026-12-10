@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "annual percentage of eligible crash records with at least one person injured or killed, calculated as eligible records with number_of_persons_injured > 0 or number_of_persons_killed > 0 divided by eligible records with both fields nonmissing",
+      "denominator": "eligible class crash records with nonmissing number_of_persons_injured and number_of_persons_killed; the same crash row may be in both classes",
+      "grouping": "calendar year and operational vehicle class (taxi vs. private-car proxy)",
+      "chart_type": "line chart",
+      "reason": "The share of crash records involving injury or death gives a direct, readable comparison of recorded crash severity by listed vehicle class.",
+      "probability": 0.55,
+      "answer": "Among 2025 crash records listing a taxi, 52.2% included an injury or death, versus 41.1% of records listing the private-car proxy; this does not establish which is safer per trip.",
+      "interpretation": "This framing compares, for each calendar year 2013–2025, the share of NYC police-reported crash rows with number_of_persons_injured > 0 or number_of_persons_killed > 0, grouping as Taxi when any of five vehicle type codes contains TAXI and as Private-car proxy when any contains SEDAN, PASSENGER VEHICLE, or SPORT UTILITY VEHICLE; taxi code values themselves are not mapped as cars, but separate code values can place one row in both groups. In 2025 the taxi-listed share is 52.2% and the proxy share is 41.1%, making this a defensible comparison of injury-or-death involvement among recorded crashes, but it does not measure safety per trip or attribute all harm in a crash to the taxi or car. The check found 5 taxi-class and 29 proxy-class rows with either summed outcome missing, which are excluded; rows qualify when any of the five type fields matches, while other missing type fields do not disqualify them, and all full calendar years are retained despite vehicle_type_code1 missing/default share changing from 2.660904% in 2015 to 0.583532% in 2017 and its PASSENGER VEHICLE label count falling from 112,947 in 2015 to 0 in 2017 as SEDAN/SPORT UTILITY VEHICLE labels rise from 136 to 190,659. The check also shows the 2019–2020 taxi denominator falls from 15,879 to 5,749 crash rows (10,130 fewer) and the proxy denominator from 195,438 to 103,649 (91,789 fewer), so a change in the plotted share across those years can come from the changing crash-record denominator and not the outcome, and should be read with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "annual number of persons injured plus persons killed per 100 eligible crash records",
+      "denominator": "eligible class crash records with nonmissing number_of_persons_injured and number_of_persons_killed; the same crash row may be in both classes",
+      "grouping": "calendar year and operational vehicle class (taxi vs. private-car proxy)",
+      "chart_type": "line chart",
+      "reason": "Counting all recorded injuries and deaths per crash record captures casualty burden, including multiple people harmed in a single crash.",
+      "probability": 0.45,
+      "answer": "In 2025 taxi-listed crash records had 70.2 people injured or killed per 100 records, compared with 56.6 for the private-car proxy, but the data cannot compare per-trip safety.",
+      "interpretation": "This framing compares, for each calendar year 2013–2025, the sum of number_of_persons_injured and number_of_persons_killed per 100 eligible NYC police-reported crash rows, grouping as Taxi when any of five vehicle type codes contains TAXI and as Private-car proxy when any contains SEDAN, PASSENGER VEHICLE, or SPORT UTILITY VEHICLE; taxi code values themselves are not mapped as cars, but separate code values can place one row in both groups. In 2025 the taxi-listed class has 70.2 injured or killed people per 100 crash records versus 56.6 for the proxy, a defensible measure of recorded casualty burden per crash record, but the people harmed are not attributed to a particular vehicle and this is not safety per trip. The check found 5 taxi-class and 29 proxy-class rows with either summed outcome missing, which are excluded; rows qualify when any of the five type fields matches, while other missing type fields do not disqualify them, and all full calendar years are retained despite vehicle_type_code1 missing/default share changing from 2.660904% in 2015 to 0.583532% in 2017 and its PASSENGER VEHICLE label count falling from 112,947 in 2015 to 0 in 2017 as SEDAN/SPORT UTILITY VEHICLE labels rise from 136 to 190,659. The check also shows the 2019–2020 taxi denominator falls from 15,879 to 5,749 crash rows (10,130 fewer) and the proxy denominator from 195,438 to 103,649 (91,789 fewer), so a change in casualties per 100 records across those years can reflect the changing denominator and not the outcome, and should be read with that caution."
+    }
+  ]
+}

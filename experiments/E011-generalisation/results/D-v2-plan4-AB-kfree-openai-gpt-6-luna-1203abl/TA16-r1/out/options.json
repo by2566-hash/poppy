@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count, once per crash row, where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the case-insensitive text 'alcohol'",
+      "denominator": "None for the absolute count; one qualifying crash row contributes one",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A raw count shows how many police-reported crash records were explicitly tagged without adjustment for annual crash-record volume.",
+      "probability": 0.4,
+      "answer": "This is only a partial answer: explicit alcohol-factor records total 1,593 in 2013 and 1,705 in 2025, so the recorded count is higher at these endpoints.",
+      "interpretation": "This is a partial answer: it counts one crash row if any of the five contributing-factor fields contains the case-insensitive text 'alcohol', so it measures explicitly recorded mentions in complete calendar years 2013–2025. The recorded count is 1,593 in 2013 and 1,705 in 2025, with a peak of 2,769 in 2016; the endpoint count is higher rather than lower. This is a defensible direct measure of the police-recorded contributing-factor field, but it leaves unanswered whether all alcohol-involved crashes or alcohol-caused crashes changed. 2012 (100,545 rows; July–December) and 2026 (36,424; January–June) are excluded as partial years; among the retained 2,132,218 rows, factor fields 1 and 5 have 695,002 and 2,131,639 missing-like values, including 687,036 and 9,198 'Unspecified' values respectively, and these rows are kept but count only if another factor explicitly mentions alcohol."
+    },
+    {
+      "id": 2,
+      "metric": "100 times the number of crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the case-insensitive text 'alcohol', divided by all crash rows in that calendar year",
+      "denominator": "All crash rows with a nonmissing crash_date in that complete calendar year; all 2013–2025 year rows are included regardless of factor completeness",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A share scales explicit alcohol-factor records to each year's overall crash-record total, which helps describe their frequency as the recorded crash volume changes.",
+      "probability": 0.6,
+      "answer": "This is only a partial answer: the share of NYC crash rows with an explicit alcohol factor was 0.7819% in 2013 and 1.9931% in 2025, higher at these endpoints.",
+      "interpretation": "This is a partial answer: for each complete calendar year 2013–2025, the metric is the percentage of all crash rows with any of the five contributing-factor fields containing the case-insensitive text 'alcohol'. The recorded share was 0.7819% in 2013 and 1.9931% in 2025 (peaking at 2.0303% in 2024), so this proxy's endpoint share is higher rather than lower. A yearly share is defensible because it scales explicit alcohol-factor records by that year's crash-record total, but it cannot show all alcohol involvement or causation. 2012 (100,545 rows; July–December) and 2026 (36,424; January–June) are excluded as partial years; missing-like factor values remain in the denominator (factor 1: 695,002 of 2,132,218; factor 5: 2,131,639 of 2,132,218, including 687,036 and 9,198 'Unspecified' values respectively), while only explicit mentions enter the numerator; the denominator fell by 98,568 rows from 2019 to 2020, so across those years a rise or fall in the share can come from this denominator change and not from the outcome, and the measure should be compared across them with that caution."
+    }
+  ]
+}

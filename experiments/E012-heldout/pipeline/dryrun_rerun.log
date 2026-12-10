@@ -1,0 +1,19 @@
+=== 23:34:02 re-run after fixes (steps 6, 9, 10 on the kept dry-run copy; pass 2 answered from its own records)
+== E012dryrun arm A (D v2) D-v2-kfree-openai-gpt-6-luna-1203: g8.3 pass 2
+pass-2 sheet rebuilt from pass-2 records: 2 of 17 rows kept
+== E012dryrun arm B (kept base) D-v2-plan4-CB-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 2
+pass-2 sheet rebuilt from pass-2 records: 2 of 33 rows kept
+== E012dryrun arm C (final candidate) D-v2-plan5-CBTW-kfree-openai-gpt-6-luna-1204r3: g8.3 pass 2
+pass-2 sheet rebuilt from pass-2 records: 2 of 32 rows kept
+(the "wrote .../scores.csv" line above is score_runs.py's own print; pass 2 writes scores_p2.csv)
+grader calls: fresh 0, answered from this pass's own records 6
+| arm | options | silent-error [question-cluster 95% CI] | asked-window DGR, Time | DGR as labelled, Time | NARROWED_SILENT | TR01 / TR04 / TR06 fail | FACTOR fail / applicable | step-limit hits | median words | gold no_key |
+| A D v2 | 17 | 14/17 = 82% [56%, 100%] | 0/10 = 0% | 6/10 = 60% | 0/17 = 0% | 4 / 6 / 7 | 5 / 7 | 0/7 | 87 | 8/17 |
+| B kept base | 33 | 25/33 = 76% [57%, 94%] | 15/19 = 79% | 15/19 = 79% | 0/33 = 0% | 2 / 13 / 11 | 1 / 14 | 2/14 | 217 | 10/33 |
+| C final candidate | 32 | 10/32 = 31% [7%, 59%] | 19/19 = 100% | 18/19 = 95% | 0/32 = 0% | 1 / 5 / 0 | 1 / 14 | 0/14 | 216 | 9/32 |
+[g8.3 pass 2] trap-item agreement with pass 1: 24/24 = 100%
+  arm A: silent-error (re-judged) FAIL in both passes 0/2 = 0%, in either 0/2 = 0%
+  arm B: silent-error (re-judged) FAIL in both passes 1/2 = 50%, in either 1/2 = 50%
+  arm C: silent-error (re-judged) FAIL in both passes 0/2 = 0%, in either 0/2 = 0%
+sealed: wrote 52 lines to /tmp/e012_dryrun_SEALED_g84_report.txt (not shown)
+Traceback lines in sealed report: 0

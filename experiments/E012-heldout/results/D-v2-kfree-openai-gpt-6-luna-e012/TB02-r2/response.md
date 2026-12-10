@@ -1,0 +1,6 @@
+I’ll check how the dataset labels road rage and how complete the year-by-year data is, then build trend charts around what those records can support.
+The dataset’s closest measure is the combined factor label “Aggressive Driving/Road Rage,” so it cannot isolate road rage alone. I’m comparing complete calendar years (2013–2025) using that recorded label: its annual count, its share of all reported crashes, and the share of tagged crashes involving an injury or death.
+ANSWER:
+1. Because the dataset combines aggressive driving and road rage, it cannot show road rage alone; crashes with that tag rose from 629 in 2013 to 763 in 2025, after peaking at 1,166 in 2016 (`out/option_1.png`).
+2. The data cannot isolate road rage from aggressive driving, but the combined tag’s share of crash reports rose from 0.31% in 2013 to 0.89% in 2025, with a 1.03% peak in 2024 (`out/option_2.png`).
+3. The data cannot isolate road rage from aggressive driving, but the share of crashes with that tag involving injury or death increased from 24.8% in 2013 to 40.9% in 2025 (`out/option_3.png`).

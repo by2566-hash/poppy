@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "percentage of eligible reported crash rows with at least one person injured or killed",
+      "denominator": "reported crash rows dated in complete calendar years 2013–2025 with non-missing values for both number_of_persons_injured and number_of_persons_killed, grouped by day type",
+      "grouping": "weekend (Saturday or Sunday) versus weekday (Monday through Friday); missing crash dates are counted separately in checks and excluded from day-type comparison",
+      "chart_type": "bar chart",
+      "reason": "A crash-level share of crashes with any recorded injury or death is a broad and interpretable measure of severity among reported crashes.",
+      "probability": 0.65,
+      "answer": "Partly answerable: among eligible 2013–2025 reported crashes, 25.40% of weekend crashes versus 24.40% of weekday crashes involved at least one person injured or killed.",
+      "interpretation": "Only partly: this compares crash-level severity, not whether weekend driving is riskier per trip or mile, and defines the outcome as at least one recorded injury or death. In complete calendar years 2013–2025, 25.40% of weekend crashes (138,672/545,914) and 24.40% of weekday crashes (387,088/1,586,262) involved an injured or killed person, a defensible broad severity comparison that does not indicate clinical injury severity or traffic exposure. The final plan excludes the 100,545 rows in partial 2012 and 36,424 rows in partial 2026, and excludes 42 of 2,132,218 valid-date rows in 2013–2025 because injury/death counts are missing (18 injured-field missing and 36 killed-field missing, with 12 rows overlapping); there are no missing dates, and unknown outcomes are excluded rather than counted as zero. Among neighboring final years the eligible crash-row count fell by 98,569, from 211,486 in 2019 to 112,917 in 2020, so a change in the pooled share across those years can come from this denominator change rather than the outcome and should be interpreted with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "percentage of eligible reported crash rows with at least one person killed",
+      "denominator": "reported crash rows dated in complete calendar years 2013–2025 with non-missing number_of_persons_killed, grouped by day type",
+      "grouping": "weekend (Saturday or Sunday) versus weekday (Monday through Friday); missing crash dates are counted separately in checks and excluded from day-type comparison",
+      "chart_type": "bar chart",
+      "reason": "A fatal-crash share offers a stricter, less ambiguous severity threshold when the dataset has no graded serious-injury field.",
+      "probability": 0.35,
+      "answer": "Partly answerable: fatal crashes were 0.187% of eligible weekend crashes versus 0.142% of eligible weekday crashes in 2013–2025.",
+      "interpretation": "Only partly: the chart answers a narrow fatality-based version of serious crashes, but cannot compare risk per trip or mile and misses serious nonfatal injury. In complete calendar years 2013–2025, 0.187% of weekend crashes (1,023/545,914) and 0.142% of weekday crashes (2,248/1,586,268) were fatal, making fatality a defensible stringent severity threshold while leaving nonfatal injury severity and traffic exposure unanswered. The final plan excludes the 100,545 rows in partial 2012 and 36,424 rows in partial 2026, and excludes 36 of 2,132,218 valid-date rows in 2013–2025 with a missing death count; no dates are missing, and unknown death counts are excluded rather than treated as nonfatal. Among neighboring final years the eligible crash-row count fell by 98,569, from 211,486 in 2019 to 112,917 in 2020, so a change in the pooled share across those years can come from this denominator change rather than the outcome and should be interpreted with that caution."
+    }
+  ]
+}

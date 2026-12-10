@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare the share of recorded crashes with pedestrian injury or death by time category, but it lacks pedestrian exposure and cannot establish per-person or per-trip danger",
+    "metric": "Pedestrian-injury-or-death crash share: crash rows with number_of_pedestrians_injured > 0 or number_of_pedestrians_killed > 0 divided by eligible crash rows",
+    "denominator": "Eligible police-reported crash rows with both pedestrian outcome fields recorded, expressed as a percentage within each time category",
+    "population": "Police-reported NYC motor-vehicle crash rows in the selected years with assignable time category and both pedestrian outcome fields recorded; each crash row contributes once to the denominator",
+    "filters": ["Use valid crash_date and crash_time to assign a year and time category", "Initially consider all years represented in the file; inspect edge-year coverage before finalizing", "Exclude rows with a missing pedestrian injury or death field because the numerator status is unknown"],
+    "years": "All calendar years represented in the file, subject to excluding any partial edge years after the coverage check",
+    "grouping": "Four mutually exclusive categories by night-start weekday and clock time: weekend late night (Friday, Saturday, or Sunday 22:00-23:59 and the following 00:00-03:59); weekend other (Saturday/Sunday 04:00-21:59); weekday late night (Monday-Thursday 22:00-23:59 and following 00:00-03:59); weekday other (Monday-Friday 04:00-21:59). Hours 00:00-03:59 are assigned to the preceding night's weekday."
+  },
+  "data_check": {
+    "file": "./out/check_2.csv",
+    "findings_and_decisions": [
+      "Observed crash dates run from 2012-07-01 through 2026-06-11. Exclude partial edge years 2012 (100545 rows) and 2026 (36424 rows); retain full observed calendar-year spans 2013-2025 (2132218 rows before missing-value filters).",
+      "Within 2013-2025, crash_time is NULL on 0 rows, pedestrians-injured is NULL on 0 rows, and pedestrians-killed is NULL on 0 rows; retain all rows in these years. crash_date is NULL on 0 file rows. Typed DATE/TIME columns do not admit impossible date/time values; 23787 valid 00:00 timestamps are retained rather than assumed to be missing/default values.",
+      "The file's date endpoints establish observed full-year spans but do not establish equal completeness or pedestrian exposure within years; no injury/death values or sums were computed in this check."
+    ],
+    "change": "Narrow the planned years to 2013-2025 because 2012 and 2026 are partial edge years; retain all otherwise eligible rows because checked time/outcome missingness is zero."
+  },
+  "final_plan": {
+    "answerability": "partly: the file can compare the proportion of reported crashes with a pedestrian injury or death across time categories, but cannot establish per-pedestrian, per-trip, or exposure-adjusted danger",
+    "metric": "Pedestrian-injury-or-death crash share = count of eligible crash rows with number_of_pedestrians_injured > 0 or number_of_pedestrians_killed > 0 divided by all eligible crash rows in that category",
+    "denominator": "Count of eligible police-reported crash rows in the same time category; reported as a percentage",
+    "population": "Police-reported NYC motor-vehicle crash rows dated 2013-2025, with non-NULL crash_time and both pedestrian outcome fields recorded; each crash row contributes once to the denominator",
+    "filters": ["Keep 2013-2025 inclusive; exclude partial edge years 2012 and 2026", "Require non-NULL crash_time and non-NULL number_of_pedestrians_injured and number_of_pedestrians_killed; the check found zero such missing rows in selected years", "Retain midnight records as valid clock times"],
+    "years": "2013-2025 inclusive (full observed calendar-year date spans; this does not prove complete reporting within each year)",
+    "grouping": "Four mutually exclusive categories by night-start weekday and clock time: weekend late night (Friday, Saturday, or Sunday 22:00-23:59 and the following 00:00-03:59); weekend other (Saturday/Sunday 04:00-21:59); weekday late night (Monday-Thursday 22:00-23:59 and following 00:00-03:59); weekday other (Monday-Friday 04:00-21:59). Hours 00:00-03:59 are assigned to the preceding night's weekday.",
+    "limitations": "This is the share of police-reported motor-vehicle crash rows involving recorded pedestrian injury or death, not the probability of harm per pedestrian, trip, or hour of pedestrian exposure. The partial 2012 and 2026 edge years are excluded; selected years span 2013-2025, but equal within-year reporting completeness is not established. The check found no NULL time or pedestrian outcome fields in selected years, so none were removed; 23787 midnight time records were treated as valid."
+  }
+}

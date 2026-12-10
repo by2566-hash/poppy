@@ -1,0 +1,3 @@
+ANSWER:
+The data cannot establish safety per trip, but in 2025 the share of crashes with reported injury or death was 52.2% for taxi-code crashes versus 41.1% for the passenger-car body-type proxy ([chart](./out/option_1.png)).
+The data cannot establish safety per trip, but in 2025 crashes averaged 0.702 reported injured or killed people per taxi-code crash versus 0.566 per passenger-car body-type-proxy crash ([chart](./out/option_2.png)).

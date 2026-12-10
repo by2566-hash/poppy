@@ -1,0 +1,24 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: it can identify streets with the largest recorded casualty burden, but not individual risk without traffic or pedestrian exposure data",
+    "metric": "sum of recorded persons injured plus persons killed",
+    "denominator": "casualty count; no rate denominator",
+    "population": "police-reported motor vehicle crashes in Manhattan in every calendar year represented in the file",
+    "filters": ["borough equals Manhattan", "rows with either summed outcome missing are excluded from the casualty sum"],
+    "years": "all calendar years represented in crash_date; assess partial edge years in the data check",
+    "grouping": "on_street_name; missing, blank, or unknown-like street names shown as an Unknown street group",
+    "data_check_interpretation": "The selected 2013-2025 window has 2,132,218 crash rows, of which 659,713 (30.9402%) lack a usable borough and are excluded by the Manhattan filter; 322,466 rows are identified as Manhattan. Street name is missing, blank, or unknown-like on 69,575 Manhattan rows (21.5759%), and two more values are impossible numeric-only labels; retain all 69,577 (21.5765%) as Unknown street. The two outcome fields have 3 missing injury values and 6 missing death values; changed the initial plan to retain those crash rows and sum each field from its available values, rather than dropping the rows, and disclose that missing values are not treated as zero. No street name equals the default value 0, and no crash dates are missing. Changed the initial all-years scope to complete calendar years 2013-2025; partial 2012 and 2026, with 20,720 and 5,299 Manhattan rows respectively, are excluded to avoid comparing a partial year with full years.",
+    "limitations": "Police-reported crash/casualty burden is not an exposure-adjusted risk rate; on_street_name does not identify a specific segment or intersection. About 21.6% of Manhattan rows have no usable street name, and 2012 and 2026 are partial years and excluded. Missing outcome values are omitted from their respective sums."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies named streets with the largest recorded casualty burden, but the data cannot establish risk per trip, vehicle, pedestrian, or mile",
+    "metric": "sum of nonmissing number_of_persons_injured and number_of_persons_killed values, pooled across crashes",
+    "denominator": "casualty count; no rate denominator or exposure adjustment",
+    "population": "police-reported crashes with borough Manhattan and crash_date in 2013-2025 inclusive",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "borough equals Manhattan", "retain crashes with missing outcomes; each missing outcome contributes no value to that field's sum"],
+    "years": "2013-2025 inclusive, full calendar years by observed date endpoints; partial 2012 and 2026 excluded",
+    "grouping": "trimmed, case-normalized on_street_name; blank, unknown-like, default, or impossible numeric-only values are pooled as Unknown street and shown separately, not ranked as a named street; rank the top 10 named groups",
+    "data_check_interpretation": "Among 2,132,218 rows in 2013-2025, 659,713 (30.9402%) have missing borough and are excluded because they cannot be assigned to Manhattan; 322,466 are Manhattan crashes. Of Manhattan rows, 69,575 (21.5759%) have missing, blank, or unknown-like street names and two more have impossible numeric-only names; retain all 69,577 (21.5765%) in an Unknown street group. Three injury values and six death values are missing; rows remain, and missing values are omitted independently from the corresponding sum rather than assumed to be zero. No street name equals the default value 0, and there are no missing crash dates. Changed the initial all-years scope to complete years 2013-2025 and exclude partial 2012 and 2026 (20,720 and 5,299 Manhattan rows, respectively).",
+    "limitations": "This is a 2013-2025 cumulative recorded casualty burden, not an exposure-adjusted danger rate; roads with more traffic or more years/length represented can accumulate more casualties. on_street_name is a reported street label, not a specific segment or intersection. 69,577 Manhattan crashes (21.5765%) have no usable street label and are shown only as Unknown street; 659,713 rows with missing borough are outside the Manhattan population. Three injury and six death outcomes are missing and omitted from their respective sums. Partial 2012 and 2026 are excluded."
+  }
+}

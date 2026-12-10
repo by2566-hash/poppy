@@ -1,0 +1,34 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the dataset cannot compare rainy and non-rainy conditions or estimate crash risk, but it can show annual prevalence of crashes with reported injury or death as context",
+    "metric": "share of police-reported crash rows with at least one person injured or killed",
+    "denominator": "all police-reported crash rows in the same calendar year with a known injury and death count",
+    "population": "all police-reported NYC motor vehicle crashes in 2013-2025 for which number_of_persons_injured and number_of_persons_killed are both known",
+    "filters": "crash_date from 2013-01-01 through 2025-12-31; exclude rows missing either summed count",
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year of crash_date",
+    "outcome_definition": "a crash row is counted in the numerator if number_of_persons_injured > 0 or number_of_persons_killed > 0"
+  },
+  "data_check": {
+    "check_file": "out/check_2.csv",
+    "findings": "The 2013-2025 date range contains 2,132,218 rows; for every planned year, first and last observed crash_date are January 1 and December 31. number_of_persons_injured is missing on 18 rows and number_of_persons_killed on 36 rows; 42 unique rows have either count missing, with a maximum of 19 such rows in 2017. Per-year missing shares are tiny (at most 0.0048% for injured and 0.0069% for killed); neither count column has a negative value in any planned year.",
+    "implications_and_decisions": "The chosen complete-count population excludes 42 rows, leaving 2,132,176 rows; keep only rows with both counts known, and disclose the exclusion. No negative count values need exclusion. The small per-year missing shares do not indicate a sharp change in recording across years, so retain all planned years. The data has no weather or exposure variable, so this severity-related share is only context and not rainy-weather risk.",
+    "decisions": {
+      "number_of_persons_injured": "exclude rows where missing; all other rows retained",
+      "number_of_persons_killed": "exclude rows where missing; all other rows retained",
+      "negative injury/death counts": "none found; no exclusion",
+      "crash_date": "keep rows with dates in 2013-2025; no missing dates among rows in the file"
+    }
+  },
+  "final_plan": {
+    "can_answer_question": "partly: rain-related risk cannot be assessed; the annual share of crash rows with reported injury or death is contextual information only",
+    "metric": "share of eligible crash rows with at least one person injured or killed",
+    "denominator": "police-reported crash rows in each year where number_of_persons_injured and number_of_persons_killed are both non-NULL",
+    "population": "police-reported NYC motor vehicle crashes dated 2013-2025 with both person injury and death counts known",
+    "filters": "crash_date >= 2013-01-01 and crash_date < 2026-01-01; exclude a row if either number_of_persons_injured or number_of_persons_killed is NULL",
+    "years": "2013-2025 inclusive; all years have date values spanning the calendar-year boundaries",
+    "grouping": "calendar year derived from crash_date",
+    "outcome_definition": "count a crash row in the numerator when number_of_persons_injured > 0 or number_of_persons_killed > 0; zero in both means no reported injury or death",
+    "limitations": "The data has no weather conditions or exposure denominator such as traffic volume or travel; this crash-severity share cannot show whether rain raises the chance of a crash or establish a causal effect. It excludes 42 rows with at least one missing injury/death count."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: can compare recorded fatality burden by crash ZIP, but not fatality risk per resident, traveler, or crash exposure",
+    "metric": "sum of number_of_persons_killed across police-reported crashes",
+    "denominator": "no denominator; raw sum of reported deaths",
+    "population": "police-reported crashes with a nonmissing number_of_persons_killed, grouped by ZIP code",
+    "filters": [],
+    "years": "all calendar years represented in the file; endpoint completeness to be checked",
+    "grouping": "ZIP code, with missing or invalid ZIP values considered for an explicit unknown group"
+  },
+  "data_check_meaning_and_decisions": {
+    "rows_and_years": "The initial all-years check identified 2012 as partial (2012-07-01 through 2012-12-31; 100545 rows) and 2026 as partial (2026-01-01 through 2026-06-11; 36424 rows). Years 2013-2025 have recorded date bounds spanning the calendar year. Keep only 2013-2025 so the comparison period is not diluted by partial endpoint years.",
+    "zip_code": "In 2013-2025, 660026 of 2132218 dated crash rows (31.0%) have a missing, unknown, or non-five-digit ZIP value; 0 rows use 0 or 00000. Exclude those unassignable rows rather than treat them as a ZIP, and group retained rows by five-digit ZIP. There are 1472192 rows with a five-digit ZIP before excluding missing death values.",
+    "number_of_persons_killed": "36 rows in 2013-2025 have a missing death count (0.00169% of dated rows). Exclude those rows from fatality totals rather than impute them as zero; the final population requires a nonmissing death count.",
+    "crash_date": "No rows have a missing crash_date; all retained rows can be assigned to a planned year."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP with the greatest reported fatality burden during the selected years, but cannot identify fatality risk per resident, traveler, or crash exposure",
+    "metric": "sum of number_of_persons_killed across police-reported crashes in calendar years 2013-2025",
+    "denominator": "no denominator; raw sum of reported deaths",
+    "population": "police-reported crashes dated 2013-2025 with a five-digit ZIP code and nonmissing number_of_persons_killed",
+    "filters": ["crash_date year is 2013-2025", "zip_code is a five-digit numeric string", "number_of_persons_killed is nonmissing"],
+    "years": "complete calendar years 2013-2025 by observed date bounds; excludes partial 2012 and 2026",
+    "grouping": "five-digit ZIP code",
+    "chart_population_display": "top 10 ZIP codes by summed number_of_persons_killed",
+    "limitations": "The reported death total is burden, not fatality risk per person, traveler, vehicle-mile, or road-mile. 660026 (31.0%) of dated rows in 2013-2025 have missing, unknown, or non-five-digit ZIP values and are excluded; 0 use 0 or 00000. 36 rows (0.00169%) have missing death counts and are excluded from fatality totals. 2012 (100545 rows) and 2026 (36424 rows) have partial observed date coverage and are excluded. Five-digit format is a syntactic ZIP check, not an independent validation that each ZIP is geographically within NYC."
+  }
+}

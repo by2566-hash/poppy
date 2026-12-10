@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crash rows with any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value containing 'alcohol' (case-insensitive).",
+      "denominator": "Count of all police-reported crash rows in each calendar year, used as the reference population; the metric is a count, not a rate.",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "An annual count directly describes the volume of crashes with alcohol explicitly recorded as a contributing factor.",
+      "probability": 0.5,
+      "answer": "The recorded-alcohol crash count was lower in 2025 than in 2017 (1,705 versus 2,675, down 970 reports), though the decline was not steady.",
+      "interpretation": "This framing answers whether the absolute number of police-reported crashes with alcohol explicitly recorded as a contributing factor went down: it fell from 2,675 in 2017 to 1,705 in 2025, with an interim low of 1,627 in 2020 and later recovery. Each crash is counted once if any of its five contributing-factor fields contains 'alcohol' case-insensitively, the chart groups complete calendar years 2017-2025, and the annual count of all crash rows is the reference population rather than a rate denominator; this is a defensible measure of recorded crash burden but does not show all true alcohol involvement or an exposure-adjusted risk. The check file shows the largest neighboring annual-population change was a drop of 98,568 crash rows, from 211,486 in 2019 to 112,918 in 2020, so a change across those years can reflect a changed crash-row denominator rather than only a change in the measured outcome. I excluded partial 2012 (100,545 rows, July-December) and partial 2026 (36,424 rows, January-June), and omitted 2013-2016 because contributing_factor_vehicle_1 missing/Unspecified rose from 58.59% in 2013 to 27.96% in 2016; among retained years it still rises from 21.76% in 2017 to 26.44% in 2025, while factor fields 2-5 are missing/Unspecified in roughly 85-100% of rows, so rows lacking an explicit alcohol match do not enter the numerator and changes across retained years can reflect recording differences rather than only alcohol involvement."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share (percent) of police-reported crash rows with any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value containing 'alcohol' (case-insensitive).",
+      "denominator": "All police-reported crash rows in the same calendar year, including rows with missing or 'Unspecified' contributing-factor values.",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A share compares recorded alcohol-related crashes with the total volume of police-reported crashes in each year.",
+      "probability": 0.5,
+      "answer": "The recorded-alcohol share did not go down: it increased from 1.16% of crash reports in 2017 to 1.99% in 2025, peaking at 2.03% in 2024.",
+      "interpretation": "This framing answers whether the share of police-reported NYC crash rows with alcohol explicitly recorded as a contributing factor went down: it rose from 1.16% in 2017 to 1.99% in 2025 and peaked at 2.03% in 2024. The numerator counts each row once when any of the five factor fields contains 'alcohol' case-insensitively, the denominator is all crash rows including missing/'Unspecified' factor values, and years are complete calendar years 2017-2025; this normalization is defensible for comparing the recorded share but does not measure all alcohol involvement or risk per mile/trip. The check file shows the largest neighboring denominator change was a drop of 98,568 rows, from 211,486 in 2019 to 112,918 in 2020, so a share change across those years can arise from the denominator as well as the recorded-alcohol numerator. I excluded partial 2012 (100,545 rows, July-December) and partial 2026 (36,424 rows, January-June), and omitted 2013-2016 because contributing_factor_vehicle_1 missing/Unspecified rose from 58.59% in 2013 to 27.96% in 2016; in retained years it rises from 21.76% in 2017 to 26.44% in 2025 and factor fields 2-5 are missing/Unspecified in roughly 85-100% of rows, so rows without any explicit alcohol match remain in the denominator but not the numerator and changes across retained years can reflect recording differences rather than only alcohol involvement."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer": "partly — it can track the share of police-reported crashes with a distraction attribution, but not the underlying prevalence of distracted driving or whether distraction itself is worsening.",
+    "metric": "Annual percentage of all police-reported crashes with Driver Inattention/Distraction recorded in any of the five contributing-factor fields.",
+    "denominator": "All police-reported crash rows in that calendar year.",
+    "population": "All police-reported motor vehicle crashes in NYC in each calendar year.",
+    "filters": ["Use years with complete calendar-year coverage, subject to confirmation from the data check.", "Numerator includes a crash once if any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Driver Inattention/Distraction."],
+    "years": "All calendar years represented by crash_date, with incomplete boundary years to be assessed in the data check.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_decisions": {
+    "facts": "There are 2,269,187 rows with dates across 2012–2026 and no missing crash dates. 2012 is partial (100,545 rows from July 1 through December 31) and 2026 is partial (36,424 rows from January 1 through June 11); 2013–2025 are full years and contain 2,132,218 rows. On those final-plan rows, contributing_factor_vehicle_1 has 695,002 missing/unknown entries (687,036 are Unspecified; 7,966 NULL) and 2,074 unrecognized entries; the corresponding missing/unknown counts for fields 2–5 are 1,844,340, 2,121,456, 2,130,140, and 2,131,639, including 77, 5, 0, and 0 unrecognized entries. Per-field missing/unknown and invalid counts can overlap across crashes.",
+    "decisions": "Exclude the partial 2012 and 2026 years. Keep all dated 2013–2025 crash rows in the denominator; missing, Unspecified, or invalid factor entries do not become a distraction match, and their presence is disclosed as a source of under-recording. Count a crash once even if multiple factor slots match."
+  },
+  "final_plan": {
+    "can_answer": "partly — this measures police-reported crash attributions, not actual distracted-driving prevalence or whether distracted driving itself is getting worse.",
+    "metric": "Annual percentage of all police-reported crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Driver Inattention/Distraction after trimming and case-folding.",
+    "denominator": "All police-reported crash rows with nonmissing crash_date in complete calendar years 2013–2025; one row per crash.",
+    "population": "All police-reported motor vehicle crashes in NYC with a crash_date in a full calendar year from 2013 through 2025.",
+    "filters": ["Include only calendar years 2013–2025, which the data check found have full-year coverage; exclude partial 2012 and 2026.", "Numerator includes a crash once if any of its five contributing-factor fields, trimmed and case-folded, equals Driver Inattention/Distraction.", "Keep denominator rows with missing, Unspecified, or unrecognized factor entries; such entries do not count as a match."],
+    "years": "2013–2025 inclusive; complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_and_decisions": "The file has 2,132,218 dated crash rows in 2013–2025 and zero rows with missing crash_date; 2012 (100,545 rows, July–December) and 2026 (36,424 rows, January–June 11) are partial and excluded. The largest neighboring-year denominator change is 2019–2020, from 211,486 to 112,918 rows (down 98,568). Factor fields are often missing or defaulted to Unspecified: over final-plan years, field 1 has 695,002 missing/unknown entries (687,036 Unspecified), field 2 1,844,340 (1,495,174 Unspecified), field 3 2,121,456 (144,122 Unspecified), field 4 2,130,140 (33,484 Unspecified), and field 5 2,131,639 (9,198 Unspecified); missing entries across fields can overlap, and 2,074/77/5/0/0 entries respectively are unrecognized. Those rows remain in the denominator and cannot be counted as positive attribution unless another slot matches; this likely understates attributed shares when factors are not recorded.",
+    "limitations": "This is a police-recorded contributing-factor share, not direct evidence of actual distracted driving; 2012 and 2026 are partial and excluded. Missing, Unspecified, or unrecognized factor entries remain in the all-crash denominator but cannot match the numerator, and the all-crash denominator fell by 98,568 rows from 2019 to 2020, which can affect the annual share."
+  }
+}
