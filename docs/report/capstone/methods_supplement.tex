@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Methods, statistics and models: supplement to Silent Errors in LLM-Generated Crash Charts},pdfauthor={Bo Yu, Chloe He, Jintong Li}}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\topic}[1]{\multicolumn{2}{@{}l}{\large\bfseries #1}\\[3pt]\midrule}
+\newcommand{\entry}[2]{\textbf{#1}& #2\\[5pt]}
+\begin{document}
+{\small Silent Errors in LLM-Generated Crash Charts \hfill Bo Yu, Chloe He and Jintong Li}\par
+\section*{Appendix A. Methods, statistics and models}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.745\linewidth}@{}}
+\topic{Models}
+\entry{Generation and grading}{GPT-6 Luna generated charts, applied both rubric graders and inferred questions from charts. In the pilot, mimo-v2.6-flash finished 5/6 direct, 5/6 critique-and-revise and 2/6 self-check runs. Luna finished 6/6 in each condition.}
+\entry{Independent readers}{Claude Opus 5.5 adjudicated recording-change checks and labelled trend direction and scope. Readers worked independently against a frozen rule.}
+\entry{Embedding models}{Offline all-MiniLM-L6-v2 and all-mpnet-base-v2 embedded question pairs. MiniLM also scored the chart-to-question round trip.}
+\topic{Statistics}
+\entry{Paired differences}{Held-out silent-error rates pool chart options. Percentile bootstrap intervals used 4,000 draws of whole questions, retaining all configurations, options and repeats together.}
+\entry{Human agreement}{Wilson 95\% intervals below quantify the observed proportions on selected items. For failure versus other verdicts on 40 checks, single-pass agreement was 21/40 (52\%, 37--67), Cohen's $\kappa=0.21$, Gwet's AC1 $=0.06$. The revised grader gave 27/40 (68\%, 52--80), $\kappa=0.18$, AC1 $=0.47$. They passed 0/13 (0--23\%) and 9/13 (42--87\%) human-rated failures, respectively.}
+\entry{Recording checks}{On reporting policy, adjudication matched the auditor on 10/10 (72--100\%) versus 2/10 (6--51\%) for the rubric. On vehicle and factor recording the figures were 9/10 (60--98\%) and 4/10 (17--69\%). With a dominant label, $\kappa$ is unstable: the 9/10 result had $\kappa=0.00$ and AC1 $=0.89$.}
+\entry{Other audited labels}{Direction matched on 10/10 (72--100\%). Scope matched on 7/10 (40--89\%, $\kappa=0.47$, AC1 $=0.59$), the contributing-factor rubric on 7/10 (40--89\%) and other pitfall families on 8/10 (49--94\%).}
+\entry{Voting and repeatability}{The revised grader restated 76 development items (44 distinct texts, 13 families). A pass required a supporting quotation. Three passes voted. Without a majority, any FAIL yielded FAIL, otherwise NA. Re-grading the same evidence changed 21/156 verdicts (13\%) in a sample enriched for borderline items.}
+\entry{Rephrasing}{Each of six questions had original, casual and formal phrasings and three runs per phrasing. Jaccard overlap is the size of the intersection of two reading sets divided by their union. Mean pairwise overlaps within/across phrasings in pilot order were 1.00/1.00, 0.81/0.82, 0.63/0.59, 0.42/0.53, 0.56/0.58 and 0.93/0.93.}
+\entry{Embedding discrimination}{Cosine distance is one minus cosine similarity. AUC counts how often a paraphrase is closer than a comparison pair, with half credit for ties. Both models had AUC 1.000 against unrelated pairs. Against one-field changes, MiniLM scored 0.853 [0.75,0.97] and mpnet 0.729 [0.69,0.79], using 2,000 bootstrap draws over six base questions.}
+\bottomrule
+\end{tabular}
+
+\newpage
+{\small Silent Errors in LLM-Generated Crash Charts \hfill Appendix A, continued}\par\medskip
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.745\linewidth}@{}}
+\topic{Question sets and side experiments}
+\entry{Early baselines}{In a smoke test, two agents each flagged none of four known data pitfalls. In a wider baseline, one used a single reading on three of seven questions and made misleading claims. All nine enumerated options on the Brooklyn pilot question omitted the missing-location pitfall.}
+\entry{Design}{Six pilot questions preceded 21 generalisation questions, later reused for development (including seven selected for earlier failures). Ten held-out questions had references before final-prompt design. The separate embedding probe used 18 paraphrase pairs, 57 one-field pairs from 19 model-drafted neighbours not yet checked by hand, and 135 unrelated pairs.}
+\entry{Chart-only round trip}{PCF-v4 generated one run on each of 20 clear SQL-validated questions without pitfall items or grading. Fresh Luna sessions inferred a question from the top chart, with titles visible and no tool calls. MiniLM similarity had mean 0.905, median 0.912 and range 0.788--0.981. The lowest pair was faithful. No threshold was set.}
+\entry{Number derivability}{Of 307 numbers tested, 99\% were derivable. All four flags were false positives. Three known errors escaped because the value could be derived using the wrong base or label.}
+\entry{Four gap hypotheses}{For 54 omissions versus 133 matched disclosures, median distance was five events in both groups. Only 1/54 omission cases reached the step limit (median steps 23 versus 32). The finding was visible in 51/54 versus 131/133. An explicit instruction distinguished groups: omissions were 46/63 (73\%, 61--82) without it and 8/124 (6\%, 3--12) with it. The comparison was observational.}
+\entry{Admission and fixes}{A component needed general wording, support from ablation, no more than ten points lost on requested-years direction and success on a held-out set frozen before design. A required caveat field changed direction by $-17$ points [$-32,0$] and added a median 327 words. Reinserting findings lacked evidence for a distance effect. A same-model critic risked changing verdicts and encouraging hedging. A code check that requests one revision remains untested.}
+\bottomrule
+\end{tabular}
+
+\subsection*{Design-change log}
+\small
+\begin{tabular}{@{}p{.19\linewidth}p{.34\linewidth}p{.425\linewidth}@{}}
+\toprule Direction & Finding & Led to\\ \midrule
+Evaluation to agent & Findings in traces went unwritten. & Plan--Check--Finalize.\\
+& The profile missed forms of missingness. & Inspect missing values in any form.\\
+& The agent withheld supported directions. & Remove the partial-answer guard.\\
+& Recording-change failures persisted. & Require a written recording-change disclosure.\\
+& Some detected findings went unwritten. & Test a structured caveat field.\\
+& The answer shortened the requested period. & Preserve the requested years in the wording.\\
+& The caveat field breached the direction tolerance. & Reject the field.\\ \midrule
+Agent to evaluation & The check file supplied coverage facts. & Accept the check file as a numeric source.\\
+& The 2020 drop was visible, its cause uncertain. & Revise what a reporting-change disclosure must establish.\\
+& Calendar and unit numbers drew false flags. & Revise scoring after seeing the results.\\
+& Silent-error scoring missed withheld answers. & Measure whether the agent states a direction.\\
+& Adequate disclosures lacked exact reference numbers. & Add rule-based blind adjudication.\\
+& Disclosure wording allowed narrower years. & Measure requested-years direction and scope.\\
+\bottomrule
+\end{tabular}
+\end{document}

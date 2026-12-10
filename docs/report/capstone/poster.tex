@@ -1,0 +1,205 @@
+\documentclass{article}
+\usepackage[paperwidth=36in,paperheight=24in,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When can we trust an AI-generated crash chart?},pdfauthor={Bo Yu, Chloe He, Jintong Li}}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{172F3E}
+\definecolor{muted}{HTML}{425963}
+\definecolor{baseline}{HTML}{525F68}
+\definecolor{checked}{HTML}{1D486D}
+\definecolor{final}{HTML}{006D62}
+\definecolor{guard}{HTML}{A44B1D}
+\definecolor{rulegrey}{HTML}{C7D6D6}
+\definecolor{track}{HTML}{DAE4E5}
+\definecolor{herobg}{HTML}{EEF7F5}
+\definecolor{casebg}{HTML}{F2F5F6}
+\definecolor{softblue}{HTML}{ECF2F7}
+\definecolor{rowfill}{HTML}{FAFCFB}
+\definecolor{footer}{HTML}{EAF0F0}
+\setlength\unitlength{1bp}
+% Positions are measured from the top-left trim corner, in physical PDF points.
+\newcommand{\atxy}[3]{\put(#1,-#2){#3}}
+\newcommand{\face}[2]{\sffamily\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\labelat}[6]{\atxy{#1}{#2}{\makebox[0pt][l]{\face{#3}{#3}\color{#4}#5#6}}}
+\newcommand{\centerat}[6]{\atxy{#1}{#2}{\makebox[0pt][c]{\face{#3}{#3}\color{#4}#5#6}}}
+\newcommand{\block}[7]{\atxy{#1}{#2}{\parbox[t]{#3bp}{\raggedright\hyphenpenalty=10000\face{#4}{#5}\color{#6}#7\par}}}
+\newcommand{\rect}[5]{\atxy{#1}{#2}{\color{#5}\rule[-#4bp]{#3bp}{#4bp}}}
+\newcommand{\dotat}[4]{\atxy{#1}{#2}{\color{#4}\pdfliteral{q #3 0 0 #3 0 0 cm .5 0 m .5 .276 .276 .5 0 .5 c -.276 .5 -.5 .276 -.5 0 c -.5 -.276 -.276 -.5 0 -.5 c .276 -.5 .5 -.276 .5 0 c f Q}}}
+\newcommand{\panelmark}[3]{\dotat{#1}{#2}{43}{ink}\centerat{#1}{\number\numexpr#2+9\relax}{25}{white}{\bfseries}{#3}}
+\newcommand{\heading}[5]{\panelmark{#1}{\number\numexpr#2-15\relax}{#3}\labelat{\number\numexpr#1+38\relax}{#2}{45}{ink}{\bfseries}{#4}#5}
+\newcommand{\statusicon}[3]{\atxy{#1}{#2}{\pdfliteral{q 2.9 w 1 J 1 j #3 Q}}}
+\newcommand{\passicon}[2]{\statusicon{#1}{#2}{0 .42 .38 RG 0 4 m 6 -2 l 17 12 l S}}
+\newcommand{\failicon}[2]{\statusicon{#1}{#2}{.20 .25 .29 RG 1 -1 m 14 12 l 1 12 m 14 -1 l S}}
+\newcommand{\minusval}{\textminus}
+
+\input{question_rows.tex}
+
+% The poster and submission report use exactly the same frozen table cells.
+\newcount\rowbaseline
+\newcount\rowparity
+\newcommand{\QuestionGroup}[1]{%
+  \advance\rowbaseline by 6
+  \labelat{716}{\the\rowbaseline}{23}{final}{\bfseries}{#1}%
+  \advance\rowbaseline by 33}
+\newcommand{\QuestionRow}[4]{%
+  \ifodd\rowparity\relax
+    \rect{704}{\number\numexpr\rowbaseline-24\relax}{1055}{32}{rowfill}%
+  \fi
+  \labelat{716}{\the\rowbaseline}{25}{ink}{}{#1}%
+  \centerat{1322}{\the\rowbaseline}{25}{baseline}{\bfseries}{#2}%
+  \centerat{1505}{\the\rowbaseline}{25}{checked}{\bfseries}{#3}%
+  \centerat{1682}{\the\rowbaseline}{25}{final}{\bfseries}{#4}%
+  \advance\rowparity by 1 \advance\rowbaseline by 33}
+% Artwork coordinates are scaled directly from the registered E012 report.json
+% marginal interval endpoints (no resampling). Text gives the registered rates.
+\newcommand{\ratemark}[5]{%
+  \atxy{#1}{#2}{\color{#5}\rule[-2.2bp]{#3bp}{4.4bp}}%
+  \atxy{#1}{#2}{\color{#5}\rule[-7bp]{2.7bp}{14bp}}%
+  \atxy{\number\numexpr#1+#3\relax}{#2}{\color{#5}\rule[-7bp]{2.7bp}{14bp}}%
+  \dotat{#4}{#2}{22}{#5}}
+\newcommand{\audbar}[4]{\rect{#1}{#2}{265}{8}{track}\ifnum#3>0 \rect{#1}{#2}{#3}{8}{#4}\else\dotat{#1}{\number\numexpr#2+4\relax}{8}{#4}\fi}
+
+\newcommand{\PosterPage}{\setlength{\unitlength}{1bp}%
+\rect{54}{46}{105}{6}{final}
+\labelat{180}{58}{26}{muted}{\bfseries}{NYU CENTER FOR DATA SCIENCE\enspace /\enspace PROJECT POPPY}
+\labelat{1205}{58}{27}{ink}{}{Bo Yu\enspace ·\enspace Chloe He\enspace ·\enspace Jintong Li}
+% Original transparent partner mark, extracted from the project midterm title slide.
+\atxy{2333}{146}{\includegraphics[width=197bp]{figures/99p-labs.png}}
+\labelat{52}{166}{94}{ink}{\bfseries}{When can we trust an AI-generated crash chart?}
+\labelat{57}{235}{34}{ink}{}{On nine new questions, \textbf{38\%} of the final agent's chart options had a silent error, vs.\ \textbf{70\%} without yearly checks and disclosure, and \textbf{63\%} for a baseline.}
+% Reserved for the QR code (teammate): x 2440--2530, y 155--255, below the 99P logo. Keep the subtitle ending left of x 2420.
+\rect{54}{267}{2482}{2.5}{ink}
+
+% 1. A motivating case, with the change in recorded counts shown on a common scale.
+\heading{77}{343}{1}{Counts can mislead}{}
+\block{55}{400}{560}{30}{39}{ink}{A chart option is a chart plus its written answer. A silent error is a misleading option that still looks complete.}
+\labelat{56}{552}{25}{muted}{\bfseries}{NYC crashes recorded by police}
+\labelat{56}{614}{30}{ink}{\bfseries}{2019}
+\rect{160}{589}{256}{25}{muted}
+\labelat{432}{614}{30}{ink}{\bfseries}{211,486}
+\labelat{56}{670}{30}{ink}{\bfseries}{2020}
+\rect{160}{645}{137}{25}{muted}
+\labelat{315}{670}{30}{ink}{\bfseries}{112,918}
+\block{55}{736}{568}{29}{38}{ink}{Damage-only reports fell 52\% and injury reports 27\%. Counts alone cannot say why.}
+\rect{55}{888}{563}{2}{rulegrey}
+
+% 2. A connected workflow, followed by a key to the three tested configurations.
+\heading{77}{964}{2}{How the agent works}{}
+\rect{73}{1014}{3}{288}{rulegrey}
+\dotat{74}{1014}{17}{final}
+\labelat{103}{1025}{31}{ink}{\bfseries}{Plan}
+\block{103}{1064}{513}{29}{35}{ink}{Pick readings (ways to read the question), denominators and years.}
+\dotat{74}{1152}{17}{final}
+\labelat{103}{1163}{31}{ink}{\bfseries}{Check}
+\block{103}{1203}{508}{29}{35}{ink}{Trace missing values and labels by year.}
+\dotat{74}{1292}{17}{final}
+\labelat{103}{1303}{31}{ink}{\bfseries}{Finalize}
+\block{103}{1343}{513}{29}{35}{ink}{Chart each reading. Explain recording changes. Keep requested years.}
+\rect{55}{1420}{563}{2}{rulegrey}
+\block{55}{1461}{568}{28.5}{34}{ink}{\textcolor{baseline}{\textbf{Baseline}} lists possible readings.}
+\block{55}{1510}{568}{28.5}{34}{ink}{\textcolor{checked}{\textbf{Checked}} adds the workflow, missing-value check and denominator note.}
+\block{55}{1594}{568}{28.5}{34}{ink}{\textcolor{final}{\textbf{Final}} checks each year and requires disclosure.}
+
+% 3. Pooled comparison and its post-hoc nine-question breakdown.
+\rect{655}{287}{1142}{1026}{herobg}
+\rect{655}{287}{1142}{7}{final}
+\heading{710}{352}{3}{The final agent made the fewest silent errors}{}
+\labelat{710}{403}{25}{ink}{}{Pre-registered: 9 questions \texttimes{} 2 runs. Labels: code, a GPT-6 Luna grader, blind Claude readers.}
+\labelat{710}{452}{24}{muted}{\bfseries}{Chart options with a silent error\enspace ·\enspace 95\% intervals}
+\rect{1000}{473}{1.5}{136}{rulegrey}\rect{1260}{473}{1.5}{136}{rulegrey}\rect{1520}{473}{1.5}{136}{rulegrey}
+\labelat{715}{496}{32}{baseline}{\bfseries}{Baseline}
+\labelat{715}{547}{32}{checked}{\bfseries}{Checked}
+\labelat{715}{598}{32}{final}{\bfseries}{Final}
+\ratemark{1169}{485}{297}{1327}{baseline}
+\ratemark{1240}{536}{228}{1364}{checked}
+\ratemark{1055}{587}{296}{1195}{final}
+\labelat{1553}{496}{31}{baseline}{\bfseries}{63\% (27/43)}
+\labelat{1553}{547}{31}{checked}{\bfseries}{70\% (28/40)}
+\labelat{1553}{598}{31}{final}{\bfseries}{38\% (15/40)}
+\centerat{1000}{636}{23}{muted}{}{0\%}\centerat{1260}{636}{23}{muted}{}{50\%}\centerat{1520}{636}{23}{muted}{}{100\%}
+\labelat{710}{686}{28.5}{ink}{\bfseries}{Paired differences (percentage points, 95\% intervals)}
+\labelat{710}{726}{28.5}{checked}{}{Final vs. checked\enspace \textbf{\minusval32 [\minusval55, \minusval12]}}
+\labelat{1250}{726}{28.5}{baseline}{}{Final vs. baseline\enspace \textbf{\minusval25 [\minusval52, \minusval1]}}
+\labelat{710}{766}{25}{muted}{}{Under two other grading methods, both final-versus-baseline intervals include zero.}
+\rect{704}{789}{1055}{1.7}{rulegrey}
+\labelat{710}{830}{30}{ink}{\bfseries}{Final versus checked: five lower silent-error rates, four ties.}
+\labelat{710}{867}{23}{muted}{}{Post-hoc breakdown of the pre-registered comparison\enspace ·\enspace errors / options}
+\centerat{1322}{906}{23}{baseline}{\bfseries}{Baseline}
+\centerat{1505}{906}{23}{checked}{\bfseries}{Checked}
+\centerat{1682}{906}{23}{final}{\bfseries}{Final}
+\rowbaseline=900 \rowparity=0 \HeldoutQuestionRows
+\labelat{710}{1273}{23}{ink}{}{Road rage and fastest rise accounted for nine of the 13 fewer options with a silent error.}
+\labelat{710}{1301}{23}{ink}{}{Every bus, intersection and emergency-vehicle option failed.}
+
+% The examples sit side by side below the strip. The bus counterexample gets less space.
+\heading{707}{1365}{4}{What the checks caught and missed}{}
+\rect{655}{1385}{630}{281}{herobg}\rect{1301}{1385}{496}{281}{casebg}
+\labelat{678}{1422}{32}{ink}{\bfseries}{Road rage}
+\labelat{1321}{1426}{32}{ink}{\bfseries}{Buses}
+% TA comment 1: the agents' own charts (E012 TB02 repetition 2, option 1; claims.md row 10), scaled only.
+\labelat{858}{1422}{22}{ink}{}{Both: 629 crashes (2013), 763 (2025).}
+\failicon{678}{1455}\labelat{703}{1460}{23}{baseline}{\bfseries}{FAIL\enspace Baseline}
+\passicon{908}{1455}\labelat{934}{1460}{23}{final}{\bfseries}{PASS\enspace Final}
+\rect{675}{1465}{218}{118}{baseline}\atxy{678}{1580}{\includegraphics[height=112bp]{figures/roadrage_baseline.png}}
+\rect{905}{1465}{198}{118}{final}\atxy{908}{1580}{\includegraphics[height=112bp]{figures/roadrage_final.png}}
+\block{678}{1589}{596}{22}{25}{ink}{Baseline gave a general caveat. Final named the change: missing or unusable first-listed causes fell from 58.6\% (2013) to 21.9\% (2017), which may explain part of the rise.}
+\failicon{1321}{1455}\labelat{1346}{1460}{23}{baseline}{\bfseries}{FAIL\enspace Both final-agent charts}
+\labelat{1321}{1499}{23}{muted}{}{2013 to 2025}
+\labelat{1321}{1534}{25}{ink}{}{Count}
+\labelat{1510}{1534}{25}{ink}{\bfseries}{6,585 to 3,350}
+\labelat{1321}{1569}{25}{ink}{}{Share*}
+\labelat{1510}{1569}{25}{ink}{\bfseries}{3.27\% to 3.99\%}
+\atxy{1430}{1522}{\pdfliteral{q .20 .35 .39 RG 3 w 0 8 m 46 -5 l S Q}}
+\atxy{1430}{1559}{\pdfliteral{q .20 .35 .39 RG 3 w 0 -2 m 46 3 l S Q}}
+\labelat{1321}{1604}{22.5}{muted}{}{*Among classifiable crashes.}
+\labelat{1321}{1635}{23.5}{ink}{}{School-bus labels first appeared in 2016.}
+
+% 5. A same-session development ablation, distinct from the held-out comparison.
+\heading{1853}{343}{5}{Testing changed the design}{}
+\block{1833}{402}{690}{29}{36}{ink}{An earlier rule said: if the data answer only part of a question, say so and state no trend. Did it hide trends the data supported?}
+\labelat{1833}{551}{25}{muted}{\bfseries}{Trend questions: options that stated a trend}
+\labelat{1833}{601}{28.5}{guard}{\bfseries}{With the rule}
+\labelat{2314}{601}{28.5}{guard}{\bfseries}{1/23 (4\%)}
+\rect{1833}{623}{665}{13}{track}\rect{1833}{623}{29}{13}{guard}
+\labelat{1833}{697}{28.5}{checked}{\bfseries}{Without the rule}
+\labelat{2314}{697}{28.5}{checked}{\bfseries}{22/23 (96\%)}
+\rect{1833}{720}{665}{13}{track}\rect{1833}{720}{636}{13}{checked}
+\block{1833}{797}{694}{29}{37}{ink}{We dropped the rule. Silent-error rate changed by \textbf{\minusval4 points [\minusval27, +21]}.}
+\rect{1833}{892}{700}{2}{rulegrey}
+
+% 6. Different questions about the grader need different denominators.
+\heading{1853}{965}{6}{We checked the graders}{}
+\block{1833}{1022}{690}{27}{34}{ink}{The project lead labelled 60 design-phase items, picked mostly where graders disagreed or failed (not random). The 40 checks include the 20.}
+\labelat{1833}{1150}{25}{ink}{\bfseries}{Matched the human}
+\labelat{1833}{1178}{21}{muted}{}{20 checks (15 disagreements)}
+\labelat{2190}{1150}{23.5}{ink}{\bfseries}{Passed a human-rated failure}
+\labelat{2190}{1178}{21}{muted}{}{13 failures in 40 checks}
+\labelat{1833}{1210}{22.5}{ink}{}{Blind Claude review \textbf{19/20}}
+\audbar{1833}{1222}{252}{checked}
+\labelat{2190}{1210}{22.5}{ink}{}{Revised grader (3 passes) \textbf{9/13}}
+\audbar{2190}{1222}{183}{guard}
+\labelat{1833}{1269}{22.5}{ink}{}{One-pass grader\enspace \textbf{6/20}}
+\audbar{1833}{1283}{80}{baseline}
+\labelat{2190}{1269}{22.5}{ink}{}{One-pass grader\enspace \textbf{0/13}}
+\audbar{2190}{1283}{0}{baseline}
+\block{1833}{1318}{690}{29}{36}{ink}{The revised grader agreed more but passed more failures. We kept one pass plus blind review.}
+\rect{1833}{1388}{700}{2}{rulegrey}
+
+% 7. Explicit limits for a reader seeing this outside the course presentation.
+\heading{1853}{1455}{7}{Takeaway}{}
+\block{1833}{1497}{695}{28.5}{34}{ink}{\textbf{Yearly checks and disclosure reduced silent errors, though vehicle coding remained unresolved.}}
+\block{1833}{1572}{700}{25}{30}{ink}{\textbf{Limits.} One model, one dataset, nine questions. Vehicle-coding failures: baseline 8, checked 9, final 8. Reader understanding untested.}
+
+\rect{54}{1669}{2482}{2}{ink}
+\labelat{55}{1701}{23}{muted}{}{NYC Open Data · Motor Vehicle Collisions -- Crashes\quad /\quad GPT-6 Luna}
+\labelat{904}{1701}{23}{muted}{}{Mentors: Ryan Lingo and Rajeev Chhajer · 99P Labs}
+\labelat{1800}{1701}{23}{ink}{}{\href{run:report.pdf}{\textbf{Report}}\enspace /\enspace \href{run:blog.html}{\textbf{Blog}}}
+}
+\begin{document}
+\AddToHookNext{shipout/foreground}{\PosterPage}
+\null
+\end{document}
