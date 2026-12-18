@@ -34,7 +34,7 @@ The agent samples several readings of the question, then takes each one through 
 |---|---|
 | Report, as submitted (author emails removed) | [`docs/report/capstone/final/Report_final.pdf`](docs/report/capstone/final/Report_final.pdf) |
 | Poster, as presented (36 × 24 in) | [`docs/report/capstone/final/poppy_poster.pdf`](docs/report/capstone/final/poppy_poster.pdf) |
-| Blog (repository copy) | [`docs/report/capstone/blog.md`](docs/report/capstone/blog.md) |
+| Blog, published by 99P Labs on Medium | [The crash counts were right. What could the chart actually tell us?](https://medium.com/99p-labs/the-crash-counts-were-right-what-could-the-chart-actually-tell-us-ba4007ef7a0f) · [repository copy](docs/report/capstone/blog.md) |
 | Methods supplement | [`docs/report/capstone/methods_supplement.pdf`](docs/report/capstone/methods_supplement.pdf) |
 | Final agent: runs the final configuration on one question | [`final-code/`](final-code/) |
 | Held-out test: pre-registration, outputs, scoring and report | [`experiments/E012-heldout/`](experiments/E012-heldout/) |
