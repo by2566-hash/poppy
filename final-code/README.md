@@ -7,7 +7,7 @@ Give the agent one question. It saves every supported chart option, then exports
 From the Poppy repository:
 
 ```bash
-cd /Users/jamie/Desktop/capstone/poppy
+cd poppy   # the folder where you cloned this repository
 "$HOME/.poppy/venv/bin/python" final-code/run.py "How many pedestrians were killed in NYC each year from 2013 to 2025?"
 ```
 
