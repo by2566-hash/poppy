@@ -10,13 +10,16 @@ Poppy is an agent that receives a **vague analytical question** over public data
 
 | Deliverable | Where |
 |---|---|
-| Report (four pages plus references) | [`docs/report/capstone/report.pdf`](docs/report/capstone/report.pdf) |
+| Report, as submitted (author emails removed) | [`docs/report/capstone/final/Report_final.pdf`](docs/report/capstone/final/Report_final.pdf) |
+| Report, earlier four-page version with LaTeX source (same held-out results; the submitted version adds the reverse-inference question) | [`docs/report/capstone/report.pdf`](docs/report/capstone/report.pdf) |
 | Methods supplement | [`docs/report/capstone/methods_supplement.pdf`](docs/report/capstone/methods_supplement.pdf) |
 | Poster (36 × 24 in) | [`docs/report/capstone/poster.pdf`](docs/report/capstone/poster.pdf) |
 | Blog | [`docs/report/capstone/blog.md`](docs/report/capstone/blog.md) |
 | Claims and evidence: every reported number linked to the file that produced it | [`docs/report/capstone/claims.md`](docs/report/capstone/claims.md) |
 | Final agent: runs the final configuration (PCF-final) on one question | [`final-code/`](final-code/) |
 | Held-out test: pre-registration, outputs, scoring and report | [`experiments/E012-heldout/`](experiments/E012-heldout/) |
+| Experiments log: every experiment, including the ones that failed | [`experiments/LOG.md`](experiments/LOG.md) |
+| Learnings field guide: 20 lessons for a future builder | [`docs/FIELD_GUIDE.md`](docs/FIELD_GUIDE.md) |
 
 ## Earlier phases
 

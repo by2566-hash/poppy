@@ -212,3 +212,78 @@ At Jamie's request, added final-code/ with its own CLI, execution engine, output
 Reads the Poppy-only credential from ~/.config/poppy/credentials.env, passes it only to the OpenCode child, removes it from model shell/Python tools, and denies tool access to the credential file/home/repo and network. New run outputs are Git-ignored. Original setup scripts, frozen experiment prompt, existing runner and data are unchanged; no packages installed.
 
 Validation: 7 offline unit tests passed; 20 E011 saved runs replayed with identical rendered prompts, correct maxima and 27 byte-identical PNG backups. Actual smoke question: How many pedestrians were killed in NYC each year from 2013 to 2025? Completed in 19 steps / 159.9 seconds, 1 option. All 13 annual counts match independent DuckDB SQL saved with the run. Local preflight passed after the initial nested sandbox restriction was resolved by approved execution. Key scan found 0 occurrences in final-code files. Evidence and reproducible scripts: final-code/VALIDATION.md, replay_validation.json, live_validation.json and tests/. No commit or push performed.
+
+
+---
+
+# Backfill for 2026-10-21 to 2026-12-05 (written 2026-12-18)
+
+These entries were written after the project froze, from records saved at the time (`docs/report/SYNTHESIS.md` §1.3, `E010-loop/ITERATIONS.md`, `E011-generalisation/ITERATIONS.md`, `PREFREEZE.md`, `ABLATION.md`, `m2-human-check/`). No new runs and no new numbers. Earlier entries stand as written.
+
+Name key (report and poster names → names used in earlier entries): **Baseline** = Enumerate agent = D v2. **Checked** = PCF-base = kept base. **Final** = PCF-final = final harness. PCF = Plan–Check–Finalize. **Silent-error rate** = share of chart options with at least one misleading claim a reader could not detect from the output. All runs: GPT-6 Luna.
+
+## 2026-10-21 — Eval layer: can a number check find the errors?
+
+- **Setup:** tested two automatic detectors on saved phase-1 outputs. (1) A number check: can every number in an answer be derived from the data? (2) An LLM claim judge. Details: `docs/eval-layer-deep-dive-2026-10-21.md`.
+- **Result:** failed as a detector. Of 307 numbers, 99% were derivable and the check produced 0 true positives: the numbers were right, the claims built on them were wrong. The claim judge caught 4 of 7 bad claims and passed 25 of 25 good ones, against labels made by an AI, not a human.
+- **Next:** drop the number check. Score claims against a written standard with an LLM grader plus executed checks.
+
+## 2026-11-02 to 11-06 — Rubric grader built (v0 → g8) and the silent-error rate defined
+
+- **Setup:** one scoring script, one gold file (keyed readings plus a trap sheet), an LLM grader (GPT-6 Luna). Each standard decision was written down before re-scoring (decisions 1–7).
+- **Result:** v0 repeat agreement 0.964. An AI review pass found two scorer defects: the grader saw the question id instead of the question text, and a tolerance floor produced a false match. A second grader on a free model ran out of quota after 21 of 42 options; a second Luna pass was used instead, which measures stability, not independence. No human labels yet.
+- **Next:** use the grader to test changes that prevent errors, not only detect them.
+
+## 2026-11-04 — E009-F1/F2: free number of readings, and paraphrased questions
+
+- **Setup:** Baseline agent with a free number of readings (k) instead of a fixed 3; 6 pilot questions × 3 runs. F2: the same questions paraphrased.
+- **Result:** 18/18 complete, median k = 2. Framing errors unchanged: missing-location rows dropped silently in 9/9, the 2020 recording change ignored in 5/5. Silent errors 15/54 (fixed k) vs 15/42 (free k), below the detectable effect. Paraphrasing moved the readings no more than repeating the same question did. A count on 11-07 showed 77 of 80 silent-error options fall in four trap families.
+- **Next:** free k becomes the Baseline. Target the four trap families with prevention (E010).
+
+## 2026-11-08 — E010-1: put a data profile in the prompt
+
+- **Setup:** added a generated data profile (missing shares, known recording changes) to the Baseline prompt; 6 development questions × 3 runs.
+- **Result:** no effect. Silent-error rate 55% vs 33% for the earlier baseline looked like harm, but a baseline re-run the same day gave 51%. The agent ran fewer missing-value queries of its own (0.7 → 0.1 per run). It found missing data and still did not report it.
+- **Next:** profile reverted. Compare only against same-day baselines. Try a required action step instead of facts.
+
+## 2026-11-08 — E010 C1–C4: coverage slot and just-in-time notes
+
+- **Setup:** four prompt variants that make the agent report data coverage (a required slot, or notes injected when a column is used), against the same-day baseline.
+- **Result:** silent-error rate rose to 80%, 68%, 45% and 80% vs 51%. Most of the rise was a grader artefact: true coverage numbers the agent computed were scored as unsourced. Counting only trap errors and unsupported claims, the slot variants were 24–30% vs 49%.
+- **Next:** fix the standard (a computed check file counts as a source). Read raw outputs before trusting a jump in the metric.
+
+## 2026-11-08 to 11-19 — E010 C5: Plan → Check → Finalize
+
+- **Setup:** Bo's design: write the plan, run a data-quality check as a required step before computing, then finalize the plan. Same-day baseline, 6 development questions × 3 runs.
+- **Result:** partial success. Silent-error rate 41% vs 42% under the grader of that day, so not kept by the pre-set rule. Counting trap errors and unsupported claims only: 22% vs 42%. A later standard decision (calendar and unit numbers are not unsourced) made the full metric 22% vs 42%. That decision was made after the result was seen; the report says so.
+- **Next:** kept as the architecture (PCF-core). Add safeguards one at a time.
+
+## 2026-11-19 — E010: bundled change reverted, then single-change arms
+
+- **Setup:** first a bundle of two changes on PCF-core. Then nested arms, one change each, scored the same day.
+- **Result:** the bundle gave 38% vs 22% and could not be interpreted, so it was reverted. Single changes: PCF-core 19%; + partial-answer guard 36%; + missing-value check before filtering 22%; + denominator note 11%. Locked as PCF-v4. Limits: one batch of 18 runs per arm, development questions only.
+- **Next:** test PCF-v4 on new questions (E011).
+
+## 2026-12-02 to 12-03 — E011: first test on 21 new questions
+
+- **Setup:** Baseline vs PCF-v4 on 21 new ambiguous questions, same day. Analysis pre-registered before scoring (after the runs).
+- **Result:** silent-error rate 74% → 45% (−29 points [−55, −4]). But reading outputs by hand showed PCF-v4 had stopped stating trends. We added a direction-given rate; on time questions it fell 84% → 18% (−66 [−92, −37]), which tripped the pre-registered regression rule. The metric improved and the answers got less useful.
+- **Next:** ablation to find which rule causes it. Keep the direction-given rate as a guardrail metric.
+
+## 2026-12-03 to 12-04 — E011 ablation: which rule made the agent over-cautious?
+
+- **Setup:** five arms (PCF-core, PCF-v4, and PCF-v4 minus each of three rules) × 21 questions, pre-registered.
+- **Result:** the partial-answer guard was the cause. With it, 1 of 23 time-question options stated a trend; without it, 22 of 23. Removing it changed the silent-error rate by −4 points [−27, +21]. Two arms with the same prompt differed by +12 points [−4, +27], so same-prompt noise is large.
+- **Next:** guard dropped (→ Checked). The final test needs repeats and all arms in the same blocks.
+
+## 2026-12-04 — Development rounds 2–4: recording-change check and disclosure
+
+- **Setup:** Checked vs Checked + a rule to check each used column year by year and name any recording change. 7 questions × 2 runs per round; conditions registered before each round.
+- **Result:** Round 2: recording-change errors 25 → 0, but the agent narrowed the years asked for (direction given over the asked years: 30% vs 95%). Round 3, reworded so a disclosure may add a narrower comparison but never replace the asked one: silent-error rate 76% → 31% (−45 [−59, −27]), asked-years direction 79% → 100%. Round 4, a required caveat field: asked-years direction 78% → 61%, failed its gate, not adopted. Diagnosis on saved outputs: where the agent found a recording change in its own check, it left it out of the answer in 73% of cases without a rule vs 6% with one (observational). The grader flipped 21 of 156 verdicts (13%) on identical evidence.
+- **Next:** round-3 version becomes Final. No round 5. Audit the graders with human labels before the held-out test.
+
+## 2026-12-05 — Human audit of the graders
+
+- **Setup:** Bo labelled 60 items blind (one human; items picked mostly where graders disagreed or failed, not random). The ensemble grader (majority of 3 passes) was frozen before any label.
+- **Result:** blind readers matched the human on 10/10 and 9/10 recording-change items; the rubric grader alone matched 2/10 and 4/10. The ensemble grader agreed with the human more often (27/40 vs 21/40) but passed 9 of 13 items the human failed, vs 0 of 13. Rejected. Three parts of the instrument scored 7–8/10 and stay unvalidated; 21 of 60 labels were marked unsure.
+- **Next:** primary scoring = rubric grader + blind readers. Run E012 (entry dated 2026-12-05 above).
