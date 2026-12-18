@@ -1,0 +1,6 @@
+I’ll compare a few defensible meanings of “most dangerous”—crash frequency and reported injury burden—while making clear that crash records alone cannot measure street-level risk without traffic or exposure data. I’ll first define each population, then check the relevant fields and years before calculating results.
+The file covers full calendar years from 2013 through 2025, with partial data at both ends (2012 and 2026), so I’m excluding those partial years. The biggest data-quality constraint is location completeness: 69,575 of 322,466 Manhattan crash records in the full years have no usable on-street name, so the street comparisons will cover only named locations.
+ANSWER:
+This data can only partly answer which streets are most dangerous: Broadway had the most police-reported crashes among named Manhattan street locations in 2013–2025, with 7,832.
+This data can only partly answer which streets are most dangerous: Broadway had the highest reported injury total among named Manhattan street locations in 2013–2025, with 2,346.
+This data can only partly answer which streets are most dangerous: 3 Avenue had the highest reported death total among named Manhattan street locations in 2013–2025, with 14.

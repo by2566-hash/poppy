@@ -1,0 +1,12 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the data can show which ZIP codes have the fastest increases in reported crash counts, but not whether risk per resident, driver, trip, or road mile is rising fastest",
+  "metric": "absolute change in the number of police-reported motor vehicle crash rows for each ZIP code between neighboring calendar years; identify the ZIP code with the largest positive one-year change",
+  "denominator": "annual count of crash rows with a five-digit numeric ZIP code; no population, traffic, or road-mile exposure denominator",
+  "population": "police-reported crash rows whose crash_date falls in a complete calendar year and whose ZIP code is a five-digit numeric code",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive (complete years only)", "keep only five-digit numeric ZIP codes; exclude missing, unknown, default, and invalid ZIP code values"],
+  "years": "2013-2025 inclusive; exclude partial 2012 (observed 2012-07-01 through 2012-12-31) and partial 2026 (observed 2026-01-01 through 2026-06-11)",
+  "grouping": "five-digit numeric ZIP code",
+  "chart_type": "horizontal bar chart of the 15 ZIP codes with the largest positive change between neighboring complete years; label the year interval for each bar",
+  "data_check_meaning_and_decisions": "No crash rows had a missing crash_date. ZIP code was checked before its validity filter: missing/unknown/default/invalid values made up 691,703 of 2,269,187 dated rows (30.48%); within full plan years 2013-2025, 660,026 of 2,132,218 rows (30.95%) were missing/unusable. The missing/unusable share varied sharply, from 24.92% (54,259 rows) in 2015 to 33.32% (76,572) in 2016, 38.14% (88,103) in 2017, and 19.93% (17,047) in 2025. Exclude these rows because they cannot be assigned to a ZIP code, and disclose the changing exclusion rate because changes can reflect location recording rather than crash counts. Exclude partial 2012 and 2026 so annual counts are compared over complete years; this changes the initial all-years plan to 2013-2025. Among eligible rows, the annual population changes most between 2019 (136,979) and 2020 (73,681), down 63,298 rows; disclose this denominator shift when interpreting counts."
+}

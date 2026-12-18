@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "question_part": "Whether the frequency of reported NYC crashes changed; dollar cost cannot be answered because the data contains no cost or valuation measure.",
+  "answerability": "partly",
+  "metric": "Number of police-reported motor vehicle crashes per calendar year.",
+  "denominator": "Count of crash rows; one row represents one reported crash.",
+  "population": "All crash rows dated from 2013-01-01 through 2025-12-31.",
+  "filters": "Keep rows with a valid crash_date in calendar years 2013 through 2025; no borough or other filter.",
+  "years": "2013-2025 inclusive; the completeness of edge years is to be checked.",
+  "grouping": "Calendar year derived from crash_date.",
+  "initial_limitations": "Crash volume is not a dollar cost or a measure of per-crash expense; no price adjustment or cost data is available.",
+  "data_check_findings_and_decisions": "No crash_date values were missing before the year filter, and crash_date is a typed DATE with no invalid strings possible. Every planned year from 2013 through 2025 has coverage from January 1 through December 31; no rows are dropped or differently grouped due to date quality. Keep all dated crash rows in the planned years.",
+  "final_plan": "Count all police-reported crash rows by calendar year for complete years 2013-2025. Keep all rows with dates in this span. The data check found 0 missing dates and no partial year coverage. This answers only crash frequency, not dollar cost, and the row count is not adjusted for exposure, inflation, repairs, or other costs."
+}

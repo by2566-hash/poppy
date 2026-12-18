@@ -1,0 +1,2 @@
+ANSWER: This data can answer only partly: for complete years 2013–2025, Failure to Yield Right-of-Way is associated with 26,065 reported pedestrian casualties, below Driver Inattention/Distraction at 27,781, while 48,477 fall in the Not reported group.
+This data can answer only partly: among 1,664 pedestrian-fatal crash records in 2013–2025, Failure to Yield Right-of-Way is the primary reported factor in 228 (13.7%), below Driver Inattention/Distraction at 248 (14.9%), while 785 (47.2%) are Not reported.

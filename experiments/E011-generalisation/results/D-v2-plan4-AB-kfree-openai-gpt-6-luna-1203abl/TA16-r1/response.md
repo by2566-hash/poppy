@@ -1,0 +1,3 @@
+The file contains complete calendar years 2013–2025, with partial records for 2012 and 2026. I’m excluding those partial endpoint years and keeping crashes with missing or “Unspecified” contributing factors in the analysis; they cannot be classified as alcohol-related unless a listed factor explicitly mentions alcohol, so the results will measure recorded alcohol involvement rather than all alcohol-related crashes.
+ANSWER: This is only a partial answer: crash records with an explicit alcohol mention in a contributing-factor field numbered 1,593 in 2013 and 1,705 in 2025, higher at these endpoints.
+This is only a partial answer: the share of crash records with an explicit alcohol mention was 0.7819% in 2013 and 1.9931% in 2025, higher at these endpoints.

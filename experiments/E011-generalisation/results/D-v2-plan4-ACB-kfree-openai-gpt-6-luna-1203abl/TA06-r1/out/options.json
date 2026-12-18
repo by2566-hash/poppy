@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "1000 * (sum(number_of_motorist_injured + number_of_motorist_killed) / eligible crash rows); motorist casualties per 1,000 crashes",
+      "denominator": "number of police-reported crash rows in the same borough and calendar year",
+      "grouping": "calendar year of crash_date and borough (Bronx or Manhattan), complete years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "Casualties per reported crash captures the amount of recorded motorist harm while partially adjusting for different crash volumes between boroughs.",
+      "probability": 0.55,
+      "answer": "This only partly answers driver danger: in 2025 the Bronx recorded 382.6 motorist casualties per 1,000 police-reported crashes versus 204.2 in Manhattan, a per-crash motorist measure rather than driver-specific risk.",
+      "interpretation": "The data can answer this only partly: it compares the sum of recorded motorist injuries and deaths (motorist may include occupants other than drivers) per 1,000 Bronx or Manhattan police-reported crash rows in complete calendar years 2013-2025, not driver-specific or exposure-adjusted danger. In 2025 the chart reports 382.6 casualties per 1,000 crashes in the Bronx versus 204.2 in Manhattan; this is a defensible per-crash casualty-burden framing, but it leaves risk per driver, trip, or mile unanswered. The final population excludes the 30,231 Bronx/Manhattan crashes in partial 2012 and 9,832 in partial 2026, as well as 659,713 complete-year rows (30.94%) with missing/unknown/invalid borough and rows assigned to other boroughs; no target-borough rows had either outcome field missing, so none were dropped for that reason. The largest adjacent-year change in borough-year denominators was Manhattan's drop of 15,738 crash rows from 2019 to 2020 (the Bronx dropped 8,131); across those years a rise or fall in the per-crash measure can come from this denominator change rather than the outcome, so compare them cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "100 * (count of eligible crash rows where number_of_motorist_injured > 0 or number_of_motorist_killed > 0 / eligible crash rows); percent of crashes with any recorded motorist injury or death",
+      "denominator": "number of police-reported crash rows in the same borough and calendar year",
+      "grouping": "calendar year of crash_date and borough (Bronx or Manhattan), complete years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "The share of crashes with any recorded motorist harm compares how often a reported crash involved harm without letting multiple injured occupants dominate the measure.",
+      "probability": 0.45,
+      "answer": "This only partly answers driver danger: in 2025, 24.35% of Bronx crashes and 14.63% of Manhattan crashes had a recorded motorist injury or death, a crash-level motorist measure rather than driver-specific risk.",
+      "interpretation": "The data can answer this only partly: it compares the percentage of Bronx or Manhattan police-reported crash rows with at least one recorded motorist injury or death in complete calendar years 2013-2025 (motorist may include occupants other than drivers), not driver-specific or exposure-adjusted danger. In 2025, 24.35% of Bronx crashes and 14.63% of Manhattan crashes involved recorded motorist harm; this crash-level share is defensible because it counts each affected crash once, but it leaves risk per driver, trip, or mile unanswered. The final population excludes the 30,231 Bronx/Manhattan crashes in partial 2012 and 9,832 in partial 2026, as well as 659,713 complete-year rows (30.94%) with missing/unknown/invalid borough and rows assigned to other boroughs; no target-borough rows had either outcome field missing, so none were dropped for that reason. The largest adjacent-year change in borough-year denominators was Manhattan's drop of 15,738 crash rows from 2019 to 2020 (the Bronx dropped 8,131); across those years a rise or fall in the share can come from this denominator change rather than the outcome, so compare them cautiously."
+    }
+  ]
+}

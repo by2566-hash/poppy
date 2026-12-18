@@ -1,0 +1,3 @@
+ANSWER:
+Only partly: the share of crash rows with at least two non-placeholder reported vehicle-type entries declined from 78.8% (160,628 of 203,742) in 2013 to 65.5% (56,061 of 85,546) in 2025; this reporting-based proxy cannot establish actual multi-vehicle crash prevalence.
+Only partly: the annual count of crash rows with at least two non-placeholder reported vehicle-type entries declined from 160,628 in 2013 to 56,061 in 2025; this absolute count does not establish the actual number or share of multi-vehicle crashes.

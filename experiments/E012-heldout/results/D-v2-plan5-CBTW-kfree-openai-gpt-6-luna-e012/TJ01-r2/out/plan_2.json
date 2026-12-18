@@ -1,0 +1,34 @@
+{
+  "id": 2,
+  "question_support": "partly — crash records do not contain pedestrian ages or person-level records, so they cannot compare older and younger pedestrians; they can show the share of crash records with at least one pedestrian recorded killed.",
+  "metric": "Annual percentage of NYC crash rows with number_of_pedestrians_killed greater than zero.",
+  "denominator": "All NYC crash rows in that year with a valid nonnegative number_of_pedestrians_killed value; this is a crash-report denominator, not a pedestrian risk denominator.",
+  "population": "All crash rows dated from 2013-01-01 through 2025-12-31 with a valid nonnegative number_of_pedestrians_killed value; numerator is the subset with that value greater than zero.",
+  "filters": "Numerator filter: number_of_pedestrians_killed > 0. Exclude a row with a missing or negative (impossible) count from numerator and denominator. Zero is valid and remains in the denominator.",
+  "years": "2013 through 2025 inclusive, subject to file coverage at the beginning or end of the period.",
+  "grouping": "Calendar year of crash_date.",
+  "initial_plan": {
+    "metric": "Annual number of NYC crash rows with number_of_pedestrians_killed greater than zero.",
+    "denominator": "Count of qualifying crash rows.",
+    "population": "Crash rows dated from 2013-01-01 through 2025-12-31 with a non-missing number_of_pedestrians_killed value greater than zero.",
+    "filters": "Retain only rows where number_of_pedestrians_killed > 0; use crash_date to assign calendar year.",
+    "years": "2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_interpretation_and_decisions": {
+    "coverage": "All 13 planned years are complete calendar years. The initial selection contains 1,664 crash rows with a positive pedestrian-killed count; the full denominator population contains 2,132,218 rows.",
+    "column_quality": "number_of_pedestrians_killed is an INTEGER: 0 rows are NULL or negative/impossible in each year, so missing/impossible share is 0% in every year. Zero is a valid value, not missing; the zero counts are reported by year in check_2.csv. There are no empty-string or unknown-word representations.",
+    "recording_comparability": "Missing/impossible shares are 0% in every year and the field has the same INTEGER representation across the planned years; the check found no year-specific missingness shift or selected-value recording change.",
+    "decisions": "Change the initial raw count metric to a percentage of all valid crash rows, because crash-report volume varies substantially across years and the share gives a within-year crash-record comparison. Keep zero-count rows in the denominator and count only positive rows in the numerator; exclude no rows for missingness because none are missing/impossible. This remains a share among crash reports, not a pedestrian-level likelihood or age comparison."
+  },
+  "final_plan": {
+    "metric": "For each calendar year, 100 times the number of crash rows with number_of_pedestrians_killed > 0 divided by all crash rows in that year with a valid nonnegative number_of_pedestrians_killed value.",
+    "denominator": "All crash rows in the year with a valid nonnegative number_of_pedestrians_killed value; zero-count crash rows are included. This denominator measures crash reports, not pedestrians or pedestrian exposure.",
+    "population": "All crash rows dated in calendar years 2013-2025 with a valid nonnegative number_of_pedestrians_killed value; numerator rows have a value greater than zero. The check found no missing or negative values, so all 2,132,218 rows are in the denominator.",
+    "filters": "For the numerator only, number_of_pedestrians_killed > 0. A missing or negative count would be excluded from numerator and denominator; zero remains in denominator. Use crash_date from 2013-01-01 through 2025-12-31.",
+    "years": "2013 through 2025 inclusive; all 13 years are complete in the file.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "No pedestrian age, person-level record, or pedestrian-exposure denominator is available; this cannot answer whether older pedestrians were more likely than younger pedestrians to die. It compares the share of crash records with a pedestrian fatality, not individual pedestrian risk. The all-crash denominator changes by 98,568 rows from 2019 to 2020, which requires caution when comparing yearly shares."
+  },
+  "change_after_check": "Changed the initial annual qualifying-crash count to the share of all valid crash records with a pedestrian fatality, to put yearly numerator counts against each year's crash-report volume. Full years and no missing/impossible outcome values were confirmed; zeros remain in the denominator."
+}

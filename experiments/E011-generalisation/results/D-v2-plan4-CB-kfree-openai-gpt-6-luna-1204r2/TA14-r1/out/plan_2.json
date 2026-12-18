@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "initial_plan": "Same fatal-crash share metric over all years represented; the data check revealed partial edge years.",
+  "can_answer": "yes, for whether truck-involved fatal crashes make up a larger share of all fatal crashes; not whether truck crash risk has risen because exposure is unavailable",
+  "metric": "Annual share of crashes with at least one reported person killed that have at least one vehicle type code explicitly containing 'truck' (case-insensitive)",
+  "denominator": "All New York City police-reported crash rows with number_of_persons_killed greater than zero in that year",
+  "population": "All New York City police-reported crashes in complete calendar years 2013-2025 with number_of_persons_killed greater than zero; numerator is the subset with a truck-indicating value in any of vehicle_type_code1 through vehicle_type_code5",
+  "filters": ["crash_date year 2013-2025", "number_of_persons_killed > 0 for numerator and denominator", "at least one vehicle_type_code1..5 contains 'truck' case-insensitively for numerator"],
+  "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+  "grouping": "Calendar year of crash_date",
+  "data_check_decisions": "The file has 0 missing/invalid crash dates, but only covers 2012-07-01 through 2026-06-11; exclude partial years 2012 and 2026. The 5 vehicle-type slots are often blank in later positions; 23,613 rows have all five slots missing/unknown in 2013-2025, including 98 fatal crashes (about 3.0% of all fatal crashes), and remain in the fatal-crash denominator but are not counted as truck-involved in the numerator. Exclude 36 crashes with missing/impossible number_of_persons_killed from the fatal population. The truck group requires explicit 'truck' text because no vehicle taxonomy is supplied.",
+  "limitations": "The share is among all police-reported fatal crashes, not a truck-specific risk rate. It counts only codes explicitly containing 'truck'; unrecognized labels and fatal crashes with all five vehicle type slots blank are not included in the numerator. No traffic, vehicle-mile, or truck-exposure denominator is available."
+}

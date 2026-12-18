@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can show trends in crashes whose recorded contributing factors include driver inattention/distraction, but cannot establish actual distraction prevalence or whether it caused crashes",
+    "metric": "annual percentage of all police-reported crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Driver Inattention/Distraction'",
+    "denominator": "all police-reported crash rows in the calendar year",
+    "population": "one row per police-reported NYC motor vehicle crash, counted once even if distraction appears in multiple factor slots",
+    "filters": ["complete calendar years represented in the file; no factor-based exclusion from the denominator"],
+    "years": "all complete years represented by crash_date, subject to data-check comparability",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_file": "./out/check_1.csv",
+  "data_check_interpretation": "The factor fields are frequently missing or 'Unspecified'. Contributing_factor_vehicle_1 is missing-like in 59.3% of 2012 rows, 28.0% in 2016 and 21.9% in 2017, while later complete years through 2025 range from 21.9% to 26.6%; this marks a substantial change in recording completeness before 2017. The checks flagged numeric/unrecognized factor values (230 in vehicle-1, 46 in vehicle-2 and 7 in vehicle-3 across the file) and the malformed 'Illnes' value (2,004 in vehicle-1, 52 in vehicle-2 and 1 in vehicle-3); these do not match the selected label. The 2026 rows cover only 2026-01-01 through 2026-06-11. The check also found a large denominator change of 98,568 fewer all-crash rows from 2019 to 2020.",
+  "decisions": {
+    "years": "Exclude 2012–2016 from comparison because factor recording completeness changes markedly; use complete 2017–2025 only. Exclude partial 2026.",
+    "factor_missing": "Keep NULL, blank, 'Unspecified', numeric/unrecognized, malformed 'Illnes', and other missing-like factor rows in the all-crash denominator; do not count them as distraction matches.",
+    "multi_slot": "Count each crash row at most once if any of the five factor fields matches the exact selected label."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures the share of reported crash rows with distraction recorded as a contributing factor, not actual distraction prevalence or causal responsibility",
+    "metric": "annual percentage of all police-reported crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Driver Inattention/Distraction'",
+    "denominator": "all police-reported crash rows in the calendar year",
+    "population": "one row per police-reported NYC motor vehicle crash, counted once even if the selected factor occurs in multiple slots",
+    "filters": ["crash_date years 2017–2025 inclusive", "no factor-based exclusion from denominator"],
+    "years": "complete calendar years 2017–2025",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Contributing factors are police-reported attributions rather than a direct measure of distracted driving or causality; rows with NULL/blank/'Unspecified', numeric/unrecognized, malformed 'Illnes' or other missing-like factor values remain in the denominator and cannot match the numerator. Factor-1 missing-like share also rose from 21.9% in 2017 to 26.6% in 2025, so some later movement can reflect factor reporting as well as the measure. Pre-2017 factor completeness differs markedly, and 2026 is partial, so both are excluded. Annual crash-row counts changed sharply from 2019 to 2020."
+  }
+}

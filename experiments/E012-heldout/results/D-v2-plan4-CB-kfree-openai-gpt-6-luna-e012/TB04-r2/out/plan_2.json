@@ -1,0 +1,13 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: it can compare reported crash counts in equal-length periods immediately before and after the annual November clock-fallback date, and show year-to-year consistency, but cannot establish that the clock change caused any difference",
+    "metric": "reported crash rows per calendar day",
+    "denominator": "seven calendar days in each before/after period for each included year",
+    "population": "one row per police-reported NYC motor vehicle crash, using crash_date; seven calendar dates before versus the fallback date and following six dates each year",
+    "filters": "years with complete seven-day pre- and post-fallback windows; crash_date within those windows; no borough, time-of-day, or outcome filters",
+    "years": "each year represented in the file for which the standard U.S. fallback date and both seven-day windows can be evaluated",
+    "grouping": "year and period (before or after), with paired periods within each year",
+    "check_columns": ["crash_date"],
+    "outcome_columns_summed": []
+  }
+}

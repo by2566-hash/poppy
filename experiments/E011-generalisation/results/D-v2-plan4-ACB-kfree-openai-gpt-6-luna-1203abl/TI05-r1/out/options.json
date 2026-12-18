@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of dated police-reported crash records assigned to Manhattan.",
+      "denominator": "Not applicable to a count; each plotted value is the number of matching crash-record rows in that calendar year, one row per crash.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "A broad annual count is a direct and understandable proxy for reported crash volume in Manhattan, although it does not measure individual risk.",
+      "probability": 0.45,
+      "answer": "This data cannot establish whether per-vehicle crash risk fell inside the toll zone; Manhattan-borough crash records numbered 13,229 in 2025 versus 11,903 in 2024.",
+      "interpretation": "This data cannot establish whether congestion pricing lowered per-vehicle crash risk inside the Manhattan toll zone because neither vehicle exposure nor toll-zone membership is recorded. The chart counts one row per police-reported crash in each complete calendar year from 2013 through 2025 whose borough, after trimming whitespace and ignoring case, is Manhattan; the count was 11,903 in 2024 and 13,229 in 2025. This is a defensible broad proxy for Manhattan crash-record volume, but it leaves vehicle exposure, toll-zone crashes, and causal attribution unanswered; the largest adjacent-year change in Manhattan rows was a fall of 15,738 from 2019 to 2020, so compare that count shift cautiously as a change in observed records rather than an exposure-adjusted outcome. Of 2,132,218 dated 2013–2025 rows, 659,713 (30.9%) had NULL borough and were excluded along with non-Manhattan boroughs; partial endpoint years 2012 and 2026 were excluded (100,545 and 36,424 dated rows, respectively)."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of dated NYC police-reported crash-record rows assigned to Manhattan.",
+      "denominator": "All dated crash-record rows in NYC for that calendar year, including rows with NULL, blank, unknown-word, or unrecognized borough; one row per crash.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "The citywide-record share provides a relative geographic composition measure that can contextualize Manhattan's reported crash volume against the same year's NYC records.",
+      "probability": 0.55,
+      "answer": "This data cannot establish whether per-vehicle toll-zone risk fell; Manhattan accounted for 15.46% of dated NYC crash records in 2025, compared with 13.03% in 2024.",
+      "interpretation": "This data cannot establish whether congestion pricing lowered per-vehicle crash risk inside the Manhattan toll zone because it has neither vehicle exposure nor toll-zone membership. The chart is the annual percentage of all dated NYC police-reported crash rows from 2013 through 2025 assigned to Manhattan after trimming whitespace and ignoring case, with every crash row—including NULL-borough rows—in the denominator; the share was 13.03% in 2024 and 15.46% in 2025. This is a defensible measure of Manhattan's share of the city's recorded crash distribution, but it leaves per-vehicle risk, toll-zone-specific crashes, and causal attribution unanswered; the largest neighboring-year denominator change was a fall of 98,568 rows from 2019 to 2020, so a share change across those years can come from the denominator shift and not the Manhattan numerator, and that comparison warrants caution. Of 2,132,218 dated 2013–2025 rows, 659,713 (30.9%) had NULL borough and were kept in the denominator but not the Manhattan numerator; partial endpoint years 2012 and 2026 were excluded (100,545 and 36,424 dated rows, respectively), and the check found no blank, unknown-word, or unrecognized borough values."
+    }
+  ]
+}

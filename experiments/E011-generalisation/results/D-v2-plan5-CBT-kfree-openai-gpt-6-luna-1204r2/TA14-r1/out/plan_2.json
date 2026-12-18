@@ -1,0 +1,32 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can show whether the share of truck-involved crash rows that were fatal has increased in the years represented, but not whether trucks caused the crashes or why any trend changed",
+    "metric": "Annual share of truck-involved crash rows that are fatal; fatal means number_of_persons_killed > 0",
+    "denominator": "All crash rows in that year with at least one vehicle type code containing TRUCK, case-insensitively",
+    "population": "One row per police-reported NYC motor vehicle crash, in all calendar years represented in the file, with at least one of vehicle_type_code1 through vehicle_type_code5 containing the text TRUCK, case-insensitively",
+    "filters": ["At least one vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively"],
+    "years": "All calendar years represented in the file; use calendar-year shares and identify partial endpoint years in the data check",
+    "grouping": "Calendar year"
+  },
+  "data_check": {
+    "facts_and_meaning": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. Broad truck-matched crash rows rise from 7,008 in 2015 to 21,729 in 2016 alongside a sharp expansion in the vehicle-type labels, so exclude 2012-2015 as a differently coded period. Among retained years, vehicle_type_code2 missing/default share rises from 21.0217% in 2019 to 30.2600% in 2020; keep the comparison but disclose that fewer recorded secondary vehicle types may change truck identification. In the broad truck population, number_of_persons_killed is missing for 2 rows in 2018 and 1 row in 2025; exclude these from both the fatal numerator and known-outcome denominator, and disclose the decision. The type fields are free-text with no supplied canonical code list; 15,978 rows in 2016-2025 have all five type fields missing/default and are not counted in the denominator unless another code explicitly identifies a truck.",
+    "decisions": [
+      "Exclude partial years 2012 and 2026 and exclude 2012-2015 because vehicle-type coding shifts sharply at 2016.",
+      "Exclude 2 truck-involved rows with missing number_of_persons_killed in 2018 and 1 in 2025 from both numerator and denominator.",
+      "Keep 2016-2025 and disclose the vehicle_type_code2 missing/default-share increase from 21.0217% in 2019 to 30.2600% in 2020.",
+      "Use only crash rows where a vehicle-type code explicitly matches TRUCK; disclose that 15,978 retained-year rows have all five vehicle-type fields missing/default and unknown/unmatched types are not counted in the denominator."
+    ],
+    "changes": "Narrowed the initial all-years plan to full calendar years 2016-2025 and defined the denominator as truck-coded crashes with an observed number_of_persons_killed value, based on the partial-year, coding and missing-outcome checks."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show the annual fraction of truck-coded crashes that were fatal, but cannot establish causation or adjust for truck traffic/exposure",
+    "metric": "Annual share of eligible truck-involved crash rows with number_of_persons_killed > 0",
+    "denominator": "Truck-involved crash rows with a nonmissing number_of_persons_killed value in that calendar year",
+    "population": "One row per police-reported NYC motor vehicle crash in calendar years 2016-2025 with at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK, case-insensitively, and a nonmissing number_of_persons_killed value",
+    "filters": ["Calendar year 2016-2025 inclusive", "At least one of vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively", "number_of_persons_killed is present"],
+    "years": "Full calendar years 2016-2025; exclude partial 2012 and 2026 and the 2012-2015 period with vehicle-type coding differences",
+    "grouping": "Calendar year",
+    "limitations": "Truck means any vehicle-type text containing TRUCK and includes pick-up trucks, fire trucks, tow trucks and larger trucks; no canonical code list is supplied, and 15,978 rows in 2016-2025 have all five vehicle-type fields missing/default and cannot be included in the denominator. The 2019-2020 vehicle_type_code2 missing/default share rises from 21.0217% to 30.2600%, which may affect truck identification. This share is fatal crash rows per eligible truck crash row, not a traffic- or exposure-adjusted risk or a causal effect."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: it can compare the proportion of crashes involving an SUV versus a regular passenger car that have a reported death; it cannot establish vehicle-specific causal danger or individual-occupant risk",
+    "metric": "Per-year share of eligible crashes with at least one reported death",
+    "denominator": "Eligible crash rows for each vehicle group and year with the person death count observed",
+    "population": "One row per NYC police-reported crash involving at least one recognized SUV or regular passenger car; groups can overlap",
+    "filters": [
+      "Calendar years represented in crash_date; inspect date coverage and exclude partial years in the final plan",
+      "SUV: any of vehicle_type_code1 through vehicle_type_code5 contains SUV or SPORT UTILITY, case-insensitively",
+      "Regular car: any of vehicle_type_code1 through vehicle_type_code5 contains SEDAN or PASSENGER CAR, case-insensitively; a crash may enter both groups",
+      "Require observed number_of_persons_killed; exclude rows missing the death count"
+    ],
+    "years": "All represented calendar years, subject to excluding partial years after coverage check",
+    "grouping": "Calendar year and vehicle involvement group (SUV; regular passenger car); groups are not mutually exclusive"
+  },
+  "data_check": {
+    "facts": [
+      "crash_date has 0 missing rows. 2012 has 100,545 rows but starts 2012-07-01; 2026 has 36,424 rows but ends 2026-06-11. 2013-2025 each have January 1 through December 31 endpoints.",
+      "The five vehicle-type columns have missing/unknown/default labels in many rows and unused slots (for example, in 2025 the counts by slot are 1,504; 29,428; 79,049; 83,866; and 85,058). These per-column counts overlap and are checked before the type filter.",
+      "The final type-code rule recognizes 70,449 SUV matches and 147,965 regular-car matches in 2013, with 35,370 crashes in both groups; in 2025 the corresponding counts are 37,967, 49,639, and 12,283. The 2025 SUV-or-car union is 75,323 rows out of 85,546 total crashes.",
+      "For 2013-2025 group memberships, number_of_persons_killed is missing in 13 SUV and 13 regular-car memberships. In 2026, it is missing in 7,474 SUV-or-car union rows."
+    ],
+    "decisions": [
+      "Exclude partial 2012 and 2026; retain complete calendar years 2013-2025.",
+      "Use SEDAN, PASSENGER CAR, or PASSENGER VEHICLE as regular-car code labels so broadly labeled passenger-vehicle records are included. Treat PASSENGER VEHICLE as a proxy, not a verified body-style inventory.",
+      "Do not require every vehicle-type slot to be populated. Keep a crash in each matching group if any of the five slots identifies it; unknown, blank, default, or nonmatching codes do not create a group. A crash matching both is retained in both groups; 2025 has 12,283 such rows.",
+      "Exclude group rows with a missing death count from this metric."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: the data compare reported fatal-crash prevalence in crashes labeled as involving SUVs and regular passenger cars, but cannot establish vehicle-specific causal danger or individual-occupant risk",
+    "metric": "For each calendar year 2013-2025, the percentage of eligible crashes with number_of_persons_killed > 0",
+    "denominator": "For each year and involvement group, crash rows with number_of_persons_killed observed",
+    "population": "One row per NYC police-reported crash with a recognized SUV or regular-car code; SUV and regular-car populations overlap when both codes occur",
+    "filters": [
+      "Use complete calendar years 2013-2025 only; exclude partial 2012 and 2026",
+      "SUV: any of vehicle_type_code1 through vehicle_type_code5 contains SUV or SPORT UTILITY, case-insensitively",
+      "Regular car proxy: any of vehicle_type_code1 through vehicle_type_code5 contains SEDAN, PASSENGER CAR, or PASSENGER VEHICLE, case-insensitively",
+      "Include each matching group membership; retain a mixed-group crash in both groups",
+      "Exclude a group membership if number_of_persons_killed is missing"
+    ],
+    "years": "2013-2025 inclusive (complete calendar years by observed first and last dates)",
+    "grouping": "Calendar year and vehicle involvement group (SUV; regular passenger car proxy); groups overlap",
+    "limitations": "Vehicle codes are broad labels, with PASSENGER VEHICLE only a proxy for a regular car; mixed crashes count in both groups and a crash-level death cannot be attributed to a particular vehicle. The file has no vehicle or mileage exposure denominator for estimating crash risk per vehicle or mile. Rows without a recognized code or with a missing death count are excluded. Partial 2012 and 2026 are excluded."
+  }
+}

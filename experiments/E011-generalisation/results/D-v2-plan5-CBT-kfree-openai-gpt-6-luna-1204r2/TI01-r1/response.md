@@ -1,0 +1,4 @@
+The data supports only a crash-record comparison, not risk per trip. The vehicle labels also change substantially around 2016: “PASSENGER VEHICLE” is common through 2015 and largely replaced by sedan/SUV labels afterward, so I’ll preserve the requested years but make that break explicit.
+ANSWER:
+1. [Chart 1](out/option_1.png): In 2025, 52.2% of taxi-listed crash records versus 41.1% of private-car-proxy records involved an injury or death; this crash-only data cannot establish safety per trip.
+2. [Chart 2](out/option_2.png): In 2025, taxi-listed crashes recorded 70.2 injured or killed people per 100 records versus 56.6 for the proxy; this does not establish safety per trip.

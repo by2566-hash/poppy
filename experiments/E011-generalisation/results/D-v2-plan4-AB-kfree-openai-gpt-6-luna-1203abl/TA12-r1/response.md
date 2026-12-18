@@ -1,0 +1,4 @@
+The checks show two partial edge years (2012 and 2026), and a material coverage break in the annual crash-row denominator around 2020. I’m restricting both charts to complete years, 2013–2025, and excluding rows with missing injury/death counts; the final interpretation will call out the 2019–2020 denominator shift.
+ANSWER:
+1. [Share of crashes with a reported casualty](out/option_1.png): This only partly answers overall crash severity; among complete-year, outcome-complete NYC police reports, the share with at least one person injured or killed was 17.47% in 2015, 44.05% in 2024, and 43.74% in 2025.
+2. [Mean reported casualties per crash](out/option_2.png): This only partly answers overall crash severity; complete-year NYC police reports averaged 0.237 injured-plus-killed people per eligible crash in 2015, 0.595 in 2024, and 0.583 in 2025.

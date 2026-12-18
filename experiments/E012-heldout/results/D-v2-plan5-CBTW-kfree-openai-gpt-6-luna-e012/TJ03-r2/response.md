@@ -1,0 +1,4 @@
+This file only covers New York City, so it cannot establish whether deaths fell faster than in other cities. I’ll produce defensible NYC trend framings for 2013–2025, check year coverage and relevant data quality first, and make that comparison limit explicit.
+The coverage check finds records from Jan. 1 through Dec. 31 in every year from 2013 to 2025, with 2,132,218 crash rows total. The deaths field is missing on 36 rows (about 0.0017%); I’ll keep those crashes in the population and disclose that annual death totals/rates count recorded deaths only, without imputing unknown values.
+ANSWER: NYC recorded 229 persons killed in 2025 versus 297 in 2013, a decrease of 68 (22.9%), but this file cannot show whether the decline was faster than in other large US cities.
+Recorded deaths per 1,000 NYC crash rows rose from 1.458 in 2013 to 2.677 in 2025 (83.6%), but this NYC-only data cannot compare the trend with other large US cities.

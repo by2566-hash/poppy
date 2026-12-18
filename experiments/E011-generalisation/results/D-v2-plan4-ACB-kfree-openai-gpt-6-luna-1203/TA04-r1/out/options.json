@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of unique crash rows in which any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trimming and case-folding, equals Driver Inattention/Distraction.",
+      "denominator": "None; one crash row is the unit counted.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "A raw count is a direct way to show the yearly volume of police-reported crashes attributed to distraction in the contributing-factor fields.",
+      "probability": 0.45,
+      "answer": "Partly: police-reported NYC crashes coded with Driver Inattention/Distraction peaked at 60,304 in 2018 and stood at 22,353 in 2025, showing recorded attribution rather than whether distracted driving itself is getting worse.",
+      "interpretation": "Partly, the chart answers only the trend in police-reported crashes with coded Driver Inattention/Distraction: the count peaks at 60,304 in 2018 and is 22,353 in 2025. Each point counts unique crash rows in complete years 2013-2025 when any of the five factor fields, trimmed and case-insensitive, exactly matches that label, with each crash counted once. This is a defensible view of recorded attribution, but it leaves unanswered whether distracted driving itself is getting worse because uncoded distraction and traffic exposure are not measured. The check shows 2012 (2012-07-01 to 2012-12-31) and 2026 (2026-01-01 to 2026-06-11) are partial and excluded; 695,002 of 2,132,218 complete-year crashes have no usable factor in any field and remain in the overall population but cannot count as a positive match, while many factor fields are missing or Unspecified and no category codebook is supplied."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of factor-reportable crash rows with Driver Inattention/Distraction recorded in any of the five factor fields.",
+      "denominator": "Crash rows with at least one contributing-factor value that is not NULL, blank, or a standard unknown/Unspecified sentinel; numerator is the subset with any normalized exact match to Driver Inattention/Distraction.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "The share normalizes the coded-distraction count by crashes where contributing-factor information is usable, making it a reasonable comparison of recorded factors across years.",
+      "probability": 0.4,
+      "answer": "Partly: among crashes with at least one usable contributing factor, the share coded for Driver Inattention/Distraction was 28.0% in 2013, peaked at 36.5% in 2020, and was 35.5% in 2025.",
+      "interpretation": "Partly, this chart shows the yearly share of factor-reportable crashes coded for Driver Inattention/Distraction: 28.0% in 2013, a peak of 36.5% in 2020, and 35.5% in 2025. It counts a crash once if any of the five contributing-factor fields, trimmed and case-insensitive, exactly matches the distraction label, divided by crashes with at least one factor value that is not NULL, blank, unknown, or Unspecified; only complete years 2013-2025 are included. This denominator-specific measure is a defensible comparison of recorded factor composition, but does not answer the prevalence of all distracted driving or adjust for traffic exposure. The check shows that 695,002 of 2,132,218 complete-year crashes (32.6%) have no usable factor and are excluded; factor-reportable rows fell by 78,751 between 2019 and 2020 (161,641 to 82,890), the largest adjacent-year change, so the 2019-2020 increase in share can reflect the smaller denominator rather than an increase in distraction-coded crash counts and should be compared cautiously; partial 2012 and 2026 are excluded."
+    },
+    {
+      "id": 3,
+      "metric": "Annual sum of number_of_persons_injured in unique crash rows where any of the five contributing-factor fields, trimmed and case-folded, equals Driver Inattention/Distraction; omit the one row with missing injury count.",
+      "denominator": "None; this is a sum of recorded people-injured counts, not a rate.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "An injury-count framing shows the recorded human consequences associated with distraction-coded crashes, complementing counts of crashes and factor-reportable shares.",
+      "probability": 0.15,
+      "answer": "Partly: crash-level injured-person counts in distraction-coded crashes totaled 6,202 in 2013, peaked at 17,569 in 2019, and totaled 13,324 in 2025; this is a consequence count, not a measure of distraction prevalence.",
+      "interpretation": "Partly, the chart shows recorded people injured in crashes coded for Driver Inattention/Distraction: the annual sum was 6,202 in 2013, peaked at 17,569 in 2019, and was 13,324 in 2025. For complete years 2013-2025, it sums number_of_persons_injured once per unique crash row when any of the five factor fields, trimmed and case-insensitive, exactly matches the distraction label, excluding one flagged crash row whose injury count is missing. This is a defensible measure of recorded injury consequences in those coded crashes, but it does not establish all distraction-related injuries or whether distracted driving itself is becoming more prevalent. The check finds 695,002 complete-year crashes without any usable factor, which cannot enter the coded-distraction population, and one missing injury count is excluded rather than imputed; 2012 and 2026 are partial observed years and are excluded, and factor categories cannot be validated against a codebook because none is supplied."
+    }
+  ]
+}

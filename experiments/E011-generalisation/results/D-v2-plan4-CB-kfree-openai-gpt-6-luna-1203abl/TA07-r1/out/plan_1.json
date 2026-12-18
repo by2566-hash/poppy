@@ -1,0 +1,12 @@
+{
+  "status": "final",
+  "can_answer": "partly: this measures annual reported human harm in a defined set of weekday rush-hour crashes; it cannot establish risk per trip, mile, traveler, or traffic volume",
+  "metric": "Annual total of reported persons injured plus reported persons killed in qualifying rush-hour crashes",
+  "denominator": "No denominator; sum number_of_persons_injured and number_of_persons_killed for each qualifying crash with both fields present",
+  "population": "Police-reported NYC crash rows dated 2013-2025, Monday-Friday, 07:00-09:59 or 16:00-18:59, with nonmissing injury and death counts",
+  "filters": ["Keep complete calendar years 2013-2025", "Monday-Friday based on crash_date", "crash_time in 07:00-09:59 or 16:00-18:59", "exclude qualifying rows missing number_of_persons_injured or number_of_persons_killed"],
+  "years": "2013-2025 inclusive; complete calendar years only",
+  "grouping": "Calendar year of crash_date",
+  "limitations": "The file covers only 2012-07-01..2012-12-31 and 2026-01-01..2026-06-11 in those endpoint years, so those partial years are excluded. Eleven weekday rush-hour rows across 2013-2025 lack at least one outcome count and are excluded (5 rows have injury missing; 9 have death missing; categories can overlap). No crash_time is missing in 2013-2025; 23,787 rows are recorded at 00:00, outside the defined rush windows. DATE and TIME types prevent empty strings, unknown words, or impossible date/time values; no common date sentinel was found. This counts police-reported harm, not risk per trip, mile, traveler, or traffic volume, and annual totals can change with the number of recorded crashes.",
+  "data_check_decisions": "Use only complete years 2013-2025; exclude partial 2012 (100,545 file rows) and partial 2026 (36,424 file rows). Keep weekday rush-hour definition; no crash_time values are missing, and 00:00 is outside the rush windows. Exclude the 11 qualifying rows missing either summed outcome field rather than treating missing counts as zero. Use crash_date as the calendar-year group; no missing dates or common date sentinels were found."
+}

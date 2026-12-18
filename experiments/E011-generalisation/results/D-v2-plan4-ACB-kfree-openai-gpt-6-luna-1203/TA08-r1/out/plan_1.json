@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can compare police-reported crash frequency by season, but cannot measure all dimensions of street danger or exposure to travel",
+    "metric": "police-reported crashes per calendar day",
+    "denominator": "calendar days in each season across the included years",
+    "population": "all police-reported motor vehicle crash rows with a valid crash date in complete calendar years represented in the file",
+    "filters": ["complete calendar years only", "valid crash_date"],
+    "years": "all years represented in the file, with any partial edge years identified in the data check and excluded",
+    "grouping": "meteorological season derived from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)"
+  },
+  "data_check": {
+    "facts_meaning": "There are 2,132,218 dated crash rows in complete years 2013-2025. Year coverage is partial for 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11); both are excluded. No crash dates are missing in the file, and there are no missing dates, listed default dates, invalid months, or missing derived seasons in 2013-2025.",
+    "decisions": "Exclude the two partial calendar years so each included season has a comparable complete-year window; keep all dated crash rows in 2013-2025. No missing or anomalous date rows need separate treatment.",
+    "changes": "The initial plan's complete-year rule is retained and made explicit as 2013-2025 after the coverage check."
+  },
+  "final_plan": {
+    "answerability": "partly: measures recorded crash frequency, not all dimensions of street danger or exposure to travel",
+    "metric": "number of police-reported crash rows divided by the number of calendar days in that season across complete years 2013-2025 (crashes per calendar day)",
+    "denominator": "calendar days belonging to each meteorological season within complete calendar years 2013-2025",
+    "population": "all police-reported motor vehicle crash rows with a valid crash_date in complete calendar years 2013-2025; one row per reported crash",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive", "exclude partial years 2012 and 2026"],
+    "years": "2013-2025 inclusive",
+    "grouping": "meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+    "limitations": "Police-reported crash frequency is a proxy for danger and is not adjusted for traffic volume, people traveling, crash severity, or reporting differences. The file covers 2012 only from July 1 and 2026 only through June 11, so these partial years are excluded; complete years 2013-2025 have 2,132,218 rows and no missing or anomalous crash dates or season groups."
+  }
+}

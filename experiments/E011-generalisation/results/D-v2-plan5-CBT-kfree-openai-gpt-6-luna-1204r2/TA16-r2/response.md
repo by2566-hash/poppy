@@ -1,0 +1,3 @@
+ANSWER:
+1. The count of crash reports with alcohol explicitly recorded as a contributing factor fell from 2,675 in 2017 to 1,705 in 2025, though it did not decline steadily and changes in factor reporting may affect the comparison.
+2. The share of crash reports with alcohol explicitly recorded rose from 1.16% in 2017 to 1.99% in 2025, so it did not go down under this measure; factor reporting changes may affect the comparison.

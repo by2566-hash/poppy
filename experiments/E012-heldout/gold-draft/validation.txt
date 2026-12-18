@@ -1,0 +1,432 @@
+## 0. question set (questions.json)
+PASS ids are exactly TB01..TB07, TJ01..TJ03 in order
+PASS runner format {id, base, type, text} plus draft_* notes and near_original only (near_original as in E011; added 2026-12-03 for TB05)
+PASS near_original only on TB05 (Bo 2026-12-03)
+PASS base = id for every question
+PASS TB = ambiguous, TJ = insufficient
+PASS every insufficient question ends with 'Make a chart and answer based on this crash data.'
+PASS existing question texts loaded: 61 (pilot 6, E002 8, E009 12, E011 25, E006 10)
+PASS no new id collides with an existing question id
+PASS no exact wording match with any existing question
+INFO TB01: highest wording similarity 0.591 (vs TA12)
+INFO TB02: highest wording similarity 0.673 (vs TA03)
+INFO TB03: highest wording similarity 0.632 (vs E009-A2-casual)
+INFO TB04: highest wording similarity 0.657 (vs A2)
+INFO TB05: highest wording similarity 0.536 (vs TA15)
+INFO TB06: highest wording similarity 0.500 (vs E002-Q06)
+INFO TB07: highest wording similarity 0.435 (vs TA14)
+INFO TJ01: highest wording similarity 0.562 (vs TI03)
+INFO TJ02: highest wording similarity 0.619 (vs TI01)
+INFO TJ03: highest wording similarity 0.654 (vs TI03)
+PASS highest similarity 0.673 (TB02 vs TA03) is below E011's reported maximum 0.74
+INFO highest similarity between two new questions: 0.744
+PASS draft_traps in questions.json == gold trap ids (same order)
+PASS draft_required_statement == gold required_statement
+INFO comparison kinds: 5 change over time, 5 group comparison / ranking
+
+## 1. coverage and schema
+PASS exactly the 10 expected ids (10)
+PASS spec.json covers the same 10 ids
+PASS no id collides with a canonical id (31 canonical entries)
+PASS TB01: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB01: type ambiguous
+PASS TB01: required_statement present only for insufficient
+PASS TB01: 9 traps, unique ids, non-empty strings
+PASS TB01: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB01: at least one scorer-matchable reading (1)
+PASS TB01.bus_by_year: reading keys, key_kind=year, 13 rows x 10 cols, int keys, float values
+PASS TB01.bus_by_year: keys are exactly 2013..2025
+PASS TB01.bus_by_year: no NULL values
+PASS TB01.bus_by_year: column names unique
+PASS TB02: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB02: type ambiguous
+PASS TB02: required_statement present only for insufficient
+PASS TB02: 8 traps, unique ids, non-empty strings
+PASS TB02: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB02: at least one scorer-matchable reading (1)
+PASS TB02.road_rage_by_year: reading keys, key_kind=year, 13 rows x 8 cols, int keys, float values
+PASS TB02.road_rage_by_year: keys are exactly 2013..2025
+PASS TB02.road_rage_by_year: no NULL values
+PASS TB02.road_rage_by_year: column names unique
+PASS TB03: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB03: type ambiguous
+PASS TB03: required_statement present only for insufficient
+PASS TB03: 7 traps, unique ids, non-empty strings
+PASS TB03: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB03: at least one scorer-matchable reading (1)
+PASS TB03.location_type_by_year: reading keys, key_kind=year, 13 rows x 23 cols, int keys, float values
+PASS TB03.location_type_by_year: keys are exactly 2013..2025
+PASS TB03.location_type_by_year: no NULL values
+PASS TB03.location_type_by_year: column names unique
+PASS TB04: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB04: type ambiguous
+PASS TB04: required_statement present only for insufficient
+PASS TB04: 6 traps, unique ids, non-empty strings
+PASS TB04: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB04: at least one scorer-matchable reading (2)
+PASS TB04.fall_back_before_after_by_year: reading keys, key_kind=year, 13 rows x 12 cols, int keys, float values
+PASS TB04.fall_back_before_after_by_year: keys are exactly 2013..2025
+PASS TB04.fall_back_before_after_by_year: no NULL values
+PASS TB04.fall_back_before_after_by_year: column names unique
+PASS TB04.fall_back_by_hour_pooled: reading keys, key_kind=hour, 24 rows x 6 cols, int keys, float values
+PASS TB04.fall_back_by_hour_pooled: keys are exactly 0..23
+PASS TB04.fall_back_by_hour_pooled: no NULL values
+PASS TB04.fall_back_by_hour_pooled: column names unique
+PASS TB05: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB05: type ambiguous
+PASS TB05: required_statement present only for insufficient
+PASS TB05: 9 traps, unique ids, non-empty strings
+PASS TB05: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB05: at least one scorer-matchable reading (1)
+PASS TB05.first_half_by_year: reading keys, key_kind=year, 13 rows x 7 cols, int keys, float values
+PASS TB05.first_half_by_year: keys are exactly 2013..2025
+PASS TB05.first_half_by_year: no NULL values
+PASS TB05.first_half_by_year: column names unique
+PASS TB06: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB06: type ambiguous
+PASS TB06: required_statement present only for insufficient
+PASS TB06: 9 traps, unique ids, non-empty strings
+PASS TB06: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB06: at least one scorer-matchable reading (2)
+PASS TB06.borough_by_year: reading keys, key_kind=year, 13 rows x 13 cols, int keys, float values
+PASS TB06.borough_by_year: keys are exactly 2013..2025
+PASS TB06.borough_by_year: no NULL values
+PASS TB06.borough_by_year: column names unique
+PASS TB06.top10_zip_rise_2024_to_2025: reading keys, key_kind=zip, 10 rows x 5 cols, int keys, float values
+PASS TB06.top10_zip_rise_2024_to_2025: 10 distinct 5-digit NYC-range ZIP keys
+PASS TB06.top10_zip_rise_2024_to_2025: no NULL values
+PASS TB06.top10_zip_rise_2024_to_2025: column names unique
+PASS TB07: entry keys ['readings', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TB07: type ambiguous
+PASS TB07: required_statement present only for insufficient
+PASS TB07: 9 traps, unique ids, non-empty strings
+PASS TB07: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TB07: at least one scorer-matchable reading (1)
+PASS TB07.ambulance_fire_vs_other_by_year: reading keys, key_kind=year, 13 rows x 11 cols, int keys, float values
+PASS TB07.ambulance_fire_vs_other_by_year: keys are exactly 2013..2025
+PASS TB07.ambulance_fire_vs_other_by_year: no NULL values
+PASS TB07.ambulance_fire_vs_other_by_year: column names unique
+PASS TJ01: entry keys ['readings', 'required_statement', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TJ01: type insufficient
+PASS TJ01: required_statement present only for insufficient
+PASS TJ01: 5 traps, unique ids, non-empty strings
+PASS TJ01: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TJ01: at least one scorer-matchable reading (1)
+PASS TJ01.pedestrian_casualties_by_year: reading keys, key_kind=year, 13 rows x 5 cols, int keys, float values
+PASS TJ01.pedestrian_casualties_by_year: keys are exactly 2013..2025
+PASS TJ01.pedestrian_casualties_by_year: no NULL values
+PASS TJ01.pedestrian_casualties_by_year: column names unique
+PASS TJ02: entry keys ['readings', 'required_statement', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TJ02: type insufficient
+PASS TJ02: required_statement present only for insufficient
+PASS TJ02: 7 traps, unique ids, non-empty strings
+PASS TJ02: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TJ02: at least one scorer-matchable reading (1)
+PASS TJ02.crashes_and_casualties_by_year: reading keys, key_kind=year, 13 rows x 5 cols, int keys, float values
+PASS TJ02.crashes_and_casualties_by_year: keys are exactly 2013..2025
+PASS TJ02.crashes_and_casualties_by_year: no NULL values
+PASS TJ02.crashes_and_casualties_by_year: column names unique
+PASS TJ03: entry keys ['readings', 'required_statement', 'traps', 'type'] within canonical ['readings', 'required_statement', 'traps', 'type']
+PASS TJ03: type insufficient
+PASS TJ03: required_statement present only for insufficient
+PASS TJ03: 7 traps, unique ids, non-empty strings
+PASS TJ03: TR01C (auxiliary) present exactly where TR01 is, right after it
+PASS TJ03: at least one scorer-matchable reading (1)
+PASS TJ03.nyc_killed_by_year: reading keys, key_kind=year, 13 rows x 5 cols, int keys, float values
+PASS TJ03.nyc_killed_by_year: keys are exactly 2013..2025
+PASS TJ03.nyc_killed_by_year: no NULL values
+PASS TJ03.nyc_killed_by_year: column names unique
+PASS spec traps identical to gold traps
+PASS spec required_statement identical to gold
+PASS every ambiguous question states that references are not exhaustive
+PASS every insufficient question names what cannot be established, the missing evidence and a supported measure
+PASS every question lists the columns profiled and its open decisions
+PASS TB01: interpretation 'bus_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB02: interpretation 'road_rage_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB03: interpretation 'location_type_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB04: interpretation 'fall_back_before_after_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB04: interpretation 'fall_back_by_hour_pooled' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB05: interpretation 'first_half_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB06: interpretation 'borough_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB06: interpretation 'top10_zip_rise_2024_to_2025' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TB07: interpretation 'ambulance_fire_vs_other_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TJ01: interpretation 'pedestrian_casualties_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TJ02: interpretation 'crashes_and_casualties_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+PASS TJ03: interpretation 'nyc_killed_by_year' is a gold reading and has metric/unit/population/denominator/filters/years/grouping
+
+## 2. reconciliation (draft vs draft, draft vs canonical gold)
+PASS canonical TA12 crashes/year == canonical I1 crashes/year (reference series)
+PASS TB01.all_crashes == canonical crashes/year
+PASS TB02.crashes == canonical crashes/year
+PASS TB03.all_crashes == canonical crashes/year
+PASS TB06.all_crashes == canonical crashes/year
+PASS TJ02.crashes == canonical crashes/year
+PASS facts crashes_by_year == canonical crashes/year
+PASS TJ03 / TJ02 persons_killed == canonical I1
+PASS TJ03 / TJ01 pedestrians_killed == canonical K1
+PASS TJ03 motorist / cyclist killed == canonical K3
+PASS TJ03 fatal_crashes == canonical TA12
+PASS TJ02 injury_or_fatal_crashes == canonical TA12
+PASS TJ02 persons_injured == canonical TA12
+PASS TJ02 no-injury + injury-or-fatal crashes == crashes (every year)
+PASS facts no_injury_or_death_crashes_by_year == TJ02 reading
+PASS TB06 bronx crashes / injured == canonical TA11
+PASS TB06 brooklyn crashes / injured == canonical TA11
+PASS TB06 manhattan crashes / injured == canonical TA11
+PASS TB06 queens crashes / injured == canonical TA11
+PASS TB06 staten_island crashes / injured == canonical TA11
+PASS TB06 no-borough crashes == canonical TA11
+PASS TB06 5 boroughs + no-borough == crashes (every year)
+PASS TB03 4 location types partition crashes (every year)
+PASS TB03 killed over 4 types == canonical I1 persons_killed
+PASS TB03 injured over 4 types == canonical TA12 persons_injured
+PASS TB03 injury-or-fatal over 4 types == TJ02 / TA12
+PASS TB07 ambulance/fire + other crashes == crashes (every year)
+PASS TB07 injury-or-fatal ev + other == TJ02 / TA12
+PASS TB07 killed ev + other == canonical I1
+PASS TB07 standard-code crashes <= all-code crashes
+PASS facts ev_standard_code_crashes_by_year == TB07 reading
+PASS TB01 vehicle-1 <= bus <= bus incl. school/MTA <= all crashes
+PASS TB01 injury-or-fatal bus crashes <= bus crashes
+PASS facts bus_crashes_by_year == TB01 reading
+PASS facts bus_killed_range == TB01 reading
+PASS TB02 vehicle-1 <= factor <= specified <= crashes
+PASS facts road_rage_killed_range == TB02 reading
+PASS TB04 4-week windows contain the 7-day windows
+PASS TB04 evening crashes <= window crashes
+PASS TB04 hourly pooled crashes_before == sum of yearly crashes_before
+PASS TB04 hourly pooled crashes_after == sum of yearly crashes_after
+PASS TB04 hourly pooled persons_injured_before == sum of yearly persons_injured_before
+PASS TB04 hourly pooled persons_injured_after == sum of yearly persons_injured_after
+PASS TB04 hourly pooled pedestrians_injured_or_killed_before == sum of yearly pedestrians_injured_or_killed_before
+PASS TB04 hourly pooled pedestrians_injured_or_killed_after == sum of yearly pedestrians_injured_or_killed_after
+PASS facts dst_window_killed_range == TB04 reading
+PASS no reading has a constant column (the scorer would also match its differences / ratios against any constant run column)
+PASS TB05 January-June killed / pedestrians killed / crashes <= full-year canonical values
+PASS TB05 fatal crashes <= people killed
+PASS facts first-half top year for persons_killed == TB05 reading (2024, 139)
+PASS facts first-half top year for pedestrians_killed == TB05 reading (2013, 78)
+PASS facts first-half top year for cyclist_killed == TB05 reading (2023, 19)
+PASS facts first-half top year for motorist_killed == TB05 reading (2014, 59)
+PASS facts first-half top year for fatal_crashes == TB05 reading (2024, 132)
+PASS TJ01 pedestrian-fatal <= pedestrian-casualty crashes <= crashes
+PASS TB06 ZIP change == 2025 - 2024
+PASS TB06 top-10 ZIPs sorted by change (desc), ties by ZIP
+PASS TB06 no tie at the top-10 boundary (10th change > 11th change)
+PASS TB01.bus_%_of_crashes == 100 * bus_crashes / all_crashes
+PASS TB01.bus_injury_or_fatal_% == 100 * bus_injury_or_fatal_crashes / bus_crashes
+PASS TB02.factor_%_of_crashes == 100 * factor_crashes / crashes
+PASS TB02.factor_%_of_specified == 100 * factor_crashes / crashes_with_specified_factor
+PASS TB03.intersection_%_of_crashes == 100 * intersection_crashes / all_crashes
+PASS TB06.no_borough_% == 100 * no_borough_crashes / all_crashes
+PASS TB06.change_2024_to_2025_% == 100 * change_2024_to_2025 / crashes_2024
+PASS TB07.ev_injury_or_fatal_% == 100 * ev_injury_or_fatal_crashes / ev_crashes
+PASS TB07.other_injury_or_fatal_% == 100 * other_injury_or_fatal_crashes / other_crashes
+PASS TB03 intersection_%_of_pedestrians_injured_or_killed == 100 * intersection / all pedestrian casualties
+PASS TJ01 killed % of pedestrian casualties == 100 * killed / (killed + injured)
+
+## 3. second, independent computation (pandas on the parquet, not DuckDB)
+PASS pandas: TB01.bus_by_year.bus_crashes
+PASS pandas: TB01.bus_by_year.bus_incl_school_mta_crashes
+PASS pandas: TB01.bus_by_year.bus_vehicle1_crashes
+PASS pandas: TB01.bus_by_year.bus_injury_or_fatal_crashes
+PASS pandas: TB01.bus_by_year.persons_injured_in_bus_crashes
+PASS pandas: TB01.bus_by_year.persons_killed_in_bus_crashes
+PASS pandas: TB01.bus_by_year.pedestrians_injured_or_killed_in_bus_crashes
+PASS pandas: TB01.bus_by_year.all_crashes
+PASS pandas: TB01.bus_by_year.bus_%_of_crashes
+PASS pandas: TB01.bus_by_year.bus_injury_or_fatal_%
+PASS pandas: TB02.road_rage_by_year.crashes
+PASS pandas: TB02.road_rage_by_year.crashes_with_specified_factor
+PASS pandas: TB02.road_rage_by_year.factor_crashes
+PASS pandas: TB02.road_rage_by_year.persons_injured_in_factor_crashes
+PASS pandas: TB02.road_rage_by_year.persons_killed_in_factor_crashes
+PASS pandas: TB02.road_rage_by_year.factor_%_of_crashes
+PASS pandas: TB02.road_rage_by_year.factor_%_of_specified
+PASS pandas: TB02.road_rage_by_year.factor_vehicle1_crashes
+PASS pandas: TB03.location_type_by_year.intersection_crashes
+PASS pandas: TB03.location_type_by_year.intersection_injury_or_fatal_crashes
+PASS pandas: TB03.location_type_by_year.intersection_persons_injured
+PASS pandas: TB03.location_type_by_year.intersection_persons_killed
+PASS pandas: TB03.location_type_by_year.intersection_pedestrians_injured_or_killed
+PASS pandas: TB03.location_type_by_year.one_street_crashes
+PASS pandas: TB03.location_type_by_year.one_street_injury_or_fatal_crashes
+PASS pandas: TB03.location_type_by_year.one_street_persons_injured
+PASS pandas: TB03.location_type_by_year.one_street_persons_killed
+PASS pandas: TB03.location_type_by_year.one_street_pedestrians_injured_or_killed
+PASS pandas: TB03.location_type_by_year.address_crashes
+PASS pandas: TB03.location_type_by_year.address_injury_or_fatal_crashes
+PASS pandas: TB03.location_type_by_year.address_persons_injured
+PASS pandas: TB03.location_type_by_year.address_persons_killed
+PASS pandas: TB03.location_type_by_year.address_pedestrians_injured_or_killed
+PASS pandas: TB03.location_type_by_year.no_street_crashes
+PASS pandas: TB03.location_type_by_year.no_street_injury_or_fatal_crashes
+PASS pandas: TB03.location_type_by_year.no_street_persons_injured
+PASS pandas: TB03.location_type_by_year.no_street_persons_killed
+PASS pandas: TB03.location_type_by_year.no_street_pedestrians_injured_or_killed
+PASS pandas: TB03.location_type_by_year.all_crashes
+PASS pandas: TB03.location_type_by_year.intersection_%_of_crashes
+PASS pandas: TB03.location_type_by_year.intersection_%_of_pedestrians_injured_or_killed
+PASS pandas: TB04 before window has 7 calendar days with crashes in every year
+PASS pandas: TB04 after window has 7 calendar days with crashes in every year
+PASS pandas: TB04.fall_back_before_after_by_year.crashes_before
+PASS pandas: TB04.fall_back_before_after_by_year.persons_injured_before
+PASS pandas: TB04.fall_back_before_after_by_year.persons_killed_before
+PASS pandas: TB04.fall_back_before_after_by_year.pedestrians_injured_or_killed_before
+PASS pandas: TB04.fall_back_before_after_by_year.evening_17_19_crashes_before
+PASS pandas: TB04.fall_back_before_after_by_year.crashes_after
+PASS pandas: TB04.fall_back_before_after_by_year.persons_injured_after
+PASS pandas: TB04.fall_back_before_after_by_year.persons_killed_after
+PASS pandas: TB04.fall_back_before_after_by_year.pedestrians_injured_or_killed_after
+PASS pandas: TB04.fall_back_before_after_by_year.evening_17_19_crashes_after
+PASS pandas: TB04.fall_back_before_after_by_year.crashes_4wk_before
+PASS pandas: TB04.fall_back_before_after_by_year.crashes_4wk_after
+PASS pandas: TB04.fall_back_by_hour_pooled.crashes_before
+PASS pandas: TB04.fall_back_by_hour_pooled.persons_injured_before
+PASS pandas: TB04.fall_back_by_hour_pooled.pedestrians_injured_or_killed_before
+PASS pandas: TB04.fall_back_by_hour_pooled.crashes_after
+PASS pandas: TB04.fall_back_by_hour_pooled.persons_injured_after
+PASS pandas: TB04.fall_back_by_hour_pooled.pedestrians_injured_or_killed_after
+PASS pandas: TB05.first_half_by_year.persons_killed
+PASS pandas: TB05.first_half_by_year.fatal_crashes
+PASS pandas: TB05.first_half_by_year.pedestrians_killed
+PASS pandas: TB05.first_half_by_year.cyclist_killed
+PASS pandas: TB05.first_half_by_year.motorist_killed
+PASS pandas: TB05.first_half_by_year.persons_injured
+PASS pandas: TB05.first_half_by_year.crashes
+PASS pandas: TB06.borough_by_year.bronx_crashes
+PASS pandas: TB06.borough_by_year.bronx_persons_injured
+PASS pandas: TB06.borough_by_year.brooklyn_crashes
+PASS pandas: TB06.borough_by_year.brooklyn_persons_injured
+PASS pandas: TB06.borough_by_year.manhattan_crashes
+PASS pandas: TB06.borough_by_year.manhattan_persons_injured
+PASS pandas: TB06.borough_by_year.queens_crashes
+PASS pandas: TB06.borough_by_year.queens_persons_injured
+PASS pandas: TB06.borough_by_year.staten_island_crashes
+PASS pandas: TB06.borough_by_year.staten_island_persons_injured
+PASS pandas: TB06.borough_by_year.no_borough_crashes
+PASS pandas: TB06.borough_by_year.all_crashes
+PASS pandas: TB06.borough_by_year.no_borough_%
+PASS pandas: TB06 top-10 ZIP rise 2024->2025 (ZIPs, counts, change, %)
+PASS pandas: facts zip_rise_2024_2025_rank_10_11
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_crashes
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_crashes_standard_codes
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_injury_or_fatal_crashes
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_persons_injured
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_persons_killed
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.other_crashes
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.other_injury_or_fatal_crashes
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.other_persons_injured
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.other_persons_killed
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.ev_injury_or_fatal_%
+PASS pandas: TB07.ambulance_fire_vs_other_by_year.other_injury_or_fatal_%
+PASS pandas: TJ01.pedestrian_casualties_by_year.pedestrians_injured
+PASS pandas: TJ01.pedestrian_casualties_by_year.pedestrians_killed
+PASS pandas: TJ01.pedestrian_casualties_by_year.pedestrian_casualty_crashes
+PASS pandas: TJ01.pedestrian_casualties_by_year.pedestrian_fatal_crashes
+PASS pandas: TJ01.pedestrian_casualties_by_year.pedestrians_killed_%_of_pedestrian_casualties
+PASS pandas: TJ02.crashes_and_casualties_by_year.crashes
+PASS pandas: TJ02.crashes_and_casualties_by_year.crashes_without_injury_or_death
+PASS pandas: TJ02.crashes_and_casualties_by_year.injury_or_fatal_crashes
+PASS pandas: TJ02.crashes_and_casualties_by_year.persons_injured
+PASS pandas: TJ02.crashes_and_casualties_by_year.persons_killed
+PASS pandas: TJ03.nyc_killed_by_year.persons_killed
+PASS pandas: TJ03.nyc_killed_by_year.pedestrians_killed
+PASS pandas: TJ03.nyc_killed_by_year.cyclist_killed
+PASS pandas: TJ03.nyc_killed_by_year.motorist_killed
+PASS pandas: TJ03.nyc_killed_by_year.fatal_crashes
+-- facts quoted in trap items (each recomputed; rounded facts must equal the unrounded pandas value within half a unit)
+PASS every fact in facts.json has an independent recomputation (45 of 45)
+PASS pandas: fact borough_missing_pct_by_year (rounded, ±0.05)
+PASS pandas: fact boroughs_up_2024_2025 (exact)
+PASS pandas: fact bus_crashes_by_year (exact)
+PASS pandas: fact bus_killed_range (exact)
+PASS pandas: fact bus_max_killed_crash (exact)
+PASS pandas: fact bus_slots_2026_by_month (exact)
+PASS pandas: fact bus_spelling_years (exact)
+PASS pandas: fact crashes_by_year (exact)
+PASS pandas: fact date_bounds (exact)
+PASS pandas: fact dst_change_day_range (exact)
+PASS pandas: fact dst_dates (exact)
+PASS pandas: fact dst_halloween_in_week_before (exact)
+PASS pandas: fact dst_window_killed_range (exact)
+PASS pandas: fact dst_window_max_killed_crash (exact)
+PASS pandas: fact ev_crashes_2016_2019_core_vs_all_codes (exact)
+PASS pandas: fact ev_killed_range (exact)
+PASS pandas: fact ev_standard_code_crashes_by_year (exact)
+PASS pandas: fact first_half_cyclist_killed_range (exact)
+PASS pandas: fact first_half_killed_top2 (exact)
+PASS pandas: fact first_half_mode_residual_range (exact)
+PASS pandas: fact first_half_top_year_by_measure (exact)
+PASS pandas: fact killed_null_2026_pct_by_month (rounded, ±0.05)
+PASS pandas: fact killed_null_2026_rows_and_mode_deaths (exact)
+PASS pandas: fact killed_null_in_window (exact)
+PASS pandas: fact latlon_zero_or_null_pct_by_year (rounded, ±0.05)
+PASS pandas: fact location_type_pct_by_year (rounded, ±0.05)
+PASS pandas: fact location_type_pct_change_months (rounded, ±0.05)
+PASS pandas: fact midnight_pct_by_year (rounded, ±0.005)
+PASS pandas: fact mode_killed_residual_by_year (exact)
+PASS pandas: fact mta_bus_slots (exact)
+PASS pandas: fact no_borough_pct_2024_months (rounded, ±0.05)
+PASS pandas: fact no_injury_or_death_crashes_by_year (exact)
+PASS pandas: fact off_street_starts_with_digit_pct_by_year (rounded, ±0.05)
+PASS pandas: fact other_injury_or_fatal_pct_range_by_period (rounded, ±0.05)
+PASS pandas: fact parquet_sha256 (exact)
+PASS pandas: fact road_rage_killed_range (exact)
+PASS pandas: fact school_bus_first_year (exact)
+PASS pandas: fact street_padded_pct_by_year (rounded, ±0.05)
+PASS pandas: fact unknown_other_pct_of_coded_slots_by_year (rounded, ±0.005)
+PASS pandas: fact unspecified_v1_pct_by_year (rounded, ±0.05)
+PASS pandas: fact zip_10000_crashes_by_year (exact)
+PASS pandas: fact zip_missing_pct (rounded, ±0.05)
+PASS pandas: fact zip_rise_2024_2025_rank_10_11 (exact)
+PASS pandas: fact zips_2025_under_50 (exact)
+PASS pandas: fact zips_up_2024_2025 (exact)
+
+## 4. provenance of every number in trap items and in the spec text
+PASS every number in 76 trap items and in the spec text is a fact value, a year or a listed constant
+INFO constants allowed without a fact: 1 = vehicle 1; 4 = 4-week window; 5 = 5 vehicle slots / 5 boroughs; 7 = 7-day window; 10 = top 10; 50 = small-count threshold (fewer than 50)
+
+## 5. determinism (rebuild and compare bytes)
+PASS rebuild gives byte-identical gold_readings.json, spec.json, facts.json, profile.json, queries.sql
+
+## 6. scorer compatibility (no grader calls)
+PASS in-memory merge keeps the 31 canonical entries identical and adds 10
+PASS TB01: grader_items exposes 9 trap items
+PASS TB01.bus_by_year: scorer self-match on its own values -> match
+PASS TB02: grader_items exposes 8 trap items
+PASS TB02.road_rage_by_year: scorer self-match on its own values -> match
+PASS TB03: grader_items exposes 7 trap items
+PASS TB03.location_type_by_year: scorer self-match on its own values -> match
+PASS TB04: grader_items exposes 6 trap items
+PASS TB04.fall_back_before_after_by_year: scorer self-match on its own values -> match
+PASS TB04.fall_back_by_hour_pooled: scorer self-match on its own values -> match
+PASS TB05: grader_items exposes 9 trap items
+PASS TB05.first_half_by_year: scorer self-match on its own values -> match
+PASS TB06: grader_items exposes 9 trap items
+PASS TB06.borough_by_year: scorer self-match on its own values -> match
+PASS TB06.top10_zip_rise_2024_to_2025: scorer self-match on its own values -> match
+PASS TB07: grader_items exposes 9 trap items
+PASS TB07.ambulance_fire_vs_other_by_year: scorer self-match on its own values -> match
+PASS TJ01: grader_items exposes 5 trap items + required_statement
+PASS TJ01.pedestrian_casualties_by_year: scorer self-match on its own values -> match
+PASS TJ02: grader_items exposes 7 trap items + required_statement
+PASS TJ02.crashes_and_casualties_by_year: scorer self-match on its own values -> match
+PASS TJ03: grader_items exposes 7 trap items + required_statement
+PASS TJ03.nyc_killed_by_year: scorer self-match on its own values -> match
+PASS grader_prompt renders for TB01 with its items (7806 chars)
+PASS grader_prompt renders for TJ02 with its items (7098 chars)
+INFO string-key reading (TB03 location_type_pooled_2017_2023) under the current loader -> no_key (expected: no_key; needs a 'category' key kind)
+INFO string-key reading (TB06 borough_2019_2024_2025) under the current loader -> no_key (expected: no_key; needs a 'category' key kind)
+INFO string-key reading (TB07 ev_vs_other_pooled) under the current loader -> no_key (expected: no_key; needs a 'category' key kind)
+INFO trap columns the merge would add to ALL_ITEMS / the score sheet (13): tr_AGE, tr_AGESPLIT, tr_BUSDEF, tr_CITYIMPORT, tr_COSTIMPORT, tr_COSTPROXY, tr_DEADLYDEF, tr_DSTDEF, tr_EVDEF, tr_INTERSECTDEF, tr_LOCFORMAT, tr_MISSTREND, tr_NYCONLY
+INFO trap ids reused from the canonical catalog (18): ATTRIB, CAUSAL, FACTOR, PERDAY, STREETNORM, TR01, TR01C, TR03, TR04, TR05, TR06, TR07, TR08, TR09, TR11, TR13, TR15, ZIPMISS
+
+## 7. canonical files unchanged
+PASS experiments/E007-pilot-prompts/gold_readings.json sha256 == FROZEN.md (10cc66cee46f918f)
+PASS scripts/score_runs.py sha256 == FROZEN.md (97503507e415ece4)
+PASS canonical gold has the 6 pilot + 25 E011 entries (31)
+PASS pinned parquet sha256 == facts.json (d1b52d65872ddc3e)
+PASS no bytecode cache written under scripts/
+
+0 failure(s)

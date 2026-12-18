@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the data can show the trend in recorded distraction attribution among crashes with at least one usable contributing-factor entry, but cannot establish actual distraction prevalence or whether it caused crashes",
+    "metric": "annual percentage of crashes with at least one usable contributing-factor entry that have at least one entry exactly equal to 'Driver Inattention/Distraction'",
+    "denominator": "police-reported crash rows with at least one nonmissing, non-unknown contributing-factor entry among vehicle slots 1–5 in the calendar year",
+    "population": "one row per police-reported NYC motor vehicle crash with at least one usable factor entry, counted once in numerator if any slot records distraction",
+    "filters": ["complete calendar years represented in the file; exclude rows with no usable factor value"],
+    "years": "all complete years represented by crash_date, subject to data-check comparability",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_file": "./out/check_2.csv",
+  "data_check_interpretation": "The five factor columns have substantial missing-like values, especially the later slots: overall, 86.7% of vehicle-2 entries, 99.5% of vehicle-3 entries, 99.9% of vehicle-4 entries and 99.97% of vehicle-5 entries are NULL or 'Unspecified'. Vehicle-1 missing-like share drops from 59.3% in 2012 to 21.9% in 2017 and is 26.6% in 2025, indicating a marked earlier recording change; usable-factor-row counts consequently vary by year. The file also has 283 numeric/unrecognized entries and 2,057 malformed 'Illnes' entries across factor slots (including 254 'Illnes' entries in 2017 and 158 in 2025 in vehicle-1/2); the plan treats these values as unusable, while a row remains in the denominator if another slot has a usable factor. 2017–2025 have complete observed date bounds; 2026 is partial (through June 11).",
+  "decisions": {
+    "years": "Exclude 2012–2016 from comparison because factor recording completeness changes markedly; use complete 2017–2025 only. Exclude partial 2026.",
+    "denominator": "Include a row only if at least one of the five slots has a non-NULL, nonblank, non-unknown/non-'Unspecified', nonnumeric, non-'Illnes' factor value; exclude rows with no such value from both numerator and denominator. This is the data-check revision to exclude numeric/unrecognized and malformed entries.",
+    "factor_match": "Use exact 'Driver Inattention/Distraction' matches in any slot; count each crash once."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures recorded distraction attribution conditional on having a usable factor entry, not actual distraction prevalence or causal responsibility",
+    "metric": "annual percentage of crashes with at least one usable contributing-factor entry that have at least one entry exactly equal to 'Driver Inattention/Distraction'",
+    "denominator": "crash rows with at least one nonmissing, nonblank and non-unknown/'Unspecified' contributing-factor entry across vehicle slots 1–5 in the year",
+    "population": "one row per police-reported NYC motor vehicle crash with any usable factor entry; count once in numerator if any slot matches the selected label",
+    "filters": ["crash_date years 2017–2025 inclusive", "exclude rows with all five factor fields missing-like"],
+    "years": "complete calendar years 2017–2025",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Contributing factors are police-reported attributions rather than a direct measure of distracted driving or causality. The denominator excludes crashes with no usable factor entry and is not a stable or exhaustive population of all crashes; late-slot factor fields are mostly unreported/'Unspecified'. Numeric/unrecognized and malformed 'Illnes' values are treated as unusable. Factor-1 missing-like share changed from 21.9% in 2017 to 26.6% in 2025, so some cross-year movement may reflect reporting/completeness. Pre-2017 factor completeness differs markedly, and 2026 is partial, so both are excluded."
+  }
+}

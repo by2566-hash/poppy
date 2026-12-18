@@ -1,0 +1,6 @@
+I’ve produced three trend framings—crash frequency, people injured or killed, and the share of crashes involving injury or death—using weekday peak periods and complete calendar years. I’m checking that the charts, exported values, and conclusions align, with the key limitation that the file has no traffic-volume or trip denominator.
+While reviewing, I caught a denominator issue: the first draft counted weekday crash records instead of calendar weekdays. I’m correcting that to use the actual number of Monday–Friday days in each full year, then I’ll regenerate and recheck all three outputs.
+ANSWER:
+1. On weekdays from 7–9:59 a.m. and 4–6:59 p.m., police-reported crashes fell from 221.0 to 82.5 per calendar weekday between 2013 and 2025, with a sharp drop starting in 2020.
+2. People reported injured or killed fell from 56.7 to 47.6 per calendar weekday over 2013–2025, after rebounding from a 2020 low to a 2024 peak.
+3. The share of reported rush-hour crashes involving injury or death rose from 19.3% to 45.1%, but without traffic-exposure data—and with possible changes in crash reporting—the data cannot establish whether an individual trip became riskier.

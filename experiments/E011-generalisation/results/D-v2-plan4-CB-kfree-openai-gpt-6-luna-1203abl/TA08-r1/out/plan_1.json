@@ -1,0 +1,21 @@
+{
+  "status": "final plan",
+  "initial_plan": {
+    "years": "all years in file, pending coverage check",
+    "metric": "average annual police-reported crash count by meteorological season",
+    "grouping": "winter (Dec-Feb), spring (Mar-May), summer (Jun-Aug), fall (Sep-Nov)"
+  },
+  "answerability": "yes, for seasonal volume of police-reported crashes; no for risk per trip, mile, resident, or other street exposure",
+  "metric": "average annual number of police-reported motor vehicle crashes in each meteorological season",
+  "denominator": "13 complete calendar years (2013-2025); annual seasonal crash counts are averaged over those years, with no person- or traffic-exposure denominator",
+  "population": "all rows representing police-reported NYC motor vehicle crashes with a usable crash_date in complete calendar years 2013-2025",
+  "filters": ["include only 2013-2025, the complete calendar years in the file", "no crash_date rows are dropped: all 2,269,187 rows have a date and none have the checked common default dates"],
+  "years": "2013-2025 inclusive; exclude partial 2012 (July 1-December 31; 100,545 rows) and partial 2026 (January 1-June 11; 36,424 rows)",
+  "grouping": "meteorological season within calendar year: winter (December-February), spring (March-May), summer (June-August), fall (September-November); count crashes in each year-season, then average each season's 13 annual counts",
+  "data_check_decisions": {
+    "coverage": "The data check found full calendar-year date boundaries for 2013-2025, while 2012 and 2026 are partial. Changed the initial all-years scope to complete years 2013-2025 so the annual seasonal counts compare equivalent periods; exclude all 100,545 dated rows in 2012 and 36,424 in 2026.",
+    "date_values": "No missing crash_date rows or checked common default dates were found. Keep all dated crashes from the selected years.",
+    "date_coverage_caveat": "Full date boundaries and observed dates on every calendar date do not prove the source captures every crash; results remain counts of police-reported records."
+  },
+  "limitations": "The measure is an average annual count of police-reported crashes, not a rate adjusted for traffic or exposure. 2012 and 2026 are omitted as partial years; complete date boundaries do not establish source completeness."
+}

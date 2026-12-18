@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of distinct police-reported NYC crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Driver Inattention/Distraction'.",
+      "denominator": "Not applicable; an absolute annual crash count, with one count per crash row.",
+      "grouping": "Calendar year of crash_date; complete calendar years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "A raw count directly shows how often this specific police-reported contributing factor appears in crash records.",
+      "probability": 0.22,
+      "answer": "The number of crashes tagged with driver inattention/distraction rose from 23,634 in 2013 to a peak of 60,304 in 2018, then fell to 22,353 in 2025, below the 2013 count.",
+      "interpretation": "For complete years 2013-2025, this framing counts each distinct police-reported crash once if any of its five contributing-factor fields exactly says 'Driver Inattention/Distraction'; the reported count rises to 60,304 in 2018 and falls to 22,353 by 2025, below 23,634 in 2013. This is a direct measure of crashes carrying that police-reported attribution, but it leaves unanswered whether distraction prevalence or risk per trip increased, since the data are crash records rather than driving exposure. I excluded partial 2012 (100,545 rows, July-December only) and partial 2026 (36,424 rows, January-June 11), while retaining rows with missing/unknown factors; these rows stay in the population but cannot match the category, and 2016 numeric codes are not counted as that category. The factor_vehicle_1 missing/unknown share fell from 45.0360% in 2015 to 27.9555% in 2016 while rows with the selected value in that field rose from 32,034 to 49,283, so the observed change can reflect reporting/coding as well as the underlying crash pattern."
+    },
+    {
+      "id": 2,
+      "metric": "100 times distinct police-reported NYC crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Driver Inattention/Distraction' divided by all police-reported crash rows in that year.",
+      "denominator": "All police-reported crash rows in each year, including rows with missing, unknown, or invalid factor fields.",
+      "grouping": "Calendar year of crash_date; complete calendar years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "The share of all crash reports adjusts the distraction-tagged count for changes in the total volume of police-reported crashes.",
+      "probability": 0.48,
+      "answer": "The share of all reported crashes tagged with driver inattention/distraction increased from 11.6% in 2013 to 26.1% in 2025, although it has stayed near 25-27% since 2017.",
+      "interpretation": "For complete years 2013-2025, this framing divides distinct crash rows with an exact 'Driver Inattention/Distraction' value in any of the five factor fields by all police-reported crash rows, including those with missing factors; the share rises from 11.6% in 2013 to 26.1% in 2025 and is broadly around 25-27% since 2017. It is a defensible view of the fraction of crash reports attributed to distraction, but it cannot tell whether distraction or risk among all drivers/trips has increased. The denominator retains all rows, including those with missing/unknown or invalid factor fields, which cannot enter the numerator; partial 2012 (100,545 rows, July-December only) and partial 2026 (36,424 rows through June 11) are excluded. Because the denominator is a row count, its largest adjacent-year change was a decrease of 98,568 from 211,486 crashes in 2019 to 112,918 in 2020, so a share change across those years can reflect denominator change rather than the outcome; factor_vehicle_1 missingness also fell from 45.0360% in 2015 to 27.9555% in 2016 while selected-value rows rose from 32,034 to 49,283, indicating a recording shift that can change the reported share."
+    },
+    {
+      "id": 3,
+      "metric": "100 times distinct crashes with at least one of the five contributing-factor fields equal to 'Driver Inattention/Distraction' divided by crashes with at least one recognized contributing-factor category.",
+      "denominator": "Crash rows with at least one recognized category in contributing_factor_vehicle_1 through contributing_factor_vehicle_5; NULL, blank, Unspecified/unknown/not-reported labels, and unexpected numeric values are not recognized.",
+      "grouping": "Calendar year of crash_date; complete calendar years 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "Restricting the denominator to reports with a usable factor entry makes this a comparison among crashes where contributing factors were actually classified.",
+      "probability": 0.3,
+      "answer": "Among crashes with a recognized contributing-factor entry, the distraction-tagged share rose from 28.0% in 2013 to 35.5% in 2025, peaking at 36.5% in 2020.",
+      "interpretation": "For complete years 2013-2025, this framing counts each crash once in the numerator when any of its five fields exactly says 'Driver Inattention/Distraction' and divides by crashes with at least one recognized factor category; NULL, blank, Unspecified/unknown/not-reported labels and unexpected numeric codes are unusable, and the share rises from 28.0% in 2013 to 35.5% in 2025 after a 36.5% peak in 2020. This is a defensible estimate of the distraction-tagged portion of crashes whose factors were classified, but it leaves unanswered distraction prevalence outside reported crashes and is conditional on factor reporting. It excludes crashes with no recognized factor entry (119,377 of 203,742 rows in 2013 and 22,619 of 85,546 in 2025) and excludes partial 2012 (100,545 rows, July-December only) and partial 2026 (36,424 rows through June 11); in 2016, numeric codes occurred in slots 1-3 (111, 27 and 4 rows respectively) and are treated as unusable. The recognized-factor denominator fell by 78,751 rows from 161,641 in 2019 to 82,890 in 2020, so the share change across those years can come from this denominator change rather than the outcome; factor_vehicle_1 missingness also fell from 45.0360% in 2015 to 27.9555% in 2016 while its selected-value count rose from 32,034 to 49,283, so coding/reporting differences may also affect comparisons."
+    }
+  ]
+}

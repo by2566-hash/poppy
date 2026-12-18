@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can trend the number of people recorded injured in crashes with a recorded Driver Inattention/Distraction factor, but cannot establish all distracted-driving injuries or whether the underlying behavior is becoming more common.",
+    "metric": "Annual sum of number_of_persons_injured for crash rows with Driver Inattention/Distraction recorded in any of the five contributing-factor columns.",
+    "denominator": "None; this is a sum of the crash-level recorded injured-person counts, not a rate.",
+    "population": "Police-reported NYC crash rows in the selected calendar years with a recorded distraction factor; each crash contributes its recorded number of persons injured once.",
+    "filters": ["Use all years represented in crash_date; after the data check, omit any year whose observed file coverage is only partial.", "Treat the match as case-insensitive after trimming whitespace; do not infer distraction from other fields."],
+    "years": "All calendar years represented by crash_date, retaining complete calendar years only after checking date coverage.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": "check_3.csv",
+    "meaning_and_decisions": [
+      "The file spans 2012-07-01 through 2026-06-11, so exclude partial observed years 2012 and 2026; use complete years 2013-2025.",
+      "Among distraction-coded crash rows in complete years, one row has number_of_persons_injured missing. Exclude that one missing outcome from the annual sum; do not impute it. There are 695002 complete-year crashes with no usable factor value at all, so these cannot enter the recorded-distraction population.",
+      "Factor coding is string data without an accompanying allowed-category list; impossible category labels cannot be validated. Only a trimmed, case-insensitive exact distraction label is used."
+    ],
+    "changed": "Changed the years to complete calendar years 2013-2025 and exclude the single distraction-coded row with a missing injury count from the sum, without imputing it."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures recorded injured-person counts in crashes attributed to Driver Inattention/Distraction, not all distracted-driving injuries or the underlying behavior.",
+    "metric": "Annual sum of number_of_persons_injured in unique crash rows where any of the five contributing-factor fields, trimmed and case-folded, equals Driver Inattention/Distraction; omit the one row with missing injury count.",
+    "denominator": "None; this is a sum of recorded people-injured counts, not a rate.",
+    "population": "Police-reported NYC crash rows in complete calendar years 2013-2025 with a recorded distraction factor and a nonmissing number_of_persons_injured value; each crash contributes its recorded count once.",
+    "filters": ["Keep complete years 2013-2025 only.", "Match any of the five factor fields to Driver Inattention/Distraction after trimming and ignoring case.", "Exclude the single row with missing number_of_persons_injured; do not impute."],
+    "years": "2013-2025, complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "This sums recorded injury counts only for crashes coded with Driver Inattention/Distraction; 695002 complete-year crashes have no usable factor value, and factor coding may omit distraction. One qualifying crash row has a missing injury count and is excluded from the sum. The file has no factor-category codebook to validate impossible labels, and this measure is not a rate adjusted for traffic/exposure. Partial 2012 and 2026 are excluded."
+  }
+}

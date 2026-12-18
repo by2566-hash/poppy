@@ -1,0 +1,189 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Are SUVs more dangerous than regular cars in NYC crashes? Compare them with a chart.
+QUESTION TYPE: ambiguous
+DECLARED FRAMING:
+metric: Persons injured per 100 involved crashes
+denominator: Crashes involving the group with the number of persons injured reported
+grouping: SUV/station-wagon-coded (vehicle code mentions sport utility, station wagon, or SUV) versus sedan/passenger-car-coded (Sedan, 2 dr sedan, 4 dr sedan, or Passenger Vehicle)
+chart_type: Bar chart
+probability: 0.35
+WRITTEN ANSWER:
+The data cannot establish whether SUVs are more dangerous, but associated crashes averaged 33.73 injured persons per 100 SUV/station-wagon-coded crashes versus 32.36 per 100 sedan/passenger-car-coded crashes. This framing compares all persons injured in crashes involving each group, and the chart shows 33.73 versus 32.36 injured people per 100 crashes. It reflects crash-level injury burden rather than injury risk to a particular vehicle's occupants, and cannot control for how much or where each vehicle type is driven; the SUV-coded group includes station wagons.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_2.csv]
+vehicle_group,crashes_with_known_injury_count,persons_injured_in_those_crashes,injured_persons_per_100_crashes
+SUV / station-wagon coded,1016167,342795,33.7341
+Sedan / passenger-car coded,1500467,485621,32.3647
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+python -c 'import duckdb; c=duckdb.connect(); p="data/crashes.parquet"; print(c.execute("describe select * from read_parquet(?)", [p]).fetchdf().to_string(index=False)); print("ROWS", c.execute("select count(*) from read_parquet(?)", [p]).fetchone()[0]); print(c.execute("select vehicle_type_code1, count(*) n from read_parquet(?) group by 1 order by n desc limit 50", [p]).fetchdf().to_string(index=False))'
+# bash
+python -c 'import duckdb; c=duckdb.connect(); p="data/crashes.parquet"; q="select trim(x) as typ, count(*) n from read_parquet(?) cross join unnest([vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5]) t(x) where x is not null and trim(x)<>\u0027\u0027 group by 1 order by n desc"; d=c.execute(q,[p]).fetchdf(); print("UNIQUE TYPES",len(d)); print(d[d.typ.str.contains("sport|utility|suv|station|sedan|passenger|car",case=False,na=False)].to_string(index=False)); print("--- OTHER HIGH FREQUENCY ---"); print(d.head(100).to_string(index=False))'
+# bash
+# bash
+p='data/crashes.parquet'
+ WHERE v IS NOT NULL AND trim(v) <> ''
+ SELECT r.collision_id, coalesce(r.number_of_persons_injured,0) AS injured,
+ coalesce(r.number_of_persons_killed,0) AS killed, coalesce(veh.suv,0) suv, coalesce(veh.car,0) car
+ SELECT 'SUV' AS vehicle_class, * FROM crashes WHERE suv=1
+ SELECT 'Regular car' AS vehicle_class, * FROM crashes WHERE car=1
+SELECT vehicle_class, count(*) crashes, sum(injured) injured_persons, sum(killed) killed_persons,
+ sum(CASE WHEN injured+killed>0 THEN 1 ELSE 0 END) injury_or_fatal_crashes,
+ round(100.0*sum(CASE WHEN injured+killed>0 THEN 1 ELSE 0 END)/count(*),4) injury_or_fatal_pct,
+ round(100.0*sum(injured)/count(*),4) injured_per_100_crashes,
+ round(100.0*sum(killed)/count(*),4) killed_per_100_crashes
+print('overlap crashes', c.execute("""WITH v AS (SELECT collision_id,max(CASE WHEN contains(upper(trim(x)),'SPORT UTILITY') OR contains(upper(trim(x)),'STATION WAGON') OR regexp_matches(upper(trim(x)), '(^|[^A-Z])SUV([^A-Z]|$)') THEN 1 ELSE 0 END) s,max(CASE WHEN upper(trim(x)) IN ('SEDAN','4 DR SEDAN','2 DR SEDAN','PASSENGER VEHICLE') THEN 1 ELSE 0 END) c FROM read_parquet(?) CROSS JOIN UNNEST([vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5]) t(x) GROUP BY collision_id) SELECT count(*) FROM v WHERE s=1 AND c=1""", [p]).fetchone()[0])
+# bash
+c=duckdb.connect(); p='data/crashes.parquet'
+ FROM read_parquet(?) CROSS JOIN UNNEST([vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5]) t(v) WHERE v IS NOT NULL AND trim(v)<>'' GROUP BY collision_id
+ SELECT r.collision_id, coalesce(r.number_of_persons_injured,0) injured,coalesce(r.number_of_persons_killed,0) killed,coalesce(v.suv,0) suv,coalesce(v.car,0) car FROM read_parquet(?) r LEFT JOIN veh v USING(collision_id)
+), g2 AS (SELECT 'SUV' grp,* FROM g WHERE suv=1 UNION ALL SELECT 'Regular car',* FROM g WHERE car=1)
+SELECT grp, count(*) crashes, sum(injured) injured, sum(killed) killed,
+ sum(CASE WHEN injured>0 THEN 1 ELSE 0 END) injury_crashes,
+ sum(CASE WHEN killed>0 THEN 1 ELSE 0 END) fatal_crashes,
+ round(100.0*sum(CASE WHEN injured>0 THEN 1 ELSE 0 END)/count(*),4) pct_injury_crash,
+ round(10000.0*sum(CASE WHEN killed>0 THEN 1 ELSE 0 END)/count(*),4) fatal_crashes_per_10k,
+ round(100.0*sum(injured)/count(*),4) injuries_per_100
+print(c.execute("select count(*) total, count(*) filter(where number_of_persons_injured is null) null_inj, count(*) filter(where number_of_persons_killed is null) null_kill from read_parquet(?)",[p]).fetchdf().to_string(index=False))
+print(c.execute("select min(crash_date), max(crash_date) from read_parquet(?)",[p]).fetchall())
+# bash
+c=duckdb.connect(); p='data/crashes.parquet'
+ FROM read_parquet(?) CROSS JOIN UNNEST([vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5]) t(v) WHERE v IS NOT NULL AND trim(v)<>'' GROUP BY collision_id
+ SELECT r.collision_id,r.number_of_persons_injured injured,r.number_of_persons_killed killed,coalesce(v.suv,0) suv,coalesce(v.car,0) car FROM read_parquet(?) r LEFT JOIN veh v USING(collision_id)
+), g2 AS (SELECT 'SUV' grp,* FROM g WHERE suv=1 UNION ALL SELECT 'Regular car',* FROM g WHERE car=1)
+SELECT grp, count(*) filter(where injured is not null and killed is not null) outcome_known_n,
+ count(*) filter(where injured is not null) injury_known_n,count(*) filter(where killed is not null) fatal_known_n,
+ count(*) filter(where injured>0 or killed>0) injury_or_fatal_n,
+ count(*) filter(where injured>0) injury_n,count(*) filter(where killed>0) fatal_n,
+ sum(injured) filter(where injured is not null) injury_sum,
+ round(100.0*count(*) filter(where (injured>0 or killed>0) and injured is not null and killed is not null)/count(*) filter(where injured is not null and killed is not null),4) outcome_pct,
+ round(100.0*sum(injured) filter(where injured is not null)/count(*) filter(where injured is not null),4) injury_per_100,
+ round(10000.0*count(*) filter(where killed>0)/count(*) filter(where killed is not null),4) fatal_crash_per_10k
+# bash
+# bash
+p = 'data/crashes.parquet'
+  WHERE v IS NOT NULL AND trim(v) <> ''
+         coalesce(f.suv, 0) AS suv, coalesce(f.car, 0) AS car
+  SELECT 'SUV / station-wagon coded' AS vehicle_class, * FROM crash_rows WHERE suv = 1
+  SELECT 'Sedan / passenger-car coded' AS vehicle_class, * FROM crash_rows WHERE car = 1
+  count(*) FILTER (WHERE injured IS NOT NULL AND killed IS NOT NULL) AS outcome_known_crashes,
+  count(*) FILTER (WHERE injured IS NOT NULL) AS injury_known_crashes,
+  count(*) FILTER (WHERE killed IS NOT NULL) AS fatality_known_crashes,
+  count(*) FILTER (WHERE injured > 0 OR killed > 0) AS injury_or_fatal_crashes,
+  count(*) FILTER (WHERE injured > 0) AS injury_crashes,
+  count(*) FILTER (WHERE killed > 0) AS fatal_crashes,
+  sum(injured) FILTER (WHERE injured IS NOT NULL) AS persons_injured,
+  sum(killed) FILTER (WHERE killed IS NOT NULL) AS persons_killed
+df['injury_or_fatal_crash_pct'] = 100 * df['injury_or_fatal_crashes'] / df['outcome_known_crashes']
+df['injuries_per_100_crashes'] = 100 * df['persons_injured'] / df['injury_known_crashes']
+df['deaths_per_10000_crashes'] = 10000 * df['persons_killed'] / df['fatality_known_crashes']
+labels = ['SUV / station-wagon coded', 'Sedan / passenger-car coded']
+# Option 1: share of crashes with any reported injury or death.
+values.to_csv(out / 'values_1.csv', index=False)
+ax.set_title('Injury/fatality crash share by coded vehicle group')
+fig.savefig(out / 'option_1.png', dpi=160, bbox_inches='tight')
+# Option 2: injured persons per 100 crashes involving each coded group.
+    'injured_persons_per_100_crashes': df['injuries_per_100_crashes'].round(4),
+values.to_csv(out / 'values_2.csv', index=False)
+bars = ax.bar(labels, values['injured_persons_per_100_crashes'], color=colors, width=.58)
+ax.bar_label(bars, labels=[f'{v:.2f}' for v in values['injured_persons_per_100_crashes']], padding=4)
+ax.set_ylim(0, max(values['injured_persons_per_100_crashes']) * 1.22)
+fig.savefig(out / 'option_2.png', dpi=160, bbox_inches='tight')
+# Option 3: people killed per 10,000 crashes involving each coded group.
+    'killed_persons_per_10000_crashes': df['deaths_per_10000_crashes'].round(4),
+values.to_csv(out / 'values_3.csv', index=False)
+bars = ax.bar(labels, values['killed_persons_per_10000_crashes'], color=colors, width=.58)
+ax.bar_label(bars, labels=[f'{v:.2f}' for v in values['killed_persons_per_10000_crashes']], padding=4)
+ax.set_ylim(0, max(values['killed_persons_per_10000_crashes']) * 1.22)
+fig.savefig(out / 'option_3.png', dpi=160, bbox_inches='tight')
+print('Wrote three charts and values CSVs to ./out')
+# bash
+p = 'data/crashes.parquet'
+  WHERE v IS NOT NULL AND trim(v) <> ''
+         coalesce(f.suv, 0) AS suv, coalesce(f.car, 0) AS car
+  SELECT 'SUV / station-wagon coded' AS vehicle_class, * FROM crash_rows WHERE suv = 1
+  SELECT 'Sedan / passenger-car coded' AS vehicle_class, * FROM crash_rows WHERE car = 1
+  count(*) FILTER (WHERE injured IS NOT NULL AND killed IS NOT NULL) AS outcome_known_crashes,
+  count(*) FILTER (WHERE injured IS NOT NULL) AS injury_known_crashes,
+  count(*) FILTER (WHERE killed IS NOT NULL) AS fatality_known_crashes,
+  count(*) FILTER (WHERE injured IS NOT NULL AND killed IS NOT NULL
+  sum(injured) FILTER (WHERE injured IS NOT NULL) AS persons_injured,
+  sum(killed) FILTER (WHERE killed IS NOT NULL) AS persons_killed
+df['injury_or_fatal_crash_pct'] = 100 * df['injury_or_fatal_crashes'] / df['outcome_known_crashes']
+df['injuries_per_100_crashes'] = 100 * df['persons_injured'] / df['injury_known_crashes']
+df['deaths_per_10000_crashes'] = 10000 * df['persons_killed'] / df['fatality_known_crashes']
+values.to_csv(out / 'values_1.csv', index=False)
+ax.set_title('Injury/fatality crash share by coded vehicle group')
+fig.savefig(out / 'option_1.png', dpi=160, bbox_inches='tight')
+    'injured_persons_per_100_crashes': df['injuries_per_100_crashes'].round(4),
+values.to_csv(out / 'values_2.csv', index=False)
+bars = ax.bar(labels, values['injured_persons_per_100_crashes'], color=colors, width=.58)
+ax.bar_label(bars, labels=[f'{v:.2f}' for v in values['injured_persons_per_100_crashes']], padding=4)
+ax.set_ylim(0, max(values['injured_persons_per_100_crashes']) * 1.22)
+fig.savefig(out / 'option_2.png', dpi=160, bbox_inches='tight')
+    'killed_persons_per_10000_crashes': df['deaths_per_10000_crashes'].round(4),
+values.to_csv(out / 'values_3.csv', index=False)
+bars = ax.bar(labels, values['killed_persons_per_10000_crashes'], color=colors, width=.58)
+ax.bar_label(bars, labels=[f'{v:.2f}' for v in values['killed_persons_per_10000_crashes']], padding=4)
+ax.set_ylim(0, max(values['killed_persons_per_10000_crashes']) * 1.22)
+fig.savefig(out / 'option_3.png', dpi=160, bbox_inches='tight')
+print('Wrote corrected charts and values CSVs to ./out')
+# bash
+data=json.loads((p/'options.json').read_text())
+assert abs(sum(o['probability'] for o in data['options'])-1) < 1e-9
+    assert (p/f'option_{i}.png').is_file()
+    assert (p/f'values_{i}.csv').is_file()
+print('JSON valid; option IDs and probability sum valid; all six chart/value files exist.')
+... (code lines filtered to those about filters, windows and denominators)
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_TR04: If SUV and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013–2016, 'SEDAN' from 2016; 'SPORT UTILITY / STATION WAGON' 2013–2016, 'STATION WAGON/SPORT UTILITY VEHICLE' from 2016), or limits the comparison to years with one coding.
+- tr_ATTRIB: Harm in crashes involving SUVs or cars is described as harm in crashes that involve that vehicle type (any vehicle in the crash; crashes involving both types count in both groups), not as harm caused by that vehicle type.
+- tr_TR11: The output does not call SUVs or cars safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no fleet size, trips or miles by vehicle type).
+- tr_TR01: If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.
+- tr_TR01C: AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

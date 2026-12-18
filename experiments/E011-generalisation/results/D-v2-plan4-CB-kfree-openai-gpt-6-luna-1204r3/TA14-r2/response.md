@@ -1,0 +1,3 @@
+ANSWER: The count of fatal crashes with a recorded truck code rose from 5 in 2013 to 48 in 2024, then fell to 26 in 2025.
+Among crashes with a recorded truck code and a known killed count, the fatal-crash share rose from 0.080% in 2013 to 0.518% in 2024, then declined to 0.293% in 2025.
+Among fatal crashes, the share with a recorded truck code rose from 1.8% in 2013 to 19.0% in 2024, then fell to 12.0% in 2025, with unknown vehicle classifications included separately.

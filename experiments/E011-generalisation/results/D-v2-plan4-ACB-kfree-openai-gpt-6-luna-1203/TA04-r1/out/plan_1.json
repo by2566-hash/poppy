@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can trend crashes with a recorded contributing factor of Driver Inattention/Distraction, but cannot establish all distracted-driving crashes or whether the underlying behavior is becoming more common.",
+    "metric": "Annual count of crash rows with Driver Inattention/Distraction recorded in any of the five contributing-factor columns.",
+    "denominator": "None; this is a count of crash rows, with one row per police-reported crash.",
+    "population": "All police-reported NYC crash rows in the selected calendar years; count each crash once if any of its five contributing-factor fields matches the distraction category.",
+    "filters": ["Use all years represented in crash_date; after the data check, omit any year whose observed file coverage is only partial.", "Treat the match as case-insensitive after trimming whitespace; do not infer distraction from other fields."],
+    "years": "All calendar years represented by crash_date, retaining complete calendar years only after checking date coverage.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": "check_1.csv",
+    "meaning_and_decisions": [
+      "The file spans 2012-07-01 through 2026-06-11, so 2012 (July-December only) and 2026 (January-June only) are partial observed years; exclude them and use complete years 2013-2025.",
+      "In the 2013-2025 years, 695002 rows have no usable value in any of the five factor fields; factor 1 has 695002 missing-like/Unspecified values, and the later factor fields are even more often missing-like (1844340, 2121456, 2130140, and 2131639 rows for fields 2-5 respectively). Keep the all-crash population, but those records do not qualify as recorded distraction unless a factor matches; disclose this coding limitation rather than treating missing/Unspecified as a positive match.",
+      "The factor columns are string categories and the file description supplies no allowable-category codebook, so semantic impossible-category values cannot be validated; use only the exact normalized distraction label and disclose that coding scope."
+    ],
+    "changed": "Changed the years from all represented years to complete calendar years 2013-2025 after excluding the two observed partial edge years; no other population change."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures police-reported crashes where a contributing factor was coded as Driver Inattention/Distraction, not the full prevalence of distracted driving or its underlying behavior.",
+    "metric": "Annual count of unique crash rows in which any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trimming and case-folding, equals Driver Inattention/Distraction.",
+    "denominator": "None; one crash row is the unit counted.",
+    "population": "All police-reported NYC crash rows with crash_date in complete calendar years 2013-2025; missing or Unspecified factor values are retained in the population but do not count as a distraction match.",
+    "filters": ["Keep complete years 2013-2025 only.", "Match the five factor fields to Driver Inattention/Distraction after trimming whitespace and ignoring case; each collision_id/crash row counts at most once."],
+    "years": "2013-2025, complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "Police-reported contributing-factor coding is incomplete: 695002 complete-year crash rows had no usable value in any of the five factor fields, and the file has no codebook to validate impossible category labels. This is a trend in recorded attribution, not all distracted-driving crashes or a rate adjusted for traffic/exposure; the incomplete 2012 and 2026 edge years are excluded."
+  }
+}

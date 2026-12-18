@@ -1,0 +1,11 @@
+{
+  "can_answer_question": "No. The file has no resident-population denominator, so it cannot identify the borough with the highest crash rate per resident; it can show each borough's share of all recorded crashes.",
+  "metric": "Percentage of all police-reported crash rows in the period assigned to each borough group",
+  "denominator": "All police-reported crash rows with crash_date in 2013-2025 inclusive, including rows whose borough is missing or unrecognized",
+  "population": "All police-reported NYC motor vehicle crash records with crash_date in calendar years 2013 through 2025, inclusive",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+  "years": "2013-2025 inclusive",
+  "grouping": "Borough as recorded, with missing, blank, unknown, and non-NYC/unrecognized values combined as Not recorded/other",
+  "data_check_meaning_and_decisions": "The period contains 2,132,218 dated crash rows and no null crash dates; each year 2013-2025 has observed dates at both January 1 and December 31. Borough is NULL for 659,713 rows (30.9%); no blank, unknown-word, or other unrecognized borough values were found. Keep all period rows in the denominator and group NULL (and any blank, unknown-word, or unrecognized value, if present) into Not recorded/other rather than dropping them; this reported group is not an NYC borough. Adjacent-year row volume changed most from 2019 to 2020, falling by 98,568; the full-year date edges are observed, though that does not verify complete record capture.",
+  "limitations": "No resident counts are available, so borough shares of recorded crashes are not per-resident rates. Nearly one-third of rows lack borough and remain in the all-crash denominator as Not recorded/other. All years have observed dates at both year edges, but this alone cannot establish complete capture."
+}

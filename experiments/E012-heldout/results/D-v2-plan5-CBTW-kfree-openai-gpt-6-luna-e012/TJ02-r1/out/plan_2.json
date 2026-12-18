@@ -1,0 +1,14 @@
+{
+  "id": 2,
+  "question_part": "Whether the number of people recorded injured or killed in NYC crashes changed; dollar cost cannot be answered because the data contains no cost or valuation measure.",
+  "answerability": "partly",
+  "metric": "Annual total of reported persons injured plus reported persons killed in crashes.",
+  "denominator": "None; this is a total count of people, not a rate.",
+  "population": "Crash rows dated from 2013-01-01 through 2025-12-31 with nonmissing reported values for both number_of_persons_injured and number_of_persons_killed.",
+  "filters": "Keep valid crash_date years 2013-2025; require both person outcome counts to be present; no borough or other filter.",
+  "years": "2013-2025 inclusive; the completeness of edge years is to be checked.",
+  "grouping": "Calendar year derived from crash_date.",
+  "initial_limitations": "People injured or killed are a direct harm count, not a dollar-cost estimate; this measure weights each person equally and is not an economic valuation.",
+  "data_check_findings_and_decisions": "Among 2,132,218 crash rows in 2013-2025, number_of_persons_injured is missing on 18 (0.000844%) and number_of_persons_killed is missing on 36 (0.001688%). Missingness is sparse and varies slightly by year: injuries are missing on 0 rows in 2013-2015, 1 in 2016, 11 in 2017, 5 in 2018, 0 in 2019-2020, 1 in 2021, and 0 in 2022-2025; deaths are missing on 0 in 2013-2015, 2 in 2016, 16 in 2017, 14 in 2018, 0 in 2019, 1 in 2020, 0 in 2021-2024, and 3 in 2025. The union of rows missing either field is 42 (0.00197%); exclude them rather than treating missing values as zero. This leaves 2,132,176 complete crash records. All planned years are full calendar years, and no material date-quality issue was found. No substantive plan change; use complete outcome records as proposed.",
+  "final_plan": "For each complete calendar year from 2013 through 2025, sum number_of_persons_injured plus number_of_persons_killed over crash rows with both fields present; exclude the 42 rows missing either person count (0.00197% of 2,132,218 eligible crashes). This is a total count of recorded people injured or killed, not a dollar valuation; it weights each person equally and does not include repair, property, or other economic costs. All years are complete calendar years."
+}

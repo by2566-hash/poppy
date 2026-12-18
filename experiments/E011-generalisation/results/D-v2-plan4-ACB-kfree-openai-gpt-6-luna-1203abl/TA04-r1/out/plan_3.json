@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer": "partly — it can track the share of crashes with at least one recorded contributing factor that have a distraction attribution, but not the underlying prevalence of distracted driving or whether distraction itself is worsening.",
+    "metric": "Annual percentage of crashes with at least one known contributing-factor entry that have Driver Inattention/Distraction recorded in any of the five contributing-factor fields.",
+    "denominator": "Crash rows with at least one nonmissing, nonempty, non-unknown contributing-factor entry in the five fields that year.",
+    "population": "Police-reported motor vehicle crashes in NYC in each calendar year with at least one known contributing-factor entry.",
+    "filters": ["Use years with complete calendar-year coverage, subject to confirmation from the data check.", "A factor entry is known when it is non-NULL, nonempty after trimming, and not an explicit unknown/no-factor placeholder; confirm placeholder values in the data check.", "Numerator includes a crash once if any of the five entries equals Driver Inattention/Distraction."],
+    "years": "All calendar years represented by crash_date, with incomplete boundary years to be assessed in the data check.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_decisions": {
+    "facts": "There are 2,269,187 rows with dates across 2012–2026 and no missing crash dates. 2012 is partial (100,545 rows from July 1 through December 31) and 2026 is partial (36,424 rows from January 1 through June 11); 2013–2025 are full years and contain 2,132,218 rows. In 2013–2025, 1,435,218 rows have at least one recognized, non-Unspecified factor entry and 697,000 have none. Factor fields contain many missing/default entries: field 1 has 695,002 missing/unknown entries (687,036 Unspecified), fields 2–5 have 1,844,340/2,121,456/2,130,140/2,131,639; 2,074/77/5/0/0 entries respectively are unrecognized. Per-field counts overlap across crashes.",
+    "decisions": "Exclude partial years 2012 and 2026. In each complete year, exclude a crash from both denominator and numerator if all five fields are missing, unknown, Unspecified, or unrecognized; include it if at least one field contains a recognized non-Unspecified factor. Count the crash once in the numerator if any recognized factor field matches Driver Inattention/Distraction."
+  },
+  "final_plan": {
+    "can_answer": "partly — this measures police-reported attributions among crashes with at least one usable factor, not actual distracted-driving prevalence or whether distracted driving itself is getting worse.",
+    "metric": "Annual percentage of crashes with at least one recognized, non-Unspecified contributing-factor entry that have Driver Inattention/Distraction recorded in any of the five factor fields.",
+    "denominator": "Crash rows in that calendar year with at least one factor value, after trimming and case-folding, in the recognized factor-label set other than Unspecified.",
+    "population": "Police-reported motor vehicle crashes in NYC with a crash_date in a full calendar year from 2013 through 2025 and at least one usable contributing-factor entry.",
+    "filters": ["Include only calendar years 2013–2025; exclude partial 2012 and 2026.", "A usable factor entry is a recognized category from the factor-label set, trimmed and case-folded, other than Unspecified; NULL, blank, unknown placeholders, Unspecified, and unrecognized values are not usable.", "Numerator includes a denominator crash once if any usable factor entry equals Driver Inattention/Distraction."],
+    "years": "2013–2025 inclusive; complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_and_decisions": "The file has 2,132,218 dated crash rows in 2013–2025 and zero rows with missing crash_date; 2012 (100,545 rows, July–December) and 2026 (36,424 rows, January–June 11) are partial and excluded. Across the final years, 1,435,218 rows have at least one usable factor entry and 697,000 rows do not, so the latter are excluded from this known-factor denominator. The largest neighboring-year change in usable-factor rows is 2019–2020, from 161,425 to 82,717 (down 78,708). Individual field missing/unknown entries are extensive (695,002 in field 1, 1,844,340 in field 2, 2,121,456 in field 3, 2,130,140 in field 4, and 2,131,639 in field 5; these overlap across crashes); unrecognized entries in those fields total 2,074/77/5/0/0 respectively. Missing, Unspecified, and unrecognized entries are treated as unusable rather than as evidence of no distraction.",
+    "limitations": "This is a police-recorded factor share among usable-factor crashes, not direct evidence of actual distracted driving; 2012 and 2026 are partial and excluded. A total of 697,000 of 2,132,218 complete-year crashes has no recognized, non-Unspecified factor and is excluded, and the usable-factor denominator fell by 78,708 rows from 2019 to 2020; these field-quality and population changes limit year-to-year comparability."
+  }
+}

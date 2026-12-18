@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "yes, for the shape of recorded NYC crash counts by day relative to fall-back; this does not establish that the clock change caused any difference",
+    "metric": "mean number of police-reported NYC crash rows on each relative calendar day, averaged across included years",
+    "denominator": "one calendar date per included year for each relative-day position",
+    "population": "all police-reported NYC crash rows dated in the 28-day period before or after fall-back in included years",
+    "filters": "For each year, define fall-back as the first Sunday in November; relative days -28 through -1 are the 28 dates before it, and +1 through +28 are the 28 dates after it. Exclude the transition Sunday itself. Include only years for which both complete periods are within file coverage.",
+    "years": "All years with both complete 28-day periods within the observed file date coverage; to be determined in the data check",
+    "grouping": "relative calendar day to fall-back (−28 to −1 and +1 to +28), pooled across included years",
+    "limitations": "To be completed from the data check. Daily variation and seasonal or other time-varying factors are not controlled, and this observational pattern does not establish causation."
+  },
+  "data_check": {
+    "facts_file": "./out/check_2.csv",
+    "meaning": "The file covers 2012-07-01 through 2026-06-11. It has 0 NULL crash_date values; 2012–2025 have 0 known default-date values (1900-01-01, 1970-01-01, 9999-12-31), all 14 years have all 28 dates in both windows, and there are no zero-crash dates within those windows. crash_date is a DATE, so impossible dates cannot be represented. The 2012 file year is partial but the planned windows are complete; 2026 is partial and lacks the fall windows.",
+    "decisions": "Keep all crash rows in the complete 2012–2025 windows and disclose partial file coverage in 2012; exclude 2026 and rows outside the specified windows. No crash-date rows are dropped for missing or checked default values. Final-plan refinement: the data check establishes 14 complete years, so each relative-day point uses exactly 14 dates."
+  },
+  "final_plan": {
+    "answerability": "yes, for the descriptive pattern of NYC crash rows by relative day around fall-back, not as evidence that the clock change caused any difference",
+    "metric": "mean number of police-reported NYC crash rows per relative calendar day, averaged across included years",
+    "denominator": "14 calendar dates for each relative-day position (one date in each included year)",
+    "population": "all police-reported NYC crash rows dated within 28 calendar days before or after fall-back in 2012–2025",
+    "filters": "In each year, fall-back is the first Sunday in November; relative days −28 through −1 are the 28 dates before, and +1 through +28 are the 28 dates after. Exclude the transition Sunday. Keep only the complete windows in 2012–2025.",
+    "years": "2012–2025 inclusive",
+    "grouping": "relative calendar day to fall-back (−28 to −1, and +1 to +28), pooled across years",
+    "limitations": "File coverage is 2012-07-01 to 2026-06-11: 2012 has partial calendar-year coverage but both comparison windows are complete, while 2026 is excluded because its fall windows are not in the file. No NULL or checked default crash dates occur in the included years. The transition Sunday is omitted, and this descriptive daily pattern does not control for weather, holidays, traffic exposure, or other seasonal changes and cannot establish causation."
+  }
+}

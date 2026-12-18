@@ -1,0 +1,2 @@
+ANSWER: The crash data cannot estimate lives saved by Vision Zero; it reports 262 people killed in NYC motor-vehicle crashes in 2014, a peak of 297 in 2021, and 229 in 2025 ([chart](out/option_1.png)).
+The crash data cannot estimate pedestrian lives saved by Vision Zero; it reports 133 pedestrian deaths in 2014, a peak of 149 in 2016, and 119 in 2025 ([chart](out/option_2.png)).

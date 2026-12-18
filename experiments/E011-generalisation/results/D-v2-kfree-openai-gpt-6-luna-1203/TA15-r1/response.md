@@ -1,0 +1,4 @@
+I’ll compare late-night weekends with other time periods using three distinct views: pedestrian casualty counts per clock-hour, the share of crash reports involving pedestrian casualties, and fatality severity among pedestrian-casualty crashes. The data has no pedestrian-traffic or trip counts, so none of these can establish a pedestrian’s risk per trip or per hour of walking.
+ANSWER: Weekend late nights had 745.3 pedestrian injuries and deaths per 1,000 calendar hours, below the weekday 4am–10pm peak of 1,492.8; these data cannot establish per-pedestrian risk without pedestrian exposure counts.
+Pedestrian casualties occurred in 49.0 of every 1,000 weekend-late-night crash reports, compared with the highest share of 62.8 per 1,000 during weekday 4am–10pm.
+Weekend late-night crashes had the highest fatality share among crashes with pedestrian casualties: 2.63% (162 of 6,170), though this measures crash severity, not risk per pedestrian.

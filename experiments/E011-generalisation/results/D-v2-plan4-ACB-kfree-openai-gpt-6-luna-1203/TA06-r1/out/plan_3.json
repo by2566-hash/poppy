@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare reported motorist deaths in crashes assigned to the Bronx and Manhattan, but it has no driver, trip, or vehicle-mile exposure denominator and cannot establish which borough is more dangerous per driver",
+    "metric": "annual total number_of_motorist_killed summed across crashes",
+    "denominator": "none; annual people-killed count",
+    "population": "police-reported crashes assigned to the Bronx or Manhattan in complete calendar years represented in the file",
+    "filters": ["complete calendar years", "borough is Bronx or Manhattan"],
+    "years": "all complete calendar years represented in the file; identify partial boundary years from date coverage and exclude those",
+    "grouping": ["year", "borough"]
+  },
+  "data_check": {
+    "facts": "check_3.csv",
+    "coverage_and_missingness": "The file spans 2012-07-01 through 2026-06-11, so 2012 and 2026 are partial and excluded; use complete years 2013-2025. Of 2,132,218 rows in those years, 659,713 (30.9%) have NULL/blank borough and are excluded because they cannot be assigned to the requested boroughs; no unknown-word or other unrecognized borough values were found. The final Bronx/Manhattan population has 542,510 rows, no missing boroughs, and no missing number_of_motorist_killed values.",
+    "decisions": "Exclude the two partial years and rows without an assignable Bronx/Manhattan borough; retain all eligible rows because motorist death values are present. Known crashes in other boroughs are outside the requested comparison. No change to the initial metric; specify complete years and the missing-borough exclusion explicitly."
+  },
+  "final_plan": {
+    "answerability": "partly: compares recorded motorist-fatality burden, not danger per driver, because the file has no driver, trip, or vehicle-mile exposure denominator and the motorist field is not driver-specific",
+    "metric": "annual total number_of_motorist_killed summed across eligible crashes",
+    "denominator": "none; annual count of recorded motorists killed",
+    "population": "police-reported crashes with borough recorded as Bronx or Manhattan, 2013-2025 inclusive",
+    "filters": ["crash_date year is 2013-2025", "upper(trim(borough)) is BRONX or MANHATTAN"],
+    "years": "complete calendar years 2013-2025; exclude partial 2012 and 2026",
+    "grouping": ["year", "borough"],
+    "limitations": "The measure is recorded motorists killed in crashes, not a per-driver rate or a driver-only outcome. The 659,713 rows with NULL/blank borough among the 2,132,218 rows in complete years (30.9%) cannot be assigned and are excluded; no nonblank unknown/unrecognized borough values or missing motorist-death values occur in the final population. Partial years 2012 and 2026 are excluded."
+  }
+}

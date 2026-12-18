@@ -1,0 +1,23 @@
+{
+  "initial_plan": {
+    "answerability": "Partly: the file can identify the share of reported crash rows with alcohol involvement recorded in contributing_factor_vehicle_1 through contributing_factor_vehicle_5, but not prove alcohol caused a crash or measure unreported crashes.",
+    "metric": "Annual percentage of crash rows where any of the five contributing-factor fields is Alcohol Involvement after trimming whitespace and ignoring letter case.",
+    "denominator": "All police-reported motor-vehicle crash rows in that calendar year, including rows with missing or unspecified factors; these rows have no observed alcohol match unless another factor field matches.",
+    "population": "All police-reported motor-vehicle crash rows in the file; count a crash at most once in the numerator.",
+    "filters": "All years represented in the file; complete calendar years in the final comparison, with alcohol identified by normalized exact match in any factor field.",
+    "years": "All years represented in the file; boundary-year completeness to be checked.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "final_plan": {
+    "answerability": "Partly: it measures the share of police-reported crash rows with alcohol listed as a contributing factor, not the share of all alcohol-caused crashes or risk per trip/person.",
+    "metric": "Annual percentage of all crash rows with Alcohol Involvement recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 after trimming whitespace and ignoring letter case; each crash counts once in the numerator.",
+    "denominator": "All police-reported motor-vehicle crash rows in complete calendar years 2013–2025, including rows with missing, Unspecified, or numeric-coded contributing factors.",
+    "population": "All police-reported motor-vehicle crash rows in complete calendar years 2013–2025; the numerator is the subset with an affirmative normalized Alcohol Involvement match in any factor field. Missing/unknown values are not treated as affirmative alcohol reports.",
+    "filters": "Use crash_date years 2013 through 2025. No factor-status filter is applied; the numerator requires a normalized exact match for Alcohol Involvement in any of the five factor fields.",
+    "years": "Complete calendar years 2013–2025. Exclude 2012 (file coverage starts July 1; 100,545 rows) and 2026 (coverage ends June 11; 36,424 rows).",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_interpretation": "The file has 2,269,187 rows over 2012-07-01 to 2026-06-11. Factor fields have substantial Unspecified/NULL/impossible numeric-coded values: factor 1 missing share was 45.04% in 2015 and 28.00% in 2016, while factor 2 was roughly 84–90% missing and factors 3–5 roughly 99.3–100% missing across the full years. Factor 1 has 33 rows with the label Pedestrian/Bicyclist/Other Pedestrian Error/Confusion in 2015 and 1,404 in 2016. These support a recording/taxonomy change around 2016 and limit trend comparability. Numeric-only factor values occur in 2016 and 2026; 2026 is excluded as partial and numeric values are treated as missing/impossible, not as factor labels.",
+    "decisions": "Exclude partial calendar years 2012 and 2026; retain all rows in complete years, including rows with NULL, Unspecified, or numeric-only factor values, and keep those rows in the denominator. They contribute no positive alcohol match unless another factor field explicitly matches. Keep the 2015–2016 comparison but disclose the observed factor_1 missing-share drop (45.04% to 28.00%) and factor-label count change (33 to 1,404); do not restrict the trend to a shorter period.",
+    "limitations": "The numerator is based on recorded contributing factors; missing/Unspecified entries are treated as no observed alcohol match, not proof of no alcohol, so the share can understate involvement. Recording of contributing_factor_vehicle_1 changed markedly between 2015 and 2016. This is a share of crash reports, not alcohol-crash risk per trip/person or a causal measure; partial years are omitted."
+  }
+}

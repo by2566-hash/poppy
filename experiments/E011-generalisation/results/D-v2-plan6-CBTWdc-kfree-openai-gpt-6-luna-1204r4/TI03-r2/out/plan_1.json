@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "question_answerable": "no: the data has no weather observation or rain indicator, and no traffic-exposure denominator; it cannot compare rainy with non-rainy conditions or estimate crash risk attributable to rain",
+    "metric": "count of police-reported crash rows per calendar year",
+    "denominator": "none; this is a count of rows, not a rate",
+    "population": "all police-reported crashes with a usable crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date falls in 2013–2025"],
+    "years": "2013–2025 inclusive",
+    "grouping": "calendar year extracted from crash_date"
+  },
+  "data_check_assessment": {
+    "facts": "The selected population has 2,132,218 rows across 2013–2025. crash_date has 0 NULL values in the source; its DATE type cannot represent malformed text or impossible dates. No common sentinel date was found in the plan years. Each year's observed date bounds span January 1 through December 31. Annual row counts are 203,742 (2013), 206,046 (2014), 217,708 (2015), 229,833 (2016), 231,007 (2017), 231,564 (2018), 211,486 (2019), 112,918 (2020), 110,558 (2021), 103,887 (2022), 96,607 (2023), 91,316 (2024), and 85,546 (2025).",
+    "meaning_and_decision": "No rows are dropped for a missing date and the checks found no date sentinel or partial year by observed date bounds. Keep all rows in the specified years. The bounds do not independently establish completeness of reporting. The plan is unchanged. Rain/weather and traffic exposure are absent from the described columns, so this dataset cannot test whether rain raises crash risk or estimate rain-related risk.",
+    "decisions": {
+      "crash_date": "Keep rows with dates in the plan years; no missing dates or in-range sentinels were found."
+    }
+  },
+  "final_plan": {
+    "question_answerable": "no: without weather/rain observations and traffic exposure, this dataset cannot compare rainy with non-rainy conditions or estimate crash risk attributable to rain; it can show annual police-reported crash counts as context",
+    "metric": "count of police-reported crash rows per calendar year",
+    "denominator": "none; this is a count of rows, not a rate",
+    "population": "all police-reported crashes with crash_date in calendar years 2013 through 2025",
+    "filters": ["crash_date falls in 2013–2025"],
+    "years": "2013–2025 inclusive; each year spans January 1 through December 31 by observed date bounds",
+    "grouping": "calendar year extracted from crash_date",
+    "chart_type": "line chart",
+    "limitations": "No weather/rain or traffic-exposure columns are available, so annual crash counts cannot identify rainy-weather effects or crash risk. The observed date bounds cover all calendar months in each year, but this does not establish complete reporting. Counts are not normalized for traffic volume or other exposure changes."
+  }
+}

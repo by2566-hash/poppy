@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "status": "final",
+  "initial_plan": {
+    "can_answer": "partly: the data can show trends in police-reported crashes whose contributing-factor fields identify driver inattention/distraction, but cannot measure all distracted driving or establish that distraction itself is increasing outside reported crashes",
+    "metric": "annual count of police-reported crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Driver Inattention/Distraction'",
+    "denominator": "not applicable; absolute count, with each crash counted once",
+    "population": "all police-reported NYC crash rows, regardless of whether a contributing factor is recorded",
+    "filters": ["calendar years 2012-2026; no factor-field filter"],
+    "years": "2012-2026 annual, pending data check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "rows_and_coverage": "The file has 100,545 rows in 2012, covered only from 2012-07-01 through 2012-12-31, and 36,424 rows in 2026, covered only from 2026-01-01 through 2026-06-11. 2013-2025 have full calendar-year coverage.",
+    "factor_recording": "contributing_factor_vehicle_1 is missing/unknown on 45.0360% of rows in 2015 and 27.9555% in 2016; its selected Driver Inattention/Distraction category appears on 32,034 versus 49,283 rows in those years. Slots 2-5 are mostly missing/unknown. The 2016 factor fields also include numeric category codes 1 and 80 (111 rows in slot 1, 27 in slot 2, and 4 in slot 3); these do not match the selected text category.",
+    "decisions": "Exclude partial calendar years 2012 and 2026 so annual comparisons use full years. Keep all rows in complete years: rows with missing/unknown factors remain in the population but cannot satisfy the selected factor category; disclose the resulting undercount possibility and the shift in factor recording. Numeric codes do not match the selected category and do not get counted as distraction."
+  },
+  "final_plan": {
+    "can_answer": "partly: shows the annual number of police-reported crashes that NYPD contributing-factor fields label as driver inattention/distraction, not all distracted driving or prevalence among drivers/trips",
+    "metric": "annual number of distinct police-reported NYC crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to 'Driver Inattention/Distraction'",
+    "denominator": "not applicable; absolute annual crash count, one count per crash row",
+    "population": "all police-reported NYC motor vehicle crash rows dated 2013-01-01 through 2025-12-31, including rows with missing, unknown, or invalid contributing-factor fields; a crash is counted at most once",
+    "filters": ["crash_date from 2013-01-01 inclusive to 2026-01-01 exclusive", "no factor-field exclusion"],
+    "years": "complete calendar years 2013-2025, annual; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Contributing-factor fields are police-reported attributions, not direct measures of all distracted driving. Missing/unknown factor fields can cause undercounting, and factor_vehicle_1 reporting changed sharply between 2015 and 2016."
+  }
+}

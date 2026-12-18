@@ -1,0 +1,4 @@
+The data has no weather or exposure measure, so it cannot estimate whether rain changed crash risk. I’m checking two useful but narrower annual views—reported crash volume and the share of crashes with injury or death—and will make that limitation explicit in both.
+ANSWER: [Annual crash-count chart](out/option_1.png) shows reported NYC crashes peaked at 231,564 in 2018 and fell to 85,546 in 2025, but without weather data it cannot show whether rain raised crash risk.
+
+[Injury-or-death share chart](out/option_2.png) shows the share rose from 21.5% in 2019 to 44.1% in 2024, then was 43.7% in 2025; this is context only and cannot establish rain’s effect on crash risk.

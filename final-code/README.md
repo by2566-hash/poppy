@@ -58,8 +58,8 @@ The terminal prints the exact result folder and `best.png` path when done. Open 
 | Item | Frozen setting |
 |---|---|
 | Model | `openai/gpt-6-luna`, called through OpenCode |
-| Generator prompt | E010-v4: `D_enumerate.v2-plan4-ACB.md`, copied byte-for-byte to `prompts/generate.v4.md` |
-| Prompt SHA-256 | `80677c7899499bc1ad6cb42831fcb8d19958ea5a65741e7d300deab93d42beae` |
+| Generator prompt | Final harness: `D_enumerate.v2-plan5-CBTW.md` (the version tested on held-out questions in E012), copied byte-for-byte to `prompts/generate.final.md`. Switched from v4 on 2026-12-05 (owner decision); `prompts/generate.v4.md` is kept for the record only |
+| Prompt SHA-256 | `7ff11fa93d102232757a59112e83a2158ab5bcf632c97170e20943c33b39be92` |
 | Options per question | Free k; no fixed three-option requirement |
 | Budget | 50 steps; 600 seconds per agent run |
 | Data | Original team `data/processed/nyc_crashes.parquet`; verified fingerprint |
@@ -72,10 +72,12 @@ The model itself is hosted remotely; there are no model weights or training jobs
 For each defensible framing, the frozen prompt asks the model to:
 
 1. Write an initial plan: answerability, measure, denominator, population, filters, years and groups.
-2. Query data quality for the planned columns/population; check filter-column missingness before filtering. Save check facts without calculating outcome results in this stage.
-3. Finalize the plan and limitations. If a question is unsupported, explain that limitation before any supported substitute.
-4. Write and execute analysis code locally, saving a PNG and plotted-values CSV.
+2. Query data quality for the planned columns/population; check filter-column missingness before filtering. If the plan compares years, also check each filtered or grouped column per year (missing share, rows per selected value) to detect recording changes. Save check facts without calculating outcome results in this stage.
+3. Finalize the plan and limitations.
+4. Write and execute analysis code locally, saving a PNG and plotted-values CSV. The interpretation states the plan's limits; if the denominator is a row count it names the largest year-to-year change in rows; if the check found a recording change it names the column, years and change, while still comparing the years the question asked about.
 5. Review its work once, correct problems, and save each option's probability, reason, answer and interpretation.
+
+(Changed from v4: the partial-answer guard, which made v4 withhold directions on ambiguous questions, is removed; the recording-change disclosure is added.)
 
 The Python harness runs the agent, checks output files, and selects the maximum probability. It does not decide the analysis or draw charts itself. Planning and self-review are prompt instructions; the harness does not independently verify that every reasoning step was followed.
 
@@ -108,7 +110,8 @@ The team environment is already installed on Jamie's computer. `requirements.txt
 | `run.py` | CLI, preflight, scoped credential loading, rendering, run records and orchestration |
 | `engine.py` | Fresh OpenCode session, offline local tools, step progress, timeout and process cleanup |
 | `artifacts.py` | Validate outputs, preserve all files, choose highest probability and handle ties |
-| `prompts/generate.v4.md` | Exact frozen generator prompt |
+| `prompts/generate.final.md` | Exact final generator prompt (in use) |
+| `prompts/generate.v4.md` | Previous v4 prompt, not used since 2026-12-05 |
 | `prompts/data_dictionary.txt` | Exact dictionary from E006 `common.py` |
 | `config/opencode.json` | Enumerate tool permissions and 50-step budget |
 | `settings.json` | Final model, hashes, package pins, data fingerprint and timeout |

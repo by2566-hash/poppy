@@ -1,0 +1,4 @@
+The checks show complete calendar-year coverage for 2013–2025, but no weather fields. I’m keeping two useful descriptive views: annual crash counts and injuries per 100 crashes with known injury counts; neither can identify a rain effect.
+ANSWER:
+1. Annual police-reported crash counts peaked at 231,564 in 2018 and fell to 85,546 in 2025, but these all-weather counts cannot show whether rain raised risk ([chart](out/option_1.png)).
+2. Injuries per 100 police-reported crashes rose from 27.1 in 2013 to 58.0 in 2025, peaking at 59.2 in 2024, but without weather or trip-exposure data this does not show rain raised crash risk ([chart](out/option_2.png)).

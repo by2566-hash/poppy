@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: annual crash-report shares can show which borough accounts for a growing or shrinking portion of NYC's reported crashes, but cannot establish whether the borough's absolute crash count or underlying risk is rising.",
+    "metric": "Annual share of all NYC police-reported crash rows assigned to each borough group; fastest rise is the largest ordinary-least-squares linear trend slope in share across included years.",
+    "denominator": "All police-reported crash rows in NYC in the same calendar year, including rows with unknown borough.",
+    "population": "All crash rows with a calendar year assigned by crash_date; each row is counted once in the citywide denominator and once in one borough group.",
+    "filters": "None initially; assess coverage of observed years before deciding whether to exclude partial calendar years.",
+    "years": "All calendar years represented in the file, subject to review of partial first or last years.",
+    "grouping": "Borough; missing, blank, unknown, or nonstandard values will be assessed and may be shown as an Unknown/nonstandard group.",
+    "chart_type": "Line chart of annual crash-report shares by borough group."
+  },
+  "data_check_findings_and_decisions": {
+    "year_coverage": "The file spans 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and 2026 has 36,424 rows; both are partial calendar years, so exclude them and use complete years 2013-2025 (2,132,218 rows).",
+    "grouping_column": "In 2013-2025, 659,713 rows (30.94%) have NULL, blank, unknown, or nonstandard borough values. Keep these rows in a distinct Unknown/nonstandard group and include them in the citywide denominator; no default-coded borough rows were detected.",
+    "denominator_comparability": "The citywide count of crash rows changes most between neighboring included years from 2019 to 2020, decreasing by 98,568 (211,486 to 112,918).",
+    "change_from_initial_plan": "Exclude partial first and last years after checking date coverage; classify missing/nonstandard borough values as Unknown/nonstandard and retain them in both the numerator group and citywide denominator."
+  },
+  "answerability": "partly: the file supports the share of reported crash records assigned to each borough, but a rising share can result from a declining citywide denominator even when the borough's own crash count is not rising; it cannot estimate risk or explain causes.",
+  "metric": "Annual borough-group share of all NYC police-reported crash rows; the fastest rise is the largest ordinary-least-squares linear trend slope in annual shares over 2013-2025, expressed in percentage points per year.",
+  "denominator": "All police-reported crash rows in NYC in each year, including rows with unknown/nonstandard borough; each row counts once.",
+  "population": "All police-reported crash records with crash_date in a complete included calendar year, counted once in the annual citywide denominator and once in a borough group.",
+  "filters": "Include complete calendar years 2013-2025 only. Retain missing, blank, unknown, and nonstandard borough values together as Unknown/nonstandard.",
+  "years": "2013-2025 inclusive.",
+  "grouping": "The five standard NYC borough names (normalized by trimming and uppercasing) plus Unknown/nonstandard for all other values.",
+  "chart_type": "Line chart of annual crash-report shares by borough group with fitted linear trend lines.",
+  "limitations": "2012 and 2026 are partial years and excluded. In the included years, 30.94% of rows have no standard borough and are retained in Unknown/nonstandard. The share is relative to the changing annual total, not an exposure-adjusted risk measure: total rows fell by 98,568 between 2019 and 2020, so a share can rise because the citywide denominator fell rather than because a borough's count rose."
+}

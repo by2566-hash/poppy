@@ -1,0 +1,26 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "answerability": "partly: the file can show the yearly share of crashes with recorded contributing-factor information that have Driver Inattention/Distraction recorded, but not actual distracted-driving prevalence or whether drivers' behavior is worsening.",
+    "metric": "Annual share of crashes with at least one usable contributing-factor value that have Driver Inattention/Distraction recorded in at least one of the five factor fields.",
+    "denominator": "Dated crash rows with at least one usable (nonmissing, non-default) contributing-factor value among contributing_factor_vehicle_1 through contributing_factor_vehicle_5 in that year.",
+    "population": "Police-reported crashes with a nonmissing crash_date and at least one usable contributing-factor value in a represented calendar year; each crash row counts once.",
+    "filters": ["Use rows with a valid crash_date and at least one usable contributing-factor value; count a crash in the numerator when any factor field exactly equals Driver Inattention/Distraction."],
+    "years": "All calendar years represented by nonmissing crash_date values in the file; report by calendar year.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "findings": "The file has 0 rows with missing crash_date and 0 rows at the checked common default dates 1900-01-01 and 1970-01-01. Observed date bounds are 2012-07-01 through 2026-06-11; 2012 (100,545 rows) and 2026 (36,424 rows) are partial, while each year 2013-2025 has observed dates from January 1 through December 31. In 2013-2025, factor fields have many missing/default values: factor 1 has 7,966 NULL/empty, 687,036 unknown/default, and 111 malformed values; factor 2 has 349,166, 1,495,174, and 27; factor 3 has 1,977,334, 144,122, and 4; factor 4 has 2,096,656, 33,484, and 0; factor 5 has 2,122,441, 9,198, and 0. The usable-factor population excludes 119,377 rows in 2013 (58.6%) and 22,619 in 2025 (26.4%) for having no usable value in any factor field.",
+    "decision": "Exclude the two partial boundary years and use 2013-2025. Exclude crash rows with no usable contributing-factor field from both numerator and denominator; treat NULL/empty, unknown/default sentinels, and malformed numeric/control-character labels as unusable rather than a separate distraction category."
+  },
+  "final_plan": {
+    "answerability": "Partly: reports the share of crashes with usable factor information that have Driver Inattention/Distraction recorded, but does not measure actual distracted-driving prevalence or prove a behavioral trend.",
+    "metric": "Annual share of crashes with at least one usable contributing-factor value that have the exact value Driver Inattention/Distraction in at least one of the five factor fields.",
+    "denominator": "Crash rows in that year with at least one usable value among contributing_factor_vehicle_1 through contributing_factor_vehicle_5; NULL, empty, unknown/default sentinel, and malformed numeric/control-character entries are unusable.",
+    "population": "Police-reported crash rows dated in 2013-2025 with at least one usable contributing-factor value; each row is one crash.",
+    "filters": ["Use calendar years 2013-2025 inclusive, the years with observed crash dates spanning January 1 through December 31.", "Exclude rows without any usable factor value. In the included population, count a row in the numerator when any of the five fields exactly equals Driver Inattention/Distraction."],
+    "years": "Calendar years 2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "Driver Inattention/Distraction is a police-reported contributing-factor label, not a direct measure of distraction. Factor information is incomplete and its availability varies by year: 119,377 rows (58.6%) in 2013 and 22,619 (26.4%) in 2025 have no usable factor values and are excluded; changing reporting completeness can affect the share. The partial 2012 and 2026 years are excluded (100,545 and 36,424 rows, respectively)."
+  }
+}

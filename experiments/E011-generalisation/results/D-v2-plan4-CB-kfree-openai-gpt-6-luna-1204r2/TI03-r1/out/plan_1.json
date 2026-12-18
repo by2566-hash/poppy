@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer_question": "no: the file has no weather observation or traffic-exposure denominator, so annual crash counts cannot tell whether rainy weather raised crash risk",
+    "metric": "number of police-reported crash rows per calendar year",
+    "denominator": "not a risk rate; the plotted quantity is the count of crash rows in each year",
+    "population": "all police-reported crashes with crash_date in 2013 through 2025 inclusive",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year derived from crash_date",
+    "chart_type": "line chart"
+  },
+  "data_check": {
+    "facts": "check_1.csv records 2,132,218 crashes in the 2013-2025 population, 0 crash_date values missing/unassignable in the file, and annual populations from 203,742 (2013) through 85,546 (2025). Every year from 2013 through 2025 has observed dates spanning January 1 through December 31; DATE values cannot encode impossible dates, and no 1900-01-01 or 1970-01-01 placeholder falls in the plan years.",
+    "impact_and_decisions": "No plan-year crash rows are dropped for a missing date. Keep all rows in the annual count. Observed dates span all calendar years, although date endpoints alone cannot certify completeness of reporting. No plan change."
+  },
+  "final_plan": {
+    "can_answer_question": "no: annual crash counts cannot show whether rain raised crash risk because the file contains neither weather conditions nor a traffic-exposure denominator",
+    "metric": "number of police-reported crash rows per calendar year",
+    "denominator": "not a risk rate; each plotted value is the count of crash rows in that year",
+    "population": "all police-reported crashes dated from 2013-01-01 through 2025-12-31 inclusive",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive; observed dates span January 1-December 31 in every year, but date endpoints do not prove reporting completeness",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "No rain or traffic exposure data; annual counts are not crash risk. The file has 0 missing crash dates and full calendar-year date spans for all plan years, but observed endpoints cannot verify reporting completeness.",
+    "chart_type": "line chart"
+  }
+}

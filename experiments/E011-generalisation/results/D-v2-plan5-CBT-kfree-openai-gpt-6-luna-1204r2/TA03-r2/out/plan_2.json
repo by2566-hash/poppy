@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the data can show speeding's share of crashes with at least one usable contributing-factor entry, but cannot measure speeding frequency, exposure-adjusted road risk, or crashes with no usable factor information",
+    "metric": "annual percentage of crashes with any usable contributing-factor entry that have at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 recorded as a speeding-related value",
+    "denominator": "crashes in the year with at least one usable (nonmissing, nonblank, non-unknown) value among the five contributing-factor fields",
+    "population": "one row per police-reported NYC motor-vehicle crash, by crash date; numerator and denominator restricted to crashes with at least one usable factor entry",
+    "filters": ["crash_date year >= 2013", "exclude any year found by the data check to be incomplete", "denominator requires at least one usable factor value; speeding numerator requires any factor field to denote a speeding-related value"],
+    "years": "calendar years 2013 onward in the file, subject to excluding a partial first or last calendar year",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": "All years 2013-2025 have Jan 1-Dec 31 coverage; 2026 covers only Jan 1-Jun 11. Of all crash rows, 119,377 (58.6%) in 2013 and 64,348 (28.0%) in 2016 have no usable contributing-factor value in any of the five fields; in 2025 the figure is 22,619 (26.4%). Unsafe Speed in contributing_factor_vehicle_1 rises from 273 rows in 2015 to 3,198 in 2016, while that field's unusable share drops from 45.0% to 28.0%, indicating a recording discontinuity across those years. This plan excludes all-five-fields-unusable rows, so it describes crashes with at least one classifiable factor and its eligible denominator changes substantially over time. Decision: exclude these rows from both numerator and denominator, report the exclusions, retain the full 2013-2025 time range with a recording-change caution, and exclude partial 2026.",
+  "final_plan": {
+    "answerability": "partly: the share of crashes with any usable factor entry that are explicitly assigned Unsafe Speed is measurable, but actual speeding frequency, exposure-adjusted risk, and crashes without a usable factor are not",
+    "metric": "annual percentage of eligible crash rows with exact value Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "all crash rows in the year with at least one usable factor value among the five fields; usable means not NULL or blank, not a case-insensitive value in {Unknown, Unspecified, Not Known, Not Reported, Not Applicable, N/A, NA, Null, None}, and not an all-digit impossible value",
+    "population": "police-reported NYC motor-vehicle crash rows with at least one usable contributing-factor value; rows with all five factor fields unusable are excluded",
+    "filters": ["crash_date year 2013-2025", "exclude 2026 because it is partial", "exclude a row if all five factor entries are unusable (NULL, blank, recognized missing sentinel, or numeric impossible value)", "flag numerator only if any of the five factor fields equals Unsafe Speed, ignoring case and surrounding whitespace"],
+    "years": "complete calendar years 2013-2025",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The measure is the percentage among crashes with a usable contributing-factor entry, not speeding prevalence among trips, all crashes, or all road users. Rows with all five factor fields unusable are excluded (58.6% of all 2013 rows, 28.0% of 2016 rows, and 26.4% of 2025 rows); unusable means NULL, blank, case-insensitive Unknown, Unspecified, Not Known, Not Reported, Not Applicable, N/A, NA, Null, None, or an all-digit value. Factor 1 also has a sharp 2015-2016 change (45.0% unusable to 28.0%; Unsafe Speed entries 273 to 3,198), so the pattern across those years can reflect recording rather than a real change. 2026 is partial and omitted."
+  }
+}

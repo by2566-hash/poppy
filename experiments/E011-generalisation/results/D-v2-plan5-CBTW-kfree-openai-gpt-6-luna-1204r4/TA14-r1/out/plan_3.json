@@ -1,0 +1,27 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "answerability": "partly; the file can show the fraction of recorded truck-involved crash records that were deadly, but it cannot calculate vehicle-miles, trips, or other exposure-adjusted risk",
+    "metric": "annual percentage of truck-involved crashes with at least one person killed",
+    "denominator": "all truck-involved crashes in that calendar year with nonmissing number_of_persons_killed and classifiable vehicle-type codes",
+    "population": "all police-reported NYC motor vehicle crash records in each calendar year present in the file; the metric uses the subset with an explicit truck label",
+    "filters": ["at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively", "retain only rows with nonmissing number_of_persons_killed"],
+    "years": "all calendar years represented by crash_date; assess endpoint completeness in the data check",
+    "grouping": ["calendar year", "deadly (number_of_persons_killed >= 1) versus not deadly"]
+  },
+  "data_check_assessment": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11, so 2012 and 2026 are partial. Among truck-labelled rows, number_of_persons_killed is missing/impossible in 2/27,928 rows in 2018 and 1/8,860 in 2025; it is not missing in truck-labelled rows in the other complete years. Truck-label coding changes sharply from 2015 to 2016: truck-labelled rows increase from 7,008 to 21,729, and vehicle_type_code1 labels shift from 'PICK-UP TRUCK' (3,361 to 637) toward 'Pick-up Truck' (5 to 4,737) and 'Box Truck' (5 to 3,399). The all-five-code-unclassifiable rows are 2,471 in 2015 and 3,425 in 2016.",
+    "decisions": "Exclude partial 2012 and 2026. The denominator includes only records with an explicit truck label and a present, nonnegative number_of_persons_killed; exclude the 2 missing/impossible 2018 truck rows and 1 missing/impossible 2025 truck row. Rows with no explicit truck label—including rows with all five type codes missing/unknown—are outside this population. Keep complete years including the 2015-2016 discontinuity and disclose the recording change. No death values or outcome counts were tabulated in the check file.",
+    "plan_change": "Narrowed to complete years 2013-2025; excluded truck-labelled records whose death count is missing/impossible and retained all complete years with a recording-change caveat."
+  },
+  "final_plan": {
+    "answerability": "partly; this is a crash-level fatality share among explicitly truck-labelled crashes, not a truck exposure-adjusted risk",
+    "metric": "annual percentage of eligible truck-labelled crashes with number_of_persons_killed >= 1",
+    "denominator": "truck-labelled crash records with present, nonnegative number_of_persons_killed in that complete calendar year",
+    "population": "all police-reported NYC crash records in complete calendar years 2013-2025; the metric uses truck-labelled crash records with a usable death count",
+    "filters": ["complete calendar years 2013-2025", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively", "number_of_persons_killed is present and nonnegative"],
+    "years": "2013-2025 inclusive",
+    "grouping": ["calendar year", "deadly means number_of_persons_killed >= 1"],
+    "limitations": "This measures the percentage of recorded truck-labelled crashes that had at least one death, not the chance of death per truck trip or mile. The substring definition includes pick-up, fire, and tow truck labels and cannot capture trucks in missing/differently worded codes. Truck type recording changed materially in 2015-2016. Partial 2012 and 2026 and truck-labelled rows with missing/impossible death counts are excluded."
+  }
+}

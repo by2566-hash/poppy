@@ -1,0 +1,38 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "initial_plan": {
+    "can_answer": "partly: the data can show the yearly count of police-reported crashes with alcohol recorded as a contributing factor, but cannot establish that alcohol caused a crash or capture unreported alcohol involvement.",
+    "metric": "Annual count of crashes with 'Alcohol Involvement' recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No rate denominator; count of matching crash rows.",
+    "population": "All police-reported NYC crash rows in each calendar year; each row is one crash.",
+    "filters": ["A crash matches when at least one of the five contributing-factor fields equals 'Alcohol Involvement'; rows without that recorded label do not match."],
+    "years": "All calendar years represented by crash_date in the file.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "can_answer": "partly: the data show changes in recorded alcohol-involvement crash counts, but do not establish that alcohol caused a crash or capture unrecorded involvement.",
+  "metric": "Annual count of crash rows in which at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trimming outer spaces and ignoring letter case, equals 'Alcohol Involvement'.",
+  "denominator": "No rate denominator; the measure is a count of matching crash rows.",
+  "population": "All police-reported NYC crash rows dated in complete calendar years 2013 through 2025; each row is one crash.",
+  "filters": ["Keep all dated crash rows in 2013-2025 in the population; count a row in the metric if any of the five contributing-factor fields, after trimming outer spaces and ignoring letter case, equals 'Alcohol Involvement'. Rows with missing, unspecified, numeric-only, or other labels remain in the population but are not identified as a positive match."],
+  "years": "Complete calendar years 2013 through 2025, inclusive; exclude partial 2012 and 2026.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_findings": {
+    "coverage": "crash_date spans 2012-07-01 through 2026-06-11; 2012 is partial with 100545 rows and 2026 is partial with 36424 rows. All years 2013-2025 are complete calendar years; there are 0 rows with missing crash_date.",
+    "factor_fields_before_alcohol_filter_in_2013_2025": {
+      "contributing_factor_vehicle_1": {"null_or_empty": 7966, "unspecified_default": 687036, "numeric_only_potentially_impossible": 111},
+      "contributing_factor_vehicle_2": {"null_or_empty": 349166, "unspecified_default": 1495174, "numeric_only_potentially_impossible": 27},
+      "contributing_factor_vehicle_3": {"null_or_empty": 1977334, "unspecified_default": 144122, "numeric_only_potentially_impossible": 4},
+      "contributing_factor_vehicle_4": {"null_or_empty": 2096656, "unspecified_default": 33484, "numeric_only_potentially_impossible": 0},
+      "contributing_factor_vehicle_5": {"null_or_empty": 2122441, "unspecified_default": 9198, "numeric_only_potentially_impossible": 0}
+    },
+    "largest_neighboring_year_change_in_all_crash_rows": "2019 to 2020: -98568 rows, computed from the annual rows in check_1.csv and check_2.csv.",
+    "interpretation_of_checks": "Factor-field missing/default/odd-label counts are per column and can overlap across columns. Numerous records lack a usable factor label, especially in positions 2-5. Numeric-only labels were retained rather than excluded because the factor positions are sparse and the records are still crashes; they cannot establish alcohol involvement."
+  },
+  "decisions": {
+    "partial_years": "Exclude the 100545 rows dated in partial 2012 and 36424 rows dated in partial 2026 so annual counts compare complete years only.",
+    "missing_unknown_and_other_factor_values": "Keep these crash rows in the population; count them only if one of the five fields contains the normalized 'Alcohol Involvement' label. Disclose that missing, unspecified, and other labels may conceal alcohol involvement.",
+    "numeric_only_factor_values": "Keep and disclose; do not infer alcohol involvement from these labels."
+  },
+  "limitations": "This measures the police-reported contributing-factor label, not alcohol testing or causal proof. Factor fields frequently contain missing or 'Unspecified' entries (for example, factor 2 has 349166 null/empty and 1495174 'Unspecified' rows in 2013-2025), so some alcohol involvement may not be recorded. Partial 2012 and 2026 are omitted; complete-year crash volume also varies sharply, including 98568 fewer total crash rows from 2019 to 2020."
+}

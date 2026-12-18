@@ -1,0 +1,15 @@
+{
+  "status": "partly: compares how often Bronx and Manhattan crashes involve an injured motor vehicle occupant, but cannot isolate drivers from other occupants or measure driving exposure",
+  "metric": "percentage of police-reported crashes with at least one motorist injured",
+  "denominator": "count of police-reported crashes in the borough and calendar year with nonmissing number_of_motorist_injured",
+  "population": "police-reported crashes in the Bronx or Manhattan during complete calendar years 2013-2025, with nonmissing, nonnegative number_of_motorist_injured",
+  "filters": ["borough is Bronx or Manhattan", "crash_date is non-null", "year is 2013 through 2025", "number_of_motorist_injured is nonmissing and nonnegative"],
+  "years": "complete calendar years 2013-2025; exclude partial 2012 (coverage begins 2012-07-01) and partial 2026 (coverage ends 2026-06-11)",
+  "grouping": ["calendar year of crash_date", "borough"],
+  "measure_definition": "number of included crash rows where number_of_motorist_injured is greater than zero divided by all included crash rows, multiplied by 100",
+  "data_check_and_decisions": {
+    "meaning": "There are no missing crash_date rows. 2012 and 2026 are partial calendar years, so they are excluded from the year-to-year comparison. Across 2013-2025, 659713 of 2132218 dated crash rows (30.9%) have borough missing/blank; these cannot be assigned to Bronx or Manhattan and are excluded by the borough filter. There are no unknown/default or impossible/non-NYC borough values in those years. Among Bronx and Manhattan rows in the selected years, number_of_motorist_injured is missing or negative on 0 rows, so no selected rows are lost for the outcome field.",
+    "decisions": ["exclude partial years 2012 and 2026", "exclude missing/blank borough rows because they cannot be grouped into either requested borough", "exclude any missing or negative motorist injury field rows; the check found none in the selected borough-years"]
+  },
+  "limitations": "This is the share of police-reported crashes with at least one motor vehicle occupant injured, not driver-specific injury risk or risk per trip/mile. It excludes crashes with missing borough and the partial edge years 2012 and 2026; about 30.9% of dated crash rows in 2013-2025 have borough missing/blank and cannot enter this comparison. Counts of police-reported crashes are the denominator and can change substantially year to year."
+}

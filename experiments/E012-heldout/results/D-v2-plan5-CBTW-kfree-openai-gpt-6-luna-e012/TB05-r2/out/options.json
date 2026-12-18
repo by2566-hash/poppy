@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Sum of number_of_persons_killed in police-reported NYC crashes dated January 1 through June 30, by crash year (2013-2025).",
+      "denominator": "None; absolute reported-persons-killed count.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Annotated vertical bar chart.",
+      "reason": "An absolute count of people killed is the most direct, news-readable interpretation of which first half was deadliest.",
+      "probability": 0.75,
+      "answer": "2024 had the deadliest first six months among the fully covered years, with 139 reported persons killed, followed by 2021 with 135.",
+      "interpretation": "Summing number_of_persons_killed for police-reported NYC crash records dated January 1-June 30 by crash year, the maximum was 139 in 2024 (135 in 2021). This absolute deaths count directly answers “deadliest,” while leaving out deaths per travel exposure and fatal-crash counts. The date check found zero NULL dates or checked sentinel dates; I omit 2012 (the file starts July 1) and 2026 (it ends June 11), where number_of_persons_killed was missing for 8,877/36,424 records (24.37%) versus at most 0.006926% across all dated rows in 2013-2025; this sharp recording change can make 2026 look different because of data completeness rather than deaths. I also exclude the 0-11 January-June records per included year with missing number_of_persons_killed rather than impute them (2017 had 11/112,935 = 0.009740% missing in January-June and 16/231,007 = 0.006926% missing across the full year), so results cover 2013-2025, and file bounds alone do not prove every day is represented."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of number_of_persons_killed divided by eligible January-June crash-record count, multiplied by 1,000, by crash year (2013-2025).",
+      "denominator": "Number of January-June police-reported NYC crash records with a non-missing number_of_persons_killed in that year.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Annotated vertical bar chart.",
+      "reason": "A per-record severity measure shows whether the death count changes alongside the volume of reported crashes, while remaining explicit that it is not a travel-risk rate.",
+      "probability": 0.25,
+      "answer": "On a per-crash-record basis, 2024 was highest at 3.05 reported persons killed per 1,000 records, compared with 2.59 in 2023.",
+      "interpretation": "Defined as the sum of number_of_persons_killed divided by the number of police-reported NYC crash records dated January 1-June 30 with a known killed count, multiplied by 1,000, this framing peaks in 2024 at 3.05 (2023: 2.59). It is a defensible comparison of fatal severity per reported crash, but leaves unanswered which year had the most deaths in absolute terms and is not a traffic-risk rate because exposure is unavailable. The check found zero NULL dates or checked sentinel dates; I omit 2012 (the file starts July 1) and 2026 (it ends June 11), where number_of_persons_killed was missing for 8,877/36,424 records (24.37%) versus at most 0.006926% across all dated rows in 2013-2025; this recording change can affect the comparison independently of deaths, and I exclude 0-11 January-June records with missing killed counts in each included year rather than impute them (2017 had 11/112,935 = 0.009740% missing in January-June). The denominator fell by 49,597 records from 106,686 in 2019 to 57,089 in 2020, so the rate increase from 1.10 to 1.87 across those years can come from this denominator change and not the outcome; compare them with that caution."
+    }
+  ]
+}

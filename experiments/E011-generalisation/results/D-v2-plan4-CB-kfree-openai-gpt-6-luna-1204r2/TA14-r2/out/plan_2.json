@@ -1,0 +1,34 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly, the data can show what share of fatal crash rows involved a truck-coded vehicle over time; it cannot show whether trucks caused the crash or the per-mile risk",
+    "metric": "Annual share of all fatal crash rows that involve at least one truck-coded vehicle",
+    "denominator": "All police-reported crash rows with number_of_persons_killed > 0 in that year; each crash row counts once",
+    "population": "All NYC police-reported crashes in the selected years with at least one person killed; group into truck identified, no truck identified, or vehicle type unknown, where unknown means all five vehicle type codes are missing/blank/unknown",
+    "filters": [
+      "Require number_of_persons_killed > 0",
+      "Truck identified if any vehicle_type_code1..5, after trimming and case normalization, contains TRUCK or starts with LARGE COM VEH (explicit truck / large commercial vehicle codes)",
+      "No truck identified if at least one vehicle type code is present and none matches the truck rule; unknown if all five codes are missing/blank/unknown"
+    ],
+    "years": "Every calendar year represented in the file, as determined by the data check; report only complete years if the file's boundary year is partial, and document any omitted partial year",
+    "grouping": "Calendar year of crash_date, with truck-status groups; primary plotted metric is truck-identified fatal crash rows divided by all fatal crash rows"
+  },
+  "data_check_and_decisions": {
+    "facts": "The file covers 2012-2026; 2012 (2012-07-01 to 2012-12-31) and 2026 (2026-01-01 to 2026-06-11) are partial by observed date bounds, while 2013-2025 are complete. Across 2013-2025, 36 rows have missing/unparseable death counts before the fatality filter, and 98 fatal crash rows have all five vehicle type codes missing/blank/unknown. Missing values in individual vehicle slots are frequent because the slots represent optional additional vehicles; the other available slots still permit a truck-status classification.",
+    "decisions": "Use 2013-2025 only and exclude the 36 fatality-unknown rows because they cannot be confirmed fatal. Retain all 98 fatal rows with all five vehicle type codes unknown in the denominator as their own Unknown group instead of treating them as no-truck; retain partially coded rows when any available code allows truck status to be identified."
+  },
+  "final_plan": {
+    "can_answer": "partly, for the share of fatal crash rows known to involve a truck; unidentified vehicle types remain a separate part of the denominator",
+    "metric": "Annual percentage of all fatal crash rows with a truck identified by the vehicle type codes",
+    "denominator": "All 2013-2025 police-reported crash rows with a parseable number_of_persons_killed > 0 in that year, including rows whose vehicle type status is Unknown",
+    "population": "NYC police-reported fatal crash rows in complete years 2013-2025, grouped as Truck identified, No truck identified, or Unknown (all five vehicle type codes missing/blank/unknown)",
+    "filters": [
+      "Keep only complete calendar years 2013 through 2025; exclude partial 2012 and 2026",
+      "Exclude missing/unparseable death counts; require number_of_persons_killed > 0",
+      "Truck identified if any vehicle code contains TRUCK or starts with LARGE COM VEH after trim/uppercase; No truck identified if at least one code is usable and none matches; Unknown if all five are missing/blank/unknown"
+    ],
+    "years": "2013-2025 inclusive",
+    "grouping": "Calendar year and truck-status group; plot Truck identified fatal crash rows / all fatal crash rows",
+    "limitations": "The share is a vehicle-code composition among fatal crashes, not truck fatality risk or causation. Unknown vehicle status remains in the denominator and is not presumed to be non-truck: 98 fatal rows in 2013-2025 have all five codes missing/blank/unknown. Thirty-six rows with missing/unparseable death counts are excluded, and partial boundary years 2012 and 2026 are excluded."
+  }
+}

@@ -1,0 +1,5 @@
+I’ll frame this around what crash records can support: they contain no trip counts or exposure by vehicle type, so they cannot establish per-trip safety. I’ll check whether they can still compare taxi- and private-car-involved crashes using clearly labeled crash-level measures.
+The data check found a vehicle-code change early in the period: older records use generic passenger-vehicle labels, while later records often use Sedan/SUV labels. I’ve expanded the private-car proxy to include both eras’ labels and am treating it explicitly as a code-based proxy; about 6.55% of crash rows match neither plotted group, and the two groups can overlap.
+ANSWER:
+1. [Injury-or-death crash share chart](out/option_1.png): This data cannot establish per-trip safety; in 2025, 52.17% of taxi-coded crash rows and 41.11% of private-car-proxy crash rows involved at least one person injured or killed.
+2. [Mean casualties per crash chart](out/option_2.png): This data cannot establish per-trip safety; in 2025, recorded injuries plus deaths averaged 0.702 people per taxi-coded crash row and 0.566 per private-car-proxy crash row.

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of persons killed in NYC police-reported motor vehicle crashes, summed from number_of_persons_killed.",
+      "denominator": "None; this is an annual total, not a rate.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Bar chart",
+      "reason": "An annual fatality total is the most direct way to describe whether NYC recorded fewer traffic deaths.",
+      "probability": 0.6,
+      "answer": "NYC recorded 229 persons killed in 2025 versus 297 in 2013, a decrease of 68 (22.9%), but this NYC-only file cannot show whether the decline was faster than in other large US cities.",
+      "interpretation": "This framing answers only whether NYC's annual death count fell: recorded persons killed, the sum of number_of_persons_killed on all crash rows with valid dates, went from 297 in 2013 to 229 in 2025, down 68 (22.9%), with intervening fluctuations. An annual total is a direct count of recorded deaths, but the file contains NYC only and cannot establish whether the decrease was faster than in other large US cities. Keep all 2,132,218 valid-date crash rows; 36 rows (0.0017%) have NULL persons-killed values, which are not imputed and therefore contribute no known death to the sum. Every year has observed dates from January 1 through December 31, including 2025."
+    },
+    {
+      "id": 2,
+      "metric": "Annual recorded persons killed per 1,000 police-reported NYC motor vehicle crash rows.",
+      "denominator": "Number of NYC police-reported motor vehicle crash rows in the same calendar year; rate = sum(number_of_persons_killed) / crash-row count × 1,000.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "Putting recorded deaths over the same year's crash-row count shows how the death total changed relative to reported crash volume.",
+      "probability": 0.4,
+      "answer": "Recorded deaths per 1,000 NYC crash rows rose from 1.458 in 2013 to 2.677 in 2025 (83.6%), so this framing shows no NYC decline to compare with other cities; the file has no peer-city data.",
+      "interpretation": "This framing compares NYC's recorded persons killed per 1,000 reported crashes, calculated as the yearly sum of number_of_persons_killed divided by all valid-date crash rows in that year and multiplied by 1,000; it rose from 1.458 in 2013 to 2.677 in 2025 (83.6%). This is a defensible comparison of recorded deaths relative to crash-row volume, but it is not a population or travel-exposure risk rate, and the NYC-only file cannot determine whether deaths fell faster than in other large US cities. The denominator fell by 98,568 rows between neighboring years 2019 and 2020 (211,486 to 112,918), so a change in the rate across those years can come from this denominator change and not from the death outcome; compare that interval with caution. Keep all valid-date crash rows, including the 36 (0.0017%) with NULL persons-killed values: they remain in the denominator and are not imputed into the numerator, and observed dates cover January 1 through December 31 in every year."
+    }
+  ]
+}

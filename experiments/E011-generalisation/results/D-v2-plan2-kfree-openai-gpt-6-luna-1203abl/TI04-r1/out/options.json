@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual sum of number_of_persons_killed across crashes with a known value (recorded people killed).",
+      "denominator": "No denominator; annual count of people recorded killed.",
+      "grouping": "Calendar year of crash_date, 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "It uses the outcome the user asks about directly and preserves the annual fatality trend without introducing an exposure denominator.",
+      "probability": 0.65,
+      "answer": "The file records 229 people killed in 2025 versus 297 in 2013 (68 fewer), but this observed difference is not a count of lives Vision Zero saved.",
+      "interpretation": "Summing number_of_persons_killed for police-reported NYC crash records with non-missing death counts by calendar year shows 297 people recorded killed in 2013, 262 in the 2014 launch year, and 229 in 2025; 2014 includes both pre- and post-launch dates. This is a defensible direct annual count of the outcome in the question, but the data has no no-Vision-Zero counterfactual and therefore cannot identify how many deaths the program prevented. The check found 0 rows with missing crash_date and 36 of 2,132,218 date-filtered rows (0.0017%) with missing death counts (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025); those 36 were excluded, and observed date endpoints span Jan 1-Dec 31 in every selected year, although endpoints do not independently certify source completeness."
+    },
+    {
+      "id": 2,
+      "metric": "For each year, annual sum of known number_of_persons_killed minus the 2013 annual sum (observed change in recorded deaths relative to 2013).",
+      "denominator": "The 2013 annual total is the fixed comparison baseline; this is a count difference, not a rate or causal counterfactual.",
+      "grouping": "Calendar year of crash_date, 2013-2025.",
+      "chart_type": "Diverging bar chart",
+      "reason": "It expresses observed change in the same unit as the question against the last pre-launch calendar year while keeping the comparison explicitly descriptive.",
+      "probability": 0.35,
+      "answer": "Recorded deaths in 2025 were 68 lower than the 2013 baseline (229 versus 297), but the crash data cannot attribute that difference to Vision Zero or estimate cumulative lives saved.",
+      "interpretation": "This framing subtracts the 2013 annual total of recorded deaths from each year's total, so 2025 is -68 (229 versus 297); a negative value means fewer people were recorded killed than in 2013, and 2014 is the mixed launch year. The 2013 count is the last full pre-launch calendar-year benchmark, making this a defensible descriptive count comparison, but it leaves the causal effect and cumulative lives saved through 2025 unanswered. The check found 0 rows with missing crash_date and 36 of 2,132,218 date-filtered rows (0.0017%) with missing death counts (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025); those 36 were excluded from annual totals, and observed date endpoints span Jan 1-Dec 31 in every selected year, although endpoints do not independently certify source completeness."
+    }
+  ]
+}

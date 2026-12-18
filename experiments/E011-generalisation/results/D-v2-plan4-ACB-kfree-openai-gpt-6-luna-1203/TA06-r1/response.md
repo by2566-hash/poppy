@@ -1,0 +1,6 @@
+I’m treating “dangerous for drivers” as only partly answerable: the file has motorist injury counts, but no driver/trip/mileage exposure to estimate per-driver risk. I’m checking two distinct crash-record framings—injury burden and the share of crashes with a motorist injured—and will make that limitation explicit in both.
+ANSWER:
+1. Only partly answerable: recorded motorist injuries were higher in the Bronx than Manhattan in every complete year; in 2025, the counts were 3,918 and 2,698, respectively, but these are injury-burden counts, not per-driver danger.
+2. Only partly answerable: crashes with a motorist injury made up a larger share in the Bronx in every complete year; in 2025, the shares were 24.33% in the Bronx and 14.61% in Manhattan, a crash-level comparison rather than per-driver risk.
+3. Only partly answerable: the recorded motorist-death count in 2025 was 6 in the Bronx and 4 in Manhattan, and the Bronx count was higher in 11 of 13 complete years; these are fatality counts, not per-driver risk.
+4. Only partly answerable: the 2025 share of crashes with a motorist killed was 0.0585% in the Bronx and 0.0302% in Manhattan, and the Bronx share was higher in 12 of 13 complete years; these are crash-level shares, not driver risk.

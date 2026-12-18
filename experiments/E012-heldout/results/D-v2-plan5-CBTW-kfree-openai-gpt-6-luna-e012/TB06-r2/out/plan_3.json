@@ -1,0 +1,12 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: the data can show which recognized borough has the greatest percentage increase in its reported crash count, but not whether crash risk per resident, driver, trip, or road mile is rising fastest",
+  "metric": "largest positive year-over-year percentage change in police-reported motor vehicle crash counts by borough, calculated as (current-year count minus previous-year count) divided by the previous-year count",
+  "denominator": "previous year's count of crash rows assigned to the same recognized borough; no population, traffic, or road-mile exposure denominator",
+  "population": "police-reported crash rows whose crash_date falls in a complete calendar year and whose borough is one of Bronx, Brooklyn, Manhattan, Queens, or Staten Island",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive (complete years only)", "keep only recognized borough values; exclude missing, unknown, default, and unrecognized borough values"],
+  "years": "2013-2025 inclusive; exclude partial 2012 (observed 2012-07-01 through 2012-12-31) and partial 2026 (observed 2026-01-01 through 2026-06-11)",
+  "grouping": "five recognized boroughs: Bronx, Brooklyn, Manhattan, Queens, and Staten Island",
+  "chart_type": "Horizontal bar chart of each borough's largest positive percentage change between neighboring complete years; label the year interval for each bar",
+  "data_check_meaning_and_decisions": "No crash rows had a missing crash_date. Borough was checked before the borough filter: values other than the five recognized boroughs, including missing/unknown/default, made up 691,375 of 2,269,187 dated rows (30.47%); within complete plan years 2013-2025, 659,713 of 2,132,218 rows (30.94%) were missing/unusable. The missing/unusable share varied sharply, from 24.91% (54,234 rows) in 2015 to 33.30% (76,527) in 2016, 38.12% (88,053) in 2017, and 19.91% (17,031) in 2025. Exclude these rows because they cannot be assigned to a borough, and disclose the changing exclusion rate because changes can reflect location recording rather than crash counts. Exclude partial 2012 and 2026 so annual counts are compared over complete years; this changes the initial all-years plan to 2013-2025. The eligible annual population changes most between 2019 (137,024) and 2020 (73,689), down 63,335 rows; disclose this denominator shift when interpreting changes."
+}

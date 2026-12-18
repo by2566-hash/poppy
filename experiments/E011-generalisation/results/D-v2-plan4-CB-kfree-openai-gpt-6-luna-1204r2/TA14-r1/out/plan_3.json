@@ -1,0 +1,14 @@
+{
+  "id": 3,
+  "stage": "final plan",
+  "initial_plan": "Same annual deaths total over all years represented; the data check revealed partial edge years and missing death values in the truck-coded population.",
+  "can_answer": "partly, for annual reported deaths in crashes involving a truck-indicating vehicle code; this is not a count of deadly crashes and cannot establish risk or causation",
+  "metric": "Annual sum of number_of_persons_killed in crashes with at least one vehicle type code explicitly containing 'truck' (case-insensitive)",
+  "denominator": "No denominator; annual total of reported persons killed in qualifying crash rows",
+  "population": "New York City police-reported crashes in complete calendar years 2013-2025 with a truck-indicating value in any of vehicle_type_code1 through vehicle_type_code5",
+  "filters": ["crash_date year 2013-2025", "at least one vehicle_type_code1..5 contains 'truck' case-insensitively"],
+  "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+  "grouping": "Calendar year of crash_date",
+  "data_check_decisions": "The file has 0 missing/invalid crash dates, but only covers 2012-07-01 through 2026-06-11; exclude partial years 2012 and 2026. 23,613 rows in 2013-2025 have all five vehicle type slots missing/unknown and cannot be identified as truck-involved, so they are naturally outside the truck-coded population; blank later slots are often simply unused slots. Three truck-coded crashes have missing/impossible number_of_persons_killed in the included years; exclude those values from the sum rather than treating missing values as zero. Use only explicit 'truck' text because no vehicle taxonomy is supplied.",
+  "limitations": "This is reported people killed in truck-coded crashes, not the number of deadly crashes or a risk rate. Only vehicle codes explicitly containing 'truck' are included; no exposure denominator is available. Three truck-coded rows with missing/impossible death counts are excluded from the sum."
+}

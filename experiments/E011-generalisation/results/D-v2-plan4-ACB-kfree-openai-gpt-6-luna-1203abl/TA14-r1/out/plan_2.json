@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "initial_plan": {
+    "can_answer": "partly: the file can show the share of classifiable fatal crash records that list a truck, but cannot establish truck involvement as causal or adjust for traffic/exposure",
+    "metric": "Annual share of fatal crash rows with at least one listed vehicle type containing the word TRUCK (case-insensitive)",
+    "denominator": "All fatal crash rows in that year with at least one classifiable (nonmissing, non-unknown) vehicle_type_code1 through vehicle_type_code5",
+    "population": "Crash rows in each calendar year with at least one person killed and at least one classifiable vehicle type code; truck-listed fatal crashes are the numerator",
+    "filters": ["Use calendar years present in crash_date", "number_of_persons_killed >= 1", "At least one vehicle type code is classifiable (not NULL, blank, or an explicit unknown/unspecified code)"],
+    "years": "All calendar years represented in crash_date, with exact range and partial-year coverage to be determined by the data check",
+    "grouping": "Calendar year of crash_date; truck-listed versus no-truck-listed crash rows"
+  },
+  "data_check_decisions": [
+    {"fact": "2012 covers 2012-07-01 through 2012-12-31 (100,545 dated rows); 2026 covers 2026-01-01 through 2026-06-11 (36,424 dated rows)", "decision": "Exclude both partial calendar years for comparability."},
+    {"fact": "36 rows in 2013-2025 have missing/unparseable number_of_persons_killed; none have negative values and no crash_date values are missing", "decision": "Exclude rows without a valid fatality value; retain only values >= 1."},
+    {"fact": "98 full-year fatal rows have all five vehicle-type fields missing/unknown; other fatal rows often have some missing slots but at least one classifiable value", "decision": "Exclude the 98 fully unclassifiable rows from the denominator; keep partially populated rows and classify based on observed values."}
+  ],
+  "limitations": "This share captures listed truck presence among fatal crashes with at least one classifiable vehicle-type value; it cannot attribute the death to the truck, establish causation, or adjust for traffic/exposure. The text-substring rule may miss truck types whose vehicle label does not contain TRUCK, and unknown labels are not inferred.",
+  "can_answer": "partly: the file shows the truck-listed share among classifiable fatal crash records, but cannot attribute the death to the truck, establish causation, or adjust for traffic/exposure",
+  "metric": "Annual share of classifiable fatal crash rows that have at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK after trimming and uppercasing",
+  "denominator": "Count of fatal crash rows in that year with at least one classifiable vehicle-type value among vehicle_type_code1 through vehicle_type_code5",
+  "population": "Crash rows dated in a complete calendar year from 2013 through 2025, with a valid number_of_persons_killed value >= 1 and at least one vehicle-type value not NULL, blank, beginning UNK, UNSPECIFIED, NOT KNOWN, NOT STATED, N/A, or NA; numerator rows have TRUCK in any vehicle-type field",
+  "filters": ["Keep complete calendar years 2013-2025", "Exclude rows with missing/unparseable number_of_persons_killed; retain only values >= 1", "Exclude fatal rows where all five vehicle-type fields are NULL, blank, begin UNK, or equal UNSPECIFIED, NOT KNOWN, NOT STATED, N/A, or NA", "Classify a row as truck-listed if any classifiable vehicle-type value contains TRUCK after trimming and uppercasing; rows without a truck label are the no-truck-listed group"],
+  "years": "2013-2025 inclusive; exclude 2012 (data begins July 1) and 2026 (data ends June 11) as partial calendar years",
+  "grouping": "Calendar year of crash_date; within each year, truck-listed versus no-truck-listed among denominator rows",
+  "data_check_meaning_and_decisions": "In complete years 2013-2025, 36 rows have missing/unparseable number_of_persons_killed and are excluded; no negative killed values or missing crash dates occur. Among fatal rows, 98 have all five vehicle-type fields missing/unknown (NULL, blank, a value beginning UNK, or an explicit unknown/unspecified label) and are excluded from the denominator; many other fatal rows have empty later vehicle slots but at least one classifiable value, so they remain and are grouped by whether TRUCK appears in any observed value. Exclude partial years 2012 and 2026 (coverage is 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11). The resulting share describes listed truck presence among classifiable fatal crash records, not truck causation or a traffic-adjusted risk."
+}

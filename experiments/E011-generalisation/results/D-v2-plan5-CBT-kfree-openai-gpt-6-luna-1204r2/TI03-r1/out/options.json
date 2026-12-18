@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly recorded as 'Pavement Slippery'",
+      "denominator": "No denominator; count of crash rows",
+      "grouping": "Calendar year; count a crash once if any of the five contributing-factor fields exactly equals 'Pavement Slippery'",
+      "chart_type": "Line chart of annual counts",
+      "reason": "A raw count is a defensible framing when the goal is to show the yearly volume of police-reported crashes tagged with this factor.",
+      "probability": 0.35,
+      "answer": "Crashes with an explicitly reported 'Pavement Slippery' factor peaked at 3,053 in 2015 and numbered 673 in 2025, but these counts do not establish that rain raised crash risk.",
+      "interpretation": "This framing answers only how the annual count changed: it counts one row per police-reported NYC motor-vehicle crash by crash_date year from 2013–2025, once if any of the five contributing-factor fields exactly equals 'Pavement Slippery'; the count peaked at 3,053 in 2015 and was 673 in 2025, making it a defensible view of reported volume. Although the metric has no denominator, annual crash-row volume fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, the largest neighboring-year change in the check; across those years a change in the plotted count can reflect a change in the number of crash rows rather than a per-crash outcome, so compare it with that caution. All 2,132,218 rows remain in the annual population, and rows without an exact match are nonmatches rather than dropped; contributing_factor_vehicle_1 is missing, unknown, unspecified, or otherwise unclassifiable in 695,113 rows overall, with 119,377/203,742 (58.59%) in 2013 versus 50,257/231,007 (21.76%) in 2017, a 36.84-point decrease, while 142 impossible numeric factor values occur in fields 1–3 in 2016, and these are kept but do not match—so the trend may partly reflect factor recording. This leaves unanswered whether rain raised crash risk because the file has no weather observation or non-crash traffic-exposure denominator, and 'Pavement Slippery' is not a direct rain measure."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly recorded as 'Pavement Slippery'",
+      "denominator": "All police-reported NYC motor-vehicle crash rows with crash_date in the same calendar year",
+      "grouping": "Calendar year; numerator counts a crash once if any of the five contributing-factor fields exactly equals 'Pavement Slippery'",
+      "chart_type": "Line chart of annual shares",
+      "reason": "The annual share adjusts the reported-factor count for differences in the number of crash records each year.",
+      "probability": 0.65,
+      "answer": "The share of crash records with an explicitly reported 'Pavement Slippery' factor peaked at 1.40% in 2015 and was 0.79% in 2025, but it is not a rain-related crash risk estimate.",
+      "interpretation": "This framing answers what share of annual police-reported NYC motor-vehicle crash rows had the factor: by crash_date calendar year from 2013–2025, the numerator counts a row once when any of the five contributing-factor fields exactly equals 'Pavement Slippery' and the denominator is all crash rows that year; the share peaked at 1.40% in 2015 and was 0.79% in 2025, a defensible normalization for annual record volume. The denominator fell by 98,568 rows from 211,486 in 2019 to 112,918 in 2020, the largest neighboring-year change in the check; around these years a rise or fall in the share can come from the changing denominator as well as from its numerator, so compare it with that caution. No crash rows are removed from the denominator, and rows without an exact match are nonmatches; contributing_factor_vehicle_1 is missing, unknown, unspecified, or otherwise unclassifiable in 695,113 rows overall, with 119,377/203,742 (58.59%) in 2013 versus 50,257/231,007 (21.76%) in 2017, a 36.84-point decrease, while 142 impossible numeric factor values occur in fields 1–3 in 2016, and these are retained but do not match—so the share may partly reflect factor recording. This leaves unanswered whether rain raised crash risk because the file has no weather observation or non-crash traffic-exposure denominator, and 'Pavement Slippery' is not a direct rain measure."
+    }
+  ]
+}

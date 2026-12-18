@@ -1,0 +1,5 @@
+I’ll compare annual counts and within-group fatal-crash shares, while treating “truck” as a vehicle-type code containing “TRUCK.” I’ll first document the framing definitions, then check coverage and recording quality before calculating outcomes.
+The data check shows an important recording break: truck-label defaults in vehicle-type fields 1 and 2 drop sharply around 2015–2017, just as the count of truck-labeled crashes jumps. I’ll retain the full year span, but flag that break, the partial 2012/2026 coverage, and the many 2026 records with unknown killed counts in the final charts and interpretations.
+ANSWER:
+The observed count of fatal crashes involving truck-labeled vehicles rose from 5 in 2013 to 26 in 2025, peaking at 48 in 2024, but changes in vehicle-code recording and incomplete years/outcomes make the long-run increase uncertain.
+Among truck-labeled crashes with known killed counts, the fatal-crash share rose from 0.08% in 2013 to 0.29% in 2025 and peaked at 0.52% in 2024, though recording changes cloud the comparison.

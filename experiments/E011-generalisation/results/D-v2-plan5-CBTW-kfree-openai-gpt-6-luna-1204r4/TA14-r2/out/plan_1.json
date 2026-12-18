@@ -1,0 +1,31 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: crash records can show yearly counts of fatal crashes with a truck-labeled vehicle type, but cannot establish the number of trucks on the road or crash risk per truck/mile",
+    "metric": "Number of police-reported crashes involving at least one truck-labeled vehicle type and at least one person killed",
+    "denominator": "Count of crash rows in each calendar year (no rate denominator)",
+    "population": "One row per police-reported NYC motor vehicle crash; rows with number_of_persons_killed greater than zero and at least one vehicle_type_code1 through vehicle_type_code5 whose nonempty value contains the word truck, case-insensitively",
+    "filters": ["number_of_persons_killed > 0", "at least one vehicle type label contains truck case-insensitively"],
+    "years": "All calendar years represented in crash_date, pending check for partial years",
+    "grouping": "Calendar year of crash_date; report annual count",
+    "truck_definition": "At least one of vehicle_type_code1 through vehicle_type_code5 contains the literal word truck, case-insensitively; this operational definition may omit truck categories recorded under other labels or abbreviations"
+  },
+  "data_check_meaning_and_decisions": {
+    "population_and_years": "There are 2,269,187 dated crash rows and no missing crash_date values. 2012 covers only July 1–December 31 and 2026 only January 1–June 11, so both partial years are excluded; retain complete years 2013–2025.",
+    "fatality_filter": "number_of_persons_killed is missing/non-numeric on 8,913 rows overall, but only 36 rows in 2013–2025 (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025); the filter drops these because fatal status cannot be determined. There are no negative values. Zero is common (2,256,805 rows overall) and is retained as a valid nonfatal value, not counted as fatal. 2026 has 8,877 missing of 36,424 rows (24.37%) and is excluded as partial.",
+    "vehicle_type_checks": "The five vehicle type columns contain many missing/unknown/invalid-like entries, especially in later vehicle slots; the check treats NULL, empty, unknown-like and numeric-only values as missing-like. All five slots are missing-like on 25,903 of 2,269,187 rows. These rows remain in annual crash totals but are not assumed to involve a truck and are disclosed as unclassified; any crash with a value containing the word truck in any slot is included in the truck-labeled group even if another slot is missing.",
+    "recording_change": "The vehicle type labels change sharply around 2016: vehicle_type_code1 includes 3,361 PICK-UP TRUCK entries in 2015, then shows newer categories including 3,399 Box Truck and 1,647 Tractor Truck Diesel in 2016. Across all slots, rows with an explicit truck word change from 7,008/217,708 (3.22%) in 2015 to 21,729/229,833 (9.45%) in 2016. vehicle_type_code2 missing-like values also rise from 44,511/211,486 (21.05%) in 2019 to 34,194/112,918 (30.28%) in 2020 and 37,005/110,558 (33.47%) in 2021. Thus changes across these years can reflect vehicle-type recording/classification (and potentially which second vehicles were recorded), not crash outcomes. Keep the full complete-year comparison requested, disclose both changes, and add a like-recorded 2016–2025 comparison in the interpretation.",
+    "denominator_change": "Within 2013–2025, annual all-crash rows change most from 2019 (211,486) to 2020 (112,918), down 98,568. Retain the year-level raw count and disclose that a measure change may partly reflect the number of recorded crash rows.",
+    "decisions": "Exclude partial 2012 and 2026; drop fatality-filter rows with missing fatality status; retain rows with missing vehicle slots and show their unclassified status in the interpretation rather than assuming they are non-trucks; retain years around the label change but explicitly disclose the recording shift."
+  },
+  "final_plan": {
+    "can_answer": "partly: the file supports yearly counts of fatal, police-reported crashes with an explicitly truck-labeled vehicle type, but not truck traffic exposure or risk per truck/mile",
+    "metric": "Annual count of police-reported crash records with number_of_persons_killed > 0 and at least one of vehicle_type_code1–vehicle_type_code5 containing the word truck (case-insensitive)",
+    "denominator": "No rate denominator; annual count is contextualized by the count of all police-reported crash rows in that calendar year",
+    "population": "Police-reported NYC motor vehicle crash records with valid crash_date in complete calendar years 2013–2025; the plotted metric selects records with a known positive number_of_persons_killed and an explicit truck word in any vehicle type field",
+    "filters": ["crash_date in 2013–2025", "number_of_persons_killed > 0", "at least one vehicle_type_code1–vehicle_type_code5 contains the word truck case-insensitively"],
+    "years": "Complete calendar years 2013–2025",
+    "grouping": "Calendar year of crash_date; annual count",
+    "truck_definition": "At least one of five vehicle_type_code fields contains the word truck as a case-insensitive substring; this is an explicit-label definition and may omit abbreviated or other truck-like labels",
+    "limitations": "This counts fatal crash records, not people killed or fatality risk per truck. It covers only police-reported NYC crashes. Explicit truck labels are not consistent across the series: vehicle_type_code1 categories shift around 2016, and vehicle_type_code2 missing-like share rises sharply in 2020–2021, making comparisons vulnerable to recording/classification changes. Vehicle type can be missing/unknown; fully unclassified rows are not presumed to be trucks. The annual count also changes with total crash-record volume."
+  }
+}

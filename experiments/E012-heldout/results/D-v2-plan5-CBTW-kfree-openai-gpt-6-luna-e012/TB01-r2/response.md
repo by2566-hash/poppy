@@ -1,0 +1,4 @@
+The file covers July 2012 through June 11, 2026, so I’m limiting the charts to complete calendar years (2013–2025). The vehicle-type fields also show year-to-year missingness changes; I’ll flag those alongside the count and share comparisons.
+ANSWER:
+- [The annual count chart](out/option_1.png) shows bus-labeled crash counts fell from 6,585 in 2013 to 3,350 in 2025—about 49%—though they rebounded after the 2020 low.
+- [The share chart](out/option_2.png) shows bus-labeled crashes rose from 3.27% to 3.99% of crashes with classifiable vehicle types over those years; this share is not an exposure-adjusted bus risk rate.

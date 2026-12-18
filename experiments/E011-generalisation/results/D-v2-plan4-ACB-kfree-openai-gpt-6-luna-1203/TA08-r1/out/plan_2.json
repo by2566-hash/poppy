@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the data can compare recorded injury-plus-death burden by season, but cannot measure all dimensions of street danger or travel exposure",
+    "metric": "recorded persons injured plus persons killed per calendar day",
+    "denominator": "calendar days in each season across the included years",
+    "population": "all police-reported motor vehicle crash rows with a valid crash date in complete calendar years represented in the file, with nonmissing person-injury and person-death counts",
+    "filters": ["complete calendar years only", "valid crash_date", "nonmissing number_of_persons_injured and number_of_persons_killed"],
+    "years": "all years represented in the file, with any partial edge years identified in the data check and excluded",
+    "grouping": "meteorological season derived from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)"
+  },
+  "data_check": {
+    "facts_meaning": "There are 2,132,218 dated crash rows in complete years 2013-2025; 42 rows have at least one missing person-injury or person-death count (18 missing number_of_persons_injured and 36 missing number_of_persons_killed, with overlap). Year coverage is partial for 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11). There are no missing crash dates, listed default dates, invalid months, or missing derived seasons in 2013-2025.",
+    "decisions": "Exclude the two partial years for comparable full-year seasonal coverage and exclude the 42 rows missing either count because the combined recorded-person measure cannot be calculated for those rows. Keep the remaining 2,132,176 eligible rows.",
+    "changes": "The initial complete-year and nonmissing-outcome filters are retained; the check establishes 2013-2025 and quantifies their effect."
+  },
+  "final_plan": {
+    "answerability": "partly: measures recorded injury-plus-death burden, not all dimensions of street danger or exposure to travel",
+    "metric": "sum of number_of_persons_injured plus number_of_persons_killed, divided by calendar days in that season across complete years 2013-2025 (recorded persons injured or killed per calendar day)",
+    "denominator": "calendar days belonging to each meteorological season within complete calendar years 2013-2025",
+    "population": "police-reported motor vehicle crash rows with a valid crash_date in 2013-2025 and nonmissing values for both number_of_persons_injured and number_of_persons_killed; one row per crash contributes its recorded people counts",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive", "exclude partial years 2012 and 2026", "exclude rows missing either person-injury or person-death count"],
+    "years": "2013-2025 inclusive",
+    "grouping": "meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+    "limitations": "This counts recorded injured and killed persons together and does not distinguish severity beyond that sum, adjust for traffic or travel exposure, or capture unreported crashes. It excludes partial years 2012 and 2026 and 42 of 2,132,218 complete-year rows (0.0020%) because at least one required person count is missing; no dates or season groups are missing or anomalous in the included years."
+  }
+}

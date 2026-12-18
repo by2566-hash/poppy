@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can show yearly police-reported crashes with speeding recorded as a contributing factor, but cannot establish whether speeding itself causally became a bigger roadway safety problem or measure unreported crashes/speeding exposure.",
+    "metric": "Annual count of crashes with 'Unsafe Speed' recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No rate denominator; one row per police-reported crash, so the metric is a count of qualifying crash rows.",
+    "population": "All police-reported NYC motor vehicle crashes dated in calendar years 2013 through the latest year represented in the file; a crash qualifies if any of the five contributing-factor fields equals 'Unsafe Speed'.",
+    "filters": ["crash_date year >= 2013", "Any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals 'Unsafe Speed'"],
+    "years": "Calendar years from 2013 through the latest year represented in the file, subject to the data check on year coverage.",
+    "grouping": "Calendar year derived from crash_date."
+  },
+  "data_check": {
+    "scope": "The planned comparison covers 2,132,218 crash rows dated 2013-2025. There are 0 rows with missing crash_date before applying the date/year filter, and every year in the comparison has coverage from January 1 through December 31. The file also has 36,424 rows in 2026, but only January 1-June 11; this is a partial year.",
+    "factor_quality": "Among 2013-2025 crash rows, factor 1 has 7,966 missing/unknown values (0.37%) and 687,036 'Unspecified' values (32.2%); factors 2-5 have more missing/unknown or 'Unspecified' values because these slots are not populated consistently. The counts are listed by factor in check_1.csv.",
+    "decision": "Exclude partial 2026 and use complete calendar years 2013-2025. Keep all otherwise eligible crash rows, including rows with missing/unknown or 'Unspecified' factor slots; classify a crash as speeding-related only when at least one available factor slot explicitly says 'Unsafe Speed', and otherwise do not treat it as a positive match. Disclose that incomplete factor reporting can miss speeding-related crashes; do not remove rows with unavailable factor slots because that would select a different, reporting-complete population."
+  },
+  "final_plan": {
+    "answerability": "Partly: the data can show annual counts of police-reported crashes that explicitly list 'Unsafe Speed' as a contributing factor, but cannot establish that speeding itself causally became a bigger roadway safety problem or measure unreported crashes, traffic exposure, or speeding prevalence.",
+    "metric": "Annual count of unique crash rows with 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (trimmed, case-insensitive exact match).",
+    "denominator": "No rate denominator; count of qualifying crash rows. The comparison population contains 2,132,218 police-reported crash rows in full calendar years 2013-2025.",
+    "population": "Police-reported NYC motor vehicle crashes with crash_date in 2013-2025; each qualifying crash is counted once even if multiple factor slots match.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "at least one of the five contributing-factor fields exactly matches 'Unsafe Speed' after trimming whitespace and ignoring case"],
+    "years": "Full calendar years 2013 through 2025; exclude 2026 because the file covers only January 1-June 11, 2026.",
+    "grouping": "Calendar year derived from crash_date.",
+    "limitations": "The contributing-factor fields record reported factors, not independently measured speeding or causality; unspecified/missing factor slots may hide speeding, and changes in reporting can affect the count. The source has 2,132,218 crash rows across full years 2013-2025 and 0 missing crash dates; 2026 has 36,424 rows but only January 1-June 11 and is excluded. Factor 1 is missing/unknown in 7,966 rows (0.37%) and 'Unspecified' in 687,036 (32.2%); factor slots 2-5 are less consistently populated."
+  }
+}

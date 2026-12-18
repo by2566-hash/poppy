@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "stage": "final_plan",
+  "initial_plan": "Annual count of NYC crashes with at least one recorded death.",
+  "changes_from_initial": "Changed to deaths per 1,000 reported crashes to provide a denominator-normalized NYC trend in addition to the total-deaths view; the data check found 36 rows with missing death counts, which will be excluded from both numerator and denominator rather than treated as zero.",
+  "answerability": "no: the file contains NYC crashes only, so it cannot establish whether NYC deaths fell faster than deaths in other large US cities; it can describe recorded deaths per crash in NYC",
+  "metric": "Annual recorded persons killed per 1,000 eligible crash rows, calculated as the sum of number_of_persons_killed divided by the count of eligible crashes, multiplied by 1,000",
+  "denominator": "Count of crash rows with crash_date in the year and nonmissing number_of_persons_killed; the numerator uses those same rows",
+  "population": "NYC police-reported crashes dated 2013–2025 inclusive with a nonmissing number_of_persons_killed value",
+  "filters": ["crash_date year is 2013 through 2025 inclusive", "number_of_persons_killed is nonmissing"],
+  "years": "2013–2025 inclusive; all 13 requested years have coverage from January 1 through December 31",
+  "grouping": "Calendar year of crash_date",
+  "outcome_columns_to_sum": ["number_of_persons_killed"],
+  "data_check": {
+    "facts": "check_2.csv",
+    "date_missing": 0,
+    "exact_date_sentinels": 0,
+    "partial_requested_years": "none",
+    "missing_outcome_rows": 36,
+    "decision": "Exclude the 36 crashes with missing number_of_persons_killed from both numerator and denominator; do not assume their death count is zero. Keep all other in-window crashes."
+  },
+  "limitations": "NYC-only, so no comparison with other large US cities is possible; this is deaths per reported crash, not deaths per resident, trip, or distance traveled. Crash reporting volume and changing travel exposure may affect the denominator and trend."
+}

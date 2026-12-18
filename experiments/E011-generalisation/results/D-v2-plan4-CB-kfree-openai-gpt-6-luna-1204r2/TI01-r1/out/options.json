@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct police-reported crash rows with any vehicle_type_code1-5 equal (case-insensitive) to TAXI versus any equal to a defined private-car code: SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, PASSENGER VEHICLE, PASSENGER, CAR, or CAR/SUV.",
+      "denominator": "Count of qualifying distinct crash rows per year and vehicle group; no trips, miles, or other exposure denominator. A crash containing both target types counts once in each group.",
+      "grouping": "Calendar year and overlapping vehicle-involvement group: Taxi-involved or Private-car-involved.",
+      "chart_type": "Log-scale annual line chart of crash counts",
+      "reason": "A careful analyst may choose this framing to show the recorded crash burden for each vehicle-involvement group without implying an exposure-adjusted rate.",
+      "probability": 0.35,
+      "answer": "In 2025, the file shows 3,692 taxi-involved crashes versus 75,325 private-car-involved crashes, but these totals cannot establish which is safer per trip.",
+      "interpretation": "This framing answers only the recorded crash-involvement part of the question: the chart shows 3,692 taxi-involved versus 75,325 private-car-involved crash rows in 2025, compared with 14,943 and 183,044 in 2013. It is a defensible description of crash burden, but not safety per trip because no trip or vehicle-mile exposure is in the file and these counts do not attribute outcomes to either vehicle. For calendar years 2013–2025, each distinct crash row is classified by any of its five vehicle fields matching TAXI or the exact private-car codes SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, PASSENGER VEHICLE, PASSENGER, CAR, or CAR/SUV; groups overlap when both types occur, and 80,798 rows appear in both. Vehicle-code missing/unknown/default/sentinel shares are 1.57%, 23.99%, 93.17%, 98.42%, and 99.56% across slots 1–5; rows are retained if another slot identifies a group, but 23,641 of 2,132,218 rows (1.11%) with all five slots unusable and other unrecognized free-text labels are left unclassified, and the largest adjacent denominator change was private-car-involved rows down 91,789 from 2019 to 2020 (taxi rows down 10,130), so changes in reported qualifying crash rows across those years should not be read as per-trip safety changes; each year has full-year endpoints."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of eligible taxi-involved or private-car-involved crash rows with at least one person injured or killed, defined by number_of_persons_injured > 0 or number_of_persons_killed > 0.",
+      "denominator": "Distinct target-involved crash rows per year and vehicle group with both total persons-injured and persons-killed fields present; numerator is rows in that denominator satisfying the injury-or-death condition. A crash containing both target types counts once in each group.",
+      "grouping": "Calendar year and overlapping vehicle-involvement group: Taxi-involved or Private-car-involved.",
+      "chart_type": "Annual line chart of crash-level injury-or-death share",
+      "reason": "A careful analyst may choose this framing to compare how often recorded crashes involving each group had a reported casualty, while keeping the crash-level scope explicit.",
+      "probability": 0.65,
+      "answer": "In 2025, 52.2% of eligible taxi-involved crashes and 41.1% of eligible private-car-involved crashes had crash-wide reported injury or death, but this does not establish safety per trip.",
+      "interpretation": "This framing shows the share of target-group crash rows with at least one person injured or killed crash-wide (number_of_persons_injured > 0 or number_of_persons_killed > 0); in 2025 it was 52.2% (1,926/3,692) for taxi-involved and 41.1% (30,968/75,322) for private-car-involved crashes. This is a defensible description of recorded crash severity by vehicle involvement, but leaves per-trip safety unanswered because casualties are not attributed to the taxi or car occupants and trips or miles are absent. For calendar years 2013–2025, the groups use any of five vehicle fields exactly matching TAXI or SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, PASSENGER VEHICLE, PASSENGER, CAR, or CAR/SUV; crashes with both types count in both groups, and the denominator requires both total injured and killed fields present. The check found 33 of 1,990,194 target-union rows (0.0017%) missing either outcome field (16 injured-null and 28 killed-null, with overlap), which are excluded rather than treated as zero; vehicle-code missing/unknown/default/sentinel shares are 1.57%, 23.99%, 93.17%, 98.42%, and 99.56% in slots 1–5, with 23,641 rows (1.11%) unusable in all five and 80,798 rows in both groups, and the largest adjacent denominator change was private-car crashes down 91,789 from 2019 to 2020 (taxi down 10,130), so compare the share across those years cautiously because the included crash population changed; every year has full-year endpoints."
+    }
+  ]
+}

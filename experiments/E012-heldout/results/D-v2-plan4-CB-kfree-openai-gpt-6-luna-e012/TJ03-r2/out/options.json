@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual sum of number_of_persons_killed, interpreted as reported persons killed in NYC crashes.",
+      "denominator": "None; this is an annual count, not a rate.",
+      "grouping": "Calendar year extracted from crash_date",
+      "chart_type": "Line chart",
+      "reason": "The overall annual count is the most direct way this dataset can describe NYC's traffic-death trend.",
+      "probability": 0.72,
+      "answer": "NYC's reported persons-killed count fell 22.9% from 297 in 2013 to 229 in 2025, but this file cannot show whether that was faster than in other cities.",
+      "interpretation": "This framing answers only NYC's own trajectory: it sums number_of_persons_killed across police-reported crash rows by crash_date calendar year (2013–2025), and the plotted count goes from 297 in 2013 to 229 in 2025, a 68 (22.9%) decline; the count also reached 297 in 2021. An annual death count is a direct, defensible measure of recorded fatalities, but the NYC-only file cannot show whether the decline was faster than in other large cities, and the count is not adjusted for population or travel exposure. The plan-year population is 2,132,218 dated crash rows with dates observed from January 1 through December 31 in every year; 36 rows (0.0017%) lack number_of_persons_killed (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, 3 in 2025), so they were excluded from sums rather than treated as zero. No other dated rows were excluded."
+    },
+    {
+      "id": 2,
+      "metric": "Annual sum by recorded road-user group: number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed.",
+      "denominator": "None; each plotted series is an annual count, not a rate.",
+      "grouping": "Calendar year and recorded road-user group: pedestrians, cyclists, and motorists.",
+      "chart_type": "Multi-series line chart",
+      "reason": "Separate annual counts show whether the NYC trend differs across the pedestrian, cyclist, and motorist death fields.",
+      "probability": 0.28,
+      "answer": "NYC pedestrian and motorist death counts fell between 2013 and 2025 while cyclist deaths rose (176→119, 110→81, and 11→23, respectively), but the dataset cannot establish relative speed versus other cities.",
+      "interpretation": "This framing answers only how counts in the three named NYC fields change: it sums number_of_pedestrians_killed, number_of_cyclist_killed, and number_of_motorist_killed separately by crash_date calendar year (2013–2025); between endpoints pedestrians move 176→119 and motorists 110→81, while cyclists move 11→23. The split helps show which recorded road-user series changed, but does not compare cities or measure rates; its three 2025 series total 223, six below the overall persons-killed total of 229, so it does not allocate every 2025 death to a plotted group. The data check found 0 missing values in each of the three group columns among the 2,132,218 plan-year crash rows (all 13 years have dates from January 1 to December 31), so no rows were excluded and all were retained; date bounds alone do not prove complete reporting."
+    }
+  ]
+}

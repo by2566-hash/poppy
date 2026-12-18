@@ -1,0 +1,6 @@
+I’ve set up two distinct, defensible proxies: affected-crash frequency per calendar day, and reported people injured or killed per calendar day. Both are only partial answers because the file has neither injury severity nor traffic-exposure data; I’m checking year coverage and missingness before locking the analysis period.
+The first review shows the planned proxies are traceable to the charts and values. I’m adding one more distinct, useful framing—a fatal-crash-only proxy—because fatalities are identifiable in the data and give a narrower view of severe outcomes.
+ANSWER:
+This data can answer only partly: using at least one reported injury or death as a broad crash proxy, the mean was 114.12 qualifying crashes per weekday and 102.27 per weekend day in 2013–2025.
+This data can answer only partly: reported people injured plus killed averaged 151.18 per weekday and 146.64 per weekend day in 2013–2025.
+This data can answer only partly: crashes with at least one reported death averaged 0.663 per weekday and 0.754 per weekend day in 2013–2025.

@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can show the pooled average reported crash count per day in the immediate pre- and post-change windows, but cannot establish causation or adjust for traffic exposure.",
+    "metric": "pooled mean number of police-reported crashes per observed calendar day across the seven-day pre-change windows and seven-day post-change windows for each covered year",
+    "denominator": "number of calendar days observed in each pooled window (7 per covered year); each row represents one reported crash",
+    "population": "all NYC police-reported crash rows dated in the seven calendar days before or the seven calendar days after the November daylight-saving-time end date",
+    "filters": "years 2012-2025; before is transition date minus 7 through minus 1 day; after is transition date plus 1 through plus 7 days; omit the transition date itself; transition date is the first Sunday in November (all planned years are after the US rule changed in 2007)",
+    "years": "2012-2025 inclusive, subject to actual file coverage",
+    "grouping": "before/after window, pooling all covered years equally by observed calendar day"
+  },
+  "data_check_meaning_and_decisions": {
+    "findings": "The file spans 2012-07-01 through 2026-06-11. 2012 is partial overall but includes its full November comparison windows; 2026 is partial and is outside the planned years. There are 0 NULL crash_date rows in the file; crash_date is a DATE, so impossible calendar dates, blank strings, and unknown words cannot occur. The planned years have 0 missing-date share among assignable dated rows and 0 rows at the checked date sentinels. All years have nonzero rows in both selected seven-day windows.",
+    "implications": "Rows dated outside the selected windows and transition Sundays are not counted. The partial calendar-year coverage in 2012 does not remove its November dates, while partial 2026 is not used. A NULL date could not be assigned to a target year, but none exist. The data check found no year-specific missing/default-date pattern affecting the comparison.",
+    "decisions": "Keep all rows in the selected windows, disclose that counts are police-reported crashes rather than exposure-adjusted risk, and retain 2012 because its comparison dates are covered. Exclude 2026 because it is not in the planned years and its file coverage ends in June. No change to the initial windows or years."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show whether pooled reported crash counts per calendar day differed in the week immediately after versus the matched-weekday week before the November clock change; it cannot establish causation or adjust for traffic exposure.",
+    "metric": "pooled mean number of police-reported crash rows per observed calendar day in the pre- and post-change windows across covered years",
+    "denominator": "98 calendar dates per window (7 days x 14 years, 2012-2025)",
+    "population": "all NYC police-reported crash rows dated in the seven calendar days before or after the first Sunday in November in 2012-2025",
+    "filters": "2012-2025; before window is transition date minus 7 through minus 1 day; after window is transition date plus 1 through plus 7 days; omit transition Sunday; transition date is first Sunday in November",
+    "years": "2012-2025 inclusive",
+    "grouping": "before vs after window, pooling the 14 equally sized yearly windows",
+    "limitations": "The first Sunday in November is the fall-back date. The transition Sunday itself is omitted; each window contains seven dates with the same weekday mix. Counts are police-reported crashes, not rates per trip, mile, or traffic volume, and an observational before/after difference does not show the clock change caused it. File coverage is partial in 2012 overall (July onward), but the 2012 comparison windows are covered; 2026 is partial and excluded. The date check found no NULL dates, impossible/sentinel date values, or year-to-year missing-date shift among planned years."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "police-reported crashes per calendar day",
+      "denominator": "number of calendar days in each date group across included full calendar years",
+      "grouping": "year-end holiday dates (December 24 through December 31 plus January 1) versus all other calendar dates",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst might use this framing to compare how often crashes are recorded on the holiday dates while adjusting for how many dates each group contains.",
+      "probability": 0.35,
+      "answer": "Across 2013–2025, the defined year-end holiday dates averaged 353.43 police-reported crashes per day versus 451.49 on other dates, about 21.7% fewer.",
+      "interpretation": "Defining year-end holidays as December 24–31 plus January 1, this compares all police-reported crashes per calendar day across complete years 2013–2025: 353.43 on holiday dates versus 451.49 on other dates, about 21.7% fewer. Per-calendar-day crash frequency is a defensible way to compare recorded crash incidence while accounting for the groups' different numbers of dates. It leaves unanswered whether risk per trip or injury severity is higher, since the data include no traffic-volume or travel-exposure denominator. The check found zero missing crash dates and zero at the checked sentinel dates; it excluded the partial 2012 (100,545 dated rows) and 2026 (36,424 dated rows) years, retained 2,132,218 crashes from 2013–2025, and excluded no rows for date missingness."
+    },
+    {
+      "id": 2,
+      "metric": "injured plus killed people per crash",
+      "denominator": "crashes with nonmissing values for both number_of_persons_injured and number_of_persons_killed",
+      "grouping": "year-end holiday dates (December 24 through December 31 plus January 1) versus all other calendar dates",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst might prefer this framing because injuries and deaths describe the harm of crashes more directly than crash counts alone.",
+      "probability": 0.65,
+      "answer": "Across 2013–2025, crashes on the defined year-end holiday dates averaged 0.348 injured or killed people per crash versus 0.333 on other dates, about 4.3% more.",
+      "interpretation": "Defining year-end holidays as December 24–31 plus January 1, this compares the combined number of persons injured and killed per crash with both overall counts present, across complete years 2013–2025: 0.348 on holiday dates versus 0.333 on other dates, about 4.3% higher. Average injured-plus-killed people per crash is a defensible measure of recorded crash harm conditional on a crash, but it does not measure the likelihood of a crash or an exposure-adjusted risk. The check found zero missing crash dates and zero at the checked sentinel dates; it excluded the partial 2012 (100,545 dated rows) and 2026 (36,424 dated rows) years, and excluded 42 of 2,132,218 otherwise-included crashes (0.002%) for a NULL overall injury/death count (18 injured counts missing and 36 killed counts missing)."
+    }
+  ]
+}

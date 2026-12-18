@@ -1,0 +1,4 @@
+The first check shows the literal `PASSENGER VEHICLE` label disappears after 2016, while sedan and SUV/wagon labels become common. I’m revising the comparison to use a transparent passenger-car/SUV/wagon code set, and will call out that taxonomy shift; the data still cannot supply trips or identify ownership/use for every non-taxi vehicle.
+ANSWER:
+1. Taxi-involved crashes had a similar share with injury or death to crashes involving passenger-car/SUV/wagon codes through 2019, then a higher share from 2020 onward (52.2% versus 41.1% in 2025), but this crash-level comparison does not establish per-trip safety ([chart](out/option_1.png)).
+2. Taxi-involved crashes had more people injured or killed per 100 crashes from 2017 onward, reaching 70.2 versus 56.6 in 2025; this counts everyone in each crash and does not establish which trip is safer ([chart](out/option_2.png)).

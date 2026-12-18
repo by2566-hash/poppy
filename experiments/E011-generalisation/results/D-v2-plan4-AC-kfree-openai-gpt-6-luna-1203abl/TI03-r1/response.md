@@ -1,0 +1,4 @@
+I’ve identified a usable but narrow proxy: reports listing “Pavement Slippery” as a contributing factor. I’ll chart its annual count and its share of all reported crashes separately; neither measures rain-specific risk because the file has no weather observations or traffic-exposure denominator.
+ANSWER:
+This crash data cannot establish whether rain raised NYC crash risk; reports listing “Pavement Slippery” numbered 1,893 in 2013, peaked at 3,053 in 2015, and numbered 673 in 2025.
+This crash data cannot establish whether rain raised NYC crash risk; the share of reports listing “Pavement Slippery” was 0.93% in 2013, peaked at 1.40% in 2015, and was 0.79% in 2025.

@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file can identify streets with the largest counts of reported crashes, but has no traffic, population, or road-mile exposure denominator and does not measure each street's underlying risk.",
+    "metric": "Number of police-reported crashes assigned to each Manhattan on_street_name.",
+    "denominator": "None; this is a count, not a rate.",
+    "population": "Police-reported crashes in Manhattan during every calendar year represented in the file, with a usable on_street_name.",
+    "filters": ["borough equals MANHATTAN", "on_street_name is usable", "retain only complete calendar years after the data check"],
+    "years": "All calendar years represented in the file, subject to excluding any year shown by the data check to have only partial calendar coverage.",
+    "grouping": "on_street_name (street name as recorded; no combining of aliases or intersections inferred from cross_street_name).",
+    "data_check_scope": "Check borough missing/unknown/default values across all rows in candidate years before applying the borough filter; check on_street_name missing/unknown/default values among Manhattan rows in candidate years; count candidate and Manhattan rows by year; record minimum/maximum crash_date and whether endpoint years lack full calendar coverage. No outcome columns are summed."
+  },
+  "data_check_interpretation": "The candidate dates include partial 2012 (2012-07-01 through 2012-12-31) and partial 2026 (2026-01-01 through 2026-06-11), so exclude both and use full calendar years 2013–2025. Before the borough filter, 659,713 rows in those years have a missing/invalid borough, all null or empty; exclude them because Manhattan cannot be established for those crashes. Of 322,466 Manhattan crashes in the selected years, 69,575 (21.6%) have a missing/blank street name; exclude them because no street-level assignment is possible. No unknown/default tokens were found in either field. No canonical street registry is supplied to identify other misspellings or aliases. There are 252,891 Manhattan crashes with usable street names in the final years; keep those rows and disclose the exclusions and the lack of a traffic/road-mile exposure denominator.",
+  "final_plan": {
+    "answerability": "partly: the data can show which recorded Manhattan street labels have the most reported crashes, but cannot establish which streets have the highest crash risk because traffic volume, road length, and exposure are unavailable.",
+    "metric": "Count of police-reported crashes per trimmed, uppercase on_street_name.",
+    "denominator": "None; absolute count, not a rate.",
+    "population": "252,891 police-reported crashes in Manhattan with usable street names in full calendar years 2013–2025.",
+    "filters_and_decisions": "Use borough MANHATTAN after trim/case normalization; drop null, blank, and known unknown/default on_street_name values; omit 2012 and 2026 because the file covers those years only partially. Keep all remaining rows.",
+    "years": "2013–2025 inclusive.",
+    "grouping": "Trimmed, uppercase on_street_name; do not merge aliases or infer cross-street locations from cross_street_name.",
+    "chart": "Horizontal bar chart, top 15 street labels by crash count, descending.",
+    "limitations": "Street names are missing for 69,575 of 322,466 Manhattan crashes (21.6%) in the selected years, and 659,713 candidate-year rows have no usable borough value and cannot be classified as Manhattan. Partial 2012 and 2026 are excluded. Counts do not adjust for traffic, street length, or exposure, and recorded street labels may not capture intersection crashes consistently or reconcile aliases; therefore they measure reported crash burden, not risk."
+  }
+}

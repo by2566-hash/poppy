@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows across complete calendar years 2013-2025",
+      "denominator": "None; an absolute count of crash rows",
+      "grouping": "Recorded five-digit numeric ZIP codes from 10001 through 11697; top 10 shown, with missing, unknown-sentinel, default, or invalid values combined in a separate Unknown/invalid group",
+      "chart_type": "Two-panel horizontal bar chart with the top 10 valid ZIPs and Unknown/invalid on a separate scale",
+      "reason": "A raw count is the most direct interpretation of which ZIP had the most reported crash events, since each row represents one crash.",
+      "probability": 0.55,
+      "answer": "This only partly answers the question: ZIP 11207 had the most crashes among valid recorded ZIPs, with 29,269 police-reported crashes in 2013-2025, but these raw counts do not establish crash risk.",
+      "interpretation": "This answers the count-based part by counting one police-reported crash row per event over complete calendar years 2013-2025; 11207 leads valid five-digit numeric ZIPs in the 10001-11697 range with 29,269 rows, and the chart shows the top 10 plus a separately scaled Unknown/invalid group. Raw volume is a defensible measure of where the most reported crashes occurred, but it cannot identify the highest-risk ZIP or fully define the 'worst' problem because the data have no traffic, population, road-use, or time-at-risk denominator. The check found partial 2012 and 2026 coverage (100,545 and 36,424 rows), so all 136,969 rows in those years were excluded; of 2013-2025 crashes, 660,026 (30.954902%) had missing/unknown ZIPs and 645 (0.030250%) had impossible ZIPs, with no default ZIPs, and these 660,671 rows (30.985153%) were retained only in the separate non-ZIP group."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of reported persons injured plus reported persons killed across eligible crash rows in complete calendar years 2013-2025",
+      "denominator": "None; an absolute count of reported people affected, summed across crash rows",
+      "grouping": "Recorded five-digit numeric ZIP codes from 10001 through 11697; top 10 shown, with missing, unknown-sentinel, default, or invalid values combined in a separate Unknown/invalid group",
+      "chart_type": "Two-panel horizontal bar chart with the top 10 valid ZIPs and Unknown/invalid on a separate scale",
+      "reason": "Counting reported injured and killed people offers a defensible human-harm framing alongside a crash-event count.",
+      "probability": 0.45,
+      "answer": "This only partly answers the question: ZIP 11207 had the largest recorded total of people injured plus killed among valid ZIPs, 12,381 in 2013-2025, but this is not a risk or per-crash severity measure.",
+      "interpretation": "This answers a human-harm framing by summing number_of_persons_injured and number_of_persons_killed for crash rows where both fields are recorded during complete calendar years 2013-2025; ZIP 11207 leads valid five-digit numeric ZIPs in the 10001-11697 range with 12,381, and the chart shows the top 10 plus a separately scaled Unknown/invalid group. This is defensible when 'worst' means the largest total of reported people injured or killed, but it cannot establish individual crash severity or ZIP-level risk without person-level and exposure denominators. The check found partial 2012 and 2026 coverage (100,545 and 36,424 rows), so those years were excluded; 42 rows (0.001970%) with either summed outcome field missing (18 injury-field missing and 36 killed-field missing, with overlap) were excluded, while 660,015 (30.954996%) missing/unknown ZIP rows and 645 (0.030251%) impossible ZIP rows were retained in the Unknown/invalid group."
+    }
+  ]
+}

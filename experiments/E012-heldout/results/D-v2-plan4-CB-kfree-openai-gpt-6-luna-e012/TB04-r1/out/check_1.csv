@@ -1,0 +1,14 @@
+fact,value
+year_coverage,2012: 2012-07-01 to 2012-12-31 (100545 dated rows); 2013: 2013-01-01 to 2013-12-31 (203742 dated rows); 2014: 2014-01-01 to 2014-12-31 (206046 dated rows); 2015: 2015-01-01 to 2015-12-31 (217708 dated rows); 2016: 2016-01-01 to 2016-12-31 (229833 dated rows); 2017: 2017-01-01 to 2017-12-31 (231007 dated rows); 2018: 2018-01-01 to 2018-12-31 (231564 dated rows); 2019: 2019-01-01 to 2019-12-31 (211486 dated rows); 2020: 2020-01-01 to 2020-12-31 (112918 dated rows); 2021: 2021-01-01 to 2021-12-31 (110558 dated rows); 2022: 2022-01-01 to 2022-12-31 (103887 dated rows); 2023: 2023-01-01 to 2023-12-31 (96607 dated rows); 2024: 2024-01-01 to 2024-12-31 (91316 dated rows); 2025: 2025-01-01 to 2025-12-31 (85546 dated rows); 2026: 2026-01-01 to 2026-06-11 (36424 dated rows)
+partial_calendar_years,2012; 2026
+complete_window_years,"2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025"
+incomplete_window_years_excluded,2026
+crash_date_null_rows,0
+crash_date_default_sentinel_rows_0001_1900_1970,0
+crash_date_impossible_pre_1900_rows,0
+crash_date_invalid_typed_dates,0
+planned_population_rows_total,91336
+planned_population_rows_by_year_and_period,"2012: before=2713, after=3737; 2013: before=4166, after=4117; 2014: before=4234, after=4085; 2015: before=4352, after=4058; 2016: before=4701, after=4366; 2017: before=4883, after=4622; 2018: before=4717, after=4740; 2019: before=4212, after=4004; 2020: before=2228, after=2273; 2021: before=2328, after=2249; 2022: before=2076, after=1848; 2023: before=1829, after=1777; 2024: before=1782, after=1741; 2025: before=1777, after=1721"
+planned_population_rows_by_year,2012: 6450; 2013: 8283; 2014: 8319; 2015: 8410; 2016: 9067; 2017: 9505; 2018: 9457; 2019: 8216; 2020: 4501; 2021: 4577; 2022: 3924; 2023: 3606; 2024: 3523; 2025: 3498
+filter_and_group_column_check,crash_date is the sole source column used for date-window filters and relative-period grouping; null/default/impossible counts are reported above; no unknown string category applies to its DATE type
+coverage_method,A year is eligible when its observed min/max crash_date span brackets every date in the 14-day window; min/max span cannot certify internal day-level completeness

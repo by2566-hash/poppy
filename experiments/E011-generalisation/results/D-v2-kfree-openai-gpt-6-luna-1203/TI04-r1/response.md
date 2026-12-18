@@ -1,0 +1,4 @@
+The file covers complete calendar years through 2025, but it contains observed crash outcomes—not a counterfactual showing what would have happened without Vision Zero. I’m using two observable outcomes (people killed and fatal-crash incidents) and will keep the conclusions descriptive rather than attributing changes to the policy.
+ANSWER:
+1. Crash records cannot establish how many lives Vision Zero saved; they show 229 people killed in 2025, down 68 from 297 in 2013 ([chart](out/option_1.png), [values](out/values_1.csv)).
+2. Crash records cannot establish lives saved; they show 216 fatal crashes in 2025, down 68 from 284 in 2013 ([chart](out/option_2.png), [values](out/values_2.csv)).

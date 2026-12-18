@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can track crashes where police recorded Unsafe Speed as a contributing factor, but cannot establish every crash involving speeding or whether speeding itself caused a crash",
+    "metric": "Annual count of crashes with Unsafe Speed recorded in at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+    "denominator": "None; the metric is the number of qualifying crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash from 2013 onward; count a crash once if any of its five contributing-factor fields is Unsafe Speed",
+    "filters": ["crash_date year is 2013 or later", "at least one of the five contributing-factor fields equals Unsafe Speed"],
+    "years": "Calendar years 2013 onward that the file covers completely; determine coverage from the data check",
+    "grouping": "Calendar year derived from crash_date"
+  },
+  "data_check": {
+    "facts": "The final complete-year population has 2,132,218 rows across 2013-2025. Each year 2013-2025 has dates from January 1 through December 31; 2026 has 36,424 rows only through June 11 and is partial. There are 0 NULL crash dates and 0 default 1900-01-01 dates in the final years. Before the Unsafe Speed filter, rows with missing/unknown or Unspecified in factor fields 1-5 are respectively 695,002/687,036; 1,844,340/1,495,174; 2,121,456/144,122; 2,130,140/33,484; and 2,131,639/9,198. Numeric-only factor labels occur in 111, 27, 4, 0, and 0 rows, and the observed misspelling Illnes occurs in 1,963, 50, 1, 0, and 0 rows in fields 1-5, respectively.",
+    "implications_and_decisions": "Exclude the incomplete 2026 year from comparison; it is not part of the final population. No rows are excluded for crash_date quality. Keep all otherwise eligible crash rows, including rows with NULL, blank, unknown/Unspecified, numeric-only, or misspelled factor values; these rows are not tagged Unsafe Speed unless another factor field exactly equals that label. This can undercount speeding-attributed crashes when factors are unreported or malformed, so disclose it; do not create an unknown chart group because a crash can have several factor slots and the chart counts only exact Unsafe Speed attributions."
+  },
+  "final_plan": {
+    "answerability": "partly: measures the annual number of reported crashes with Unsafe Speed recorded as a contributing factor, not all speeding involvement or causal effect",
+    "metric": "Count each crash once when any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Unsafe Speed",
+    "denominator": "None; annual number of qualifying crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash dated in complete calendar years 2013-2025; numerator is the subset with an exact Unsafe Speed label in any of the five factor fields",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive", "at least one of the five contributing-factor fields exactly equals Unsafe Speed"],
+    "years": "Complete calendar years 2013 through 2025; exclude partial 2026 (January 1-June 11)",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "The outcome is an exact police-recorded factor label, not a direct measurement of vehicle speed, all speeding involvement, or causation. The complete-year base comprises 2,132,218 crash rows; all factor fields contain substantial NULL/blank/unknown/Unspecified values (counts by slot are in check_1.csv), which remain eligible but may conceal speed-attributed crashes; numeric-only labels (111/27/4 in slots 1/2/3) and the misspelling Illnes (1,963/50/1) are also not classified as Unsafe Speed. 2026 is partial and excluded."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "final_plan",
+  "can_answer": "partly — the data can show the share of crashes with at least one recorded contributing factor that carry an Aggressive Driving/Road Rage label, but cannot establish drivers' intent or the full prevalence of road rage beyond police-reported crash records.",
+  "metric": "Annual percentage of crashes with at least one known contributing-factor value that have an exact Aggressive Driving/Road Rage label in any of the five vehicle-factor fields.",
+  "denominator": "Crash rows with at least one nonmissing, non-unknown contributing-factor value among contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+  "population": "Police-reported NYC motor-vehicle crash rows, one row per crash, with a usable crash_date and at least one recorded contributing factor.",
+  "filters": "Retain rows with usable crash_date and at least one known contributing-factor value across the five factor fields. Treat NULL, blank, Unknown, Unspecified, Not Applicable, N/A, NA, and None values (case-insensitive, with surrounding whitespace ignored) as missing for denominator eligibility. A crash is tagged if any factor field equals Aggressive Driving/Road Rage, ignoring case and surrounding whitespace.",
+  "years": "2013–2025 inclusive. Exclude 2012 (coverage begins July 1) and 2026 (coverage ends June 11), both partial calendar years.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_meaning_and_decisions": "The check found no rows missing crash_date; 2012 covers only 2012-07-01 through 2012-12-31 and 2026 only 2026-01-01 through 2026-06-11, so the plan changed from all covered years to complete calendar years 2013–2025. Exclude a crash only if all five factor fields are blank, NULL, or unknown-like; retain eligible crashes if some slots are missing. In 2013, 119,377 of 203,742 date-valid crashes (58.6%) had no known factor; in 2025, 22,619 of 85,546 (26.4%) did. The contributing_factor_vehicle_1 missing/unknown share itself fell from 58.6% in 2013 to 26.4% in 2025, indicating substantial recording change; disclose that the rate describes a changing recorded-factor subset rather than all crashes and retain the requested full-period comparison.",
+  "limitations": "Partial boundary years 2012 and 2026 are excluded. The share of crashes eligible for the denominator increased as factor recording became more complete; road rage is only a police-reported factor label, not a direct measure of intent."
+}

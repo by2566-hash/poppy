@@ -1,0 +1,5 @@
+The file can show reported-crash patterns, but it has no vehicle-volume exposure, so it cannot calculate crash risk per vehicle. I’ll frame the comparison as a post/pre descriptive change in crashes within a defined approximation of the toll zone and a second crash-severity measure, with that limitation explicit.
+The data covers all 12 months of both 2024 and 2025. The check also found many missing borough labels and zero/default coordinates; I’m tightening the geographic proxy to exclude unusable coordinates and documenting those exclusions. The comparisons will remain descriptive, since neither traffic exposure nor an official toll-zone boundary is present in the file.
+ANSWER:
+1. In the approximate toll-zone population, reported crashes increased from 6,591 in 2024 to 6,846 in 2025, so this comparison does not show fewer crashes; it cannot establish risk per vehicle ([chart](out/option_1.png)).
+2. The share of reported crashes involving at least one injury rose from 42.0% to 42.5%, so this comparison does not show a lower injury share; it also cannot establish risk per vehicle ([chart](out/option_2.png)).

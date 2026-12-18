@@ -1,0 +1,40 @@
+{
+  "initial_plan": {
+    "data_can_answer": "partly: it can compare the fraction of recorded crashes involving the available vehicle-code proxies that had at least one person injured or killed, but cannot isolate SUVs from station wagons, establish which vehicle caused harm, or measure danger per mile or trip",
+    "metric": "share of proxy-involving crash rows with at least one person injured or killed",
+    "denominator": "crash rows involving the proxy class with nonmissing injury and death counts",
+    "population": "one row per police-reported NYC crash in years represented in the file; a row is in the SPORT UTILITY / STATION WAGON proxy group if any of vehicle_type_code1 through vehicle_type_code5 has that code, and in the PASSENGER VEHICLE comparison group if any slot has that code; groups may overlap",
+    "filters": ["vehicle type is one of the stated exact proxy codes in any of the five vehicle type slots", "exclude rows missing number_of_persons_injured or number_of_persons_killed for this metric"],
+    "years": "all calendar years represented in the file",
+    "grouping": "vehicle involvement proxy: SPORT UTILITY / STATION WAGON versus PASSENGER VEHICLE; rows can be in both groups",
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"],
+    "vehicle_type_columns": ["vehicle_type_code1", "vehicle_type_code2", "vehicle_type_code3", "vehicle_type_code4", "vehicle_type_code5"]
+  },
+  "data_check": {
+    "findings": [
+      "The initially proposed exact labels SPORT UTILITY / STATION WAGON and PASSENGER VEHICLE are not used consistently over time: the later data uses STATION WAGON/SPORT UTILITY VEHICLE and SEDAN. The initial exact-label grouping would incorrectly return no rows after 2016.",
+      "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. In 2013-2025, the selected SUV/station-wagon proxy includes 15 rows missing either outcome count, and the sedan/passenger-car proxy includes 15 such rows.",
+      "The vehicle-code fields are sparse outside the first few slots; for example, in 2013 slots 3, 4 and 5 have 190727, 201034 and 203082 blank/unknown rows, respectively. These are field counts, not unique crashes. In 2018, 57839 crashes appear in both comparison groups.",
+      "Impossible vehicle-type values cannot be counted from the supplied description because the fields are free-text and have no exhaustive allowed-value list; codes unmatched to the proxy lists remain unclassified.",
+      "The data check finds no vehicle-specific outcome attribution or travel-exposure denominator; the outcomes describe the whole crash row."
+    ],
+    "decisions": [
+      "Revise the vehicle labels to the codes observed in the check: SUV/station-wagon proxy is either STATION WAGON/SPORT UTILITY VEHICLE or SPORT UTILITY / STATION WAGON in any of five slots; regular-car proxy is SEDAN, 2 DR SEDAN, 4 DR SEDAN or PASSENGER VEHICLE in any slot.",
+      "Use complete calendar years 2013-2025 and exclude the partial endpoints. This removes 31938 SUV/station-wagon proxy rows and 74240 regular-car proxy rows in partial 2012, and 15544 and 21085 respectively in partial 2026, before outcome-missing exclusions.",
+      "Exclude rows missing either person-injury or person-killed count: 15 rows in each group over 2013-2025. Keep overlapping group membership and disclose it; a crash tagged with both classes is counted once in each group. Do not assign unknown/blank/OTHER codes to either class unless another slot has a matching proxy code."
+    ],
+    "change_from_initial_plan": "Changed the proxy code lists after the planned codes returned no matches after 2016; changed years from all represented years to complete years 2013-2025 after finding partial 2012 and 2026; explicitly retain overlapping crash membership and exclude rows missing outcomes."
+  },
+  "final_plan": {
+    "data_can_answer": "partly: it compares the injury-or-death crash share for crashes tagged with an SUV/station-wagon proxy against crashes tagged with a sedan/passenger-car proxy, but it cannot isolate SUVs from station wagons, attribute harm to a vehicle in a multi-vehicle crash, or measure danger per mile or trip",
+    "metric": "percentage of crashes in each proxy group with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "crash rows in that proxy group in 2013-2025 with both person-injury and person-killed counts nonmissing",
+    "population": "police-reported NYC crash rows from complete calendar years 2013-2025; SUV/station-wagon proxy membership is any of the five vehicle slots equal, after trim and uppercase, to STATION WAGON/SPORT UTILITY VEHICLE or SPORT UTILITY / STATION WAGON; regular-car proxy membership is any slot equal to SEDAN, 2 DR SEDAN, 4 DR SEDAN or PASSENGER VEHICLE; each crash appears once per matching group and may be in both",
+    "filters": ["crash year is 2013 through 2025 inclusive", "at least one of five vehicle type slots matches the codes for the relevant group", "exclude rows missing either number_of_persons_injured or number_of_persons_killed"],
+    "years": "2013-2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "two possibly overlapping crash-involvement proxies: SUV/station-wagon codes versus sedan/passenger-car codes",
+    "limitations": "The type code STATION WAGON/SPORT UTILITY VEHICLE bundles station wagons with SUVs, and the sedan/passenger-car proxy is not a perfect census of all ordinary cars. Vehicle types identify crash involvement, not which vehicle caused injury; all persons injured or killed in a crash count regardless of the vehicle they occupied. There is no exposure such as trips or vehicle-miles. In 2013-2025, outcome counts are missing for 15 rows in each group and these are excluded; partial endpoint years are excluded (2012-07-01 to 2026-06-11 file coverage). Type slots 3-5 are frequently blank/unknown (2013 counts 190727, 201034 and 203082, respectively), so unrecognized types are not assigned to a group. Impossible code values cannot be assessed from free-text fields without an exhaustive value list. The two groups overlap (57839 rows were in both in 2018).",
+    "outcome_columns": ["number_of_persons_injured", "number_of_persons_killed"],
+    "vehicle_type_columns": ["vehicle_type_code1", "vehicle_type_code2", "vehicle_type_code3", "vehicle_type_code4", "vehicle_type_code5"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "final",
+  "answerability": "partly: crash reports can compare recorded injury and death severity per crash in a defined year-end holiday window, but cannot measure crash risk per trip or vehicle-mile because traffic exposure is absent",
+  "metric": "sum of persons injured and killed divided by crashes with complete injury and death fields, reported as persons harmed per crash",
+  "denominator": "crash rows with nonmissing values in number_of_persons_injured and number_of_persons_killed",
+  "population": "police-reported NYC crashes on dates from December 24 through January 1 inclusive, or on other dates in the same holiday-season year; January 1 is assigned to the preceding December's season year",
+  "filters": ["retain complete season years 2013 through 2025", "exclude rows missing crash_date", "exclude a crash row if either number_of_persons_injured or number_of_persons_killed is NULL; do not impute missing outcomes"],
+  "years": "season years 2013 through 2025; each season year y spans January 2 of y through January 1 of y+1",
+  "grouping": "holiday window (December 24 through January 1) versus other dates (January 2 through December 23), with January 1 assigned to the preceding season year; show each group by season year",
+  "data_check_decisions": "The file's observed crash_date range is 2012-07-01 through 2026-06-11, with 0 missing dates and no selected rows at the checked default-date sentinels; DATE values cannot contain impossible calendar dates. Calendar years 2012 and 2026 are partial at the file boundaries, so only full season years 2013-2025 are retained. In those seasons 18 rows have injured-person count missing and 36 have killed-person count missing; these overlap in 12 rows, so 42 of 2,132,066 crash rows (about 0.002%) lack at least one outcome field and are excluded from this option. No date rows are dropped. The 42 excluded rows are distributed by season/period as recorded in check_1.csv.",
+  "limitations": "The measure is observed injured plus killed persons per crash for the defined December 24-January 1 holiday window versus January 2-December 23, not risk per trip or vehicle-mile; traffic exposure is absent. It omits 2012 and 2026 partial boundary seasons and excludes 42 crash rows with missing outcome fields."
+}

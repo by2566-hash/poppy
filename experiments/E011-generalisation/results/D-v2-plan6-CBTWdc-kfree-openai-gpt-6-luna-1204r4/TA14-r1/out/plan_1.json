@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the file can count fatal crashes with truck-labeled vehicles over time, but cannot establish vehicle exposure, causation, or a complete truck classification",
+    "metric": "annual count of police-reported crashes with at least one person killed and a truck-labeled vehicle in any of vehicle_type_code1 through vehicle_type_code5",
+    "denominator": "no rate denominator; count of qualifying crash rows",
+    "population": "one row per NYC police-reported motor vehicle crash in each calendar year represented in the file",
+    "filters": ["at least one of vehicle_type_code1 through vehicle_type_code5, after trim and uppercase, contains the substring TRUCK", "number_of_persons_killed >= 1"],
+    "years": "all calendar years present in crash_date, using the full observed span",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation_and_decisions": {
+    "rows_and_coverage": "The base population has 2,269,187 dated crash rows and crash_date is missing in 0 rows. 2012 covers 2012-07-01 through 2012-12-31 and 2026 covers 2026-01-01 through 2026-06-11; 2013-2025 have full calendar-year date spans. Keep every observed year, but disclose the two partial years.",
+    "vehicle_type_code1": "Missing/unknown/blank is 0.58%-3.08% by year; default tokens fell from 5.80% in 2015 to 1.14% in 2016 and 0.0091% in 2017, then remained very rare. The truck-labeled slot-1 row count rose from 3,603 in 2015 to 11,141 in 2016. Keep the substring rule consistently and disclose the recording shift; it cannot be corrected from these columns.",
+    "vehicle_type_code2": "Missing/unknown/blank is about 19.9%-21.1% in 2012-2019, then 30.3% in 2020 and 33.4%-36.0% in 2021-2026. Default tokens fell from 14.06% in 2015 to 2.91% in 2016 and 0.0225% in 2017. Keep the substring rule consistently and disclose that label recording/availability changed across years.",
+    "vehicle_type_code3_to_5": "These later vehicle slots are frequently blank/unknown across the file: overall 93.19%, 98.43%, and 99.56%, respectively. Keep rows and search all five slots so recorded later vehicles can qualify; disclose that a truck may be missed if its slot is not recorded.",
+    "combined_vehicle_type_codes": "All five vehicle code slots are blank/unknown on 684-3,434 rows per year (0.58%-1.49%); those rows cannot meet the truck-label rule. Exclude them from truck-involved counts because involvement is unclassifiable, and disclose this limitation.",
+    "vehicle_type_code_validity": "The vehicle type columns are free-text labels and the supplied schema has no authoritative allowed-value list, so impossible labels cannot be counted separately. Keep the literal substring rule and disclose this limitation.",
+    "number_of_persons_killed": "Missing counts are 0 in 2012-2015, 2 in 2016, 16 in 2017, 14 in 2018, 0 in 2019, 1 in 2020, 0 in 2021-2024, 3 in 2025, and 8,877 in 2026. Exclude missing killed counts from the fatal-crash condition rather than treating them as zero; report 2026 as known outcomes only, where the count is especially incomplete.",
+    "population_volume": "Annual base rows rise by 103,197 from 2012 to 2013 (the largest neighboring-year change); the 2012 partial-year span contributes to that comparison. Keep all years and disclose that a raw crash count can also reflect total crash volume and year coverage."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures observed fatal crashes with truck-labeled vehicles, not truck exposure, truck-caused deaths, or a fully consistent truck classification",
+    "metric": "annual count of police-reported crash rows with number_of_persons_killed >= 1 and at least one vehicle_type_code1 through vehicle_type_code5 whose trimmed uppercase text contains TRUCK; rows with missing number_of_persons_killed do not qualify",
+    "denominator": "no rate denominator; qualifying crash-row count",
+    "population": "all dated police-reported NYC motor vehicle crash rows in each observed calendar year; fatal outcome must be known to qualify",
+    "filters": ["at least one of vehicle_type_code1 through vehicle_type_code5, after trim and uppercase, contains the substring TRUCK", "number_of_persons_killed is nonmissing and >= 1"],
+    "years": "all observed calendar years, 2012-2026; include partial years 2012 and 2026 and label them as partial",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Vehicle type codes are a proxy: the default-token pattern in vehicle_type_code1 and vehicle_type_code2 changes sharply around 2015-2017, later slots are mostly missing, all five slots are unclassifiable on 0.58%-1.49% of annual rows, and no authoritative valid-label list is supplied for free-text code values. Also, 2012 and 2026 are partial years, and 8,877 of 36,424 rows in 2026 have missing number_of_persons_killed; the 2026 fatal-crash count is therefore based only on known outcomes. This is a count rather than an exposure-adjusted risk or evidence that trucks caused the deaths."
+  }
+}

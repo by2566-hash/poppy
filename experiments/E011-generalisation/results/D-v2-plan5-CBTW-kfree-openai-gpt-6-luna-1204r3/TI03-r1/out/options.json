@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported crashes",
+      "denominator": "Count of crash rows; one row represents one police-reported crash",
+      "grouping": "Calendar year of crash_date, 2013–2025",
+      "chart_type": "line chart",
+      "reason": "A yearly count is a direct, transparent description of how many police-reported crashes were recorded, though it does not estimate weather-specific risk.",
+      "probability": 0.5,
+      "answer": "Police-reported crash counts rose from 203,742 in 2013 to 231,564 in 2018, then fell to 85,546 in 2025, but these all-weather counts cannot show whether rain raised crash risk.",
+      "interpretation": "Each point counts all one-row police-reported NYC crashes by crash_date calendar year from 2013 through 2025, with no other row filters; counts peaked at 231,564 in 2018 and reached 85,546 in 2025. This is a defensible description of recorded crash frequency, but it cannot compare rainy with non-rainy conditions or estimate risk per trip, so the rain effect remains unanswered. The check found 2,132,218 rows in the planned years, no missing crash dates, and records spanning January 1 through December 31 in every year, so all dated rows were retained. The largest neighboring-year population change was a decrease of 98,568 rows, from 211,486 in 2019 to 112,918 in 2020; across those years, a change in the row-count measure can come from this change in the counted population and not from underlying crash risk, which this file cannot measure, so compare with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Number of persons injured per 100 police-reported crashes",
+      "denominator": "Count of crash rows with known, nonnegative number_of_persons_injured in each calendar year, multiplied by 100; numerator is the sum of number_of_persons_injured over those rows",
+      "grouping": "Calendar year of crash_date, 2013–2025",
+      "chart_type": "line chart",
+      "reason": "Injuries per 100 crashes offers a normalized view of injury burden among reported crashes, complementing raw crash counts without implying rain caused a change.",
+      "probability": 0.5,
+      "answer": "Injuries per 100 crashes increased from 27.1 in 2013 to 58.0 in 2025, peaking at 59.2 in 2024, but this is not evidence that rain raised risk because weather and exposure are not recorded.",
+      "interpretation": "For each calendar year 2013–2025, this metric sums persons injured and divides by the number of police-reported crash rows with a known, nonnegative injury count, then multiplies by 100; it rises from 27.1 in 2013 to 59.2 in 2024 before reaching 58.0 in 2025. This is a defensible description of injury burden per recorded crash, but it does not answer whether rain raises crash or injury risk per trip because the file has no weather or exposure data. The check found 18 missing or impossible injury counts among 2,132,218 rows (0.000844%): 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; these were excluded from both numerator and denominator, and each year spans January 1 through December 31. The largest neighboring-year denominator change was 98,568 fewer rows from 2019 (211,486) to 2020 (112,918); across those years a rise or fall in the per-100 measure can partly come from this change in denominator and not a change in the outcome, so compare with caution."
+    }
+  ]
+}

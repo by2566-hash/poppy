@@ -1,0 +1,13 @@
+{
+  "status": "final",
+  "answerability": "partly: the data can show whether distraction-attributed crashes make up a larger or smaller share of police-reported NYC crashes, but not all distracted driving or exposure-adjusted risk.",
+  "metric": "Share of all crash rows in a calendar year in which at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is exactly 'Driver Inattention/Distraction'.",
+  "denominator": "All police-reported crash rows in the same calendar year, including crashes with missing or unknown contributing-factor fields.",
+  "population": "All police-reported NYC motor vehicle crash rows in each calendar year represented in the file; numerator is the subset matching the exact distraction label in any of five contributing-factor fields.",
+  "filters": "No crash-row exclusions. Missing/unknown factor entries do not count as a match but their crash rows remain in the denominator.",
+  "years": "Full calendar years 2013-2025; exclude 2012 and 2026 because the file covers only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11, respectively.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_meaning_and_decisions": "Factor fields contain frequent NULL/blank/Unspecified entries, especially fields 2-5. Keep crashes with missing/unknown factors in the denominator and do not count them in the numerator unless some other factor field has the exact target label; this measures recorded attribution and will understate unrecorded/unknown cases. contributing_factor_vehicle_1 missing/unknown share shifts from 58.6% in 2013 to 21.8% in 2017, including a 45.0% to 28.0% shift from 2015 to 2016; retain the full comparison and disclose this likely recording discontinuity. Numeric-only entries occur in contributing factor fields 1-3 in 2016 (111, 27, and 4 rows); retain those crash rows in the denominator but do not count these non-label values in the numerator. Exclude partial 2012 and 2026 years.",
+  "initial_plan_change": "After checking date coverage, narrowed the planned years from all represented years to complete calendar years 2013-2025 to avoid comparing half-year shares with full-year shares.",
+  "limitations": "A larger share means a larger share of police-reported crash rows was explicitly attributed the exact distraction label, not necessarily more distracted driving or greater risk per trip/mile; factor recording changes and crashes with unknown factors limit year comparisons."
+}

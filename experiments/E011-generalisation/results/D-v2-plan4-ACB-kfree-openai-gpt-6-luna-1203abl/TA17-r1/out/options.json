@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Police-reported crashes per calendar day, pooled across complete calendar years 2013–2025",
+      "denominator": "Calendar days in the Dec 24–Jan 1 window or on other dates across 2013–2025, including days with no recorded crashes",
+      "grouping": "Year-end holiday window (Dec 24–Jan 1 inclusive within each calendar year) versus other dates, pooled across 2013–2025",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst may choose this framing because it compares reported crash frequency per day while accounting for the holiday window's shorter duration.",
+      "probability": 0.3,
+      "answer": "Partly: across complete years 2013–2025, police-reported crashes averaged 353.427 per Dec 24–Jan 1 calendar day and 451.494 per other calendar day.",
+      "interpretation": "This partly addresses “more dangerous” by comparing the defined year-end window—December 24 through January 1 inclusive in each year—with all other calendar dates, pooled across 2013–2025; police-reported crashes averaged 353.427 per holiday-window day and 451.494 per other-date day. Crash count per day is a defensible measure of reported incident burden, but it leaves actual road-user risk unanswered because the file contains neither traffic exposure nor official holiday labels. Date checks found no missing dates or rows at the checked date sentinels; I excluded partial 2012 (100,545 dated rows, observed July 1–December 31) and 2026 (36,424 dated rows, January 1–June 11), and retained all dated rows in the 13 complete years."
+    },
+    {
+      "id": 2,
+      "metric": "Reported persons injured per police-reported crash with a nonmissing persons-injured count, pooled across complete calendar years 2013–2025",
+      "denominator": "Police-reported crash rows with a nonmissing number_of_persons_injured value in the relevant date group, pooled over 2013–2025",
+      "grouping": "Year-end holiday window (Dec 24–Jan 1 inclusive within each calendar year) versus other dates, pooled across 2013–2025",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst may choose this framing to compare injury severity conditional on a police-reported crash rather than simply counting incidents.",
+      "probability": 0.35,
+      "answer": "Partly: crashes with known injury counts averaged 0.345820 injured persons per crash on Dec 24–Jan 1 and 0.331913 per crash on other dates across 2013–2025.",
+      "interpretation": "This partly addresses the question using reported persons injured per crash with a known injury count, comparing December 24 through January 1 inclusive with all other calendar dates, pooled over 2013–2025; the plotted rates are 0.345820 and 0.331913 injured persons per crash, respectively. It is defensible as a crash-severity measure conditional on a police-reported crash, but leaves trip- or mile-level risk and effects of actual official holidays unanswered because neither exposure nor holiday labels appear in the file. Date checks found no missing dates or rows at checked sentinels; I excluded 2012 (100,545 rows, observed July 1–December 31) and 2026 (36,424 rows, January 1–June 11), and excluded 18 complete-year crash rows with missing injury counts (0 holiday-window, 18 other dates) rather than imputing them. Among period-specific row denominators, the largest adjacent-year change was 96,998 fewer other-date crashes with known injury counts between 2019 (207,700) and 2020 (110,702), so a change in injury per crash across those years can result from this denominator change rather than injured-person totals alone, and those years should be compared cautiously."
+    },
+    {
+      "id": 3,
+      "metric": "Reported persons killed plus persons injured per calendar day, pooled across complete calendar years 2013–2025",
+      "denominator": "Calendar days in the Dec 24–Jan 1 window or on other dates across 2013–2025, including days with no recorded crashes",
+      "grouping": "Year-end holiday window (Dec 24–Jan 1 inclusive within each calendar year) versus other dates, pooled across 2013–2025",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst may choose this framing because it captures reported injury and fatality burden per day rather than crash frequency alone.",
+      "probability": 0.35,
+      "answer": "Partly: reported persons injured plus killed averaged 122.974 per Dec 24–Jan 1 calendar day and 150.566 per other calendar day across 2013–2025.",
+      "interpretation": "This partly addresses the question through reported persons injured plus persons killed per calendar day, comparing December 24 through January 1 inclusive in each year with all other calendar dates, pooled across 2013–2025; the values are 122.974 and 150.566 reported casualties per day, respectively. Daily casualty burden is a defensible observed-outcome measure, but the file cannot establish individual risk or actual-holiday effects because it has neither travel exposure nor official holiday labels. Date checks found no missing dates or checked sentinel dates; I excluded partial 2012 (100,545 dated rows, July 1–December 31) and 2026 (36,424 dated rows, January 1–June 11), and excluded 42 complete-year crash rows with either outcome count missing (1 holiday-window, 41 other dates; missing-field sets overlap) rather than imputing those values."
+    }
+  ]
+}

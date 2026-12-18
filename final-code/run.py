@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One question -> frozen-v4 agent -> all options + highest-probability chart."""
+"""One question -> final-harness agent -> all options + highest-probability chart."""
 import argparse
 from datetime import datetime
 import hashlib
@@ -197,7 +197,7 @@ def main():
     (destination / 'question.txt').write_text(question + '\n')
     save(destination / 'data_receipt.json', receipt)
     meta = {'status': 'dry_run' if args.dry_run else 'running', 'run_id': run_id,
-            'question': question, 'model': SETTINGS['model'], 'prompt_version': 'E010-v4 / plan4-ACB',
+            'question': question, 'model': SETTINGS['model'], 'prompt_version': SETTINGS['prompt_version'],
             'step_cap': SETTINGS['steps'], 'timeout_seconds': SETTINGS['timeout_seconds'],
             'k': 'free', 'workspace': str(work), 'output_folder': str(destination),
             'python': platform.python_version(), 'opencode': SETTINGS['expected_opencode_version'],

@@ -1,0 +1,18 @@
+{
+  "id": 3,
+  "stage": "final_plan",
+  "can_answer_question": "partly: the data can show reported crash deaths per reported crash after the 2014 launch, but cannot establish how many deaths Vision Zero saved because it contains no no-policy counterfactual or causal attribution",
+  "metric": "annual reported persons killed per 1,000 police-reported crashes",
+  "denominator": "number of police-reported crash rows in that calendar year; rate is 1,000 times the sum of known persons-killed values divided by crash rows",
+  "population": "all police-reported NYC motor vehicle crashes dated 2014 through 2025",
+  "filters": ["crash_date year is 2014–2025"],
+  "years": "2014–2025 inclusive",
+  "grouping": "calendar year of crash_date",
+  "columns_used": ["crash_date", "number_of_persons_killed"],
+  "data_check_assessment": {
+    "facts": "The plan-year population has 1,928,476 crash rows and covers complete calendar years from 2014-01-01 through 2025-12-31. There are 0 missing/default crash_date rows before the year filter. number_of_persons_killed is missing on 36 rows across the period (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025). The largest year-to-year change in crash rows is a decrease of 98,568 from 211,486 in 2019 to 112,918 in 2020.",
+    "decision": "Keep all crash rows in the planned population and denominator. Missing number_of_persons_killed values contribute no observed count to the numerator; disclose the missing rows rather than treating their outcomes as known zeros or dropping their crashes. No years are partial, so no year needs exclusion or a separate partial-year group.",
+    "change": "No change to the initial years, population, rate, denominator, or grouping. The rate will use the sum of nonmissing reported values over all police-reported crash rows, multiplied by 1,000, with missingness disclosed."
+  },
+  "limitations": "This rate describes known reported persons killed per 1,000 police-reported crashes, not deaths avoided by Vision Zero; it cannot attribute temporal differences to the program. Each planned year is a complete calendar year, with no missing crash dates before the year filter. The persons-killed field is missing for 36 of 1,928,476 rows (0.0019%); those rows remain in the denominator but contribute no known count to the numerator. The crash-row denominator fell by 98,568 from 2019 to 2020, so comparisons across that interval can reflect denominator change as well as changes in the observed death count."
+}

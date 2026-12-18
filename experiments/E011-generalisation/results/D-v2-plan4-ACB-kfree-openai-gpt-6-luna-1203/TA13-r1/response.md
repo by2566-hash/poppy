@@ -1,0 +1,3 @@
+The file covers 2012-07-01 through 2026-06-11, so I’m using the complete calendar years 2013–2025 and excluding the two partial boundary years. ZIP is absent or invalid for roughly 31% of crashes; I’ll keep those records visible as an “Unknown/invalid” group, separate from actual ZIP codes.
+ANSWER: This only partly answers the question: ZIP 11207 had the most police-reported crashes among valid recorded ZIPs, with 29,269 in 2013–2025, but raw counts do not establish crash risk.  
+This only partly answers the question: ZIP 11207 had the largest reported total of people injured plus killed among valid ZIPs, 12,381 in 2013–2025, but that total is not a per-crash severity or risk measure.

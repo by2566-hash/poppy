@@ -1,0 +1,15 @@
+{
+  "id": 2,
+  "status": "final",
+  "answerability": "yes — crash rows can be counted by ZIP code and year, though crash records cannot measure unreported crashes or traffic exposure",
+  "metric": "Ordinary-least-squares linear-trend slope of annual crash-row counts by reported five-digit ZIP code over 2013–2025, in crash rows per year; rank ZIP codes by slope to identify the fastest increase.",
+  "denominator": "Count of police-reported crash rows in each ZIP-year; no exposure denominator is available.",
+  "population": "All police-reported motor vehicle crash rows dated in complete calendar years 2013–2025, including rows with a missing or unusable ZIP code.",
+  "filters": "Exclude 2012 and 2026 because they are partial calendar years; no location or outcome filters.",
+  "years": "2013–2025 inclusive; each year has observations from January 1 through December 31.",
+  "grouping": "Reported five-digit zip_code values other than the anomalous value 10000, with missing values grouped as Unknown and malformed/default values (including 10000) grouped as Invalid ZIP; rank only reported geographic ZIP values.",
+  "chart_selection": "Plot the five ranked ZIPs with the highest OLS slopes; retain Unknown and Invalid ZIP in the grouped data/checks but do not plot or rank them as places.",
+  "plan_changes": "After the check, exclude partial 2012 and 2026; keep missing/unusable ZIP rows in explicit groups, and treat anomalous 10000 as Invalid ZIP rather than a location because its count shifts sharply across years.",
+  "data_check_and_decisions": "The file has 2,269,187 rows and no missing crash_date. The final-plan population has 2,132,218 rows in complete 2013–2025 years; partial 2012 (July 1–December 31; 100,545 rows) and 2026 (January 1–June 11; 36,424 rows) are excluded to avoid unequal exposure duration. ZIP is missing/invalid in 660,670 final-plan rows (30.985%), including 644 final-plan rows coded 10000, an anomalous ZIP label; 10000 is retained in the Invalid ZIP group and excluded from geographic ranking. Its yearly count changes from 46 in 2024 to 180 in 2025, so this value appears to have been recorded differently and can distort a ZIP-specific trend if treated as a place. Missing/invalid ZIP share rises from 24.923% in 2015 to 38.171% in 2017 (+13.247 percentage points), then falls to 20.138% in 2025, indicating changing completeness/recording; missing and invalid records remain in explicit groups rather than being dropped.",
+  "limitations": "Counts are police-reported crash rows, not risk-adjusted rates; traffic exposure and unreported crashes are unavailable. Around one-third of rows lack a usable ZIP, and the share varies by year, so ZIP assignment/recording changes can affect apparent location trends; ZIP codes are reported labels, not proof of precise crash geography."
+}

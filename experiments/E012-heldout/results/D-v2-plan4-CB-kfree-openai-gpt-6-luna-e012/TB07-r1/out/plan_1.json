@@ -1,0 +1,22 @@
+{
+  "status": "final plan",
+  "can_answer": "partly: this can compare crash-level recorded injury likelihood, but not injury risk per person or causal effects of emergency-vehicle involvement",
+  "metric": "share of crashes with at least one person injured (number_of_persons_injured >= 1)",
+  "denominator": "crashes with a nonmissing number_of_persons_injured in each vehicle-involvement group and year",
+  "population": "police-reported NYC motor-vehicle crashes, grouped as ambulance/fire-truck involved, other identifiable vehicle type, or vehicle type unavailable",
+  "filters": ["use crashes with a usable crash_date year", "exclude rows with missing number_of_persons_injured from this metric", "identify ambulance/fire-truck involvement from vehicle_type_code1 through vehicle_type_code5; otherwise classify as other only when at least one usable vehicle type is reported; put rows with no usable vehicle type in an unavailable group initially"],
+  "years": "all calendar years 2012-2026 represented by usable crash_date values; 2012 is observed July 1-December 31 and 2026 January 1-June 11",
+  "grouping": "calendar year and vehicle-involvement group; a case-insensitive vehicle type text containing ambulance, fire truck, firetruck, or fire engine in any of five vehicle type columns is ambulance/fire-truck involved; absent such a match, at least one nonblank, non-unknown vehicle type means other identifiable vehicle type; no usable code in all five fields means vehicle type unavailable, shown separately",
+  "data_check": {
+    "population": "2,269,187 crashes have usable dates across 15 years; none have missing/unusable crash_date",
+    "vehicle_type": "vehicle_type_code1 has 37,144 missing/unknown tokens, but missing slots do not remove a crash if another field identifies a vehicle; 25,874 crashes (1.14%) have no usable code in any of the five fields and are retained in a separate unavailable group; there is no supplied exhaustive list to validate nominal vehicle codes",
+    "outcome": "number_of_persons_injured is missing on 18 rows (0.0008% of dated crashes): 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; exclude only these rows from the metric because the outcome cannot be determined",
+    "year_coverage": "2012 and 2026 are partial; retain them and disclose the partial coverage"
+  },
+  "decisions": {
+    "vehicle_type_missing": "retain 25,874 crashes with all five vehicle type fields blank/unknown as their own unavailable group; do not assume they are other crashes; ignore missing slots when another field is usable",
+    "missing_outcome": "exclude 18 rows with missing number_of_persons_injured from both the outcome numerator and denominator",
+    "partial_years": "retain 2012 and 2026, clearly flag their observed date spans"
+  },
+  "limitations": "This is a comparison of police-reported crash-level recorded injuries, not individual-person injury risk or causal effect. Vehicle involvement is identified by text matches in five vehicle type fields, and 25,874 crashes have unclassifiable vehicle type; 2012 and 2026 are partial."
+}

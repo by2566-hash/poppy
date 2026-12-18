@@ -1,0 +1,40 @@
+{
+  "framing_id": 1,
+  "initial_plan": {
+    "can_answer_question": "partly: this file can show annual reported crash deaths, but without a counterfactual or evidence linking changes to Vision Zero it cannot identify how many deaths the program saved",
+    "metric": "annual count of persons reported killed in motor vehicle crashes, calculated as the sum of number_of_persons_killed",
+    "denominator": "not applicable; an annual count summed across eligible crash rows",
+    "population": "all police-reported NYC motor vehicle crash rows in calendar years 2010 through 2025 with a recorded number_of_persons_killed",
+    "filters": ["crash_date is in calendar years 2010–2025", "number_of_persons_killed is not missing"],
+    "years": "2010–2025 inclusive, to show the pre-launch baseline years available in the requested comparison window and each year from the 2014 launch through 2025",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts": {
+      "source_rows_with_missing_crash_date": 0,
+      "source_rows_with_nonfinite_crash_date": 0,
+      "2010_and_2011_crash_rows": 0,
+      "2012_crash_rows": 100545,
+      "2012_observed_dates": "2012-07-01 through 2012-12-31; partial calendar year",
+      "final_2013_2025_crash_rows_before_outcome_filter": 2132218,
+      "final_2013_2025_rows_missing_number_of_persons_killed": 36,
+      "final_2013_2025_rows_with_recorded_number_of_persons_killed": 2132182,
+      "final_2013_2025_share_rows_missing_number_of_persons_killed_percent": 0.001688,
+      "yearly_missing_number_of_persons_killed_rows": {"2016": 2, "2017": 16, "2018": 14, "2020": 1, "2025": 3},
+      "date_default_values_checked_in_planned_years": {"1900-01-01": 0, "1970-01-01": 0, "2000-01-01": 0},
+      "2013_through_2025_coverage": "first and last observed dates are Jan 1 and Dec 31 in each year"
+    },
+    "meaning_and_decisions": "There are no records in 2010–2011 and 2012 is observed only from July 1, so those years are omitted rather than treated as zero or compared as full-year totals. In 2013–2025, 36 of 2,132,218 crash rows (0.001688%) have no recorded total persons-killed value; exclude those rows from the summed outcome and disclose the exclusion. No missing or nonfinite crash dates or checked date defaults were found."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: annual recorded crash-death counts can be described, but this observational crash file cannot estimate deaths saved by Vision Zero because it has no counterfactual or program attribution",
+    "metric": "annual count of persons reported killed in NYC motor vehicle crashes, calculated by summing number_of_persons_killed",
+    "denominator": "not applicable; this is a yearly count summed over eligible crash rows",
+    "population": "police-reported NYC motor vehicle crash rows dated 2013–2025 inclusive with a nonmissing number_of_persons_killed value",
+    "filters": ["crash_date is in calendar years 2013–2025", "exclude rows where number_of_persons_killed is missing"],
+    "years": "2013–2025 inclusive; 2013 is the only complete pre-launch year in the checked data, followed by the 2014–2025 post-launch period",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is a descriptive count of reported persons killed in police-reported crashes, not an estimate of lives saved or causal Vision Zero impact. No 2010–2011 rows were present and 2012 was partial (July 1–December 31), so both are omitted; 2013 is the sole complete pre-launch comparison year. The count excludes 36 rows (0.001688% of 2013–2025 rows) with missing number_of_persons_killed; all checked calendar years 2013–2025 have observed Jan 1 and Dec 31 dates."
+  },
+  "changes_from_initial_plan": "Narrowed the annual comparison to 2013–2025 after the check showed no 2010–2011 rows and only a partial 2012; this avoids presenting a half-year as a full-year count."
+}

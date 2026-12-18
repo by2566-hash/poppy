@@ -1,0 +1,4 @@
+ANSWER:
+The data cannot establish where actual crash incidence is rising fastest—total reports fell from 91,316 in 2024 to 85,546 in 2025 while records missing a borough fell from 26,085 to 17,031—but among borough-assigned crashes, Brooklyn had the largest increase: 1,518.
+The data cannot establish where actual crash incidence is rising fastest, but among ZIP codes with at least 100 recorded crashes in 2024, 11216 had the largest absolute increase: 312, from 323 to 635.
+The data cannot establish where actual crash incidence is rising fastest, but among ZIP codes with at least 100 recorded crashes in 2024, 11216 had the largest percentage increase: 96.6%, from 323 to 635.

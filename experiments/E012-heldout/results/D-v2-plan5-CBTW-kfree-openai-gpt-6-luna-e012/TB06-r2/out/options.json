@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Absolute change in the number of police-reported motor vehicle crash rows for each borough between neighboring calendar years; identify the borough with the largest positive one-year change.",
+      "denominator": "Annual count of crash rows with a recognized borough; no population, traffic, or road-mile exposure denominator.",
+      "grouping": "Five recognized boroughs: Bronx, Brooklyn, Manhattan, Queens, and Staten Island.",
+      "chart_type": "Horizontal bar chart",
+      "reason": "Boroughs offer an intuitive citywide comparison of reported crash-count increases across large, recognizable areas.",
+      "probability": 0.4,
+      "answer": "Brooklyn had the largest borough-level one-year increase: 3,090 more reported crashes from 2014 to 2015.",
+      "interpretation": "Across complete calendar years 2013–2025, I counted crash rows assigned to each of NYC's five recognized boroughs and compared each borough's absolute change between neighboring years; Brooklyn had the largest increase, from 47,761 in 2014 to 50,851 in 2015 (+3,090). This is a direct comparison of reported counts by broad city area, but it leaves finer ZIP-code patterns and population-, traffic-, or road-mile-adjusted crash risk unanswered. The check found 659,713 of 2,132,218 rows in 2013–2025 (30.94%) had a missing, unknown, default, or unrecognized borough; that share rose from 24.91% (54,234 rows) in 2015 to 33.30% (76,527) in 2016 (+8.39 percentage points), reached 38.12% (88,053) in 2017, and was 19.91% (17,031) in 2025, so I excluded those unlocatable rows and excluded partial 2012 (July–December only) and 2026 (January 1–June 11) to compare complete years. Eligible rows fell by 63,335 from 137,024 in 2019 to 73,689 in 2020, so count changes across those years can reflect the changing row-count denominator as well as crashes; borough completeness also shifted sharply between 2015 and 2016, so cross-year differences can partly reflect borough recording, and I retain the full-year comparison with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Absolute change in the number of police-reported motor vehicle crash rows for each ZIP code between neighboring calendar years; identify the ZIP code with the largest positive one-year change.",
+      "denominator": "Annual count of crash rows with a five-digit numeric ZIP code; no population, traffic, or road-mile exposure denominator.",
+      "grouping": "Five-digit numeric ZIP code; chart the 15 ZIP codes with the largest positive one-year change.",
+      "chart_type": "Horizontal bar chart",
+      "reason": "ZIP codes provide a finer-grained view of where the largest reported crash-count increases occurred within NYC.",
+      "probability": 0.4,
+      "answer": "ZIP code 11208 had the largest increase among ZIP codes, with 359 more reported crashes from 2017 to 2018.",
+      "interpretation": "Across complete calendar years 2013–2025, I counted rows with five-digit numeric ZIP codes and compared each ZIP code's absolute changes between neighboring years; ZIP code 11208 had the largest increase, from 1,454 in 2017 to 1,813 in 2018 (+359), and the chart shows the top 15 ZIP codes. This offers more local detail than a borough grouping, but does not locate individual street intersections or answer which area has the highest exposure-adjusted crash risk. The check found 660,026 of 2,132,218 rows in 2013–2025 (30.95%) had a missing, unknown, default, or invalid ZIP code; that share rose from 24.92% (54,259 rows) in 2015 to 33.32% (76,572) in 2016 (+8.40 percentage points), reached 38.14% (88,103) in 2017, and was 19.93% (17,047) in 2025, so I excluded unlocatable rows and partial 2012 (July–December only) and 2026 (January 1–June 11). Eligible rows fell by 63,298 from 136,979 in 2019 to 73,681 in 2020, so count changes across those years can reflect the changing row-count denominator as well as crashes; the shifts in ZIP-code completeness can also make cross-year changes reflect location recording, and I retain all complete years with that caution."
+    },
+    {
+      "id": 3,
+      "metric": "Largest positive year-over-year percentage change in police-reported motor vehicle crash counts by borough, calculated as (current-year count minus previous-year count) divided by the previous-year count.",
+      "denominator": "Previous year's count of crash rows assigned to the same recognized borough; no population, traffic, or road-mile exposure denominator.",
+      "grouping": "Five recognized boroughs: Bronx, Brooklyn, Manhattan, Queens, and Staten Island.",
+      "chart_type": "Horizontal bar chart",
+      "reason": "Percentage growth makes it possible to compare boroughs' increases relative to their different starting crash counts.",
+      "probability": 0.2,
+      "answer": "By relative growth, Staten Island had the largest one-year increase: 11.6% from 2020 to 2021 (2,388 to 2,665 crashes).",
+      "interpretation": "Across complete calendar years 2013–2025, I grouped crash rows into the five recognized boroughs and calculated each neighboring year's percentage change as (current count minus previous count) divided by the previous-year borough count; Staten Island's largest increase was 11.6%, from 2,388 in 2020 to 2,665 in 2021. This answers 'fastest' as relative rather than absolute growth, a useful comparison across boroughs with different starting counts, but leaves finer ZIP-code patterns and population-, traffic-, or road-mile-adjusted risk unanswered. The check found 659,713 of 2,132,218 rows in 2013–2025 (30.94%) had a missing, unknown, default, or unrecognized borough; the share changed from 24.91% (54,234 rows) in 2015 to 33.30% (76,527) in 2016 (+8.39 percentage points), reached 38.12% (88,053) in 2017, and was 19.91% (17,031) in 2025, so I excluded unlocatable rows and partial 2012 and 2026 to use full calendar years. The eligible annual population fell by 63,335 rows from 137,024 in 2019 to 73,689 in 2020, so yearly count comparisons can reflect denominator changes as well as crashes, while percentage changes are divided by prior-year borough counts; the 2015–2016 shift in borough completeness also means apparent changes can reflect recording, and I keep all complete years with that caution."
+    }
+  ]
+}

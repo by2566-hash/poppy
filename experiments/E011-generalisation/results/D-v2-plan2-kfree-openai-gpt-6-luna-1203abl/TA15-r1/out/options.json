@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "sum of number_of_pedestrians_injured (pedestrian injury count; fatalities are not included)",
+      "denominator": "none for the count; this is a total, not a rate",
+      "grouping": "weekend (Saturday or Sunday by crash_date) versus weekday, crossed with four local crash-time bands: late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59; hours after midnight are assigned to the crash_date's calendar day",
+      "chart_type": "grouped bar chart",
+      "reason": "An analyst might choose injury totals to quantify the broader recorded pedestrian harm burden across time groups.",
+      "probability": 0.65,
+      "answer": "Recorded pedestrian injuries were most numerous on weekdays in the 16:00–21:59 evening band (39,497), not weekend late night (5,556).",
+      "interpretation": "Across police-reported NYC motor-vehicle crash rows in complete years 2013–2025, recorded pedestrian injuries peak on weekdays in the evening band (39,497), while weekend late night records 5,556. Weekend means Saturday or Sunday by calendar crash_date and weekday means Monday–Friday; the four local-time bands are late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59, with after-midnight crashes assigned to their calendar date. Injury totals are a defensible measure of recorded harm, but this count has no exposure denominator and cannot establish pedestrian risk per trip or hour. The check found partial years 2012 (100,545 usable-date/time crash rows) and 2026 (36,424) excluded; among the included 2,132,218 rows there were no missing dates, times, or injury counts, and all 23,787 midnight times were retained despite a possible default-time pile."
+    },
+    {
+      "id": 2,
+      "metric": "sum of number_of_pedestrians_killed (pedestrian deaths)",
+      "denominator": "none for the count; this is a total, not a rate",
+      "grouping": "weekend (Saturday or Sunday by crash_date) versus weekday, crossed with four local crash-time bands: late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59; hours after midnight are assigned to the crash_date's calendar day",
+      "chart_type": "grouped bar chart",
+      "reason": "Fatality counts are a defensible severity-focused framing because pedestrian deaths are the most consequential pedestrian outcome recorded.",
+      "probability": 0.35,
+      "answer": "Pedestrian deaths also peaked on weekdays in the 16:00–21:59 evening band (430), while weekend late night recorded 143 deaths.",
+      "interpretation": "For the same 2013–2025 NYC crash population, pedestrian deaths peak on weekdays in the evening band (430), versus 143 on weekend late night; among weekend bands alone, late night (143) is just above evening (137). Weekend means Saturday or Sunday by calendar crash_date and weekday means Monday–Friday; the four local-time bands are late night 22:00–03:59, morning 04:00–09:59, daytime 10:00–15:59, and evening 16:00–21:59, with after-midnight crashes assigned to their calendar date. Fatality counts are a defensible severity-focused view, but without pedestrian exposure they cannot identify the riskiest time per trip or hour. The check found partial years 2012 (100,545 usable-date/time crash rows) and 2026 (36,424) excluded; among the included 2,132,218 rows there were no missing dates, times, or death counts, and all 23,787 midnight times were retained despite a possible default-time pile."
+    }
+  ]
+}

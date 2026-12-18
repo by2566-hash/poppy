@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of unique crash rows with 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (trimmed, case-insensitive exact match).",
+      "denominator": "No rate denominator; count of qualifying crash rows. The comparison population contains 2,132,218 police-reported crash rows in full calendar years 2013-2025.",
+      "grouping": "Calendar year derived from crash_date.",
+      "chart_type": "Line chart",
+      "reason": "An absolute count directly describes the yearly volume of police-reported crashes that explicitly list speeding as a contributing factor.",
+      "probability": 0.5,
+      "answer": "Crashes listing Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, but peaked at 4,452 in 2021, so the recorded count did not rise steadily.",
+      "interpretation": "This count answers whether explicitly recorded speeding-related NYC crash reports became more numerous: each crash row counts once if any of the five contributing-factor fields, trimmed and compared case-insensitively, exactly says 'Unsafe Speed', grouped by calendar year from crash_date and restricted to full years 2013-2025. It is defensible as an absolute police-reported crash burden measure, but it does not measure speeding exposure or establish causality; counts rose from 216 (2013) to 3,326 (2025) after peaking at 4,452 (2021). The largest change in annual crash-row volume was a drop of 98,568, from 211,486 in 2019 to 112,918 in 2020, so across those years changes in this row-count measure can reflect the size of the crash-row population as well as changes in speeding attribution. The check keeps rows with unavailable factor slots (factor 1 had 7,966 missing/unknown and 687,036 'Unspecified'; factor 2-5 missing/unknown counts ranged from 349,166 to 2,122,441, with 'Unspecified' also frequent), which may hide speeding; it excludes 36,424 partial-2026 rows (Jan 1-Jun 11), includes all 2,132,218 rows from full years 2013-2025, and found 0 missing crash dates."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of crash rows with 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (trimmed, case-insensitive exact match).",
+      "denominator": "All police-reported crash rows in the same full calendar year, including rows with no explicit 'Unsafe Speed' factor; numerator is unique crash rows with at least one matching slot.",
+      "grouping": "Calendar year derived from crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A within-year share adjusts for changes in the total number of police-reported crashes and shows how common the recorded factor is among those crashes.",
+      "probability": 0.5,
+      "answer": "The share listing Unsafe Speed increased from 0.11% in 2013 to 3.89% in 2025, peaking at 4.49% in 2023.",
+      "interpretation": "This share answers whether crashes explicitly listing speeding became more common among NYC reported crashes: the numerator counts each row once when any of the five contributing-factor fields, trimmed and compared case-insensitively, exactly says 'Unsafe Speed', the denominator is all police-reported crash rows in the same year, and values are grouped by calendar year from crash_date for full years 2013-2025. It is defensible because it adjusts for annual crash-row volume; the share increased from 0.11% (2013) to 3.89% (2025), with a 4.49% peak in 2023, but it does not measure speeding exposure or establish causality. The denominator's largest neighboring-year change was a fall of 98,568 rows, from 211,486 in 2019 to 112,918 in 2020; across those years a rising share can result from the shrinking denominator as well as numerator changes, so the comparison needs that caution. The check keeps rows with unavailable factor slots in the denominator (factor 1 had 7,966 missing/unknown and 687,036 'Unspecified'; factor 2-5 missing/unknown counts ranged from 349,166 to 2,122,441, with 'Unspecified' also frequent), which can suppress the numerator; it excludes 36,424 partial-2026 rows (Jan 1-Jun 11), includes all 2,132,218 rows from full years 2013-2025, and found 0 missing crash dates."
+    }
+  ]
+}

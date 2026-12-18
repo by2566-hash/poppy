@@ -1,0 +1,4 @@
+The file runs through a partial 2026 (January 1–June 11), so I’m checking that coverage alongside full-year rows and the factor fields. I’ll use 2013–2025 for the comparisons and disclose that “Unsafe Speed” is a recorded contributing-factor label, not a direct measure of speeding prevalence.
+ANSWER:
+1. The absolute-count chart (`out/option_1.png`) shows NYC crashes listing “Unsafe Speed” rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021; this reflects reported factor labels, not a direct measure of speeding prevalence.
+2. The annual-share chart (`out/option_2.png`) shows the share listing “Unsafe Speed” increased from 0.11% in 2013 to 3.89% in 2025, peaking at 4.49% in 2023; this also reflects reported factor labels, not a direct measure of speeding prevalence.

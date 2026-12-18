@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual sum of number_of_pedestrians_killed",
+      "denominator": "None; raw annual count of recorded pedestrian deaths on crash rows",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "A yearly count is a direct and transparent description of the recorded pedestrian-death burden, even though it cannot distinguish ages.",
+      "probability": 0.4,
+      "answer": "Recorded pedestrian deaths fluctuated from 176 in 2013 to 101 in 2020 and were 119 in 2025, but these all-age totals cannot show whether older pedestrians were more likely to die.",
+      "interpretation": "For 2013-2025, the chart sums number_of_pedestrians_killed across all police-reported NYC crash rows with a valid crash date in each calendar year; it shows 176 deaths in 2013, a low of 101 in 2020, and 119 in 2025. A raw annual death count is a defensible way to describe the recorded burden, but it is not an age-specific rate. The file has no pedestrian age field, so it cannot compare older with younger pedestrians or estimate their relative likelihood of death. All dated rows in the requested years are kept: checks found 0 missing crash dates and 0 missing pedestrian-death values, and 2025 is complete; rows dated outside 2013-2025 are excluded by the requested period. Crash-row counts fell by 98,568 between 2019 (211,486) and 2020 (112,918), so the change in death counts across those years can reflect this change in the number of crash rows as well as the outcome, and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "100 × sum(number_of_pedestrians_killed) / sum(number_of_pedestrians_killed + number_of_pedestrians_injured), expressed as a percentage",
+      "denominator": "All recorded pedestrian casualties (injured plus killed) in the selected crashes; this is not pedestrians exposed to crash risk",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "The fatal share among recorded pedestrian casualties gives a severity-oriented measure closer to fatality likelihood than a raw death count, while keeping its limited denominator explicit.",
+      "probability": 0.6,
+      "answer": "The share of recorded pedestrian casualties who were killed ranged from 1.09% in 2018 to 1.73% in 2021 and was 1.29% in 2025, but it cannot establish whether older pedestrians were more likely to die.",
+      "interpretation": "For 2013-2025, the chart shows 100 times the annual sum of number_of_pedestrians_killed divided by the annual sums of number_of_pedestrians_killed plus number_of_pedestrians_injured across police-reported NYC crash rows; the share ranged from 1.09% in 2018 to 1.73% in 2021 and was 1.29% in 2025. This is a defensible severity measure among recorded pedestrian casualties, but the denominator is injured plus killed pedestrians in reported crashes, not all pedestrians exposed to a crash or walking risk. The file has no pedestrian age field, so the chart cannot compare older with younger pedestrians or establish age-specific likelihood of death. All dated rows in 2013-2025 are kept: the checks found 0 missing crash dates and 0 missing values for either pedestrian injury/death component, and 2025 is complete; rows outside the requested years are excluded. Crash-row counts fell by 98,568 from 2019 (211,486) to 2020 (112,918), but crash rows are not the denominator of this casualty share; the data check found no year-to-year recording change in the date grouping."
+    }
+  ]
+}

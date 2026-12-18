@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can compare the share of reported crashes with any recorded motorist injury or death in the Bronx and Manhattan, but not exposure-adjusted driver risk or driver-only harm",
+    "metric": "percentage of eligible reported crashes with at least one motorist injured or killed",
+    "denominator": "number of eligible reported crash rows",
+    "population": "police-reported crashes in Bronx or Manhattan with usable borough and motorist injury/death fields, in complete calendar years present in the file",
+    "filters": ["borough is Bronx or Manhattan", "exclude calendar years represented only partially in the file", "exclude rows with missing motorist injury or death counts"],
+    "years": "all calendar years present in the file; retain only complete calendar years after checking date coverage",
+    "grouping": ["calendar year of crash_date", "borough"]
+  },
+  "data_check": {
+    "findings": "The file covers 2012-07-01 through 2026-06-11. 2012 and 2026 are partial; 2013-2025 are complete calendar years. In those complete years, 659713 rows (30.94% of all rows) have a missing, unknown, or invalid borough; these cannot be assigned to the requested Bronx-Manhattan comparison. Among Bronx/Manhattan rows in the partial years, there are 30231 in 2012 and 9832 in 2026. Motorist injury and death fields are each missing on 0 Bronx/Manhattan rows in every year checked.",
+    "decisions": "Exclude partial years 2012 and 2026; exclude rows whose borough is missing/unknown/invalid or is not Bronx or Manhattan; retain all Bronx/Manhattan rows in complete years because neither motorist outcome field is missing. The partial-year eligible rows and borough-missing/invalid rows are omitted, not assigned to either requested borough."
+  },
+  "final_plan": {
+    "can_answer": "partly: this measures the share of police-reported crashes with recorded motorist harm, not driver-specific or exposure-adjusted danger",
+    "metric": "100 * (count of eligible crash rows where number_of_motorist_injured > 0 or number_of_motorist_killed > 0 / eligible crash rows); percent of crashes with any recorded motorist injury or death",
+    "denominator": "number of police-reported crash rows in the same borough and calendar year",
+    "population": "police-reported crashes assigned to Bronx or Manhattan, dated 2013-01-01 through 2025-12-31; one row per crash, with both motorist injury and death fields present",
+    "filters": ["borough normalized to Bronx or Manhattan", "crash_date in complete calendar years 2013-2025", "both motorist injury and death counts present"],
+    "years": "complete calendar years 2013-2025 inclusive",
+    "grouping": ["calendar year of crash_date", "borough"],
+    "limitations": "Motorist injuries/deaths may include vehicle occupants other than drivers; data contain no driver, trip, vehicle-mile, traffic-volume, or population exposure denominator, and the crash-row denominator is affected by borough crash volume. This is the frequency of crashes with recorded motorist harm among reported crashes, not a causal or exposure-adjusted comparison of driver danger. The file begins partway through 2012 and ends partway through 2026, so both years are excluded. In complete years 2013-2025, 659713 rows (30.94% of all rows) have missing/unknown/invalid borough and are excluded; 0 Bronx/Manhattan rows have a missing motorist injury or death count."
+  }
+}

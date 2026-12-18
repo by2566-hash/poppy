@@ -1,0 +1,4 @@
+The file covers July–December 2012 and January–June 2026 at its edges, so I’m limiting both framings to complete calendar years 2013–2025. The check also finds no missing crash times or pedestrian outcome counts in the usable rows; midnight timestamps are present and will be retained as valid times.
+ANSWER:
+1. [Pedestrian casualty counts](out/option_1.png): This data cannot establish which time is most dangerous per pedestrian exposure; it records 6,363 pedestrian injuries and deaths during weekend late nights in 2013–2025, fewer than in any other group.
+2. [Share of crashes involving pedestrian casualties](out/option_2.png): This data cannot establish pedestrian risk per trip; 4.67% of weekend late-night crash rows involved a pedestrian casualty, the lowest share among the four groups.

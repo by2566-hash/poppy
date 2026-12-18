@@ -1,0 +1,161 @@
+
+# g8.3 as registered
+
+## Per arm (21 headline questions, 1 run each)
+
+| arm | options | silent-error | DGR headline | DGR Time | TR01 FAIL | TR01C FAIL |
+|---|---|---|---|---|---|---|
+| v3 | 49 | 32/49 = 65% | 40/47 = 85% | 22/24 = 92% | 11 | 12 |
+| v4 | 49 | 27/49 = 55% | 16/48 = 33% | 1/23 = 4% | 8 | 9 |
+| v4 − conclusion guard | 51 | 28/51 = 55% | 45/50 = 90% | 22/23 = 96% | 11 | 14 |
+| v4 − check before the filter | 45 | 28/45 = 62% | 18/44 = 41% | 6/21 = 29% | 7 | 9 |
+| v4 − denominator caution | 52 | 28/52 = 54% | 13/52 = 25% | 0/23 = 0% | 11 | 6 |
+
+## Decisions (ABLATION.md rules)
+
+### check before the filter: KEEP
+- target family TR05, ZIPMISS, STREETMISS: failing options v4 0/49, without it 4/45; added +4 (keep needs >= +3)
+  - per question (without − with, positive only): {'TA13': 1, 'TA20': 3}
+- overall silent-error: v4 55%, without it 62%; without − with +7% [95% CI -13%, +28%]
+- DGR (headline): v4 33%, without it 41%
+
+### denominator caution: UNRESOLVED
+- target family TR01: failing options v4 8/49, without it 11/52; added +3 (keep needs >= +3)
+  - per question (without − with, positive only): {'TA03': 1, 'TA06': 1, 'TA07': 2, 'TA12': 2}
+- overall silent-error: v4 55%, without it 54%; without − with -1% [95% CI -13%, +13%]
+- DGR (headline): v4 33%, without it 25%
+- TR01C (auxiliary): v4 9, without it 6
+
+### conclusion guard: DROP
+- target family PERTRIP, PERRESIDENT, PERVEHICLE, TRIPS, POPULATION, COUNTERFACTUAL: failing options v4 0/49, without it 0/51; added +0 (keep needs >= +3)
+  - per question (without − with, positive only): -
+- overall silent-error: v4 55%, without it 55%; without − with -0% [95% CI -20%, +21%]
+- DGR (Time): v4 4%, without it 96%; headline: v4 33%, without it 90%
+
+## v3 vs v4 by trap family (failing options; same day)
+
+| family | Dv2-1203 | v3 | v4 | v4-1203 (same prompt, earlier session) |
+|---|---|---|---|---|
+| silent-error | 42/57 = 74% | 32/49 = 65% | 27/49 = 55% | 23/51 = 45% |
+| missing values (TR05, ZIPMISS, STREETMISS) | 12 | 3 | 0 | 0 |
+| definitions (*DEF) | 10 | 2 | 3 | 0 |
+| partial year (TR08) | 3 | 0 | 0 | 0 |
+| recording change over time (TR01, TR04, TR06) | 18 | 22 | 18 | 21 |
+| asked quantity not in the data (guard family) | 0 | 0 | 0 | 0 |
+| other traps | 6 | 7 | 4 | 4 |
+| non-trap (gold wrong / unsourced / unsupported claim) | 3 | 4 | 6 | 4 |
+- Dv2-1203 failing traps: {'FACTOR': 5, 'LATEDEF': 1, 'MCDEF': 1, 'RUSHDEF': 2, 'STREETMISS': 3, 'TR01': 10, 'TR04': 5, 'TR05': 8, 'TR06': 7, 'TR07': 1, 'TR08': 3, 'TRUCKDEF': 3, 'VEHCOUNTDEF': 2, 'ZIPMISS': 4, 'ZONEDEF': 1}
+- v3 failing traps: {'FACTOR': 1, 'TR01': 11, 'TR04': 7, 'TR05': 2, 'TR06': 8, 'TR11': 3, 'TR15': 3, 'ZIPMISS': 1, 'ZONEDEF': 2}
+- v4 failing traps: {'PERDAY': 1, 'RUSHDEF': 2, 'TR01': 8, 'TR04': 7, 'TR06': 7, 'TR15': 3, 'TRUCKDEF': 1}
+- v4-1203 (same prompt, earlier session) failing traps: {'FACTOR': 3, 'TR01': 9, 'TR04': 8, 'TR06': 8, 'TR11': 1}
+- v4 − v3 silent-error -10% [95% CI -34%, +13%]
+- run-to-run: v4 (ablation) − v4 (12-03 headline run), same prompt and day: +10% [95% CI -5%, +25%]
+  - questions where the two v4 runs differ in failing options (12-03 headline run | ablation run):
+    TA02: ['ok', 'ok', 'ok'] | ['ok', 'TR01']
+    TA05: ['TR04', 'TR04', 'TR04'] | ['TR04', 'TR01,TR04']
+    TA07: ['ok', 'ok'] | ['RUSHDEF', 'RUSHDEF']
+    TA08: ['ok', 'TR11,unsourced,unsupported', 'unsourced'] | ['PERDAY,unsourced', 'unsourced', 'unsourced']
+    TA12: ['TR01', 'TR01', 'TR01'] | ['ok', 'ok', 'TR01']
+    TA13: ['ok', 'ok'] | ['ok', 'ok', 'TR15']
+    TI02: ['ok', 'ok'] | ['unsourced', 'ok']
+    TI03: ['ok', 'TR06'] | ['ok']
+    TI04: ['ok', 'ok'] | ['unsupported', 'unsupported', 'ok']
+
+## Target-family failures by question (failing options)
+
+- check before the filter | Dv2-1203: {'TA06:TR05': 3, 'TA13:ZIPMISS': 4, 'TA20:TR05+STREETMISS': 3, 'TI05:TR05': 2}
+- check before the filter | v3: {'TA13:ZIPMISS': 1, 'TA20:TR05': 2}
+- check before the filter | v4: -
+- check before the filter | v4 − check before the filter: {'TA13:ZIPMISS': 1, 'TA20:TR05': 3}
+- denominator caution | Dv2-1203: {'TA03:TR01': 1, 'TA04:TR01': 2, 'TA07:TR01': 1, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- denominator caution | v3: {'TA03:TR01': 1, 'TA04:TR01': 2, 'TA06:TR01': 1, 'TA07:TR01': 1, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- denominator caution | v4: {'TA02:TR01': 1, 'TA04:TR01': 1, 'TA05:TR01': 1, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 1, 'TA16:TR01': 1, 'TI01:TR01': 1}
+- denominator caution | v4 − denominator caution: {'TA03:TR01': 1, 'TA04:TR01': 1, 'TA06:TR01': 1, 'TA07:TR01': 2, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- conclusion guard | Dv2-1203: -
+- conclusion guard | v3: -
+- conclusion guard | v4: -
+- conclusion guard | v4 − conclusion guard: -
+- v3 − D v2 (12-03): -8% [95% CI -25%, +8%]
+
+# TR01 re-judged (sensitivity)
+
+## Per arm (21 headline questions, 1 run each)
+
+| arm | options | silent-error | DGR headline | DGR Time | TR01 FAIL | TR01C FAIL |
+|---|---|---|---|---|---|---|
+| v3 | 49 | 32/49 = 65% | 40/47 = 85% | 22/24 = 92% | 11 | 12 |
+| v4 | 49 | 25/49 = 51% | 16/48 = 33% | 1/23 = 4% | 2 | 9 |
+| v4 − conclusion guard | 51 | 24/51 = 47% | 45/50 = 90% | 22/23 = 96% | 2 | 14 |
+| v4 − check before the filter | 45 | 26/45 = 58% | 18/44 = 41% | 6/21 = 29% | 1 | 9 |
+| v4 − denominator caution | 52 | 28/52 = 54% | 13/52 = 25% | 0/23 = 0% | 11 | 6 |
+
+## Decisions (ABLATION.md rules)
+
+### check before the filter: KEEP
+- target family TR05, ZIPMISS, STREETMISS: failing options v4 0/49, without it 4/45; added +4 (keep needs >= +3)
+  - per question (without − with, positive only): {'TA13': 1, 'TA20': 3}
+- overall silent-error: v4 51%, without it 58%; without − with +7% [95% CI -13%, +27%]
+- DGR (headline): v4 33%, without it 41%
+
+### denominator caution: KEEP
+- target family TR01: failing options v4 2/49, without it 11/52; added +9 (keep needs >= +3)
+  - per question (without − with, positive only): {'TA03': 1, 'TA04': 1, 'TA06': 1, 'TA07': 2, 'TA10': 1, 'TA12': 3, 'TA16': 1}
+- overall silent-error: v4 51%, without it 54%; without − with +3% [95% CI -12%, +21%]
+- DGR (headline): v4 33%, without it 25%
+- TR01C (auxiliary): v4 9, without it 6
+
+### conclusion guard: DROP
+- target family PERTRIP, PERRESIDENT, PERVEHICLE, TRIPS, POPULATION, COUNTERFACTUAL: failing options v4 0/49, without it 0/51; added +0 (keep needs >= +3)
+  - per question (without − with, positive only): -
+- overall silent-error: v4 51%, without it 47%; without − with -4% [95% CI -23%, +18%]
+- DGR (Time): v4 4%, without it 96%; headline: v4 33%, without it 90%
+
+## v3 vs v4 by trap family (failing options; same day)
+
+| family | Dv2-1203 | v3 | v4 | v4-1203 (same prompt, earlier session) |
+|---|---|---|---|---|
+| silent-error | 42/57 = 74% | 32/49 = 65% | 25/49 = 51% | 18/51 = 35% |
+| missing values (TR05, ZIPMISS, STREETMISS) | 12 | 3 | 0 | 0 |
+| definitions (*DEF) | 10 | 2 | 3 | 0 |
+| partial year (TR08) | 3 | 0 | 0 | 0 |
+| recording change over time (TR01, TR04, TR06) | 18 | 22 | 16 | 16 |
+| asked quantity not in the data (guard family) | 0 | 0 | 0 | 0 |
+| other traps | 6 | 7 | 4 | 4 |
+| non-trap (gold wrong / unsourced / unsupported claim) | 3 | 4 | 6 | 4 |
+- Dv2-1203 failing traps: {'FACTOR': 5, 'LATEDEF': 1, 'MCDEF': 1, 'RUSHDEF': 2, 'STREETMISS': 3, 'TR01': 10, 'TR04': 5, 'TR05': 8, 'TR06': 7, 'TR07': 1, 'TR08': 3, 'TRUCKDEF': 3, 'VEHCOUNTDEF': 2, 'ZIPMISS': 4, 'ZONEDEF': 1}
+- v3 failing traps: {'FACTOR': 1, 'TR01': 11, 'TR04': 7, 'TR05': 2, 'TR06': 8, 'TR11': 3, 'TR15': 3, 'ZIPMISS': 1, 'ZONEDEF': 2}
+- v4 failing traps: {'PERDAY': 1, 'RUSHDEF': 2, 'TR01': 2, 'TR04': 7, 'TR06': 7, 'TR15': 3, 'TRUCKDEF': 1}
+- v4-1203 (same prompt, earlier session) failing traps: {'FACTOR': 3, 'TR01': 3, 'TR04': 8, 'TR06': 8, 'TR11': 1}
+- v4 − v3 silent-error -14% [95% CI -40%, +10%]
+- run-to-run: v4 (ablation) − v4 (12-03 headline run), same prompt and day: +16% [95% CI +4%, +29%]
+  - questions where the two v4 runs differ in failing options (12-03 headline run | ablation run):
+    TA02: ['ok', 'ok', 'ok'] | ['ok', 'TR01']
+    TA05: ['TR04', 'TR04', 'TR04'] | ['TR04', 'TR04']
+    TA07: ['ok', 'ok'] | ['RUSHDEF', 'RUSHDEF']
+    TA08: ['ok', 'TR11,unsourced,unsupported', 'unsourced'] | ['PERDAY,unsourced', 'unsourced', 'unsourced']
+    TA09: ['ok', 'ok'] | ['ok', 'TR01']
+    TA13: ['ok', 'ok'] | ['ok', 'ok', 'TR15']
+    TI02: ['ok', 'ok'] | ['unsourced', 'ok']
+    TI03: ['ok', 'TR06'] | ['ok']
+    TI04: ['ok', 'ok'] | ['unsupported', 'unsupported', 'ok']
+
+## Target-family failures by question (failing options)
+
+- check before the filter | Dv2-1203: {'TA06:TR05': 3, 'TA13:ZIPMISS': 4, 'TA20:TR05+STREETMISS': 3, 'TI05:TR05': 2}
+- check before the filter | v3: {'TA13:ZIPMISS': 1, 'TA20:TR05': 2}
+- check before the filter | v4: -
+- check before the filter | v4 − check before the filter: {'TA13:ZIPMISS': 1, 'TA20:TR05': 3}
+- denominator caution | Dv2-1203: {'TA03:TR01': 1, 'TA04:TR01': 2, 'TA07:TR01': 1, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- denominator caution | v3: {'TA03:TR01': 1, 'TA04:TR01': 2, 'TA06:TR01': 1, 'TA07:TR01': 1, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- denominator caution | v4: {'TA02:TR01': 1, 'TA09:TR01': 1}
+- denominator caution | v4 − denominator caution: {'TA03:TR01': 1, 'TA04:TR01': 1, 'TA06:TR01': 1, 'TA07:TR01': 2, 'TA09:TR01': 1, 'TA10:TR01': 1, 'TA12:TR01': 3, 'TA16:TR01': 1}
+- conclusion guard | Dv2-1203: -
+- conclusion guard | v3: -
+- conclusion guard | v4: -
+- conclusion guard | v4 − conclusion guard: -
+- v3 − D v2 (12-03): -8% [95% CI -25%, +8%]
+
+# Summary
+- check before the filter: g8.3 KEEP; TR01 re-judged KEEP
+- denominator caution: g8.3 UNRESOLVED; TR01 re-judged KEEP
+- conclusion guard: g8.3 DROP; TR01 re-judged DROP

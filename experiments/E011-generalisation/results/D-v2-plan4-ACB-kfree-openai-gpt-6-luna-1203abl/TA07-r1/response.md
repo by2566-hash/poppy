@@ -1,0 +1,3 @@
+ANSWER:
+[Framing 1 chart](./out/option_1.png) ([values](./out/values_1.csv)): Only partly—the share of eligible NYC rush-hour reported crashes involving at least one injury or death was 19.19% in 2013, 44.77% in 2024, and 44.59% in 2025; this measures harm per reported crash, not risk per trip or mile.
+[Framing 2 chart](./out/option_2.png) ([values](./out/values_2.csv)): Only partly—the annual mean of injured plus killed people per eligible NYC rush-hour reported crash was 0.261 in 2013, 0.587 in 2024, and 0.575 in 2025; this measures casualties per reported crash, not risk per trip or mile.

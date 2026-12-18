@@ -1,0 +1,12 @@
+{
+  "status": "final",
+  "can_answer": "partly: the annual share of crashes with an explicitly truck-labeled vehicle that were fatal is observable, but this is not a severity risk per mile, trip, or vehicle and does not establish causation.",
+  "metric": "Annual percentage of crashes with at least one literal TRUCK label that had at least one death: crashes with number_of_persons_killed at least 1 divided by truck-labeled crashes with a nonmissing number_of_persons_killed value.",
+  "denominator": "All police-reported crashes in 2013-2025 with at least one vehicle_type_code1-5 containing the literal word TRUCK (case-insensitive) and a nonmissing number_of_persons_killed value.",
+  "population": "Police-reported NYC crashes in 2013-2025 with at least one vehicle type explicitly labeled with the literal word TRUCK and a nonmissing persons-killed value.",
+  "filters": ["Crash date is in calendar years 2013-2025.", "At least one of vehicle_type_code1-5 contains TRUCK, case-insensitive.", "number_of_persons_killed is nonmissing."],
+  "years": "Complete calendar years 2013-2025, derived from crash_date.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_decisions": "The file spans 2012-07-01 through 2026-06-11, so exclude partial boundary years 2012 and 2026 and use 2013-2025. Before the truck filter, NULL/blank/unknown-style entries occurred in vehicle_type_code1-5 respectively in 33,275, 510,611, 1,986,478, 2,098,498, and 2,122,844 rows; keep crashes with any positive TRUCK label even when another position is missing, but do not count crashes with no positive label, so unknown labels can hide truck involvement. Three of 181,516 truck-labeled crashes in 2013-2025 had missing number_of_persons_killed; exclude those three from the denominator and fatal-crash count because the outcome is unknown.",
+  "limitations": "This is fatal crashes as a share of reported crashes with a literal TRUCK vehicle-type label, not a risk per trip/mile or proof of truck causation; unreported/unknown vehicle labels may omit truck involvement. Observed full-year bounds do not prove source completeness."
+}

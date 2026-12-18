@@ -1,0 +1,5 @@
+I’ll compare borough crash counts against borough resident populations for 2013–2025, while checking how this crash file’s coverage and borough values affect what can be concluded. I’ll save the plan, data checks, chart, plotted values, and final answer options under `./out`.
+The period contains full-year date coverage for every year from 2013 through 2025. However, 659,713 of 2,132,218 in-period crash records (about 30.9%) have no recorded borough, and the file contains no resident-population denominator. I’ll keep missing-borough records visible as their own group and report borough crash counts only as a supported alternative to the requested per-resident rate.
+ANSWER:
+1. The data cannot establish a per-resident rate; among crashes assigned to a named borough, Brooklyn had the most reports from 2013–2025 (473,801) ([chart](out/option_1.png), [values](out/values_1.csv)).
+2. The data cannot establish a per-resident leader; Brooklyn had the largest share among named boroughs in every year from 2013–2025 when each year’s borough counts are divided by that year’s total crash records ([chart](out/option_2.png), [values](out/values_2.csv)).

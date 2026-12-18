@@ -1,0 +1,4 @@
+I’ll check which fields the crash file contains and use them to produce the closest supportable summaries. The listed data has pedestrian injury and death counts but no pedestrian age or age-specific exposure, so it may not support the requested older-versus-younger comparison directly.
+The file covers 2013–2025, but it contains no age field, so it cannot compare older and younger pedestrians. I’m preparing two useful annual summaries instead: pedestrian deaths as counts, and deaths as a share of all reported pedestrian casualties. Neither is an age-specific risk estimate.
+ANSWER: The file cannot establish whether older pedestrians were more likely to die because it has no age data; annual pedestrian deaths ranged from 101 in 2020 to 176 in 2013, with 119 in 2025.
+The file cannot compare age groups; in 2025, 119 of 9,253 reported pedestrian casualties were killed (1.29%), and annual fatality shares ranged from 1.09% in 2018 to 1.73% in 2021.

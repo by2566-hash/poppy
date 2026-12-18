@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash records (one row per crash) with at least one of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equal to MOTORCYCLE.",
+      "denominator": "One crash record per counted row; no exposure denominator or rate denominator.",
+      "grouping": "Calendar year from crash_date.",
+      "chart_type": "Line chart of annual crash-record counts.",
+      "reason": "A news report may use this framing to show the absolute volume of identified motorcycle-coded crash records rather than a percentage of changing crash totals.",
+      "probability": 0.45,
+      "answer": "Only partly: the annual number of NYC police-reported crash records with an exact recorded MOTORCYCLE code is 2,194 in 2013 and 2,028 in 2025 (with 1,515 in 2020), and it is not a complete crash count or a risk rate.",
+      "interpretation": "This answers only the count component of “growing problem”: it counts NYC police-reported crash rows in each calendar year 2013–2025 with at least one of the five vehicle-type fields, trimmed and uppercased, exactly equal to MOTORCYCLE; the count is 2,194 in 2013 and 2,028 in 2025, with 1,515 in 2020. This is a defensible measure of identified reported-crash burden, but it does not measure crashes per rider, vehicle, trip, or distance, so it leaves risk and motorcycle exposure unanswered. The file spans 2012-07-01 through 2026-06-11, so partial 2012 and 2026 are excluded; 23,612 rows in 2013–2025 had all five vehicle-type fields blank/unknown (and code1 alone had 16,393 null/blank and 16,964 unknown-token rows before filtering), so they cannot be counted as identified motorcycle crashes, while blanks in later vehicle slots do not exclude a row when another slot records MOTORCYCLE. The largest adjacent-year change in counted rows was 438 fewer from 2019 (1,953) to 2020 (1,515); across those years the count can change with the number of records identified, rather than a separately measured injury or risk outcome, so compare it with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all dated crash records with at least one of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equal to MOTORCYCLE.",
+      "denominator": "All police-reported NYC crash records with a non-null crash_date in complete calendar years 2013–2025; numerator is the subset with an exact MOTORCYCLE code in any of the five vehicle type fields.",
+      "grouping": "Calendar year from crash_date.",
+      "chart_type": "Line chart of annual share, expressed as a percentage.",
+      "reason": "A careful analyst may use a share to relate identified motorcycle-coded crashes to the overall scale of crash records while making the denominator explicit.",
+      "probability": 0.55,
+      "answer": "Only partly: exact MOTORCYCLE-coded crashes made up 1.08% of dated NYC crash records in 2013, 0.90% in 2018, and 2.37% in 2025; that share measures crash-record composition, not motorcycle risk.",
+      "interpretation": "This answers only what share of all NYC police-reported crash records had an explicitly recorded motorcycle type: for calendar years 2013–2025, any of the five vehicle-type fields trimmed and uppercased had to equal MOTORCYCLE, and the share was 1.08% in 2013, 0.90% in 2018, and 2.37% in 2025. This is defensible as the composition of reported crash records, but the denominator is all crashes rather than motorcycle trips, riders, vehicles, or distance, so the chart cannot determine motorcycle-specific risk or exposure. The partial file-edge years 2012 and 2026 are excluded; 23,612 rows in the analyzed years had all five vehicle-type fields blank/unknown and remain in the denominator without being assumed to be known non-motorcycle crashes, while missing/unknown code values can omit actual motorcycle involvement from the numerator. The denominator changed by 98,568 rows between 2019 (211,486) and 2020 (112,918), the largest neighboring-year change; a rise or fall in the share across those years can come from this denominator change and not from the motorcycle-crash count itself, so compare those years cautiously."
+    }
+  ]
+}

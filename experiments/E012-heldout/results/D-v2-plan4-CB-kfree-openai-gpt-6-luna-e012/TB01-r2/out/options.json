@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported NYC crash rows in complete years 2013–2025 with at least one of five vehicle-type codes containing BUS after trimming and case normalization.",
+      "denominator": "Not applicable; count of crash rows.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "A direct annual crash count is the clearest way to answer whether more bus-involved crashes are being recorded.",
+      "probability": 0.55,
+      "answer": "Bus-listed crash reports fell from 6,585 in 2013 to 3,350 in 2025, after peaking at 7,441 in 2016.",
+      "interpretation": "For complete calendar years 2013–2025, this counts each police-reported NYC crash once when any of its five trimmed, case-normalized vehicle-type fields contains BUS; the chart peaks at 7,441 in 2016 and falls to 3,350 in 2025 from 6,585 in 2013. This directly answers whether the number of recorded crashes listing buses has risen, but it cannot measure crash risk per bus trip, mile, or fleet size. The check found 25,858 of 2,269,187 dated rows (1.14%) with all five vehicle slots blank, unknown, or no-letter-only; those rows cannot be counted as bus-positive and are disclosed, while none lacked a crash date. Partial 2012 and 2026 are excluded, and blank later vehicle slots do not exclude a row when another slot identifies a bus."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all police-reported NYC crash rows in complete years 2013–2025 identified as bus-involved (bus-identified rows divided by all dated crash rows).",
+      "denominator": "All police-reported crash rows dated in the same calendar year, including rows with blank or unknown vehicle-type fields.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "The annual share puts bus-identified crashes in the context of all reported NYC crashes.",
+      "probability": 0.3,
+      "answer": "Bus-identified crashes rose as a share of all reports from 3.23% in 2013 to 3.92% in 2025, with a 2.48% low in 2020.",
+      "interpretation": "For 2013–2025, each crash is bus-identified when BUS appears in any of its five trimmed, case-normalized vehicle-type fields, and the annual metric is that count divided by all dated NYC crash rows in the same complete calendar year; the share rises from 3.23% in 2013 to 3.92% in 2025. This answers whether bus-listed crashes make up a greater share of all reports, but not whether bus risk per trip or mile increased. The denominator changed most between 2019 and 2020, falling by 98,568 rows (from 211,486 to 112,918); across those years a rise or fall in the share can reflect this denominator change as well as bus-crash counts, so compare cautiously. The 25,858 rows (1.14% of 2,269,187 dated rows) with all five vehicle slots blank, unknown, or no-letter-only remain in the denominator but may conceal bus involvement; no rows lacked dates, and partial 2012 and 2026 are excluded."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of classifiable police-reported NYC crash rows in complete years 2013–2025 identified as bus-involved (bus-identified rows divided by rows with at least one informative vehicle-type code).",
+      "denominator": "Dated crash rows with at least one of the five vehicle-type fields containing a nonblank, non-unknown, alphabetic code.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "line chart",
+      "reason": "Restricting the denominator to rows with informative vehicle coding reduces dilution from crash reports that cannot be classified by vehicle type.",
+      "probability": 0.15,
+      "answer": "Among classifiable crash reports, the bus share rose from 3.27% in 2013 to 3.99% in 2025, after reaching 2.50% in 2020.",
+      "interpretation": "For complete years 2013–2025, a crash row is classifiable when at least one of its five vehicle-type fields has a nonblank, non-unknown alphabetic code; it is bus-identified when any field contains BUS after trimming and case normalization, and the chart divides those counts. This shows bus-listed crashes becoming a larger share of classifiable crash reports (3.27% in 2013 to 3.99% in 2025), but does not measure exposure-adjusted risk. The classifiable denominator fell by 98,269 rows between 2019 and 2020 (210,108 to 111,839), its largest neighboring-year change; a share rise or fall across those years can reflect denominator change and not only bus-crash counts, so compare cautiously. The 25,858 all-uninformative dated rows (1.14% of 2,269,187) are excluded because none has an informative vehicle code; later blank slots remain allowed when another slot is informative, no crash dates are missing, and partial 2012 and 2026 are excluded."
+    }
+  ]
+}

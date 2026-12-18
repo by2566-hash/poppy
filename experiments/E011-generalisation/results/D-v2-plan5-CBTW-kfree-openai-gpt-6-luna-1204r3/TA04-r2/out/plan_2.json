@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "stage": "initial plan before data check",
+  "can_answer": "partly: can show the share of police-reported crashes in which a Driver Inattention/Distraction factor was recorded, not the true prevalence of distraction",
+  "metric": "Percentage of all police-reported crashes with Driver Inattention/Distraction recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, counted once per crash",
+  "denominator": "All police-reported crash rows in each complete calendar year",
+  "population": "One row per police-reported NYC motor vehicle crash",
+  "filters": ["Crash date is within a complete calendar year represented in the file; partial edge years are to be excluded after date coverage check"],
+  "years": "All complete calendar years represented in crash_date, determined by the data check",
+  "grouping": "Calendar year of crash_date",
+  "columns_needed": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"],
+  "data_check_meaning_and_decisions": {
+    "coverage": "crash_date has no missing rows; the file covers 2012-07-01 through 2026-06-11. Exclude partial 2012 (100545 rows) and 2026 (36424 rows); use complete years 2013-2025.",
+    "factor_recording": "Across 2013-2025, missing/unknown/impossible-value shares are 32.60% for vehicle 1, 86.50% for vehicle 2, 99.50% for vehicle 3, 99.90% for vehicle 4, and 99.97% for vehicle 5. Vehicle 1's missing share changes from 45.04% in 2015 to 28.00% in 2016 and from 58.59% in 2013 to 21.76% in 2017. NULL, blank, Unspecified/other unknowns, and impossible codes 1 and 80 do not match the selected category.",
+    "decision": "Keep all crash rows, including rows with missing or invalid factor values, in the annual all-crash denominator; those rows cannot enter the recorded-distraction numerator. Count each crash once if any of the five factor fields matches the category. Retain all complete years and disclose the factor-recording shift and missingness, especially in fields 2-5."
+  },
+  "limitations": "This is the share of police-reported crashes with a specific recorded factor, not the prevalence of all distracted driving or actual driver behavior; missing and changing factor recording can alter the share. It has no traffic-exposure denominator.",
+  "final_plan": {
+    "can_answer": "partly: estimates the annual share of all police-reported crashes with the dataset's Driver Inattention/Distraction factor, not actual distracted-driving prevalence",
+    "metric": "Annual percentage of all crash rows in which any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Driver Inattention/Distraction (trimmed, case-insensitive exact label match), counting each crash once",
+    "denominator": "All police-reported NYC crash rows dated in that complete calendar year, including crashes with unavailable/invalid factor values",
+    "population": "All police-reported NYC motor vehicle crash rows with crash_date in 2013-2025",
+    "filters": ["Complete calendar years 2013-2025 only", "No factor completeness filter"],
+    "years": "2013-2025",
+    "grouping": "Calendar year of crash_date",
+    "columns_needed": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"],
+    "limitations": "A positive is only a police-reported Driver Inattention/Distraction label among all crashes; missing/invalid factors remain in the denominator and are not positives. Factor 1 recording changes sharply across years, other vehicle factor fields are mostly unavailable, other distraction-related labels are not included, and no traffic-exposure denominator is available."
+  }
+}

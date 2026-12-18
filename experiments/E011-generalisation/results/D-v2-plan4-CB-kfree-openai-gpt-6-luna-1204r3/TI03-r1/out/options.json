@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported crash rows",
+      "denominator": "Count of crash rows; this is not an exposure or risk denominator",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "A year-by-year crash count gives useful context on the volume of reported NYC crashes even though it cannot measure rain-related risk.",
+      "probability": 0.35,
+      "answer": "Annual reported NYC crashes rose from 203,742 in 2013 to a peak of 231,564 in 2018, then fell to 85,546 in 2025; these counts do not establish whether rain raised crash risk.",
+      "interpretation": "This option cannot determine whether rain raised risk; it plots the annual count of one-row-per-crash police-reported motor-vehicle crashes in NYC, grouped by crash calendar year for 2013–2025, and counts peak at 231,564 in 2018 before reaching 85,546 in 2025. Annual crash volume is a defensible descriptive baseline for the period, but not a risk rate. It leaves unanswered whether rain changes crash likelihood because no weather conditions or non-crash travel exposure are recorded. The check found 2,132,218 rows in range, 0 missing crash dates, and full observed date endpoints in each year, so none were dropped; the denominator/count fell by 98,568 from 211,486 in 2019 to 112,918 in 2020, so a change across those years can arise from the number of recorded rows rather than risk and warrants caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percent of all dated crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Pavement Slippery, case-insensitively after trimming whitespace",
+      "denominator": "All police-reported crash rows with a nonmissing crash_date in each calendar year; missing/unknown factor fields remain in the denominator and are not considered a positive report",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "Line chart",
+      "reason": "The reported Pavement Slippery factor is the closest available surface-condition measure, while its annual share adjusts for changes in total crash-row volume.",
+      "probability": 0.65,
+      "answer": "The share of crash rows with any reported “Pavement Slippery” factor ranged from 0.617% in 2023 to 1.402% in 2015 and was 0.787% in 2025; this proxy does not show whether rain raised risk.",
+      "interpretation": "This option cannot establish a rain effect; it charts by crash calendar year (2013–2025) the percent of all dated police-reported NYC motor-vehicle crash rows where any of the five contributing-factor fields explicitly equals “Pavement Slippery” after trimming whitespace and ignoring case, which ranges from 0.617% in 2023 to 1.402% in 2015 (0.787% in 2025). This is defensible as a limited reported-surface-condition proxy, but it does not measure observed rain or crash risk; rain-specific weather and non-crash travel exposure remain unanswered. The check found 2,132,218 rows across years whose observed date endpoints span each full calendar year and 0 missing crash dates; per factor field, missing/unknown/unspecified entries affected 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows respectively, and all rows stayed in the denominator with no explicit match counted as no documented positive unless another field matched. The denominator fell by 98,568 rows, from 211,486 in 2019 to 112,918 in 2020, so a share change across those years can reflect the denominator shift rather than a change in documented slippery-pavement crashes, and should be compared cautiously."
+    }
+  ]
+}

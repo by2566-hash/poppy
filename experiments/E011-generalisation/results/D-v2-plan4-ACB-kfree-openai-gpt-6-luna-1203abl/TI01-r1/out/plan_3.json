@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the crash file has no trip, distance, or vehicle-use exposure denominator and no verified private-ownership field, so it cannot compare fatality risk per taxi trip versus private-car trip; it can compare the share of recorded vehicle-group crash records with at least one person killed.",
+    "metric": "annual percentage of eligible crash records involving the vehicle group that report at least one person killed",
+    "denominator": "crash records involving the group with nonmissing number_of_persons_killed, with each crash row counted once per group",
+    "population": "police-reported NYC crashes dated 2013-01-01 through 2025-12-31, represented as nonexclusive group memberships: any vehicle_type_code1..5 equal to TAXI for taxi and any equal to PASSENGER VEHICLE for the passenger-car proxy, after trim/uppercase",
+    "filters": ["crash_date in 2013–2025 inclusive", "membership in either exact recorded vehicle-type group", "exclude rows with missing number_of_persons_killed from the metric denominator"],
+    "years": "calendar year from crash_date, 2013–2025 inclusive",
+    "grouping": "vehicle group: taxi-involved vs PASSENGER VEHICLE-involved (recorded passenger-vehicle category, a proxy rather than verified private ownership); groups may overlap"
+  },
+  "data_check_interpretation": {
+    "findings": "The file has 2,132,218 rows over 2013–2025, and each requested year has observed dates from January 1 through December 31. The initial exact PASSENGER VEHICLE code has no matching rows in 2017–2025, while SEDAN and STATION WAGON/SPORT UTILITY VEHICLE are recorded throughout those years. Missing/unknown entries in vehicle_type_code1..5 number 33,360, 511,105, 1,986,491, 2,098,501, and 2,122,845; OTHER appears 20,257, 19,141, 915, 172, and 45 times in slots 1–5. There are 292,257 rows with neither a target type code and 71,617 rows matching both groups. number_of_persons_killed is missing in 36 of the period's rows, including 4 taxi-group records and 21 passenger-car-type-group records (some overlap may apply). No allowed-code dictionary is supplied, so other free-text values cannot reliably be labeled impossible.",
+    "change_and_decisions": "Expanded the passenger-car proxy to exact recorded PASSENGER VEHICLE, SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, or CONVERTIBLE in any vehicle slot because the initial code is absent from 2017 onward. Keep any record with at least one target type even if other slots are blank/unknown; exclude the 292,257 rows with neither group, retain overlapping membership in both groups, and leave OTHER and nonmatching free-text values outside the target groups. Exclude records with missing number_of_persons_killed from the share denominator; this removes 4 taxi-group and 21 passenger-car-type-group rows. No calendar year is partial by observed date coverage."
+  },
+  "final_plan": {
+    "answerability": "partly: the data cannot estimate the chance of death per taxi trip versus per private-car trip because it has no trips, distance, or exposure denominator and does not verify private ownership. It can compare the share of reported crash records involving each recorded vehicle group that have at least one reported person killed.",
+    "metric": "annual percentage of eligible crash records involving the vehicle group with at least one reported person killed (number_of_persons_killed > 0)",
+    "denominator": "crash records involving the group with nonmissing number_of_persons_killed, with each crash row counted once per group",
+    "population": "police-reported NYC crash records dated 2013-01-01 through 2025-12-31; taxi-involved if any of vehicle_type_code1..5 equals TAXI after trim/uppercase; passenger-car-type-involved if any slot equals PASSENGER VEHICLE, SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, or CONVERTIBLE after trim/uppercase; a crash may be in both groups",
+    "filters": ["date from 2013-01-01 inclusive to 2026-01-01 exclusive", "include a group membership only when at least one exact target code appears in any vehicle-type slot", "exclude group records missing number_of_persons_killed from the share denominator"],
+    "years": "calendar year of crash_date, 2013–2025 inclusive",
+    "grouping": "nonexclusive taxi-involved and recorded passenger-car-type-involved crash groups; passenger-car type is a proxy, not verified private ownership",
+    "limitations": "No trips, trip distance, or vehicle-use exposure is available, so the metric is not a per-trip fatality rate and cannot answer which trip mode is safer. Vehicle codes describe type, not private ownership; the grouping spans a code-vocabulary transition and may overlap, and no allowed-code dictionary is supplied to identify every impossible free-text value. The comparison excludes 292,257 rows without either target vehicle code and excludes 4 taxi-group and 21 passenger-car-type-group rows with missing killed counts. All calendar years are present in full based on observed minimum and maximum crash dates."
+  }
+}

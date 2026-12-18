@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crash rows by recorded on_street_name",
+      "denominator": "Number of crash rows (one row per police-reported crash); no exposure denominator",
+      "grouping": "Recorded on_street_name, one group per usable street name",
+      "chart_type": "Horizontal bar chart, top 15 street names with ties at the cutoff included",
+      "reason": "A raw crash count is the clearest answer if ‘most dangerous’ means where police records document the most crashes.",
+      "probability": 0.4,
+      "answer": "For complete years 2013–2025, Broadway leads the named-street Manhattan crash counts with 7,799 reported crashes, followed by 2 Avenue (7,052) and 3 Avenue (5,010); these are counts, not exposure-adjusted risks.",
+      "interpretation": "This framing answers which named Manhattan streets have the greatest observed crash burden by counting one police-reported crash row per recorded on_street_name for complete calendar years 2013–2025; Broadway leads with 7,799, followed by 2 Avenue with 7,052 and 3 Avenue with 5,010. The cumulative row-count ranking is a defensible measure of reported crash burden, but it leaves severity and per-trip or per-mile danger unanswered because traffic and street-user exposure are not recorded. The check found that 2012 and 2026 are partial (coverage runs 2012-07-01 through 2026-06-11) and excludes them; it also excludes 69,575 of 322,466 Manhattan candidate rows (21.6%) with missing, unknown, or placeholder street names, while 659,713 plan-year rows with missing, unknown, or invalid borough values do not pass the Manhattan filter. Usable-street crash rows fell most between neighboring complete years 2015 and 2016, from 42,052 to 27,892 (−14,160); across those years a change in an annual measure can reflect this change in the number of rows rather than a change in risk, so annual comparisons need that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of reported number_of_persons_injured by recorded on_street_name",
+      "denominator": "No exposure denominator; sum of reported injured-person counts across eligible crash rows",
+      "grouping": "Recorded on_street_name, one group per usable street name",
+      "chart_type": "Horizontal bar chart, top 15 street names",
+      "reason": "Summed injuries emphasize the human harm reported in crashes rather than treating every crash as equally consequential.",
+      "probability": 0.4,
+      "answer": "Across complete years 2013–2025, Broadway has the largest reported injury total (2,336 people), followed by 2 Avenue (1,673) and 1 Avenue (1,319), among Manhattan crashes with usable street names.",
+      "interpretation": "This framing answers which recorded Manhattan streets have the greatest total reported injury burden by summing number_of_persons_injured, including reported zero-injury crashes, by usable on_street_name for complete calendar years 2013–2025; Broadway leads with 2,336, followed by 2 Avenue with 1,673 and 1 Avenue with 1,319. A sum of injured people is a defensible absolute-harm measure, but it leaves crash frequency as a separate measure and cannot establish exposure-adjusted injury risk or distinguish street segments. The check excludes partial 2012 and 2026, 69,575 of 322,466 Manhattan candidate rows (21.6%) with unusable street names, and 2 otherwise eligible rows missing number_of_persons_injured; 659,713 plan-year rows with missing, unknown, or invalid borough values also fail the Manhattan filter. These decisions mean the plotted sums include only reported injury counts from named-street Manhattan crashes and omit missing values rather than imputing them; no traffic or street-user exposure denominator is available."
+    },
+    {
+      "id": 3,
+      "metric": "Sum of reported number_of_persons_killed by recorded on_street_name",
+      "denominator": "No exposure denominator; sum of reported killed-person counts across eligible crash rows",
+      "grouping": "Recorded on_street_name, one group per usable street name",
+      "chart_type": "Horizontal bar chart, top 15 street names with ties at the cutoff included",
+      "reason": "Fatalities are the most severe recorded outcome and show where the largest reported death toll occurred.",
+      "probability": 0.2,
+      "answer": "For complete years 2013–2025, 3 Avenue has the highest reported death total at 14 people; 1 Avenue, 8 Avenue, and Broadway follow tied at 11 each.",
+      "interpretation": "This framing answers where the largest reported fatality burden occurred by summing number_of_persons_killed, including reported zero-fatality crashes, by usable recorded on_street_name for Manhattan in complete calendar years 2013–2025; 3 Avenue leads with 14, while 1 Avenue, 8 Avenue, and Broadway each have 11. Fatality totals are a defensible severity-focused measure, but they leave overall crash frequency and exposure-adjusted fatality risk unanswered. The check excludes partial 2012 and 2026, 69,575 of 322,466 Manhattan candidate rows (21.6%) with unusable street names, and 1 otherwise eligible row missing number_of_persons_killed; 659,713 plan-year rows with missing, unknown, or invalid borough values also fail the Manhattan filter. The resulting sum represents known reported deaths for named-street Manhattan crashes only, retains reported zeros, and is not adjusted for traffic or street-user exposure."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify the ZIP with the most recorded crashes, but not the ZIP with the greatest crash risk or burden relative to population or traffic exposure",
+    "metric": "number of police-reported crashes",
+    "denominator": "none; absolute crash count",
+    "population": "police-reported motor vehicle crashes in the file",
+    "filters": ["all crash records regardless of outcome", "initially intended to rank only well-formed five-digit ZIP codes excluding 00000 and 99999"],
+    "years": "all calendar years represented by crash_date",
+    "grouping": "ZIP code",
+    "data_check_decisions": null,
+    "limitations": null
+  },
+  "data_check": {
+    "population_and_years": "2,269,187 crash rows, with no missing crash dates; observed 2012-07-01 through 2026-06-11. 2012 (100,545 rows) and 2026 (36,424 rows) are partial calendar years; other represented years have observed Jan 1-Dec 31 spans.",
+    "zip_code": "691,703 rows (30.48%) have a missing, unknown, or otherwise unusable ZIP; this includes 42 non-NULL malformed ZIP values. No 00000 or 99999 placeholders were found.",
+    "decision": "Keep all crash rows and show missing/unusable ZIP as a separate group; rank the five-digit ZIP groups separately. This changes the initial exclusion rule so records without an assignable ZIP are retained transparently.",
+    "limitations": "Counts are absolute police-reported crash totals, not exposure-adjusted risk. ZIP assignment is assessed by five-digit format only, not validated against an external NYC ZIP directory. Nearly one-third of rows lack a usable ZIP. The earliest and latest calendar years are partial."
+  },
+  "final_plan": {
+    "can_answer": "partly: answers which well-formed recorded ZIP has the largest absolute count of police-reported crashes; cannot establish the greatest crash risk or exposure-adjusted problem",
+    "metric": "number of police-reported crash records",
+    "denominator": "none; absolute count",
+    "population": "all police-reported motor vehicle crash rows dated 2012-07-01 through 2026-06-11, with records lacking a usable ZIP retained in a separate group",
+    "filters": ["none on crash outcome", "a usable ZIP is a five-digit digit-only value other than 00000 or 99999; all other values are grouped as ZIP missing/invalid"],
+    "years": "all observed dates, July 1 2012 through June 11 2026; partial 2012 and 2026 retained",
+    "grouping": "five-digit ZIP code, with a separate ZIP missing/invalid group",
+    "limitations": "Absolute reported counts do not adjust for population or traffic exposure. 691,703 of 2,269,187 rows (30.48%) have missing/unknown/unusable ZIP information, including 42 malformed non-NULL values; these are retained as a separate group and not ranked as a ZIP. ZIP codes are checked for five-digit format but not validated against an external NYC ZIP directory. 2012 and 2026 are partial years."
+  }
+}

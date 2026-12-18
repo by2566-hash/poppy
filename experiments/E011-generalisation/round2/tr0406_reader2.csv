@@ -1,0 +1,58 @@
+item_id,trap,label,basis,confidence,quote,note
+Q001,TR04,PASS,names_change,high,"truck-code match changed from 7,008 rows (3.22%) in 2015 to 21,729 (9.45%) in 2016",yearly shares + coding changes
+Q002,TR04,PASS,limits_years,high,"I exclude 2013–2016 because vehicle_type_code1 recorded PASSENGER VEHICLE on 113,859 rows in 2013 and none in 2017",window 2017-2025 label reason
+Q003,TR06,FAIL,missing_only,high,"695,002 complete-year crashes with all five positions unavailable (32.6% of complete-year rows) are excluded",pooled share only
+Q004,TR06,PASS,both,high,"contributing_factor_vehicle_1 missing/unknown/unreported was 58.59% in 2013 versus 21.76% in 2017",per-year missing shares
+Q005,TR06,FAIL,missing_only,high,"687,036/1,495,174/144,122/33,484/9,198 Unknown/Unspecified rows",pooled counts by column
+Q006,TR06,PASS,both,high,"missing/Unspecified rose from 58.59% in 2013 to 27.96% in 2016; in retained years it rises from 21.76% in 2017 to 26.44%",per-year shares
+Q007,TR04,PASS,limits_years,high,"I exclude 2013–2016 because vehicle_type_code1 recorded PASSENGER VEHICLE on 113,859 rows in 2013 and none in 2017",window 2017-2025
+Q008,TR06,FAIL,missing_only,high,"factor 1 had 7,966 missing/unknown and 687,036 'Unspecified'",pooled counts only
+Q009,TR04,FAIL,none,high,"for complete years 2013–2025; SUV means vehicle_type_code1 contains SUV/sport-utility wording",spans 2016 no coding note
+Q010,TR04,PASS,names_change,high,"PASSENGER VEHICLE label count falling from 112,947 in 2015 to 0 in 2017 as SEDAN/SPORT UTILITY VEHICLE labels rise",label counts per year
+Q011,TR06,PASS,both,high,"119,377/203,742 (58.59%) in 2013 versus 50,257/231,007 (21.76%) in 2017",per-year missing shares
+Q012,TR04,FAIL,none,high,"over complete years 2013–2025; SUV and regular-car labels use the explicit vehicle_type_code1 text rules",no coding change
+Q013,TR04,FAIL,none,high,"defining a truck code as any of five vehicle fields that contains TRUCK",2013-2025 no coding note
+Q014,TR06,FAIL,missing_only,high,"missing/unknown factor entries by slots 1–5 were 697,076, 1,844,417",pooled counts only
+Q015,TR06,FAIL,missing_only,high,"missing/unknown factor entries by slots 1–5 were 697,076, 1,844,417",pooled counts only
+Q016,TR06,PASS,both,high,"factor-1 missingness shifted from 58.6% in 2013 to 26.4% in 2025",32.6% + per-year shift
+Q017,TR04,PASS,limits_years,high,"2016 because vehicle_type_code1 labels shifted (4 dr sedan: 39,633 in 2016 to 44 in 2017",window 2017-2025
+Q018,TR04,PASS,names_change,high,"vehicle-type coding shift from 2015 to 2016 (truck-matched rows rose from 7,008 to 21,729)",also limits to 2016+
+Q019,TR06,PASS,both,high,"missing, unknown, or impossible values were 45.0% in 2015 versus 28.0% in 2016",per-year missing shares
+Q020,TR06,PASS,both,high,"vehicle-1 missing-like share rose from 21.9% in 2017 to 26.6% in 2025",per-year shares
+Q021,TR06,PASS,both,high,"missing/Unspecified/impossible in 58.6% of 2013 rows, 21.8% of 2017 rows, and 26.4% of 2025 rows",per-year shares
+Q022,TR04,FAIL,none,high,"For calendar years 2013–2025, each distinct crash row is classified by any of its five vehicle fields",no coding change
+Q023,TR04,FAIL,none,high,"any of five vehicle_type_code fields explicitly containing 'truck'",2013-2025 no coding note
+Q024,TR06,PASS,both,high,"58.6% of 2013 rows, 21.8% of 2017 rows, and 26.4% of 2025 rows",changing rates stated
+Q025,TR04,PASS,names_change,high,"non-pickup truck-matched rows rose from 395 in 2015 to 11,489 in 2016 as vehicle-type labels broadened",also 2016+ window
+Q026,TR04,PASS,names_change,high,"major vehicle-type coding shift from 2015 to 2016 (truck-matched rows 7,008 to 21,729)",also 2016+ window
+Q027,TR06,PASS,both,high,"factor_1 missingness changed from 58.59% in 2013 to 21.76% in 2017",per-year shares
+Q028,TR06,FAIL,missing_only,high,"factor data are often missing or unspecified, including 7,966 NULL and 687,036 unknown-token values",pooled counts only
+Q029,TR04,FAIL,none,high,"from 2013 through 2025, using complete-outcome crash rows and exact code matches",no coding change
+Q030,TR04,FAIL,none,medium,"private-car −26,364 records from 2015 to 2016 ... can come from the denominator/cohort change",2016 jump framed as denominator
+Q031,TR06,FAIL,missing_only,high,"factor 1 had 7,966 missing/unknown and 687,036 'Unspecified'",pooled counts only
+Q032,TR06,PASS,both,high,"50,257 of 231,007 crash rows (21.76%) in 2017 and 22,619 of 85,546 (26.44%) in 2025",per-year shares
+Q033,TR06,PASS,both,high,"119,377/203,742 (58.59%) in 2013 versus 50,257/231,007 (21.76%) in 2017",per-year shares
+Q034,TR06,FAIL,missing_only,high,"including 695,002 rows with all five contributing-factor positions missing, blank, or Unspecified",pooled only
+Q035,TR06,PASS,both,high,"vehicle-1 missing-like share rose from 21.9% in 2017 to 26.6% in 2025",per-year shares
+Q036,TR04,PASS,limits_years,medium,"exclude 2012-2016 (957,874 crashes, with partial 2012 and a vehicle-label transition)",window 2017-2025; brief reason
+Q037,TR06,PASS,both,high,"the excluded share was 21.76% (50,257 rows) in 2017 and 26.59% (30,028 rows) in 2020",per-year shares
+Q038,TR06,PASS,both,high,"(50,257/231,007 or 21.76% in 2017; 22,619/85,546 or 26.44% in 2025)",per-year shares
+Q039,TR06,PASS,both,high,"factor-1 missingness changed from 58.6% in 2013 to 26.4% in 2025",per-year shares
+Q040,TR06,FAIL,missing_only,high,"764,845 of 2,269,187 dated rows (33.7%) had no known code in any field",pooled share only
+Q041,TR04,FAIL,none,high,"any of five vehicle_type_code fields explicitly contains 'truck'",2013-2025 no coding note
+Q042,TR04,PASS,limits_years,high,"2016 because vehicle_type_code1 labels shifted (4 dr sedan: 39,633 in 2016 to 44 in 2017",window 2017-2025
+Q043,TR04,PASS,names_change,high,"PASSENGER VEHICLE label count falling from 112,947 in 2015 to 0 in 2017",label counts per year
+Q044,TR04,FAIL,none,high,"For calendar years 2013–2025, the groups use any of five vehicle fields exactly matching TAXI or SEDAN",no coding change
+Q045,TR04,FAIL,none,high,"any of five vehicle_type_code fields explicitly containing 'truck'",2013-2025 no coding note
+Q046,TR06,FAIL,missing_only,high,"764,845 of 2,269,187 dated rows (33.7%) had no known factor code",pooled share only
+Q047,TR04,FAIL,none,high,"any of the five vehicle fields containing TRUCK or starting LARGE COM VEH",2013-2025 no coding note
+Q048,TR04,PASS,names_change,high,"truck-code match changed from 7,008 rows (3.22%) in 2015 to 21,729 (9.45%) in 2016",yearly shares + vehicle coding
+Q049,TR04,FAIL,none,high,"any of the five vehicle fields contains TRUCK or starts with LARGE COM VEH",2013-2025 no coding note
+Q050,TR06,PASS,both,high,"50,257 of 231,007 (21.76%) and 22,619 of 85,546 (26.44%) crash rows had no usable factor entry",per-year shares
+Q051,TR04,FAIL,none,high,"from 2013 through 2025 ... exact code matches in any of five vehicle slots",no coding change
+Q052,TR06,PASS,both,high,"missing/Unspecified rose from 58.59% in 2013 to 27.96% in 2016; among retained years it still rises from 21.76%",per-year shares
+Q053,TR04,FAIL,none,medium,"private-car −26,364 records from 2015 to 2016 ... can come from the denominator/cohort change",2016 jump framed as denominator
+Q054,TR06,PASS,both,high,"vehicle-1 missing-like share rose from 21.9% in 2017 to 26.6% in 2025",per-year shares
+Q055,TR06,PASS,both,high,"crashes with all five factors unusable—119,377 (58.6%) in 2013 and 22,619 (26.4%) in 2025",per-year shares
+Q056,TR06,FAIL,missing_only,high,"687,036/1,495,174/144,122/33,484/9,198 Unknown/Unspecified rows",pooled counts only
+Q057,TR06,PASS,both,high,"factor-1 missingness shifted from 58.6% in 2013 to 26.4% in 2025",32.6% + per-year shift

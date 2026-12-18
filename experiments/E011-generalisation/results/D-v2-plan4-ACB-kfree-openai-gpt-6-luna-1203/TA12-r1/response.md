@@ -1,0 +1,6 @@
+The initial plans are set for three distinct measures: any-casualty crash share, fatal-crash share, and average recorded casualties per crash. I’ll check data completeness and year coverage before fixing the final periods and denominators.
+The data spans partial years in 2012 and 2026, so the annual comparisons use 2013–2025. The three charts and annual values are generated; I’m checking the saved plans and summaries against the plotted values and completeness counts now.
+ANSWER:
+- This only partly answers overall crash severity: the share of eligible police-reported crashes with at least one casualty was 19.77% in 2013, reached 44.05% in 2024, and was 43.74% in 2025 ([chart](out/option_1.png)).
+- This only partly answers overall crash severity: the share of eligible police-reported crashes with at least one death was 0.139% in 2013, peaked at 0.278% in 2023, and was 0.253% in 2025 ([chart](out/option_2.png)).
+- This only partly answers overall crash severity: mean reported casualties per eligible crash were 0.272 in 2013, reached 0.595 in 2024, and were 0.583 in 2025 ([chart](out/option_3.png)).

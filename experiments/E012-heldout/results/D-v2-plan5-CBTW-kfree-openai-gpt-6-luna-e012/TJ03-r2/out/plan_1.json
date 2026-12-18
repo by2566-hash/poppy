@@ -1,0 +1,12 @@
+{
+  "status": "partly",
+  "answerability": "This file can show New York City traffic-death totals from 2013 through 2025, but cannot compare NYC's decline with other large US cities because it contains NYC crashes only.",
+  "metric": "Annual number of persons killed in NYC police-reported motor vehicle crashes, summed from number_of_persons_killed.",
+  "denominator": "None; this is an annual total, not a rate.",
+  "population": "All 2,132,218 police-reported NYC motor vehicle crash rows with a valid crash_date in calendar years 2013–2025; each row contributes its recorded persons-killed count when present.",
+  "filters": ["Valid crash_date from 2013-01-01 through 2025-12-31"],
+  "years": "2013–2025 inclusive; all years have observed crash_date coverage from January 1 through December 31 in the file.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_effects_and_decisions": "There are no NULL crash dates and no impossible dates in this DATE-typed field. Each year, including 2025, has records dated January 1 through December 31, so retain all years as full calendar years. number_of_persons_killed is NULL on 36 of 2,132,218 rows (0.0017% overall; concentrated in 2016: 2, 2017: 16, 2018: 14, 2020: 1, 2025: 3). Keep all crash rows in the population and disclose that NULL death counts contribute no known death to the sum; no imputation is made. The grouping field is a typed date and the check finds no year-coverage gap.",
+  "limitations": "NYC-only records cannot establish whether deaths fell faster than in other large US cities. The annual total is a sum of recorded persons-killed values; 36 crash rows have an unknown (NULL) value and are not imputed. The file covers all calendar days in 2013–2025 based on the observed date range for each year."
+}

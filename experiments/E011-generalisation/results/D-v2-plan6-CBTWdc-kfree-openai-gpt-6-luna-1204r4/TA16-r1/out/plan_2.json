@@ -1,0 +1,16 @@
+{
+  "status": "final",
+  "can_answer": "partly: the file records police-reported crashes and contributing factors, so it can show the share tagged with an alcohol-involvement factor, but it cannot establish that alcohol caused every such crash or capture unreported crashes.",
+  "metric": "Annual percentage of all crash rows with Alcohol Involvement recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+  "denominator": "All police-reported crash rows in the calendar year; numerator counts each row once if any of the five contributing-factor columns exactly equals Alcohol Involvement.",
+  "population": "All police-reported NYC motor-vehicle crash rows with a crash_date in a calendar year.",
+  "filters": ["Include complete calendar years 2013 through 2025 only; exclude the partial 2012 and 2026 calendar years.", "Alcohol-tagged means at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Alcohol Involvement; do not infer alcohol involvement from other values."],
+  "years": "2013 through 2025 inclusive (complete calendar years).",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_decisions": [
+    "Exclude 2012 (100,545 rows; 2012-07-01 through 2012-12-31) and 2026 (36,424 rows; 2026-01-01 through 2026-06-11), since both are partial calendar years; retain all rows from complete years 2013-2025.",
+    "Retain rows with NULL or Unspecified contributing factors; do not treat them as alcohol-involved unless another factor slot exactly states Alcohol Involvement. This estimates documented alcohol tags and can miss involvement where factors were not specified.",
+    "Retain non-alcohol, unexpected categories such as numeric-coded factor values and the spelling Illnes, without recoding them; flag the 2016 numeric-coded entries as evidence of inconsistent factor recording."
+  ],
+  "limitations": "The dataset captures police-reported crashes only and does not establish alcohol causation. Contributing-factor values are frequently NULL/Unspecified, especially in slots 2-5, and factor 1 completeness changes sharply across years; exact-label shares can therefore understate alcohol-involved crashes and temporal changes may partly reflect recording. In 2016, unexpected numeric-coded factor values appear (including 80 and 1), and Illnes appears as a misspelling in later years. The analysis excludes partial 2012 and 2026 and describes only complete years 2013-2025."
+}

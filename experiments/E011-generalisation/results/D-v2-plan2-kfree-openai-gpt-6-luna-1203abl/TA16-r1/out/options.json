@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the substring alcohol, case-insensitively",
+      "denominator": "Not applicable; count of qualifying crash rows",
+      "grouping": "Calendar year, complete years 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may choose the absolute number to assess the yearly volume of police-reported crashes explicitly tagged with alcohol.",
+      "probability": 0.45,
+      "answer": "Explicitly alcohol-tagged crash counts did not fall between the complete-year endpoints: they rose 7.0% from 1,593 in 2013 to 1,705 in 2025, though 2025 was 38.4% below the 2016 peak of 2,769.",
+      "interpretation": "For all police-reported NYC motor vehicle crash rows in complete calendar years 2013-2025, this count includes each row when any of its five contributing_factor_vehicle fields contains the substring alcohol, case-insensitively; the series rose from 1,593 tagged crashes in 2013 to 1,705 in 2025 (+7.0%), though 2025 was below the 2016 peak of 2,769. An annual count is a defensible measure of absolute recorded tagged crashes, but it does not normalize for total crash volume, and police-reported factor tags neither establish alcohol causation nor capture every crash involving alcohol. The final plan excludes partial 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11) to compare full years; it retains rows with missing or unknown factor values and 111, 27, and 4 unexpected numeric-code entries in factor fields 1-3, counting such rows only when some field explicitly mentions alcohol; 695,099 of 2,132,218 rows (32.6%) have no usable value in any factor field. These gaps mean this chart describes changes in explicit recorded tags, not all alcohol-related crashing."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains the substring alcohol, case-insensitively",
+      "denominator": "All police-reported NYC motor vehicle crash rows dated in the same complete calendar year from 2013 through 2025, including rows with factor fields missing or unknown",
+      "grouping": "Calendar year, complete years 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may choose the annual share to account for changes in the number of police-reported crashes when assessing how common explicit alcohol tags are among recorded crashes.",
+      "probability": 0.55,
+      "answer": "The share of crashes explicitly tagged with alcohol did not fall between the complete-year endpoints: it rose from 0.78% in 2013 to 1.99% in 2025, after peaking at 2.03% in 2024.",
+      "interpretation": "For all police-reported NYC motor vehicle crash rows in complete calendar years 2013-2025, the numerator counts each row when any of its five contributing_factor_vehicle fields contains the substring alcohol, case-insensitively, and the denominator is all reported crash rows in that same year; the share rose from 0.78% in 2013 to 1.99% in 2025 (+1.21 percentage points), with a slight dip from 2.03% in 2024. This share is defensible because it relates tagged crashes to the annual total, which changed substantially, but the reported factor fields do not establish causation and shifts in reporting or coding can affect the trend. The final plan excludes partial 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11), and keeps rows with missing/unknown factor values and 111, 27, and 4 unexpected numeric-code entries in factor fields 1-3 in the denominator; 695,099 of 2,132,218 rows (32.6%) have no usable value in any factor field and count in the numerator only if another field explicitly mentions alcohol. Thus the chart shows the share of crashes explicitly tagged in these records, not the prevalence of all crashes involving alcohol."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual total of non-NULL number_of_persons_injured plus non-NULL number_of_persons_killed across crashes.",
+      "denominator": "None; annual aggregate count of reported injured and killed people.",
+      "grouping": "Calendar year derived from crash_date, for 2013-2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "An annual aggregate of reported human harms is a defensible non-monetary proxy for the overall harm burden of crashes.",
+      "probability": 0.55,
+      "answer": "Reported injured-plus-killed counts fell from 55,425 in 2013 to 49,863 in 2025, but this file cannot show whether crashes became more costly in dollars.",
+      "interpretation": "For calendar years 2013–2025, the chart sums the non-NULL persons-injured and persons-killed counts over all police-reported crashes and shows 55,425 in 2013 versus 49,863 in 2025, a decrease of 5,562. This is a defensible annual human-harm burden proxy, but the file has no dollar costs and the combined count does not assign different monetary weights to injury and death. The check found 0 missing dates across 2,269,187 source rows and full January–December observed spans in each year; of 2,132,218 in-range crashes, injury values are missing in 18 rows and death values in 36, so no crash rows were dropped and unknown components were omitted from their separate sums. Crash volume itself fell by 98,568 between 2019 and 2020, so annual-total changes can also reflect the number of crash rows rather than a change in per-crash harm."
+    },
+    {
+      "id": 2,
+      "metric": "100 times the sum of non-NULL people injured and non-NULL people killed divided by the number of in-range crashes in that year.",
+      "denominator": "All police-reported NYC motor vehicle crashes with a crash_date in the same calendar year; display per 100 crashes.",
+      "grouping": "Calendar year derived from crash_date, for 2013-2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "Normalizing reported injury and death counts by crash rows provides a defensible per-crash harm proxy that is not determined solely by annual crash volume.",
+      "probability": 0.45,
+      "answer": "Reported injury-and-death counts rose from 27.20 to 58.29 per 100 crashes between 2013 and 2025, but monetary cost is not measured in this file.",
+      "interpretation": "For each calendar year from 2013 through 2025, the chart divides the available sum of persons injured and persons killed by all crash rows and expresses it per 100 crashes; the rate rises from 27.20 in 2013 to 58.29 in 2025. This is a defensible per-crash human-harm proxy, but it leaves dollar cost unanswered because the file has no cost amounts and does not value injury severity. The check found 0 missing dates across 2,269,187 source rows and full January–December observed spans in each year; injury values are missing in 18 of 2,132,218 in-range crashes and death values in 36, so all crashes remain in the denominator while unknown components are omitted from the numerator. The denominator fell from 211,486 in 2019 to 112,918 in 2020, down 98,568 (the largest neighboring-year change in the check); across those years a rise or fall in the rate can come from this denominator change and not the outcome count, so compare across them with caution."
+    }
+  ]
+}

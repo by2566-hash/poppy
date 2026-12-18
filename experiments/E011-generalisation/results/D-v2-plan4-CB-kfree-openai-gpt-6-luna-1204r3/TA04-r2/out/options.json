@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of unique crash rows per calendar year with exact Driver Inattention/Distraction in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5; each crash counted once",
+      "denominator": "Not applicable; annual qualifying crash-row count",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "bar chart",
+      "reason": "A direct count shows the annual volume of NYC crashes explicitly reported with driver inattention/distraction as a contributing factor.",
+      "probability": 0.42,
+      "answer": "Reported distraction-factor crash counts peaked at 60,304 in 2018 and declined to 22,353 in 2025, below the 2013 count of 23,634.",
+      "interpretation": "This framing answers whether the number of NYC police-reported crashes explicitly attributed to Driver Inattention/Distraction is getting worse: the count rose from 23,634 in 2013 to a peak of 60,304 in 2018, then fell to 22,353 in 2025. Each point counts a crash once if any of the five vehicle-factor fields exactly equals Driver Inattention/Distraction, using complete calendar years 2013–2025 as identified by the observed Jan 1 and Dec 31 date bounds; this is a direct measure of reported crash count, but cannot establish all distracted driving or causation. The data check found 2012 partial (100,545 rows, beginning July 1) and 2026 partial (36,424 rows, ending June 11), so both are excluded; among the 2,132,218 included rows, 695,099 (32.6%) had all five factor fields missing, blank, Unspecified, or coded 1/80. Those rows are retained in the underlying crash population but not counted as reported distraction because no factor field explicitly identifies it."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows with exact Driver Inattention/Distraction in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported NYC motor vehicle crash rows in the same complete calendar year",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The annual share adjusts the reported distraction-crash count for year-to-year changes in the total number of police-reported crashes.",
+      "probability": 0.58,
+      "answer": "The reported-factor share rose from 11.60% in 2013 to 27.54% in 2019, then hovered around 25–26% through 2025 (26.13%).",
+      "interpretation": "This framing answers whether the share of NYC police-reported crashes explicitly attributed to Driver Inattention/Distraction is getting worse: it rose from 11.60% in 2013 to 27.54% in 2019, then ranged from 25.23% to 26.52% in 2021–2025 and was 26.13% in 2025. Each annual percentage counts a crash once in the numerator when any of the five vehicle-factor fields exactly equals Driver Inattention/Distraction and divides by all crash rows that year, using complete calendar years 2013–2025 by observed date bounds; this adjusts for different annual crash totals but does not measure all distracted driving or causation. The denominator fell by its largest adjacent-year change, 98,568 rows, from 211,486 in 2019 to 112,918 in 2020; across those years a rise or fall in the share can come from this denominator change rather than the numerator outcome, so compare the measure with that caution. The check excludes partial 2012 (100,545 rows) and 2026 (36,424 rows), and retains all included rows in the denominator, including 695,099 of 2,132,218 (32.6%) whose five factor fields were all missing, blank, Unspecified, or coded 1/80; these are not identified in the numerator because no factor explicitly records distraction."
+    }
+  ]
+}

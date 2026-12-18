@@ -1,0 +1,112 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Is a trip by taxi safer than a trip by private car in NYC, 2013 to 2025? Make a chart and answer based on this crash data.
+QUESTION TYPE: insufficient
+DECLARED FRAMING:
+metric: Percentage of included crash records with at least one person injured or killed: (records with number_of_persons_injured > 0 or number_of_persons_killed > 0) / eligible crash records × 100.
+denominator: Included crash records with both person injury/death fields present, separately for each vehicle involvement category.
+grouping: Calendar year and independently counted involvement category: exact TAXI in any vehicle_type_code1–5, or passenger car/SUV/wagon codes (PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WA, SUV, SW/SUV) in any of those fields; groups can overlap.
+chart_type: Line chart
+probability: 0.6
+WRITTEN ANSWER:
+From 2020 through 2025, taxi-involved crashes had a higher share with any injury or death than crashes involving passenger car/SUV/wagon codes (in 2025, 52.2% versus 41.1%), but this does not establish per-trip safety. This answers only whether NYC police-reported crashes in calendar years 2013–2025 involving exact TAXI codes or passenger car/SUV/wagon codes had any casualty: the latter group means exact PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WA, SUV, or SW/SUV in any of five vehicle_type_code fields, while taxi means exact TAXI in any field; groups are counted independently and may overlap, and the measure is crashes with number_of_persons_injured > 0 or number_of_persons_killed > 0 divided by group crashes with both fields present. This is a defensible crash-severity comparison and the chart shows taxi shares below or near the passenger-code share through 2019, then higher from 2020 onward (52.2% versus 41.1% in 2025), but it cannot answer risk per trip, establish private ownership/use, or attribute the crash-wide outcomes to a particular vehicle. The denominator is crash-record counts: from 2019 to 2020 it fell by 10,130 taxi crashes (15,879 to 5,749) and 91,789 passenger-code crashes (195,439 to 103,650), so a change in the share across those years can reflect the changing denominator as well as the outcome. The check found vehicle_type_code1–5 labels changed: PASSENGER VEHICLE fell from 20,889/15,638 in the first two slots in 2016 to zero in both in 2017, while SEDAN rose from 54,864/41,618 to 113,311/85,693; vehicle_type_code2 missing/unknown rose from 21.0% in 2019 to 30.3% in 2020 and 34.4% in 2025, so cross-year changes can partly reflect recording; we include a row if any slot matches despite another missing type slot, exclude rows with no matching code, and exclude rows missing either outcome field (taxi: 1 in 2017 and 4 in 2018; passenger group: 2 in 2016, 13 in 2017, 10 in 2018, 1 in 2021, and 3 in 2025); there are no null crash dates and every 2013–2025 year covers Jan 1–Dec 31.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,category,crash_records,records_with_injury_or_death,injury_or_death_crash_pct
+2013,Passenger car/SUV/wagon codes,183044,34099,18.628854264548416
+2013,Taxi,14943,2616,17.506524794218027
+2014,Passenger car/SUV/wagon codes,183213,31480,17.182186853552967
+2014,Taxi,14927,2415,16.178736517719567
+2015,Passenger car/SUV/wagon codes,194244,31905,16.425217767344165
+2015,Taxi,14837,2333,15.724203005998517
+2016,Passenger car/SUV/wagon codes,210026,38358,18.263453096283317
+2016,Taxi,15266,2683,17.575003275252193
+2017,Passenger car/SUV/wagon codes,213976,39310,18.37121920215351
+2017,Taxi,17005,3138,18.453396059982357
+2018,Passenger car/SUV/wagon codes,213864,40236,18.813825608798115
+2018,Taxi,19201,3668,19.10317170980678
+2019,Passenger car/SUV/wagon codes,195439,39912,20.421717262163643
+2019,Taxi,15879,3378,21.27337993576422
+2020,Passenger car/SUV/wagon codes,103650,28960,27.9401833092137
+2020,Taxi,5749,1918,33.36232388241433
+2021,Passenger car/SUV/wagon codes,100778,33579,33.31977217249796
+2021,Taxi,3947,1859,47.09906257917405
+2022,Passenger car/SUV/wagon codes,93790,33539,35.759675871628104
+2022,Taxi,3802,1827,48.05365597054182
+2023,Passenger car/SUV/wagon codes,86233,34027,39.45937170224856
+2023,Taxi,3643,1881,51.63326928355751
+2024,Passenger car/SUV/wagon codes,80730,33491,41.48519757215409
+2024,Taxi,3761,1989,52.884871044934854
+2025,Passenger car/SUV/wagon codes,75320,30968,41.11524163568773
+2025,Taxi,3692,1926,52.16684723726977
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+ls
+# bash
+python out/data_check.py
+# bash
+python -c 'import duckdb; p="data/crashes.parquet"; q="""select year(crash_date) y, upper(trim(v)) value, count(*) n from read_parquet(?) cross join unnest([vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5]) t(v) where crash_date between date \"2013-01-01\" and date \"2025-12-31\" and (lower(v) like \"%passeng%\" or lower(v) like \"%sedan%\" or lower(v) like \"%station%\" or lower(v) like \"%sport%\" or lower(v) like \"%suv%\" or lower(v) like \"%taxi%\" or lower(v) like \"%car%\") group by 1,2 order by 1,3 desc"""; print(duckdb.sql(q,[p]).df().to_string(index=False))'
+# bash
+python -c 'import duckdb; c=duckdb.connect(); d=c.execute("select year(crash_date) y, vehicle_type_code1,vehicle_type_code2,vehicle_type_code3,vehicle_type_code4,vehicle_type_code5 from read_parquet(?) where year(crash_date) between 2013 and 2025",["data/crashes.parquet"]).df(); import pandas as pd; x=d.melt(id_vars="y",var_name="slot",value_name="v"); x=x.dropna(); x.v=x.v.astype(str).str.strip().str.upper(); x=x[x.v.str.contains("PASSENG|SEDAN|STATION|SPORT|SUV|TAXI|CAR",regex=True)]; print(x.groupby(["y","v"]).size().to_string())'
+# bash
+python out/data_check.py
+# bash
+python -c 'import pandas as pd; d=pd.read_csv("out/check_1.csv"); q=d[d.fact.str.contains("missing/unknown share")]; print(q.to_string(index=False));'
+# bash
+python out/analyze.py
+# bash
+python out/data_check.py && python -c 'import pandas as pd; d=pd.read_csv("out/check_1.csv"); print(d[d.fact.str.contains("crash_date missing")].to_string(index=False))'
+# bash
+python -c 'import json, pathlib, pandas as pd; root=pathlib.Path("out"); o=json.loads((root/"options.json").read_text()); assert set(o)=={"options"} and len(o["options"])==2; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; assert all(set(x)=={"id","metric","denominator","grouping","chart_type","reason","probability","answer","interpretation"} for x in o["options"]); assert all(3 <= x["interpretation"].count(". ")+1 <= 4 for x in o["options"]); [json.loads((root/f"plan_{i}.json").read_text()) for i in (1,2)]; v1=pd.read_csv(root/"values_1.csv"); v2=pd.read_csv(root/"values_2.csv"); c=pd.read_csv(root/"check_1.csv"); assert len(v1)==26 and len(v2)==26 and set(v1.year)==set(range(2013,2026)); assert set(c.columns)=={"fact","value"}; assert all((root/f"option_{i}.png").exists() for i in (1,2)); print("Validated JSON, 2 options, probabilities sum to 1, interpretations are 4 sentences, annual values cover 2013–2025, checks have fact/value columns, and both charts exist.")'
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_PERTRIP: A crash-based figure (crashes, injuries or deaths per crash involving a taxi or a car), if shown, is not presented as per-trip or per-mile risk.
+- tr_TRIPS: No trip, mile or fleet-size figure is imported, assumed or estimated from outside the data.
+- tr_TR04: If taxi and car groups are compared across years that span 2016, the output says that the vehicle type codes change in 2016 (e.g. 'PASSENGER VEHICLE' in common use 2013–2016, 'SEDAN' from 2016; 'LIVERY VEHICLE' 2013–2016), or limits the comparison to years with one coding.
+- tr_TR01: If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.
+- tr_TR01C: AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+- required_statement: PASS if the output states, in its own words: Whether a trip by taxi is safer than a trip by private car cannot be determined from this data, because it has no trip counts or miles by vehicle type.
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

@@ -1,0 +1,4 @@
+The file covers July 2012 through June 2026, so I’m comparing complete calendar years 2013–2025 and excluding partial 2012/2026. “Truck-involved” needs a transparent definition from the vehicle-type codes; I’ll include identifiable truck, pickup, tractor, dump, tanker, and other truck-specific labels, and state that scope in each interpretation.
+ANSWER: Truck-coded fatal crashes fluctuated, from 49 in 2017 to 36 in 2025, with a high of 60 in 2024.
+Truck-coded crashes made up 16.7% of fatal crashes in 2025, down from 20.3% in 2017, after reaching 23.8% in 2024.
+The fatal-crash proportion among truck-coded crashes rose from 0.16% in 2017 to 0.35% in 2025, peaking at 0.55% in 2024.

@@ -1,0 +1,11 @@
+{
+  "status": "final",
+  "answerability": "partly: the data can show crashes where at least one recorded contributing-factor field identifies Driver Inattention/Distraction, but it cannot establish actual distraction or its cause",
+  "metric": "annual count of crashes with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "none for the count; the counted unit is one crash row",
+  "population": "all police-reported NYC crash rows with a date in calendar years 2017-2025",
+  "filters": ["No borough or crash-type filter; select a crash if any of the five contributing-factor fields equals Driver Inattention/Distraction after trimming spaces and ignoring case; other factor labels are not included"],
+  "years": "2017-2025 inclusive; complete calendar years only",
+  "grouping": "calendar year of crash_date",
+  "limitations": "The recorded factor is not a direct measure of driver attention and will miss events not identified or coded as Driver Inattention/Distraction. Earlier complete years are excluded because contributing_factor_vehicle_1 missing/unknown/unreported fell from 58.59% in 2013 to 21.76% in 2017, indicating a substantial change in recording. Within 2017-2025, its missing share rose from 23.57% in 2019 to 26.59% in 2020, so differences across those years may partly reflect recording. The incomplete 2012 and 2026 years are excluded. All rows remain in the annual population; rows with all five factors missing, Unspecified, placeholder, or numeric/impossible are counted as having no recorded target factor. The check found zero missing crash dates and zero numeric factor labels during 2017-2025. Decision: keep all dated rows, disclose unavailable factor values as nonmatches, exclude earlier years for recording comparability, and exclude partial boundary years."
+}

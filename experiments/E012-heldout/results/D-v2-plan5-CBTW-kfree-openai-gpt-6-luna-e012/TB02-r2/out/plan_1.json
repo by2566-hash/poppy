@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly — can track crashes with at least one factor field explicitly labeled Aggressive Driving/Road Rage, but cannot measure all road rage or validate that label",
+    "metric": "Annual number of distinct police-reported crash rows with Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "All crash rows in each year are the comparison population; the plotted count is not divided by that denominator",
+    "population": "All police-reported crash rows dated in calendar years 2012–2025",
+    "filters": ["crash_date year is 2012–2025", "exact Aggressive Driving/Road Rage label in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5"],
+    "years": "Calendar years 2012–2025 inclusive",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_decisions": {
+    "facts": "check_1.csv",
+    "year_coverage": "2012 has 100,545 rows but only spans 2012-07-01 through 2012-12-31; exclude this partial calendar year. 2013–2025 each span January 1 through December 31, and the final population is 2,132,218 crash rows.",
+    "factor_recording": "The five factor columns have substantial missing/default values. In contributing_factor_vehicle_1, missing/unknown/impossible/misspelled values fall from 58.5922% of rows in 2013 to 21.8625% in 2017, while Unspecified counts fall from 119,125 to 49,572. Numeric values 1 and 80 and the misspelling Illnes were treated as unusable factor values. Rows without the exact tag do not enter the plotted tagged-crash count; missing slots are not interpreted as proof that road rage was absent, and a match in any other slot is retained.",
+    "decision": "Change the year range to 2013–2025 to avoid comparing a partial 2012 with full years. Use exact label matches, count each crash row once, keep the full annual crash population as context, and disclose the factor-recording changes and missing values rather than infer unrecorded road rage."
+  },
+  "can_answer": "partly — tracks only crashes explicitly assigned the Aggressive Driving/Road Rage contributing-factor label; it cannot measure all road rage, validate the label, or show that road rage itself is becoming more common",
+  "metric": "Annual number of distinct police-reported crash rows with the exact factor label Aggressive Driving/Road Rage in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "All distinct police-reported crash rows in each calendar year; the plotted measure is a raw count, not a fraction",
+  "population": "All police-reported crash rows dated in calendar years 2013–2025",
+  "filters": ["crash_date year is 2013–2025", "exact Aggressive Driving/Road Rage label in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5"],
+  "years": "Calendar years 2013–2025 inclusive; each has observed dates from January 1 through December 31",
+  "grouping": "Calendar year of crash_date; each crash row is counted once even if multiple factor slots match",
+  "limitations": "A contributing-factor label is only a recorded crash attribution, not a direct measure or validated count of road-rage events. Factor fields are often Unspecified, NULL, malformed or otherwise absent; in contributing_factor_vehicle_1 the missing/unknown/impossible/misspelled share was 58.5922% in 2013 versus 21.8625% in 2017. Keep rows with missing factor slots in the annual population context, count only exact positive labels, and caution that year-to-year label counts may reflect changing factor recording as well as crash patterns."
+}

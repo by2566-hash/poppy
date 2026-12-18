@@ -1,0 +1,33 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: the data can show whether the annual count of fatal crashes involving a non-pickup truck has increased in the years represented, but not whether trucks caused those crashes or why any trend changed",
+    "metric": "Annual number of fatal crash rows involving at least one non-pickup truck-coded vehicle; fatal means number_of_persons_killed > 0",
+    "denominator": "None; a count of crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash, in all calendar years represented in the file, with at least one vehicle_type_code containing TRUCK but not matching a pick-up-truck or pick-truck label",
+    "filters": ["At least one of vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively, after excluding pick-up-truck labels", "Fatal crash: number_of_persons_killed > 0"],
+    "years": "All calendar years represented in the file; use calendar-year totals and identify partial endpoint years in the data check",
+    "grouping": "Calendar year"
+  },
+  "data_check": {
+    "facts_and_meaning": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. Non-pickup truck-matched crash rows increase from 395 in 2015 to 11,489 in 2016 as the vehicle-type vocabulary expands from mostly fire-truck labels to many box-, tractor-, tow- and other truck labels; exclude 2012-2015 as a differently coded period. Within retained years, vehicle_type_code2 missing/default share rises from 21.0217% in 2019 to 30.2600% in 2020, which can affect recognition from later vehicle slots; keep and disclose. Among non-pickup truck rows, number_of_persons_killed is missing for 1 row in 2018 and 0 in other retained years; exclude the unknown outcome. The type fields are free-text with no supplied canonical code list; 15,978 rows in 2016-2025 have all five type fields missing/default and cannot be identified as non-pickup trucks unless another available code qualifies.",
+    "decisions": [
+      "Exclude the partial years 2012 and 2026.",
+      "Exclude 2012-2015 because the vehicle-type code vocabulary and matched non-pickup truck population shift sharply at 2016.",
+      "Exclude the one 2018 non-pickup truck row with missing number_of_persons_killed.",
+      "Keep 2016-2025 and disclose the vehicle_type_code2 missing/default-share increase from 21.0217% in 2019 to 30.2600% in 2020.",
+      "Count a crash only if a non-pickup truck code is explicitly present; disclose that 15,978 retained-year rows have all five vehicle-type fields missing/default and cannot be classified as non-pickup trucks."
+    ],
+    "changes": "Narrowed the initial all-years plan to full calendar years 2016-2025, excluded pick-up-truck labels to provide a non-pickup framing, and required a nonmissing fatality field, based on the data checks."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show the annual count trend for fatal crashes involving non-pickup truck-coded vehicles, but cannot establish causation or adjust for truck traffic/exposure",
+    "metric": "Annual count of fatal crash rows involving at least one vehicle code containing TRUCK but excluding pick-up-truck labels; fatal means number_of_persons_killed > 0",
+    "denominator": "None; annual count of crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash in calendar years 2016-2025 with at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK, case-insensitively, excluding labels matching pick-up truck or pick truck, and a nonmissing number_of_persons_killed value",
+    "filters": ["Calendar year 2016-2025 inclusive", "At least one vehicle-type code contains TRUCK and does not match a pick-up-truck or pick-truck label", "number_of_persons_killed is present; count as fatal only if greater than zero"],
+    "years": "Full calendar years 2016-2025; exclude partial 2012 and 2026 and the 2012-2015 period with vehicle-type coding differences",
+    "grouping": "Calendar year",
+    "limitations": "Non-pickup truck means a code contains TRUCK but does not match a pick-up-truck or pick-truck label; it still includes fire, tow, box, tractor and other truck labels. No canonical code list is supplied, and 15,978 rows in 2016-2025 have all five vehicle-type fields missing/default and cannot be classified. The 2019-2020 vehicle_type_code2 missing/default share rises from 21.0217% to 30.2600%, which may affect identification. Counts are police-reported crash rows, not exposure-adjusted risk or causation."
+  }
+}

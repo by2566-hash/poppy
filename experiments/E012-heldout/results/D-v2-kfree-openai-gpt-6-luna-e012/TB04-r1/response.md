@@ -1,0 +1,4 @@
+Across equal 14-day windows around each fall-back date, the first pass suggests total daily crashes do not rise overall; the hourly profile may show a narrower evening increase. I’m excluding the fall-back Sunday itself and using complete calendar years, 2013–2025, so the extra 1 a.m. hour does not distort the comparison.
+ANSWER: Across 2013–2025, average daily crashes fell from 474.2 in the 14 days before fall-back to 461.9 in the 14 days after, a 2.6% decrease ([chart](out/option_1.png), [values](out/values_1.csv); [options](out/options.json)).
+
+By local clock hour, crashes in the 17:00–18:59 bins rose from 56.8 to 63.2 per day after fall-back (+11.2%), although the full-day rate fell ([chart](out/option_2.png), [values](out/values_2.csv)).

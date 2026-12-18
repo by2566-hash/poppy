@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: crash records can show recorded people killed by year, but cannot establish how many lives Vision Zero caused to be saved because the data has no counterfactual or causal attribution.",
+    "metric": "Annual total of number_of_persons_killed across included crash records.",
+    "denominator": "No denominator; an annual count.",
+    "population": "Police-reported NYC motor vehicle crashes with crash_date in calendar years 2013-2025 and a non-missing number_of_persons_killed value.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows with missing number_of_persons_killed from the sum"],
+    "years": "Calendar years 2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_interpretation": {
+    "facts": "There are 0 rows with missing crash_date; 2,132,218 rows fall in 2013-2025, of which 36 have missing number_of_persons_killed (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025). The 36 missing values are about 0.0017% of the date-filtered rows. Every selected year's observed minimum and maximum date span January 1 to December 31.",
+    "decision": "Exclude the 36 rows with missing number_of_persons_killed from the sum; retain all other date-filtered rows. Use the observed records for all years, while disclosing that endpoint coverage alone does not certify completeness of the source."
+  },
+  "final_plan": {
+    "answerability": "Partly: this gives the observed annual number of people killed in police-reported NYC crashes; it cannot identify how many lives Vision Zero caused to save.",
+    "metric": "Annual sum of number_of_persons_killed across crashes with a known value (recorded people killed).",
+    "denominator": "No denominator; annual count of people recorded killed.",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-2025 with a non-missing number_of_persons_killed value.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows with missing number_of_persons_killed from the sum"],
+    "years": "Calendar years 2013-2025 inclusive; 2013 is a pre-launch reference, 2014 is the launch year and mixes dates before and after launch, and 2015-2025 are full calendar years after launch began.",
+    "grouping": "Calendar year of crash_date.",
+    "chart_type": "Line chart of annual recorded people killed.",
+    "limitations": "Crash records show observed fatalities, not a no-Vision-Zero counterfactual, so the difference cannot be attributed to Vision Zero. Thirty-six date-filtered rows (0.0017%) with missing death counts are excluded; all selected years span Jan 1-Dec 31 by observed endpoints, but endpoint coverage does not independently verify source completeness."
+  }
+}

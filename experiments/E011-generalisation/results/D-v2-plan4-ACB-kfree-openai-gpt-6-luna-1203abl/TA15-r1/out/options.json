@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Total recorded pedestrian casualties (pedestrian injuries plus pedestrian deaths) in NYC police-reported motor vehicle crashes, 2013-2025",
+      "denominator": "No rate denominator; sum of pedestrian injury and death counts across qualifying crash rows",
+      "grouping": "Four groups: weekend (Saturday/Sunday calendar dates) or weekday (Monday-Friday), crossed with late night (22:00-04:59) or other hours (05:00-21:59), assigned using the crash calendar date and clock hour",
+      "chart_type": "Bar chart of total pedestrian casualties across four day/time groups",
+      "reason": "Absolute casualty counts are a defensible way to show the recorded pedestrian harm burden associated with each time group.",
+      "probability": 0.5,
+      "answer": "This dataset cannot establish which time is most dangerous per pedestrian exposure; in complete years 2013-2025 it records 6,363 pedestrian casualties during weekend late nights, fewer than in any other day/time group, while weekday other hours had the most at 90,303.",
+      "interpretation": "This answers only part of the question: across 2013-2025, counting pedestrian injuries plus deaths, the total was 6,363 for weekend late night versus 90,303 for weekday other hours, the largest group; weekend means Saturday/Sunday calendar dates, weekday means Monday-Friday, late night means 22:00-04:59, and other hours means 05:00-21:59 by the crash calendar date and clock hour. Absolute counts are a defensible measure of recorded harm burden by these four day/time groups, but the file has no pedestrian-trip or pedestrian-volume denominator and therefore leaves individual pedestrian risk and whether this is the most dangerous time unanswered. The check found 2012 was observed only from July 1 and 2026 only through June 11, so 100,545 and 36,424 rows respectively (136,969 total) were excluded as partial years; among the 2,132,218 rows in complete years, none had missing required date, time, pedestrian-injury, or pedestrian-death values, and 23,787 midnight timestamps were kept because they are valid times that may or may not be defaults."
+    },
+    {
+      "id": 2,
+      "metric": "Percentage of NYC police-reported crash rows with at least one pedestrian injury or death, 2013-2025",
+      "denominator": "All qualifying police-reported crash rows in each day/time group",
+      "grouping": "Four groups: weekend (Saturday/Sunday calendar dates) or weekday (Monday-Friday), crossed with late night (22:00-04:59) or other hours (05:00-21:59), assigned using the crash calendar date and clock hour",
+      "chart_type": "Bar chart of the percent of crash rows involving pedestrian casualties across four day/time groups",
+      "reason": "The share of crash rows involving pedestrian casualties provides a crash-level comparison that accounts for the number of reported crashes in each time group.",
+      "probability": 0.5,
+      "answer": "This dataset cannot establish which time is most dangerous per pedestrian exposure; pedestrian casualties occurred in 4.67% of weekend late-night crash rows, below the 6.23% weekday-other-hours high and all other groups.",
+      "interpretation": "This answers only part of the question: among police-reported crash rows in 2013-2025, the share with at least one pedestrian injury or death was 4.67% in weekend late night, compared with 6.23% in weekday other hours, 5.19% in weekend other hours, and 5.08% in weekday late night; weekend means Saturday/Sunday calendar dates, weekday means Monday-Friday, late night means 22:00-04:59, and other hours means 05:00-21:59 by the crash calendar date and clock hour. This crash-level share is defensible because it divides casualty-involving crash rows by all reported crash rows in each of the four groups, but it does not measure pedestrian exposure or risk per pedestrian trip and cannot establish which hours are most dangerous to pedestrians. The check found 2012 was observed only from July 1 and 2026 only through June 11, so 100,545 and 36,424 rows respectively (136,969 total) were excluded as partial years; among the 2,132,218 rows in complete years, no required date, time, injury, or death values were missing, and 23,787 midnight timestamps were kept as valid times despite possible default use. The annual denominator fell by 98,568 crash rows from 2019 (211,486) to 2020 (112,918), the largest adjacent-year change in the plan, so a change in this share across those years can arise from the changing crash-row denominator rather than pedestrian outcomes and should be compared with that caution."
+    }
+  ]
+}

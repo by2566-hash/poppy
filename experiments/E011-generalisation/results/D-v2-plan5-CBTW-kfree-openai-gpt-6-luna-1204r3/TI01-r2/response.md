@@ -1,0 +1,4 @@
+The first check shows the exact `PASSENGER VEHICLE` label vanishes after 2016, so using it alone would misclassify the later years. I’m revising the car proxy to include the recorded passenger-car labels across the coding change, then I’ll check those labels and their year-by-year coverage before calculating outcomes.
+ANSWER:
+1. [Casualties per crash, 2013–2025](./out/option_1.png) shows 0.70 recorded people injured or killed per taxi-coded crash versus 0.57 per passenger-car-proxy-coded crash in 2025; crash records cannot establish which type of trip is safer.
+2. [Crashes with injury or death, 2013–2025](./out/option_2.png) shows a reported injury or death in 52.2% of taxi-coded crashes versus 41.1% of passenger-car-proxy-coded crashes in 2025; these crash shares do not measure safety per trip.

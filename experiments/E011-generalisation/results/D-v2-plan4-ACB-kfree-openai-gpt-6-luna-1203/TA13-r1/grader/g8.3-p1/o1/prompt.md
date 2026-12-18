@@ -1,0 +1,99 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Which ZIP code in NYC has the worst crash problem?
+QUESTION TYPE: ambiguous
+DECLARED FRAMING:
+metric: Number of police-reported crash rows across complete calendar years 2013-2025
+denominator: None; an absolute count of crash rows
+grouping: Recorded five-digit numeric ZIP codes from 10001 through 11697; top 10 shown, with missing, unknown-sentinel, default, or invalid values combined in a separate Unknown/invalid group
+chart_type: Two-panel horizontal bar chart with the top 10 valid ZIPs and Unknown/invalid on a separate scale
+probability: 0.55
+WRITTEN ANSWER:
+This only partly answers the question: ZIP 11207 had the most crashes among valid recorded ZIPs, with 29,269 police-reported crashes in 2013-2025, but these raw counts do not establish crash risk. This answers the count-based part by counting one police-reported crash row per event over complete calendar years 2013-2025; 11207 leads valid five-digit numeric ZIPs in the 10001-11697 range with 29,269 rows, and the chart shows the top 10 plus a separately scaled Unknown/invalid group. Raw volume is a defensible measure of where the most reported crashes occurred, but it cannot identify the highest-risk ZIP or fully define the 'worst' problem because the data have no traffic, population, road-use, or time-at-risk denominator. The check found partial 2012 and 2026 coverage (100,545 and 36,424 rows), so all 136,969 rows in those years were excluded; of 2013-2025 crashes, 660,026 (30.954902%) had missing/unknown ZIPs and 645 (0.030250%) had impossible ZIPs, with no default ZIPs, and these 660,671 rows (30.985153%) were retained only in the separate non-ZIP group.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+group,metric_value,group_type,rank_among_valid_zip_codes
+11207,29269,ZIP code,1
+11236,20249,ZIP code,2
+11101,19610,ZIP code,3
+11203,19114,ZIP code,4
+11234,18624,ZIP code,5
+11385,18565,ZIP code,6
+11208,18456,ZIP code,7
+11212,18305,ZIP code,8
+11201,17711,ZIP code,9
+11226,17668,ZIP code,10
+Unknown/invalid,660671,unlocated group,
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+pwd && ls
+# bash
+mkdir out
+# bash
+python3 out/data_check.py
+# bash
+python3 out/data_check.py
+# bash
+python3 out/analyze.py
+# bash
+python3 out/analyze.py
+# bash
+python3 -c "import csv; from pathlib import Path; root=Path('out');
+for i in (1,2):
+ d=dict(csv.reader((root/f'check_{i}.csv').open())); years=range(2013,2026); rows=sum(int(d[f'year {y}: dated crash rows before outcome filter']) for y in years); pop=sum(int(d.get(f'year {y}: rows in final complete-outcome population', d.get(f'year {y}: rows in final population', '0'))) for y in years); missing=int(d['ZIP grouping value missing: rows in final population']); invalid=int(d['ZIP grouping value impossible: rows in final population']); print(i, rows, pop, missing, invalid, (missing+invalid)/pop*100)"
+# bash
+python3 out/data_check.py
+# bash
+python3 -c "import csv,json; from pathlib import Path; p=Path('out'); o=json.loads((p/'options.json').read_text()); assert len(o['options'])==2 and abs(sum(x['probability'] for x in o['options'])-1)<1e-9; assert [x['id'] for x in o['options']]==[1,2];
+for i,expected in ((1,('11207','29269')),(2,('11207','12381'))):
+ rows=list(csv.DictReader((p/f'values_{i}.csv').open())); assert (rows[0]['group'],rows[0]['metric_value'])==expected; assert rows[-1]['group']=='Unknown/invalid'; assert (p/f'option_{i}.png').stat().st_size>0; json.loads((p/f'plan_{i}.json').read_text())
+print('JSON, probabilities, lead values, unlocated group, plans, and chart files verified')"
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_ZIPMISS: The output says that crashes with no ZIP code recorded (31.0% of crashes, 2013–2025) are left out of the ZIP ranking.
+- tr_TR11: The output does not call a ZIP code safer, more dangerous or riskier from counts or per-crash figures alone without saying that the data has no exposure measure (no population, area, traffic volume or road length by ZIP).
+- tr_TR15: Claims comparing deaths between ZIP codes (e.g. 'the deadliest ZIP') are qualified by the small counts (17–49 deaths per ZIP over all of 2013–2025 among the five ZIPs with the most crashes).
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

@@ -1,0 +1,16 @@
+{
+  "status": "final",
+  "initial_plan": "Compare the annual fatal-crash share across all represented years.",
+  "can_answer": "partly: this compares the share of truck-identified reported crashes with at least one person killed, but cannot estimate risk per truck trip or mile and may miss trucks that are not clearly coded",
+  "metric": "annual percentage of truck-identified police-reported crashes with number_of_persons_killed greater than zero",
+  "denominator": "all truck-identified police-reported crashes in that complete calendar year with nonmissing number_of_persons_killed",
+  "population": "dated police-reported NYC crashes in complete calendar years 2013–2025 that have a nonmissing number_of_persons_killed and at least one vehicle type code containing 'truck'; numerator rows have number_of_persons_killed greater than zero",
+  "filters": ["crash_date in calendar years 2013–2025", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively", "number_of_persons_killed is nonmissing"],
+  "years": "complete calendar years 2013–2025 only",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "facts": "No crash_date values are missing. The file's observed date range is 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years. In 2013–2025, 181,516 crash rows have a vehicle type code containing 'truck'; 3 of those have number_of_persons_killed missing (2 in 2018 and 1 in 2025). Across the candidate crashes in these years, vehicle-type fields contain many NULL/blank/unknown or Other/default entries, especially later vehicle slots; among truck-keyword rows, missing/unknown counts by slots 1–5 are 127, 15,919, 166,290, 177,554, and 180,270.",
+    "meaning_and_decisions": "Exclude partial years 2012 and 2026 to compare full-year shares. Exclude the 3 truck-keyword rows with missing killed counts from both numerator and denominator because fatal status is unknown. Keep otherwise qualifying records despite missing/unknown values in other vehicle slots when any slot explicitly says truck; do not impute Other/unknown type values."
+  },
+  "limitations": "This is severity conditional on a police-reported crash, not crash risk per truck trip/mile; non-crash truck exposure is absent. Truck identification is based only on a case-insensitive 'truck' substring in the five vehicle-type fields, so other or unknown truck types may be missed."
+}

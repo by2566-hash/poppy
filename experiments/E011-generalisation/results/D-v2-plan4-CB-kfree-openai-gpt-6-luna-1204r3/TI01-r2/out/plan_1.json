@@ -1,0 +1,24 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: crash records can compare reported injury severity among crashes involving the selected vehicle-type codes, but cannot estimate safety per trip because trip counts or distance traveled are absent",
+    "metric": "share of crash rows involving a TAXI or PASSENGER VEHICLE code with at least one reported person injured or killed",
+    "denominator": "number of recorded crashes involving the corresponding vehicle-type code",
+    "population": "2013–2025 NYC police-reported crash rows with TAXI or PASSENGER VEHICLE in any of vehicle_type_code1–vehicle_type_code5; a row can be in both vehicle groups",
+    "filters": "crash_date from 2013-01-01 through 2025-12-31; include a group when its exact vehicle code appears in any of the five vehicle type columns; classify a crash as injury/fatal when number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "years": "calendar years 2013 through 2025 inclusive",
+    "grouping": "TAXI code involvement versus PASSENGER VEHICLE code involvement; these are vehicle-code proxies, not verified trip purpose or private ownership",
+    "data_check_decisions": null,
+    "limitations": null
+  },
+  "final_plan": {
+    "can_answer_question": "partly: compares the share of vehicle-code-involving crashes with reported injury or death; cannot estimate safety per trip or establish causal risk because trip exposure, ownership, and responsibility are absent",
+    "metric": "annual share of crashes involving the TAXI code or the passenger-car body-type proxy with at least one reported person injured or killed",
+    "denominator": "annual count of eligible crash rows involving the corresponding code group, after excluding rows missing either persons-injured or persons-killed count",
+    "population": "NYC police-reported crashes dated 2013-01-01 through 2025-12-31 that contain a recognized code for either group in any of vehicle_type_code1–vehicle_type_code5 and have both persons-injured and persons-killed counts present; a crash may be in both groups",
+    "filters": "Calendar years 2013–2025 inclusive; a taxi-involved crash has exact trimmed, case-insensitive TAXI in any of the five vehicle type fields; a passenger-car-proxy crash has one or more of PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, CONVERTIBLE, SPORT UTILITY / STATION WAGON, or STATION WAGON/SPORT UTILITY VEHICLE in any of those fields; omit rows missing either persons-injured or persons-killed; a crash is injury/fatal if either count is greater than zero",
+    "years": "calendar years 2013 through 2025 inclusive",
+    "grouping": "crashes with TAXI code involvement versus crashes with one or more listed passenger-car body-type codes; groups are overlapping crash-level sets, and the car-code group is only a body-type proxy, not verified private ownership",
+    "data_check_decisions": "The initial exact PASSENGER VEHICLE group was changed after checks showed that this literal code appears only in 2013–2016, while later years predominantly use SEDAN and STATION WAGON/SPORT UTILITY VEHICLE. Use the listed body-type aliases across all years to reduce this label discontinuity. Keep a crash if any of its five vehicle fields matches a target code even if another field is blank or unknown; exclude rows with no target code and report their count. Exclude the 33 selected-population rows missing either persons-injured or persons-killed count rather than treating missing as zero. Do not classify OTHER/UNKNOWN/blank entries as either target group; no authoritative codebook is supplied to flag other impossible free-text values.",
+    "limitations": "The records count crashes, not trips or distance traveled, and do not identify private ownership, trip purpose, or which vehicle caused the crash. The car group is a body-type proxy; crashes involving both groups count in both, and the all-person injury outcome is shared at crash level. Thus this is crash severity conditional on a reported vehicle code, not a per-trip safety comparison. Every year is fully represented by dates in the file, but selected-code crash counts and reporting/composition can vary substantially by year."
+  }
+}

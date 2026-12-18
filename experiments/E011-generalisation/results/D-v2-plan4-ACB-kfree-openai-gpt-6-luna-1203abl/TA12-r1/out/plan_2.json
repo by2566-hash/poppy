@@ -1,0 +1,47 @@
+{
+  "framing_id": 2,
+  "initial_plan": {
+    "answerability": "partly: the file can show the share of reported crashes with at least one person injured or killed over time, but not injury severity categories or causes",
+    "metric": "Share of complete-report crash rows with at least one person injured or killed",
+    "denominator": "Crash rows with nonmissing number_of_persons_injured and number_of_persons_killed",
+    "population": "All police-reported NYC motor vehicle crashes in each represented calendar year with a usable crash_date and both person outcome fields reported",
+    "filters": ["Keep all boroughs, including NULL boroughs", "Use only rows with a valid crash_date year", "Exclude rows missing either person outcome field"],
+    "years": "All calendar years represented by usable crash_date values; assess partial first/last years from actual date coverage",
+    "grouping": "Calendar year of crash_date",
+    "calculation": "For each year, count eligible crash rows where number_of_persons_injured + number_of_persons_killed is greater than zero and divide by all eligible crash rows"
+  },
+  "data_check": {
+    "facts": {
+      "usable_date_rows": 2269187,
+      "missing_or_out_of_range_or_sentinel_crash_date_rows": 0,
+      "date_coverage": "2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years",
+      "partial_year_candidate_rows": {"2012": 100545, "2026": 36424},
+      "outcome_missing_rows_on_usable_dates": {
+        "number_of_persons_injured": 18,
+        "number_of_persons_killed": 8913
+      },
+      "full_years_2013_to_2025_candidate_rows": 2132218,
+      "full_years_2013_to_2025_rows_missing_either_outcome": 42,
+      "full_years_2013_to_2025_eligible_rows": 2132176,
+      "eligible_rows_by_year_2013_to_2025": {
+        "2013": 203742, "2014": 206046, "2015": 217708, "2016": 229831,
+        "2017": 230988, "2018": 231548, "2019": 211486, "2020": 112917,
+        "2021": 110557, "2022": 103887, "2023": 96607, "2024": 91316,
+        "2025": 85543
+      },
+      "largest_neighboring_year_change_in_denominator": "2019 to 2020: decrease of 98569 eligible crash rows"
+    },
+    "meaning_and_decisions": "The crash_date column has no missing, impossible/out-of-range, or sentinel dates; it spans only part of 2012 and 2026. Exclude both partial years from the annual comparison (100545 and 36424 candidate rows respectively), leaving complete calendar years 2013-2025. Among candidate rows in those full years, 18 lack the injury field and 36 lack the death field; 42 distinct rows lack at least one, so exclude those rows rather than treating missing outcomes as zero. This leaves 2132176 crash rows. No other columns are filtered or grouped. The largest adjacent denominator change is a decrease of 98569 rows from 2019 to 2020, so comparisons across those years can shift because of crash-row volume as well as casualty outcomes."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures how often eligible reported crashes involve at least one person injured or killed, but cannot capture injury severity categories or explain changes",
+    "metric": "Share of eligible crash rows with at least one person injured or killed",
+    "denominator": "Eligible crash rows with both person outcome fields nonmissing; annual eligible-row count",
+    "population": "All-borough NYC police-reported motor vehicle crashes in complete calendar years 2013-2025 with crash_date and both person outcome fields reported",
+    "filters": ["Keep all boroughs, including NULL boroughs", "Exclude partial calendar years 2012 and 2026", "Exclude rows missing number_of_persons_injured or number_of_persons_killed"],
+    "years": "2013-2025 inclusive; complete calendar years only",
+    "grouping": "Calendar year of crash_date",
+    "calculation": "For each year, count eligible crash rows with number_of_persons_injured + number_of_persons_killed greater than zero, then divide by all eligible crash rows",
+    "limitations": "This is the prevalence of crashes with any reported casualty, not the severity among crashes with casualties; 2012 and 2026 are partial and excluded, 42 otherwise eligible-year records lack one of the two outcome fields and are excluded, and the eligible crash-row denominator falls by 98569 from 2019 to 2020."
+  }
+}

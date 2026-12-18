@@ -1,0 +1,34 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can compare the average number of people injured per crash when an ambulance or fire truck is listed among the involved vehicles, but cannot identify every person’s role or causal responsibility",
+    "metric": "mean number of persons injured per crash",
+    "denominator": "all included crashes in each vehicle-involvement group",
+    "population": "police-reported NYC motor vehicle crashes, grouped as ambulance/fire-truck-involved if any of vehicle_type_code1 through vehicle_type_code5 identifies an ambulance or fire truck, otherwise other crashes",
+    "filters": ["crash_date is usable", "retain all available crash years initially", "vehicle codes missing or unknown do not by themselves exclude a crash", "exclude a crash from the mean if number_of_persons_injured is missing"],
+    "years": "all years represented by crash_date; assess file coverage and partial years in the data check",
+    "grouping": "ambulance or fire truck involved vs. all other crashes"
+  },
+  "data_check": {
+    "findings": [
+      "The dated file spans 2012-07-01 through 2026-06-11; 2012 has 100,545 rows and 2026 has 36,424 rows and each is partial by the observed date range.",
+      "For final years 2013-2025 there are 2,132,218 crash rows. Across vehicle_type_code1-5, 23,591 rows have no usable vehicle code and cannot be classified; 18 rows have number_of_persons_injured missing.",
+      "Vehicle-code fields are sparse in later slots (missing/default counts: code1 53,534; code2 529,764; code3 1,987,393; code4 2,098,670; code5 2,122,889, each on the final-year population). A missing slot does not exclude a row if another slot classifies it. Code1 missing/default share varies by year: 5.2041% in 2013, 0.5818% in 2017 and 1.7581% in 2025."
+    ],
+    "meaning_and_decisions": [
+      "Exclude the two partial calendar years (2012 and 2026) to use a consistent span of complete years; keep all complete years 2013-2025.",
+      "Exclude the 23,591 crashes with only null, blank, unknown-like or punctuation-placeholder vehicle codes because their involvement group cannot be assigned. Retain the reported OTHER vehicle category as non-emergency, and classify a crash as emergency-involved if any of the five codes contains AMB, FIRE or FDNY; otherwise classify it as other only if at least one usable code is present.",
+      "Exclude the 18 rows missing the injury count from the mean. Keep partially missing vehicle-code slots if another slot supplies usable information. The change in code1 completeness across years means pooled group membership can be affected by recording differences; report the group definition and this limitation."
+    ],
+    "change_from_initial_plan": "Changed the period from all available years to complete calendar years 2013-2025 after the check found partial 2012 and 2026; added an unclassifiable vehicle-code exclusion instead of putting code-unknown crashes in the other group."
+  },
+  "final_plan": {
+    "answerability": "partly: it compares the average recorded number of injured people per classified crash involving an ambulance or fire-department vehicle code with other classified crashes; it does not establish that emergency vehicles caused injuries or which occupants were hurt",
+    "metric": "mean number_of_persons_injured per classified crash",
+    "denominator": "classified crashes with nonmissing number_of_persons_injured, separately within each involvement group",
+    "population": "police-reported NYC crashes dated 2013-01-01 through 2025-12-31; an emergency-involved crash has any of vehicle_type_code1-5 containing AMB, FIRE or FDNY; an other crash has at least one usable vehicle type code and no such match; crashes with no usable vehicle codes are excluded",
+    "filters": ["complete calendar years 2013-2025 only", "exclude rows with number_of_persons_injured missing", "exclude crashes with no usable vehicle_type_code1-5 values; null, blank, unknown-like and punctuation-placeholder values are unusable, while OTHER is retained as a reported non-emergency category"],
+    "years": "2013-2025 inclusive; partial 2012 and 2026 excluded",
+    "grouping": "ambulance/fire-department-code involved vs. other classified crashes, based on case-insensitive vehicle-code text containing AMB, FIRE or FDNY",
+    "limitations": "Vehicle codes are free-text and their missing/default share varies by year (vehicle_type_code1: 5.2041% in 2013, 0.5818% in 2017 and 1.7581% in 2025); 23,591 crashes with no usable vehicle code are excluded, and 18 rows have missing injury counts across the dated year population (17 among classified crashes). The text grouping can include FDNY-coded vehicles beyond fire trucks and cannot establish causation, identify injured people or their roles."
+  }
+}

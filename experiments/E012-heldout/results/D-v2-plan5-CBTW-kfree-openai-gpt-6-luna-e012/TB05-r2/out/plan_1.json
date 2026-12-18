@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "yes: compare the total reported persons killed in NYC crashes during January through June of each fully covered year in 2013-2025",
+  "metric": "sum of number_of_persons_killed",
+  "denominator": "none; an absolute count of reported persons killed",
+  "population": "police-reported crashes dated January 1 through June 30, 2013-2025, with a non-missing number_of_persons_killed",
+  "filters": ["crash_date year is 2013-2025", "crash_date is within January 1-June 30", "number_of_persons_killed is not missing"],
+  "years": "2013-2025; exclude 2012 and 2026 because first-half date coverage is incomplete",
+  "grouping": "calendar year of crash_date",
+  "limitations": "The file starts on 2012-07-01 and ends on 2026-06-11: 2012 has no January-June rows and 2026 ends before June 30, so both are excluded. Across 2013-2025, number_of_persons_killed is missing for 0-11 January-June records per year; the largest first-half missing share is 11/112,935 = 0.009740% in 2017 (16/231,007 = 0.006926% missing across all dated rows that year). These records are excluded rather than imputed. Crash records provide no traffic exposure, so this is a count, not a risk-adjusted rate; the date bounds do not prove every date in 2013-2025 is fully represented.",
+  "data_check_decisions": "Keep rows with known killed counts and disclose the small omissions; exclude rows with missing killed counts. Exclude 2012 and 2026 as incomplete first-half years, because 2012 begins July 1 and 2026 ends June 11 with 8,877/36,424 (24.371294%) killed counts missing. The initial all-file-years plan was changed to 2013-2025 for comparable January-June windows. crash_date has no NULL rows or rows at the checked possible default dates 1900-01-01, 1970-01-01, or 0001-01-01."
+}

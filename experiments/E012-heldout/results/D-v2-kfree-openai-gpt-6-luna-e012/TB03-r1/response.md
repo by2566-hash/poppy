@@ -1,0 +1,2 @@
+I’ll compare crash outcomes at locations that can be classified from the street fields, and make the limits of that location proxy clear in the chart and answers.
+ANSWER: Crash records cannot establish danger per trip or mile, but 25.91% of intersection crashes involved an injury or death, compared with 18.18% of midblock crashes. Crash records cannot establish danger per trip or mile, but intersection crashes averaged 34.66 people injured or killed per 100 crashes, versus 22.47 on midblocks.

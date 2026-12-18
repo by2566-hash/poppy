@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of crashes in which any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is Driver Inattention/Distraction",
+      "denominator": "No denominator; annual count",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "An absolute count shows the recorded volume of crashes associated with a distraction code without introducing a denominator choice.",
+      "probability": 0.25,
+      "answer": "Explicitly coded distraction crashes rose from 23,634 in 2013 to a peak of 60,304 in 2018, then fell to 22,353 in 2025, below the 2013 count.",
+      "interpretation": "Each crash is counted once if any of its five contributing-factor fields, after trimming and case-folding, explicitly equals Driver Inattention/Distraction; the count rose from 23,634 in 2013 to 60,304 in 2018, then fell to 22,353 in 2025. This is a defensible measure of the absolute number of police-reported crashes coded for distraction, but it does not establish whether distracted-driving behavior itself became more common or adjust for changes in total crash volume; no category dictionary was supplied to audit other factor labels. The comparison uses complete calendar years 2013–2025 and excludes 2012 (coverage begins July 1) and 2026 (coverage ends June 11). The check found 764,845 of 2,269,187 dated crashes (33.7%) had all five factor fields missing/default; field-level unknown/default counts were 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582 (overlapping, not additive), so these were not imputed as distraction-coded and the limitation is disclosed."
+    },
+    {
+      "id": 2,
+      "metric": "Share of all dated crashes in a calendar year with any contributing factor coded Driver Inattention/Distraction",
+      "denominator": "All rows with a usable crash_date in that calendar year",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "The share adjusts the coded-crash count for year-to-year changes in the total number of police-reported crashes.",
+      "probability": 0.5,
+      "answer": "The distraction-coded share rose from 11.60% in 2013 to 26.13% in 2025, after peaking at 27.54% in 2019.",
+      "interpretation": "The metric is crashes with any of the five factor fields explicitly coded Driver Inattention/Distraction divided by all dated crashes in the same year; the share rose from 11.60% in 2013 to 26.13% in 2025 and peaked at 27.54% in 2019. This is a defensible relative measure of distraction coding among reported crashes, but it cannot show whether actual driving behavior worsened and may reflect changes in police coding or reporting; no category dictionary was supplied to audit factor labels. The comparison uses complete calendar years 2013–2025 and excludes 2012 (coverage begins July 1) and 2026 (coverage ends June 11). Of 2,269,187 dated crashes, 764,845 (33.7%) had all five factor fields missing/default; field-level unknown/default counts were 764,845, 1,967,494, 2,257,818, 2,267,006, and 2,268,582 (overlapping), and these records were kept in the all-crash denominator and disclosed, which can lower the coded share."
+    },
+    {
+      "id": 3,
+      "metric": "Share of crashes with at least one specified contributing factor that have any contributing factor coded Driver Inattention/Distraction",
+      "denominator": "Dated crashes with at least one contributing-factor entry which, after trimming and case-folding, is other than NULL, blank, Unspecified, Unknown, Not Reported, Not Applicable, or N/A",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "Restricting the denominator to crashes with at least one specified factor avoids treating wholly unknown factor records as evidence against distraction.",
+      "probability": 0.25,
+      "answer": "Among crashes with at least one specified factor, the distraction-coded share rose from 28.01% in 2013 to 35.52% in 2025, peaking at 36.50% in 2020.",
+      "interpretation": "A specified factor is any of the five contributing-factor entries which, after trimming and case-folding, is other than NULL, blank, Unspecified, Unknown, Not Reported, Not Applicable, or N/A; among crashes with at least one such entry, the distraction-coded share rose from 28.01% in 2013 to 35.52% in 2025 and peaked at 36.50% in 2020. This is a defensible comparison of distraction coding among crashes with some factor information, but it cannot determine whether actual distracted-driving behavior worsened or whether coding practices changed; no supplied category dictionary allows auditing arbitrary labels. The check found 764,845 of 2,269,187 dated crashes (33.7%) had no specified factor and were excluded, leaving 1,504,342 denominator-eligible crashes across all file years; among included crashes, fields 2–5 still had 1,202,649, 1,492,973, 1,502,161, and 1,503,737 unknown/default entries, respectively. The chart compares complete calendar years 2013–2025, excluding 2012 (coverage begins July 1) and 2026 (coverage ends June 11)."
+    }
+  ]
+}

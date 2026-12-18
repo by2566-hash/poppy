@@ -1,0 +1,22 @@
+{
+  "id": 2,
+  "status": "final",
+  "initial_plan": {
+    "years": "Calendar years 2013-2026 inclusive",
+    "eligibility": "At least one usable contributing-factor category among the five fields."
+  },
+  "can_answer": "partly: the data can show the annual fraction of crashes with at least one usable contributing-factor entry that cite Unsafe Speed, but cannot establish unreported speeding, speeding exposure, or a causal trend",
+  "metric": "Annual share of eligible crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Unsafe Speed after trimming and case normalization",
+  "denominator": "Crash rows in that year with at least one usable contributing-factor category among the five fields",
+  "population": "One row per police-reported motor vehicle crash, dated by crash_date; eligible rows in calendar years 2013-2025 have at least one usable factor field",
+  "filters": ["crash_date calendar year from 2013 through 2025 inclusive", "at least one of the five factor fields is not NULL, empty, or a recognized unknown/default placeholder (Unknown, Unspecified, Not Reported, Not Known, N/A, NA, None, or Not Applicable)"] ,
+  "years": "Complete calendar years 2013-2025; 2026 is excluded because the file covers only 2026-01-01 through 2026-06-11 (36,424 rows)",
+  "grouping": "Calendar year derived from crash_date",
+  "data_check": {
+    "population": "1,437,216 eligible crash rows across 2013-2025; each included year has dates from January 1 through December 31",
+    "factor_quality": "Exclude rows where all five factor fields are unusable: 695,002 of 2,132,218 crash rows (32.6%). Within the eligible denominator, vehicle_1 is usable in every row; vehicle_2 is missing/unknown in 1,149,338 rows, vehicle_3 in 1,426,454, vehicle_4 in 1,435,138, and vehicle_5 in 1,436,637, reflecting that later factor slots are often blank or unspecified.",
+    "decision": "Exclude only the 695,002 rows with no usable factor field; retain eligible rows when any other factor slot is missing/unknown. Exclude partial 2026 from the comparison."
+  },
+  "change_from_initial_plan": "Narrowed the planned years from 2013-2026 to 2013-2025 after finding that 2026 is partial; the denominator and data-quality decisions remain as planned.",
+  "limitations": "This is the fraction of eligible police-reported crashes where Unsafe Speed was recorded, not a measure of speed, speeding exposure, or all speeding events. Factor coverage depends on reporting, and 695,002 of 2,132,218 crash rows (32.6%) with no usable factor are excluded; later factor slots are frequently absent even among eligible rows. It is not a causal trend."
+}

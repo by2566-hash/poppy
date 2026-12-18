@@ -1,0 +1,3 @@
+ANSWER: Crashes with a vehicle type code containing “ambul” or “fire” had an injured person in 13.18% of crashes, compared with 24.70% of other crashes—11.52 percentage points lower. Those crashes averaged 21.79 reported injured people per 100 crashes, compared with 33.42 per 100 other crashes.
+
+Saved the charts, plotted data, and `out/options.json` under `./out`. These comparisons are crash-level; the data does not identify each person involved or estimate an individual’s chance of injury.

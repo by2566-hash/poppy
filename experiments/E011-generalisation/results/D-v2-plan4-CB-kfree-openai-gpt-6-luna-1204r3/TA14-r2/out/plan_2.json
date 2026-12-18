@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show the annual share of recorded truck-involved crash rows that are fatal, but it cannot establish all crashes or causation",
+    "metric": "Annual fatal-crash share among truck-involved crashes; numerator is rows with number_of_persons_killed greater than zero and denominator is all truck-involved crash rows",
+    "denominator": "All crash rows in the year with at least one recorded vehicle type classified as a truck and a known number_of_persons_killed",
+    "population": "One row per police-reported NYC crash with at least one recorded vehicle type classified as a truck",
+    "filters": ["truck involved: at least one vehicle_type_code1 through vehicle_type_code5 contains the token TRUCK after case and whitespace normalization", "exclude rows with missing or invalid number_of_persons_killed from the numerator and denominator"],
+    "years": "All calendar years represented in the file, by crash_date year",
+    "grouping": "Calendar year"
+  },
+  "data_check": {
+    "facts_and_meaning": "There are no rows with a missing/invalid crash_date. The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years, while 2013-2025 are complete. Vehicle-code columns contain blank/placeholder cells, especially in later slots (for example, 2013 vehicle_type_code3 has 190,998 missing/placeholder cells among 203,742 dated crash rows); truck involvement is therefore based on positive evidence in any slot, not requiring all slots to be populated. A truck is recorded only when a code contains the literal token TRUCK. Among detected-truck rows in 2013-2025, number_of_persons_killed is missing on 3 rows (2 in 2018, 1 in 2025) and negative on 0; missing rows cannot be classified as fatal or nonfatal.",
+    "decisions": "Change the initial all-years period to complete years 2013-2025, excluding partial 2012 and 2026. Keep detected-truck rows with known, nonnegative killed counts in the denominator and exclude the 3 detected-truck rows with missing killed counts from both numerator and denominator. Keep rows when any one code field contains TRUCK, and disclose that unrecognized or unrecorded types may be missed."
+  },
+  "final_plan": {
+    "answerability": "partly: supports the annual fatal-crash share among crashes with a recorded truck code, but cannot establish all truck crashes, exposure-adjusted risk, or causation",
+    "metric": "Annual share of truck-involved crash rows that are fatal; numerator has number_of_persons_killed > 0, denominator has a known nonnegative number_of_persons_killed",
+    "denominator": "All crash rows from 2013-2025 with at least one vehicle code containing TRUCK and a known nonnegative number_of_persons_killed",
+    "population": "One police-reported NYC crash row with at least one of vehicle_type_code1..5 containing the literal token TRUCK after case/whitespace normalization",
+    "filters": ["crash_date year is 2013 through 2025 inclusive", "at least one of vehicle_type_code1..5 contains TRUCK", "exclude rows with missing or negative number_of_persons_killed"],
+    "years": "Complete calendar years 2013-2025, grouped by year of crash_date; partial 2012 and 2026 are excluded",
+    "grouping": "Calendar year",
+    "limitations": "This is the fatal-crash share among crashes with a recorded code containing the literal token TRUCK, not a fatality rate per truck-mile or among every truck-involved crash. Vehicle-code conventions and blank/placeholder slots can miss truck involvement. Three detected-truck rows in 2013-2025 have missing killed counts and are excluded from numerator and denominator; 2012 and 2026 are partial and excluded."
+  }
+}

@@ -1,0 +1,5 @@
+The file spans July 2012 through June 11, 2026, so I’m limiting the annual comparison to complete years (2013–2025). One important caveat from the row checks: truck-coded eligible crashes jump by 14,721 between 2015 and 2016, so changes in the chart may partly reflect a changing pool of identifiable truck crashes.
+The two planned views are now calculated and reviewed: the annual fatal-crash count and the fatal-crash share among eligible truck-coded crash reports. Both are higher in 2025 than in 2013, but both peak in 2024 and fall in 2025; I’m carrying that distinction and the denominator/coding caveats into the saved interpretations.
+ANSWER:
+1. Among NYC police-reported crashes explicitly coded as involving a truck, fatal-crash counts rose from 5 in 2013 to 26 in 2025, though they fell from 48 in 2024.
+2. The share of eligible truck-coded crash reports that were fatal rose from 0.0803% in 2013 to 0.2935% in 2025, after peaking at 0.5180% in 2024.

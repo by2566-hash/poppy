@@ -1,0 +1,3 @@
+The file covers mid-2012 through June 2026, so I’m excluding those incomplete edge years from the trend charts. The factor fields also leave many crashes without a usable code; I’ll show both the total coded-crash count and the share among crashes with any usable factor code, and label both as police-coded proxies rather than a measure of all distracted driving.
+ANSWER: The annual count of police-coded distraction-related crashes peaked at 61,821 in 2018, then fell to 22,888 in 2025—below the 2013 count of 27,521.  
+Among crashes with known contributing-factor codes, the police-coded share rose from 32.6% in 2013 to 36.4% in 2025, suggesting a higher coded fraction but not proving actual distracted driving worsened.

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crashes per calendar year",
+      "denominator": "One full calendar year of observation; count of qualifying crash rows",
+      "grouping": "Calendar year (2024 versus 2025)",
+      "chart_type": "Bar chart",
+      "reason": "A direct before/after comparison of reported crash frequency is the clearest available proxy for whether crashes became less common.",
+      "probability": 0.55,
+      "answer": "The annual count increased from 6,591 in 2024 to 6,846 in 2025 (+255, or 3.9%), so this proxy does not show fewer reported crashes after pricing.",
+      "interpretation": "This framing answers whether reported crash frequency changed, not whether risk per vehicle fell: the full-calendar-year count was 6,591 in 2024 and 6,846 in 2025. It counts each police-reported crash row labelled Manhattan with latitude from 40.70 through 40.768 degrees inclusive, grouped by calendar year, making it a straightforward descriptive comparison for an approximate south-of-60th toll-zone proxy. The file has no vehicle counts or vehicle-miles traveled, and this geographic proxy is not the official toll-zone boundary, so it cannot establish per-vehicle risk or attribute a change to pricing. The check records 6,591 versus 6,846 population rows, the largest neighboring-year change of +255 from 2024 to 2025; the increase in this row-count metric can reflect exposure as well as crash occurrence, so compare cautiously, and rows with missing borough (26,085; 17,031), Manhattan missing latitude (170; 59), zero/default latitude (90; 501), or latitude outside the band (5,142; 6,324, overlapping the zero counts) are excluded because they cannot be reliably assigned to the proxy population."
+    },
+    {
+      "id": 2,
+      "metric": "Share of geographically eligible police-reported crashes with at least one person injured",
+      "denominator": "All qualifying crash rows with a nonmissing number_of_persons_injured value",
+      "grouping": "Calendar year (2024 versus 2025)",
+      "chart_type": "Bar chart",
+      "reason": "The fraction of crashes involving injury offers a defensible comparison of crash severity conditional on a reported crash, while keeping the denominator explicit.",
+      "probability": 0.45,
+      "answer": "The injury-involved share rose from 42.0% in 2024 to 42.5% in 2025 (+0.57 percentage points), which does not show a lower injury share after pricing.",
+      "interpretation": "This framing answers whether injury involvement among reported crashes changed: the share with at least one person injured was 41.97% in 2024 and 42.54% in 2025. It counts crashes labelled Manhattan with latitude from 40.70 through 40.768 degrees inclusive, defines an injury-involved crash as number_of_persons_injured >= 1, and divides by all geographically eligible crashes with that field present; the field is present for all 6,591 and 6,846 rows in the two years. This is a defensible crash-severity comparison, but it is conditional on a reported crash and cannot measure per-vehicle risk or establish a causal pricing effect; the geographic definition is an approximation, not the official toll-zone boundary. The check shows the denominator increased by 255 rows from 6,591 in 2024 to 6,846 in 2025, so a changed mix of rows can change the share without changing per-vehicle risk and warrants caution; rows with missing borough (26,085; 17,031), Manhattan missing latitude (170; 59), zero/default latitude (90; 501), or latitude outside the band (5,142; 6,324, overlapping the zero counts) are excluded, while no eligible rows are dropped for missing injury values."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: can identify the ZIP code(s) with the largest number of recorded injured and killed persons, but not which ZIP has the highest individual crash severity or risk because exposure and person-level data are absent",
+    "metric": "sum of reported persons injured plus reported persons killed",
+    "denominator": "none; an absolute count of recorded persons, aggregated across crash rows",
+    "population": "police-reported crash rows with nonmissing values in both number_of_persons_injured and number_of_persons_killed",
+    "filters": "exclude a crash row if either summed outcome column is missing; retain missing or invalid ZIP values in a separately labeled group",
+    "years": "all calendar years represented by crash_date in the file",
+    "grouping": "ZIP code, with NULL, blank, unknown-sentinel, default, or invalid ZIP values combined as Unknown/invalid"
+  },
+  "data_check": {
+    "facts": "crash_date spans 2012-07-01 through 2026-06-11, with no missing dates; 2012 has 100,545 rows and 2026 has 36,424 rows and each is only partially covered. In complete years 2013-2025, number_of_persons_injured is missing on 18 rows (0.000844%) and number_of_persons_killed on 36 rows (0.001688%); 42 rows (0.001970%) have either value missing. In the final complete-outcome population, 660,015 rows (30.954996%) have a missing/unknown ZIP, 645 (0.030251%) have an impossible ZIP, none have a default ZIP, and 1,471,516 have a five-digit ZIP in the NYC range.",
+    "meaning_and_decisions": "Exclude the 136,969 rows from partial years 2012 and 2026 to avoid mixing unequal calendar coverage. Also exclude the 42 rows missing either summed outcome value rather than treating an unknown outcome as zero. Keep the missing or invalid ZIP values from the remaining population together as Unknown/invalid, not as an actual ZIP. No rows have missing crash_date."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP with the largest total of reported injured and killed persons, but cannot establish highest individual crash severity or risk without person-level, exposure, or population denominators",
+    "metric": "sum of number_of_persons_injured and number_of_persons_killed across eligible crash rows",
+    "denominator": "none; an absolute count of reported people affected, summed across crash rows",
+    "population": "police-reported crashes dated in calendar years 2013-2025 with nonmissing values in both number_of_persons_injured and number_of_persons_killed",
+    "filters": "exclude partial boundary years 2012 and 2026 and exclude rows missing either summed outcome field; retain missing or invalid ZIP rows in a combined Unknown/invalid group",
+    "years": "2013-2025 inclusive (the complete calendar years between the observed partial boundary years)",
+    "grouping": "recorded five-digit numeric ZIP codes from 10001 through 11697; combine missing, unknown-sentinel, default, and invalid values as Unknown/invalid",
+    "limitations": "This is a total of recorded people injured or killed, not a rate, per-crash severity, or population-adjusted risk. It excludes 42 rows (0.001970% of dated crashes in 2013-2025) with either outcome value missing. ZIP is missing or invalid on 660,660 rows (30.985247% of the complete-outcome population), retained only as a non-ZIP group. Partial 2012 and 2026 are excluded."
+  }
+}

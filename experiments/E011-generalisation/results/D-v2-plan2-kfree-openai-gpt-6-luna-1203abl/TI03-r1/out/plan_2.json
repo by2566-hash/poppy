@@ -1,0 +1,23 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer_question": "No. The file has no weather or traffic-exposure field, so it cannot test whether rain raised crash risk; this framing shows where reported crashes were assigned by borough over the requested period.",
+  "metric": "Number of police-reported crash records in each borough group over 2013-2025",
+  "denominator": "Not applicable; these are counts, not rates.",
+  "population": "All crash records dated in calendar years 2013 through 2025, one row per reported crash.",
+  "filters": ["crash_date is from 2013-01-01 through 2025-12-31"],
+  "years": "2013-2025 inclusive; identify any year with only partial date coverage from the rows in the requested interval.",
+  "grouping": "Five standard borough labels plus a separate [missing borough] group; unknown-style labels, if any, are retained as labeled rather than reassigned.",
+  "limitations": "The file has no weather or traffic-exposure data, so borough counts cannot estimate rainy-weather risk or compare risk between boroughs. The date check found 2,132,218 dated records across all 13 requested years, zero missing crash dates within this date-filtered population, and observed Jan 1/Dec 31 dates in every year; observed boundaries do not prove reporting completeness. Of the planned population, 659,713 records (30.9%) have a null borough and are counted in [missing borough]; no blank, unknown-style, or nonstandard borough labels were found. This large missing group limits interpretation of counts for named boroughs. Rows without a date or outside 2013-2025 cannot be assigned to the chart and are excluded by the date filter; their count is not reported because checks were restricted to the planned population.",
+  "data_check_decisions": {
+    "population_rows": 2132218,
+    "population_years_with_rows": 13,
+    "crash_date_missing_within_population": 0,
+    "borough_null_rows": 659713,
+    "borough_null_share": 0.309,
+    "borough_empty_or_whitespace_rows": 0,
+    "borough_unknown_style_rows": 0,
+    "borough_nonstandard_label_rows": 0,
+    "decision": "Keep all dated rows; show null boroughs as their own [missing borough] group instead of excluding them."
+  }
+}

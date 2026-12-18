@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each group-year, 100 times the number of crash records with at least one person injured or killed divided by eligible group-involved crash records.",
+      "denominator": "Unique crash records involving the group with both total-person injury and death fields non-NULL.",
+      "grouping": "Calendar year 2013-2025 and coded vehicle group: exact normalized TAXI, or exact normalized PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, SPORT UTILITY / STATION WAGON in any vehicle_type_code1-5 slot.",
+      "chart_type": "Line chart",
+      "reason": "A share of crashes involving any reported injury or death is an intuitive crash-severity comparison that does not let larger cohort counts dominate the chart.",
+      "probability": 0.55,
+      "answer": "In 2025, 52.17% of taxi-coded crash records and 40.66% of private-car-coded crash records involved at least one person injured or killed, a crash-level comparison that cannot establish safety per trip.",
+      "interpretation": "For each full calendar year from 2013 through 2025, the chart compares the share of eligible crash records with at least one person injured or killed, where eligible means both total-person injury and death fields are non-NULL, taxi means an exact normalized TAXI code, and private car means an exact normalized PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, or SPORT UTILITY / STATION WAGON code in any of the five type slots; a crash matching both is counted once in each group. The taxi-coded share is 52.17% versus 40.66% for private-car-coded crashes in 2025, making this a defensible description of reported crash severity, while the outcome covers everyone in each crash rather than only the coded vehicle's occupants. It leaves unanswered whether a taxi trip is safer because there are no trip, distance, or time exposure counts, and the private-car group is only the stated exact-label proxy. The check found full-year coverage, excluded 5 taxi-group and 15 private-car-group records with a missing total injury/death field, and counted 59,220 dual-coded crashes in both cohorts; missing/unknown entries by vehicle_type_code1-5 were 33,357, 511,073, 1,986,490, 2,098,501, and 2,122,845 respectively (overlapping slot counts, many unused slots), and we did not infer a group for those labels; the largest adjacent-year denominator changes were private-car −26,364 records from 2015 to 2016 and taxi −10,130 from 2019 to 2020, so a rise or fall across those intervals can come from the denominator/cohort change rather than the outcome rate itself and should be compared cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "For each group-year, the sum of reported persons injured plus killed divided by eligible group-involved crash records, in persons per crash record.",
+      "denominator": "Unique crash records involving the group with both total-person injury and death fields non-NULL.",
+      "grouping": "Calendar year 2013-2025 and coded vehicle group: exact normalized TAXI, or exact normalized PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, SPORT UTILITY / STATION WAGON in any vehicle_type_code1-5 slot.",
+      "chart_type": "Line chart",
+      "reason": "Average injured-or-killed people per involved crash captures the reported casualty burden, including multiple casualties in a single crash.",
+      "probability": 0.45,
+      "answer": "In 2025, taxi-coded crashes averaged 0.702 reported injured or killed people per crash versus 0.572 for private-car-coded crashes, which is crash-level burden rather than safety per trip.",
+      "interpretation": "For each full calendar year from 2013 through 2025, the chart plots the sum of reported persons injured plus killed divided by eligible crash records, where eligible means both total-person injury and death fields are non-NULL, taxi means an exact normalized TAXI code, and private car means an exact normalized PASSENGER VEHICLE, SEDAN, 4 DR SEDAN, 2 DR SEDAN, or SPORT UTILITY / STATION WAGON code in any of the five type slots; a crash matching both is counted once in each group. In 2025 the average is 0.702 injured or killed people per taxi-coded crash and 0.572 per private-car-coded crash, a defensible measure of casualty burden per reported crash that reflects multiple casualties. It leaves unanswered whether one mode is safer per trip because trip, distance, and time exposure are absent; moreover, casualties apply to all people in the crash and private-car membership is only the stated exact-label proxy. The check found full-year coverage, excluded 5 taxi-group and 15 private-car-group records with a missing total injury/death field, and counted 59,220 dual-coded crashes in both cohorts; missing/unknown entries by vehicle_type_code1-5 were 33,357, 511,073, 1,986,490, 2,098,501, and 2,122,845 respectively (overlapping slot counts, many unused slots), and we did not infer a group for those labels; the largest adjacent-year denominator changes were private-car −26,364 records from 2015 to 2016 and taxi −10,130 from 2019 to 2020, so a rise or fall across those intervals can come from the denominator/cohort change rather than the outcome rate itself and should be compared cautiously."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "final",
+  "data_check_decisions": {
+    "findings": [
+      "The file begins 2012-07-01 and ends 2026-06-11; 2012 and 2026 are partial years, so the initial all-years plan was changed to compare only full calendar years 2013-2025.",
+      "Within the final years, annual crash-row counts range from 203742 in 2013 to 85546 in 2025; the largest adjacent change is a 98568-row decline from 2019 (211486) to 2020 (112918).",
+      "contributing_factor_vehicle_1 is missing/unknown (including Unspecified) in 58.592239% of 2013 rows and 21.755618% of 2017 rows, indicating a pronounced change in recorded completeness. Fields 2-5 also frequently contain missing/unknown values, especially as later factor slots.",
+      "No crash-date rows in the final years were missing. The factor fields' missing and selected-value counts are recorded per year in check_1.csv."
+    ],
+    "decisions": [
+      "Exclude partial 2012 and 2026, and disclose that the annual comparison covers 2013-2025 only.",
+      "Keep all crash rows in each selected year. Count only rows with the exact recorded value Alcohol Involvement in at least one of the five fields; rows without that label remain in the annual total but are not assumed to be alcohol-free.",
+      "Keep the observed factor-recording differences and disclose them; they mean changes in flagged counts may partly reflect reporting completeness rather than changes in alcohol-related crashing."
+    ],
+    "changed_from_initial_plan": "Changed all years represented in the file to complete calendar years 2013-2025 after finding 2012 and 2026 are partial."
+  },
+  "answerability": "Partly: this measures police-reported crashes with Alcohol Involvement recorded as a contributing factor, not all alcohol-involved crashes and not proof of causation.",
+  "metric": "Annual number of crash rows with the exact value Alcohol Involvement, after trimming surrounding spaces, in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "Not applicable; annual count of flagged crash rows",
+  "population": "All police-reported NYC motor vehicle crash rows in full calendar years 2013-2025; a row is flagged if any of its five contributing-factor fields, after trimming surrounding spaces, equals Alcohol Involvement",
+  "filters": ["Keep crash_date years 2013-2025 inclusive", "No geography filters", "Flag a crash if any of the five contributing-factor fields, after trimming surrounding spaces, equals the exact value Alcohol Involvement; no other rows are removed"],
+  "years": "Full calendar years 2013-2025",
+  "grouping": "Calendar year of crash_date",
+  "limitations": "The contributing-factor fields are police-recorded and often missing, unknown, or Unspecified; a crash without an Alcohol Involvement entry is not necessarily alcohol-free. Factor 1's missing/unknown share changes from 58.6% in 2013 to 21.8% in 2017. Partial 2012 and 2026 are omitted."
+}

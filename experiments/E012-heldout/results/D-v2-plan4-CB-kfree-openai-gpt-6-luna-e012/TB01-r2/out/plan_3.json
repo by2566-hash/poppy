@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show the bus share among crash reports with at least one informative vehicle type code, but cannot show bus crash risk per trip, mile, or bus on the road",
+    "metric": "annual percentage of classifiable crash rows with at least one vehicle type code identifying a bus",
+    "denominator": "dated crash rows with at least one of the five vehicle-type fields containing a nonblank, non-unknown, alphabetic vehicle code",
+    "population": "one row per police-reported NYC crash with a usable crash_date and at least one informative vehicle_type_code1 through vehicle_type_code5; numerator rows have BUS in any vehicle code after trimming and case normalization",
+    "filters": ["usable crash_date year", "at least one informative vehicle type code; blank, unknown-token, and no-letter-only rows are excluded", "no borough filter"],
+    "years": "all calendar years represented by usable crash_date values; partial endpoints determined during data check",
+    "grouping": "calendar year of crash_date",
+    "chart_type": "line chart"
+  },
+  "data_check_interpretation_and_decisions": {
+    "facts": "All 2,269,187 rows have a usable crash_date. The file runs from 2012-07-01 to 2026-06-11, so 2012 and 2026 are partial. There are 25,858 dated rows with all five vehicle-code slots blank, unknown, or no-letter-only; the remaining classifiable population is 2,243,329 rows. Vehicle-type slots 3–5 are often blank when fewer vehicles are listed, but such rows remain classifiable if another slot contains an informative code.",
+    "meaning": "This denominator excludes only crash rows that cannot be assigned any informative vehicle type. It remains vulnerable to incomplete details within otherwise classifiable rows, although a row is bus-positive whenever any of its five codes contains BUS.",
+    "decisions": "Exclude the 25,858 all-uninformative rows and disclose their count and share (about 1.1% of dated rows). Exclude partial 2012 and 2026; keep partially blank later vehicle slots when at least one informative code is present."
+  },
+  "final_plan": {
+    "answerability": "partly: estimates the bus share among crash reports with classifiable vehicle coding, not bus exposure-adjusted risk",
+    "metric": "annual percentage = 100 × bus-identified crash rows / crash rows with at least one informative vehicle type code",
+    "denominator": "dated crash rows with at least one of vehicle_type_code1–vehicle_type_code5 containing a nonblank, non-unknown, alphabetic code",
+    "population": "NYC crash rows in complete calendar years 2013–2025 meeting the informative-code condition; numerator rows contain BUS in any of the five vehicle codes after trimming and case normalization",
+    "filters": ["crash_date year 2013–2025 inclusive", "at least one informative vehicle type code", "no borough filter"],
+    "years": "2013–2025 inclusive; complete calendar years only",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This excludes 25,858 dated rows with all five vehicle codes blank, unknown, or no-letter-only (about 1.1% overall); incomplete slots within eligible rows remain, and a missing bus code can still conceal bus involvement. The measure is a share of crash reports, not risk per trip or mile. Partial 2012 and 2026 are excluded.",
+    "chart_type": "line chart"
+  }
+}

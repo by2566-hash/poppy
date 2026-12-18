@@ -1,0 +1,4 @@
+The file covers 2012-07-01 through 2026-06-11, with partial boundary years; 691,703 rows have an unrecorded ZIP and 42 more have malformed ZIPs. For the harm framings, I’m refining the metric to total persons injured plus killed (the pedestrian and cyclist totals are subsets and would double-count) and will count only rows where both total-outcome fields are present; the checks show fatality totals are missing disproportionately in 2026, so that limitation will be explicit.
+ANSWER:
+1. By absolute police-reported crash count, ZIP 11207 leads with 31,169 crashes; 691,703 records without a usable ZIP are shown separately.
+2. By reported human toll, ZIP 11207 leads with 13,222 people injured or killed (13,178 injured and 44 killed) among crashes with complete outcome fields.

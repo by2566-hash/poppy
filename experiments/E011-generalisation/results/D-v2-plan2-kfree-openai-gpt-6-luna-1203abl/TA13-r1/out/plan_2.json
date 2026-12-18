@@ -1,0 +1,31 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify where the largest reported number of people were injured or killed, but not relative risk or burden adjusted for population or traffic exposure",
+    "metric": "sum of reported persons injured plus persons killed",
+    "denominator": "none; absolute count of reported people harmed",
+    "population": "police-reported motor vehicle crash rows in the file",
+    "filters": ["all crash records regardless of outcome", "initially intended to require a usable ZIP and nonmissing values in the four total and road-user-subgroup outcome columns"],
+    "years": "all calendar years represented by crash_date",
+    "grouping": "ZIP code",
+    "data_check_decisions": null,
+    "limitations": null
+  },
+  "data_check": {
+    "population_and_years": "2,269,187 crash rows, with no missing crash dates; observed 2012-07-01 through 2026-06-11. 2012 (100,545 rows) and 2026 (36,424 rows) are partial calendar years; other represented years have observed Jan 1-Dec 31 spans.",
+    "zip_code": "691,703 rows (30.48%) have missing, unknown, or otherwise unusable ZIP information, including 42 non-NULL malformed values; no 00000 or 99999 placeholders were found.",
+    "outcomes": "number_of_persons_injured is missing on 18 rows; number_of_persons_killed is missing on 8,913 rows; 8,919 rows (0.39%) lack at least one of these two totals. Of 36,424 rows in 2026, 8,877 (24.37%) lack at least one total. No outcome values are summarized in this check.",
+    "decision": "Keep missing/unusable ZIPs as a separate group, but exclude rows missing either total outcome count from harm calculations rather than impute them. Change the initial outcome fields to the total injured and total killed columns only: pedestrian/cyclist/motorist counts are subgroups of these totals and summing them would double-count. Report complete-case coverage and the concentrated 2026 omission.",
+    "limitations": "Absolute people-harmed totals do not adjust for population or traffic exposure. Nearly one-third of records have no usable ZIP. Complete-case harm totals omit 8,919 rows overall, especially 8,877 rows in partial 2026. ZIP format is not externally validated."
+  },
+  "final_plan": {
+    "can_answer": "partly: answers which recorded ZIP has the highest absolute sum of reported persons injured and killed; cannot establish relative risk or exposure-adjusted burden",
+    "metric": "sum of number_of_persons_injured plus number_of_persons_killed, using only crashes where both fields are nonmissing",
+    "denominator": "none; absolute reported people-harmed count",
+    "population": "crashes dated 2012-07-01 through 2026-06-11 with complete values for both total outcome fields; missing/unusable ZIPs retained as a separate group",
+    "filters": ["exclude a crash if either number_of_persons_injured or number_of_persons_killed is NULL", "use a five-digit ZIP other than 00000/99999 as a ZIP group; otherwise use ZIP missing/invalid group", "do not sum road-user subgroup injury/fatality counts because they overlap the total person counts"],
+    "years": "all observed dates, July 1 2012 through June 11 2026; partial 2012 and 2026 retained",
+    "grouping": "five-digit ZIP code, with a separate ZIP missing/invalid group",
+    "limitations": "The total counts are unadjusted absolute burden, not risk per resident or trip. 691,703 of 2,269,187 records (30.48%) have missing/unknown/unusable ZIP information, including 42 malformed non-NULL values; these remain a separate group. Complete-case calculation excludes 8,919 rows (0.39%) with a missing injury or fatality total, including 8,877 of 36,424 rows (24.37%) in partial 2026. Partial 2012 and 2026 are retained. ZIPs are format-checked, not validated against an external NYC ZIP directory."
+  }
+}

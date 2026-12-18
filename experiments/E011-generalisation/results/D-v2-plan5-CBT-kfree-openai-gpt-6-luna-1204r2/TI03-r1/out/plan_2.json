@@ -1,0 +1,30 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file has crash records and contributing-factor fields, but no rainfall/weather observations or non-crash exposure denominator, so it cannot establish whether rain raised crash risk",
+    "metric": "Annual share of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly recorded as 'Pavement Slippery'",
+    "denominator": "All police-reported NYC motor-vehicle crash rows with crash_date in the same calendar year",
+    "population": "One row per police-reported NYC motor-vehicle crash with crash_date in calendar years 2013–2025",
+    "filters": ["crash_date year is 2013 through 2025 inclusive"],
+    "years": "2013–2025 inclusive; check whether endpoint years are partial",
+    "grouping": "Calendar year; numerator group is crashes where at least one of the five contributing-factor fields exactly equals 'Pavement Slippery'"
+  },
+  "data_check_meaning_and_decisions": {
+    "meaning": "All 13 calendar years are fully covered (January 1 through December 31); 2,132,218 crash rows fall in scope. Contributing-factor fields contain missing/unknown/default values, and numeric strings are impossible factor codes: factor 1 has 695,113 such rows overall (58.59% in 2013 versus 21.76% in 2017), while 142 numeric codes occur across fields 1–3 in 2016. The factor-1 missing share changes sharply in earlier years, so the share of explicitly reported 'Pavement Slippery' factors could change with factor recording as well as with the underlying occurrence. All crashes remain in the denominator; only an explicit exact match in any of the five fields enters the numerator. Missing, unspecified, and impossible values are nonmatches, not dropped rows. The label identifies reported slippery pavement, not rain, and no weather or traffic-exposure denominator is available.",
+    "decisions": {
+      "missing_unknown_or_default_factor_values": "Keep rows in the annual denominator; they do not enter the numerator unless another factor field explicitly matches 'Pavement Slippery'.",
+      "impossible_numeric_factor_values": "Keep rows in the annual denominator; numeric factor codes do not enter the numerator.",
+      "year_comparability": "Keep all years and disclose that factor 1's missing share fell from 58.59% in 2013 to 21.76% in 2017 (36.84 percentage points), so the cross-year pattern may partly reflect changes in factor recording.",
+      "weather_and_exposure": "Do not interpret this share as rain-related risk; the dataset has neither weather observations nor all-weather road-use exposure."
+    }
+  },
+  "final_plan": {
+    "can_answer_question": "partly: the dataset cannot determine whether rain raised crash risk; it can show each year's share of police-reported crashes with an explicitly reported pavement-slippery contributing factor",
+    "metric": "Annual share of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly recorded as 'Pavement Slippery'",
+    "denominator": "All police-reported NYC motor-vehicle crash rows with crash_date in the same calendar year",
+    "population": "One row per police-reported NYC motor-vehicle crash with crash_date in calendar years 2013–2025",
+    "filters": ["crash_date year is 2013 through 2025 inclusive"],
+    "years": "2013–2025 inclusive; all years are complete calendar years",
+    "grouping": "Calendar year; numerator counts a crash once if any of the five contributing-factor fields exactly equals 'Pavement Slippery'",
+    "limitations": "The factor is not a direct measure of rain, factor 1 missing/unspecified recording changes sharply between 2013 and 2017, and no weather observations or traffic exposure denominator are present; results describe the share of police-reported crash records with this reported factor, not crash risk or causal effects of rain."
+  }
+}

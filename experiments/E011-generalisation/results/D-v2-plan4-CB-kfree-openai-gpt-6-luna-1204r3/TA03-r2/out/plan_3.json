@@ -1,0 +1,26 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: show how often Unsafe Speed is reported among crash records with usable contributing-factor information, but not speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual share of eligible crash rows with Unsafe Speed recorded in at least one of five contributing-factor fields",
+    "denominator": "Crash rows in the year with at least one usable contributing-factor label in fields 1-5; exclude rows where all five fields are missing, unknown, Unspecified, or impossible numeric-only values",
+    "population": "Police-reported motor vehicle crashes with crash_date in 2013 or later, then restricted to records with any usable factor label",
+    "filters": ["crash_date year >= 2013", "at least one of five factor fields contains a usable label"],
+    "years": "2013 through the latest year present in the data; identify incomplete boundary years in the data check",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "facts": "There are 2,168,642 rows from 2013 onward and no missing crash_date values. Years 2013-2025 cover Jan 1-Dec 31 and all 365/366 dates; 2026 has 36,424 rows from Jan 1-Jun 11 (162/365 dates), so is partial. A usable factor label is any nonblank, non-unknown, non-Unspecified, non-numeric-only text in any of the five fields. For the final complete years, 2,132,218 rows are in the crash population; 695,099 have no usable factor field and 1,437,119 have at least one. The no-usable counts are 119,377 in 2013 (of 203,742), 64,348 in 2016 (of 229,833), and 22,619 in 2025 (of 85,546). Missing/unknown and Unspecified counts for factor fields 1-5 in final years 2013-2025 are respectively 7,966/687,036; 349,166/1,495,174; 1,977,334/144,122; 2,096,656/33,484; and 2,122,441/9,198. Numeric-only impossible value counts are 111, 27, 4, 0 and 0. Among complete years 2013-2025, the largest neighboring-year change in usable-factor rows is a decrease of 78,751 from 2019 to 2020.",
+    "effect_and_decisions": "Exclude 2026 because it is incomplete. For 2013-2025, exclude rows with no usable factor value from both numerator and denominator; this is 695,099 of 2,132,218 rows (32.6%). Keep rows with any usable factor value even when other factor slots are missing or Unspecified. This answers a conditional question about factor-informative records, and avoids treating wholly unlabelled rows as verified non-speeding crashes. The usable-factor denominator's 78,751-row decline in 2019-2020 is disclosed because a share can rise when its denominator contracts. The shift in no-usable-factor rows from 119,377 in 2013 to 22,619 in 2025 also means recorded-label coverage differs over time; the data cannot distinguish reporting changes from changes in crashes."
+  },
+  "final_plan": {
+    "can_answer": "partly: share of police-reported crashes with an Unsafe Speed label among records with at least one usable factor, but not speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual percent of usable-factor crash rows with a case-insensitive, trimmed exact label Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "Crash rows in the same year with at least one factor field containing usable text: not NULL, blank, an unknown token, Unspecified, or numeric-only; all other factor values count as usable",
+    "population": "Police-reported motor vehicle crashes dated 2013-01-01 through 2025-12-31 with at least one usable factor label; each numerator crash is counted once",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01", "at least one of five factor fields is usable"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is a conditional share among crash rows with factor information, not a share of road users speeding or a causal measure. Across 2013-2025, 695,099 of 2,132,218 rows (32.6%) have no usable factor value and are excluded; no-usable rows fall from 119,377 (58.6% of all crashes) in 2013 to 22,619 (26.4%) in 2025, so changes in reporting coverage can influence comparisons. For factor fields 1-5 in final years, missing/unknown counts are 7,966, 349,166, 1,977,334, 2,096,656 and 2,122,441; Unspecified counts are 687,036, 1,495,174, 144,122, 33,484 and 9,198. The usable-factor denominator drops by 78,751 rows from 2019 to 2020, so changes in the share across those years may reflect denominator change as well as recorded Unsafe Speed counts. 2026 is excluded because data end June 11, 2026."
+  }
+}

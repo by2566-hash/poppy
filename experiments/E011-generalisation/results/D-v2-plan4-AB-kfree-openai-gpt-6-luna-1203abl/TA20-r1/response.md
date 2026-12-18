@@ -1,0 +1,5 @@
+The data supports three distinct street rankings: crash volume, combined reported casualties, and deaths. I found that 21.6% of complete-year Manhattan records lack a usable street name, so the final plans disclose and exclude those; I’m also limiting the comparisons to complete years, 2013–2025.
+ANSWER:
+Partly: by cumulative police-reported crash count on named Manhattan streets in 2013–2025, BROADWAY leads with 7,832 crashes, followed by 2 AVENUE (7,065) and 3 AVENUE (5,015).
+Partly: by cumulative reported people injured plus killed on named Manhattan streets in 2013–2025, BROADWAY leads with 2,357 people, followed by 2 AVENUE (1,686) and 1 AVENUE (1,330).
+Partly: by cumulative reported deaths on named Manhattan streets in 2013–2025, 3 AVENUE leads with 14; 1 AVENUE, 8 AVENUE, and BROADWAY tie next at 11 each.

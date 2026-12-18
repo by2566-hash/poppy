@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the data can show yearly counts of police-reported crashes with an alcohol-related contributing factor recorded, but not all alcohol-involved crashes or whether alcohol caused them",
+    "metric": "Annual count of crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value containing 'alcohol' (case-insensitive)",
+    "denominator": "None; count of qualifying crash rows",
+    "population": "One row per police-reported NYC motor vehicle crash, across all boroughs",
+    "filters": ["Any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains 'alcohol', case-insensitive"],
+    "years": "Every calendar year represented in crash_date; use the data check to identify and then exclude incomplete boundary years from the final trend",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "file_coverage": "The file spans 2012-07-01 through 2026-06-11. The boundary years are partial: 2012 begins July 1 and 2026 ends June 11; all intervening calendar years (2013-2025) have observed dates from January 1 through December 31.",
+    "rows": "The final-plan population has 2,132,218 crash rows in 2013-2025; yearly population counts are recorded in check_1.csv.",
+    "date_grouping": "No crash_date rows in 2013-2025 were missing, before 1900, after the current date, or at the checked placeholder dates 1900-01-01/1970-01-01.",
+    "factor_filter_fields": "In 2013-2025, checked missing/unknown/default values (NULL, blank, Unspecified/Unknown and listed sentinels) occur in 695,002 rows for contributing_factor_vehicle_1, 1,844,340 for vehicle_2, 2,121,456 for vehicle_3, 2,130,140 for vehicle_4, and 2,131,639 for vehicle_5. These field-level counts can overlap and are not counts of distinct crashes.",
+    "implications_and_decisions": "Exclude partial 2012 and 2026 from the yearly trend because their observed date spans cover only part of their calendar years. No crash_date values in 2013-2025 were missing, impossible, or at the checked defaults, so no rows are dropped for date quality. Keep all rows in 2013-2025; missing or sentinel factor slots are not dropped, but cannot satisfy the alcohol filter, so the metric is the count with alcohol explicitly recorded in at least one factor slot and may miss alcohol-involved crashes where the relevant factor is unreported. Rows with another observed factor slot containing alcohol still qualify. The data check examined only the planned date and factor columns and no injury/death outcomes."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures crashes with an alcohol-related contributing factor recorded, not all alcohol-involved crashes or alcohol causation",
+    "metric": "Annual count of crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains 'alcohol' (case-insensitive)",
+    "denominator": "None; annual number of qualifying crash rows",
+    "population": "All police-reported NYC motor vehicle crash rows in complete calendar years 2013-2025; one row per crash, all boroughs",
+    "filters": ["Retain calendar years 2013-2025", "Qualify a crash if any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains 'alcohol', case-insensitive; missing, blank, unknown, and unspecified slots do not qualify by themselves"],
+    "years": "Complete calendar years 2013-2025; exclude 2012 (file starts 2012-07-01) and 2026 (file ends 2026-06-11)",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is a police-reported crash count based on recorded contributing factors and cannot establish all alcohol involvement or causation. The contributing-factor fields often have missing/unknown/default slots (per-field counts in check_1.csv), which are retained but may conceal involvement; partial boundary years are excluded."
+  }
+}

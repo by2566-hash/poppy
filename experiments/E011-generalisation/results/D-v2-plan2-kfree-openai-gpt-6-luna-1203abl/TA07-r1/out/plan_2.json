@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the file can show what share of recorded rush-hour crashes involved at least one person injured or killed, but cannot estimate crash likelihood per trip or road-user risk without traffic exposure.",
+    "metric": "Annual percentage of evaluable rush-hour crashes with at least one person recorded injured or killed.",
+    "denominator": "Rush-hour crashes in the year with both persons-injured and persons-killed values observed.",
+    "population": "The source population is all police-reported NYC crashes dated 2012-2024; the analytic population is the weekday (Monday-Friday) rush-hour subset between 07:00-09:59 or 16:00-18:59 with both persons-injured and persons-killed values observed.",
+    "filters": ["weekday derived from crash_date is Monday-Friday", "crash_time is in [07:00, 10:00) or [16:00, 19:00)", "both number_of_persons_injured and number_of_persons_killed are nonmissing"],
+    "years": "Calendar years 2012-2024 inclusive, plotted separately by year; assess coverage and partial-year status in the check.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check": "Pending; run before analysis."
+  },
+  "data_check_interpretation": {
+    "coverage": "2012 has source rows only from 2012-07-01 through 2012-12-31 (100,545 rows), so it is a partial calendar year and is excluded from the trend. Every year 2013-2024 has source rows spanning January 1 through December 31, so retain those full years.",
+    "filters_and_groups": "crash_time has no NULL values in any scoped year; because it is stored as TIME, empty strings, unknown words, and impossible clock values are not representable. Midnight is a potential default value (12-3,819 rows per year in the scoped source population) but lies outside both specified rush-hour windows, so those rows are not included. crash_date is stored as DATE and year scoping uses valid dates; coverage is full in retained years and supplies the year and weekday grouping/filter.",
+    "outcome_completeness": "Among weekday rush-hour rows, both outcome columns are observed for every row except 5 of 65,197 candidates in 2017 (3 injured-field missing and 4 killed-field missing, with overlap) and 4 of 66,037 in 2018 (2 and 3 missing, with overlap). All other scoped years have zero rush-hour rows missing either field. Exclude rush-hour rows lacking either count so crash-level classification is not ambiguous; this leaves 65,192 analytic rows in 2017, 66,033 in 2018, and the full candidate population in other retained years.",
+    "plan_change": "Narrowed the initial 2012-2024 trend to complete calendar years 2013-2024 because 2012 begins July 1. Retain the weekday/time definition and restrict the denominator to rush-hour crashes with both outcome fields observed."
+  },
+  "final_plan": {
+    "answerability": "Partly: this measures the share of reported rush-hour crashes with recorded casualties, not crash likelihood per trip or road-user risk; traffic exposure is unavailable.",
+    "metric": "Annual percentage of evaluable rush-hour crashes with at least one person recorded injured or killed.",
+    "denominator": "All qualifying weekday rush-hour crashes in the year with both persons-injured and persons-killed values observed.",
+    "population": "Police-reported NYC crashes dated 2013-2024 on weekdays (Monday-Friday) from 07:00 through 09:59 or 16:00 through 18:59, with both persons-injured and persons-killed values observed.",
+    "filters": ["crash_date in calendar years 2013-2024", "weekday derived from crash_date is Monday-Friday", "crash_time in [07:00, 10:00) or [16:00, 19:00)", "both number_of_persons_injured and number_of_persons_killed are nonmissing"],
+    "years": "Complete calendar years 2013-2024 inclusive.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The data has no traffic exposure denominator, so this is a share per reported crash, not risk per trip or road-user. 2012 is omitted because it covers only July-December. Midnight time values (12-3,819 per source year) do not fall in the rush-hour windows. In the rush-hour candidate set, 5/65,197 rows in 2017 and 4/66,037 in 2018 lack at least one outcome count and are excluded; there are zero such rows in other years."
+  }
+}

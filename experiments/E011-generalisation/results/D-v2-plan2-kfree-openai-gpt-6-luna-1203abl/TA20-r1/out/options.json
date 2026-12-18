@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of police-reported crashes",
+      "denominator": "crashes in the selected Manhattan population; a count, not a rate",
+      "grouping": "trimmed on_street_name; NULL, blank, or recognized unknown/default tokens are one 'Street not recorded' group",
+      "chart_type": "horizontal bar chart of the top 10 named streets plus the Street not recorded group",
+      "reason": "Crash volume is the most direct way to show where the police records the greatest cumulative number of collisions.",
+      "probability": 0.58,
+      "answer": "Across complete 2013–2025 records, Broadway leads named Manhattan streets with 7,799 reported crashes, followed by 2 Avenue with 7,052; 69,575 records have no street name.",
+      "interpretation": "Among one-row-per-crash records whose borough is upper/space-trimmed to Manhattan, this plots crash counts across complete calendar years 2013–2025, grouped by trimmed on_street_name; NULLs, blanks, and recognized unknown/default tokens form a separate 'Street not recorded' category, shown beside the top 10 named streets. Broadway has 7,799 crashes and 2 Avenue 7,052, so the chart answers which recorded street labels have the largest cumulative crash burden, a defensible measure of observed volume rather than a risk rate; it cannot account for street length, traffic exposure, or consistent street segments. The initial all-years check found 348,485 rows and partial 2012 (20,720 rows) and 2026 (5,299 rows), so those boundary years were excluded and 322,466 rows from 2013–2025 remain. The final-period check found 69,574 NULL and one blank street name (69,575, or 21.6%); we keep them in a separate group, found zero recognized unknown/default tokens, and could not validate impossible street labels without a reference list."
+    },
+    {
+      "id": 2,
+      "metric": "sum of number_of_persons_killed (known reported persons killed)",
+      "denominator": "known reported persons killed in the selected Manhattan crash records; a count, not a rate",
+      "grouping": "trimmed on_street_name; NULL, blank, or recognized unknown/default tokens are one 'Street not recorded' group",
+      "chart_type": "horizontal bar chart of the top 10 named streets plus the Street not recorded group",
+      "reason": "Fatality counts emphasize the most severe reported outcome when assessing which street names carry the greatest recorded harm.",
+      "probability": 0.42,
+      "answer": "Across complete 2013–2025 records, 3 Avenue leads named Manhattan streets with 14 reported deaths; 1 Avenue, 8 Avenue, and Broadway each have 11, and the Street not recorded group also totals 11.",
+      "interpretation": "Among one-row-per-crash records whose borough is upper/space-trimmed to Manhattan, this sums non-NULL number_of_persons_killed values across complete calendar years 2013–2025, grouped by trimmed on_street_name; NULLs, blanks, and recognized unknown/default tokens form a separate 'Street not recorded' category, shown beside the top 10 named streets. 3 Avenue has 14 known reported deaths; 1 Avenue, 8 Avenue, Broadway, and the Street not recorded group each have 11, showing cumulative fatality burden rather than exposure-adjusted danger and not resolving consistent street segments. The initial all-years check found 348,485 rows and partial 2012 (20,720 rows) and 2026 (5,299 rows), so those boundary years were excluded and 322,466 rows from 2013–2025 remain. The final-period check found 69,574 NULL and one blank street name (69,575, or 21.6%), retained as a separate group, and zero recognized unknown/default tokens; 6 rows (0.002%) have a NULL death value, which the sum omits rather than treating as zero, and impossible street names cannot be validated without a reference list."
+    }
+  ]
+}

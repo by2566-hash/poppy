@@ -1,0 +1,5 @@
+I’ll first verify the file’s date coverage and usable location fields. The dataset description does not include vehicle exposure or a toll-zone flag, so I’ll distinguish those unsupported parts from the Manhattan crash patterns this file can measure.
+The planned comparison years have observed crash dates spanning all of January–December 2024 and 2025. The location check also finds 43,116 of 176,862 candidate crashes with missing/blank borough coding (24.4%), so the final populations will be explicitly limited to borough-coded records and the omission disclosed.
+ANSWER:
+1. Manhattan-coded crashes increased from 11,903 in 2024 to 13,229 in 2025, with higher counts in 10 of 12 matched months; this does not establish toll-zone crash risk per vehicle.
+2. Manhattan’s share of crashes assigned to an NYC borough was higher in 10 of 12 matched months in 2025 (lower in November and December), but this cannot establish toll-zone crash risk per vehicle.

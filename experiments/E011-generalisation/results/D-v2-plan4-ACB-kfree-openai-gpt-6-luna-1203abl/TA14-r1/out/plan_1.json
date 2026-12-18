@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "initial_plan": {
+    "can_answer": "partly: the file can count fatal crash records that list a truck, but cannot establish truck involvement as causal or adjust for traffic/exposure",
+    "metric": "Annual number of police-reported crashes with at least one person killed and at least one listed vehicle type containing the word TRUCK (case-insensitive)",
+    "denominator": "No rate denominator; count of qualifying crash rows",
+    "population": "Crash rows in each calendar year that meet the fatal-crash definition and have a truck listed in any of vehicle_type_code1 through vehicle_type_code5",
+    "filters": ["Use calendar years present in crash_date", "number_of_persons_killed >= 1", "At least one of vehicle_type_code1 through vehicle_type_code5 contains TRUCK after trimming and uppercasing"],
+    "years": "All calendar years represented in crash_date, with exact range and partial-year coverage to be determined by the data check",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_decisions": [
+    {"fact": "2012 covers 2012-07-01 through 2012-12-31 (100,545 dated rows); 2026 covers 2026-01-01 through 2026-06-11 (36,424 dated rows)", "decision": "Exclude both partial calendar years for comparability."},
+    {"fact": "36 rows in 2013-2025 have missing/unparseable number_of_persons_killed; none have negative values and no crash_date values are missing", "decision": "Exclude rows without a valid fatality value; retain only values >= 1."},
+    {"fact": "Vehicle-type fields have missing, blank, and unknown/default entries; 98 full-year fatal rows have all five fields missing/unknown", "decision": "Keep observed records and count only rows with an explicit TRUCK substring in any field; do not infer truck involvement from missing labels."}
+  ],
+  "limitations": "This is a record count of fatal crashes listing a truck, not a vehicle-specific attribution or causal measure; it is not adjusted for traffic/exposure, vehicle miles traveled, or reporting volume. The text-substring rule may miss truck types whose vehicle label does not contain TRUCK, and unknown labels are not inferred.",
+  "can_answer": "partly: the file counts fatal crash records that list a truck, but cannot attribute the death to the truck, establish causation, or adjust for traffic/exposure",
+  "metric": "Annual number of police-reported crash rows with number_of_persons_killed >= 1 and at least one of vehicle_type_code1 through vehicle_type_code5 containing TRUCK after trimming and uppercasing",
+  "denominator": "None; raw count of qualifying crash rows (one row per crash)",
+  "population": "Crash rows dated in a complete calendar year from 2013 through 2025, with a valid number_of_persons_killed value >= 1 and an observed truck label in any of the five vehicle-type fields",
+  "filters": ["Keep complete calendar years 2013-2025", "Exclude rows with missing/unparseable number_of_persons_killed; retain only values >= 1", "Count as truck-listed when any of vehicle_type_code1 through vehicle_type_code5 contains TRUCK after trimming and uppercasing; do not infer a truck from blank/unknown values"],
+  "years": "2013-2025 inclusive; exclude 2012 (data begins July 1) and 2026 (data ends June 11) as partial calendar years",
+  "grouping": "Calendar year of crash_date",
+  "data_check_meaning_and_decisions": "In complete years 2013-2025, 36 rows have missing/unparseable number_of_persons_killed and are excluded; no negative killed values occur. Vehicle-type fields have many NULL/blank/unknown entries, especially fields 3-5, but no missing individual field blocks a positive truck label in another field, so retain rows and count only explicitly observed TRUCK labels. The file covers only 2012-07-01 through 2012-12-31 in 2012 and 2026-01-01 through 2026-06-11 in 2026, so exclude both partial years. The resulting metric is a count of truck-listed fatal crashes, not proof of truck causation or a traffic-adjusted risk."
+}

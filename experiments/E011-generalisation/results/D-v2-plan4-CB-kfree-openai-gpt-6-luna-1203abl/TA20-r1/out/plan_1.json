@@ -1,0 +1,16 @@
+{
+  "answerability": "Partly: the data ranks Manhattan streets by observed police-reported crash counts, but cannot establish per-trip, per-mile, or comparative street-user risk because exposure is not recorded.",
+  "metric": "Count of police-reported crash rows by recorded on_street_name",
+  "denominator": "Number of crash rows; one row per crash",
+  "population": "Police-reported crashes in Manhattan with a usable recorded on_street_name during complete calendar years 2013–2025",
+  "filters": ["crash_date is in 2013–2025", "borough is Manhattan", "on_street_name is not NULL, blank, unknown, or a placeholder"],
+  "years": "Complete calendar years 2013–2025; exclude partial 2012 (file starts 2012-07-01) and partial 2026 (file ends 2026-06-11)",
+  "grouping": "Recorded on_street_name; one group per street name",
+  "data_check_decisions": [
+    "Exclude rows missing or having an unknown/invalid borough; 659,713 rows in the plan years had missing, unknown, or invalid borough values before applying the Manhattan filter.",
+    "Exclude rows without a usable street name rather than treating missing labels as streets; 69,575 of 322,466 Manhattan candidate rows in the plan years (21.6%) were missing, blank, unknown, or placeholders.",
+    "Exclude partial calendar years 2012 and 2026 to avoid mixing partial-year totals with full-year totals.",
+    "Retain all otherwise eligible crash rows; do not exclude zero-outcome crashes because this framing counts crashes, not injuries or deaths."
+  ],
+  "limitations": "These are cumulative reported crash counts for complete years 2013–2025, not exposure-adjusted risk. They exclude 69,575 Manhattan candidate rows (21.6%) with unusable street names and omit partial 2012 and 2026. The recorded on-street name aggregates locations along a street and does not distinguish segments or quantify traffic and street-user exposure."
+}

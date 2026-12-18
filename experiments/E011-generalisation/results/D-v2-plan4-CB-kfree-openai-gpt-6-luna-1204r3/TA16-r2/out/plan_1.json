@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "status": "final plan after data check",
+  "can_answer": "partly: the data can show the yearly count of police-reported crashes that list alcohol involvement as a contributing factor, but not all crashes actually involving alcohol",
+  "metric": "annual count of alcohol-reported crashes",
+  "denominator": "not a rate; one distinct collision_id (one crash row) per reported crash",
+  "population": "all police-reported NYC motor vehicle crash rows in each calendar year present in the file; count a crash once if any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 reports alcohol involvement",
+  "filters": "no row exclusions; classify alcohol-reported when any contributing-factor field, after trimming and case normalization, is exactly 'alcohol involvement'; other and unrecorded factors do not meet the positive classification",
+  "years": "2013–2025 inclusive; exclude 2012 and 2026 because the file covers only 2012-07-01 to 2012-12-31 and 2026-01-01 to 2026-06-11, respectively",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "rows_without_crash_date_unassignable_to_calendar_year": 0,
+    "rows_in_final_years_2013_2025": 2132218,
+    "rows_2012": 100545,
+    "rows_2026": 36424,
+    "partial_years": {"2012": "2012-07-01 to 2012-12-31", "2026": "2026-01-01 to 2026-06-11"},
+    "factor_missing_or_unknown_in_final_years": {
+      "contributing_factor_vehicle_1": {"rows": 695002, "share": 0.325953},
+      "contributing_factor_vehicle_2": {"rows": 1844340, "share": 0.864987},
+      "contributing_factor_vehicle_3": {"rows": 2121456, "share": 0.994953},
+      "contributing_factor_vehicle_4": {"rows": 2130140, "share": 0.999025},
+      "contributing_factor_vehicle_5": {"rows": 2131639, "share": 0.999728}
+    },
+    "default_unspecified_in_final_years": {
+      "contributing_factor_vehicle_1": 687036,
+      "contributing_factor_vehicle_2": 1495174,
+      "contributing_factor_vehicle_3": 144122,
+      "contributing_factor_vehicle_4": 33484,
+      "contributing_factor_vehicle_5": 9198
+    },
+    "interpretation": "Factor blanks, NULLs, and Unspecified values are common, and the schema supplies no complete allowable-value dictionary to test textual values for impossibility. The 2012 and 2026 rows are partial-year coverage."
+  },
+  "row_decisions": {
+    "partial_years": "exclude 2012 and 2026 from annual comparisons because they cover only part of a calendar year",
+    "factor_missing_or_unspecified": "keep in the yearly crash population but do not classify as alcohol-reported unless at least one of the five factor fields explicitly reports Alcohol Involvement; disclose that unreported alcohol cases may be missed",
+    "other_factor_values": "do not classify as alcohol-reported; no schema-provided value dictionary supports an impossible-value exclusion",
+    "changed_from_initial_plan": "narrow the year span from all represented years to full calendar years 2013–2025 after discovering partial coverage in 2012 and 2026"
+  },
+  "limitations": "This is a count of reported crashes listing Alcohol Involvement in any of five contributing-factor fields, not a count of all crashes actually involving alcohol; blank, NULL, and Unspecified fields remain in the population and cannot establish absence of alcohol involvement. The first and last years in the file are partial and excluded."
+}

@@ -1,0 +1,4 @@
+The data check found a substantial shift in how contributing factors were recorded around 2015–2016, so I’m carrying that limitation into both comparisons. The selected years are complete calendar years; I’m excluding only the partial 2012 and 2026 edge years.
+ANSWER:
+1. Police-reported crashes listing “Unsafe Speed” rose from 216 in 2013 to 3,326 in 2025, but a sharp recording shift around 2016 means this does not establish that actual speeding became more common ([chart](out/option_1.png)).
+2. Among crashes with at least one known contributing factor, the share listing “Unsafe Speed” rose from 0.26% in 2013 to 5.29% in 2025, also with the caveat that factor-recording changes limit comparisons ([chart](out/option_2.png)).

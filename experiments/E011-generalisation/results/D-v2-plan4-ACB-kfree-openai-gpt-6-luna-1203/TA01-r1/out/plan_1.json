@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file can show annual police-reported cyclist injuries and deaths in Queens, but has no cyclist-exposure denominator and cannot establish risk per trip or whether cycling itself became safer",
+    "metric": "annual cyclist casualties, defined as the sum of number_of_cyclist_injured and number_of_cyclist_killed across crash rows",
+    "denominator": "none; this is an annual count of recorded people, not an exposure-adjusted rate",
+    "population": "people reported injured or killed as cyclists in police-reported crash rows whose borough is exactly Queens",
+    "filters": ["borough = Queens"],
+    "years": "all calendar years represented by crash_date in the file; identify year coverage and partial years in the data check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "row_coverage": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 are partial calendar years. Queens-normalized crash-row counts are recorded for each year in check_1.csv.",
+    "filter_and_group_quality": "There are no missing crash dates. The file has 422409 rows whose borough normalizes to Queens, and all 422409 use a case/spacing variant rather than the literal string 'Queens'. Across the plan's years, rows with missing/unknown borough are counted by year in check_1.csv; no unexpected borough categories were found.",
+    "outcome_quality": "Among dated normalized-Queens rows, number_of_cyclist_injured and number_of_cyclist_killed each have 0 missing values. No default crash dates were found in this population; DATE values cannot be invalid dates."
+  },
+  "data_check_decisions": {
+    "borough": "Normalize trim and case, include rows whose normalized label is queens; exclude missing/unknown or other borough labels because location cannot be assigned to Queens.",
+    "crash_date": "Exclude partial calendar years 2012 and 2026 so every plotted year is a complete calendar year; no rows have missing dates or detected default dates.",
+    "cyclist_outcome_fields": "Keep all rows; neither summed field is missing in the dated normalized-Queens population."
+  },
+  "final_plan": {
+    "answerability": "partly: counts of police-reported cyclist casualties in Queens can be charted, but without cyclist-trip or exposure data they cannot establish risk per trip or whether cycling itself became safer",
+    "metric": "annual cyclist casualties, defined as the sum of number_of_cyclist_injured and number_of_cyclist_killed across crash rows",
+    "denominator": "none; annual count of recorded people, not an exposure-adjusted rate",
+    "population": "cyclists reported injured or killed in police-reported crash rows with borough normalized by trim and case to queens",
+    "filters": ["lower(trim(borough)) = 'queens'", "crash_date falls in calendar years 2013 through 2025 inclusive"],
+    "years": "complete calendar years 2013-2025; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Police-reported outcomes do not include unreported crashes, and the file has no cyclist-exposure denominator. Borough-missing/unknown crashes cannot be assigned to Queens. Years 2012 and 2026 are partial and excluded. The two cyclist outcome fields are complete (0 missing rows) among dated normalized-Queens records."
+  }
+}

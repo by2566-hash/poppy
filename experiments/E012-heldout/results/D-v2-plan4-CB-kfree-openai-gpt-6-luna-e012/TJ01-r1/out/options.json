@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of pedestrians killed, calculated by summing number_of_pedestrians_killed across crash rows",
+      "denominator": "None; an annual count, not a rate",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "bar chart",
+      "reason": "An annual total directly describes the overall pedestrian fatality burden recorded in NYC crashes.",
+      "probability": 0.55,
+      "answer": "Reported pedestrian deaths ranged from 101 in 2020 to 176 in 2013, and the file cannot establish whether older pedestrians were more likely to die than younger pedestrians.",
+      "interpretation": "Age-specific likelihood cannot be determined because the file records pedestrian-death counts per crash but no pedestrian ages or person-level pedestrian denominators; the chart shows annual sums of number_of_pedestrians_killed for all police-reported crash rows dated 2013–2025, including 176 deaths in 2013 and 119 in 2025. This count is a defensible measure of overall fatality burden, but it does not compare older and younger pedestrians' likelihood of death. The check found 0 of 2,132,218 plan-year rows missing crash_date or number_of_pedestrians_killed (0%) and 0 source rows with either checked sentinel date (1900-01-01 or 1970-01-01), so no rows were dropped and all rows, including zero-valued counts, were retained in the sum. Observed dates span January 1 through December 31 in every year, including 2025, though date endpoints alone do not confirm complete reporting."
+    },
+    {
+      "id": 2,
+      "metric": "Annual sum of pedestrians killed per 1,000 police-reported crash rows",
+      "denominator": "All police-reported crash rows in each calendar year, scaled to 1,000; the numerator is the sum of number_of_pedestrians_killed",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "Dividing annual pedestrian-death counts by all crash records contextualizes totals against changes in reported crash volume.",
+      "probability": 0.45,
+      "answer": "Pedestrian deaths per 1,000 crash records rose from 0.86 in 2013 to 1.39 in 2025, but this is not an age-specific pedestrian death probability.",
+      "interpretation": "Age-specific likelihood cannot be determined because the file has no pedestrian ages or person-level pedestrian denominators; this chart shows the annual sum of pedestrian deaths per 1,000 police-reported crash rows, rising from 0.86 in 2013 to 1.39 in 2025, with a low of 0.53 in 2018. This is a defensible crash-volume-normalized count, but not an individual pedestrian's chance of death because the denominator is crash records rather than pedestrians and a crash can involve multiple pedestrians. The check found 0 of 2,132,218 plan-year rows missing crash_date or number_of_pedestrians_killed (0%) and 0 source rows with either checked sentinel date (1900-01-01 or 1970-01-01), so no rows were omitted: all crash rows enter the denominator and all recorded pedestrian-death counts enter the numerator. Crash rows fell by 98,568 from 211,486 in 2019 to 112,918 in 2020; a rise or fall in the per-1,000 measure across those years can reflect this denominator change rather than the outcome alone, so compare them with that caution; observed dates span each full calendar year by endpoints, but completeness is not verified."
+    }
+  ]
+}

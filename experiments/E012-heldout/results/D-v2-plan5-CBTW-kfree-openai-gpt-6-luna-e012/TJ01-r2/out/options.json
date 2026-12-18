@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual total number of pedestrians recorded killed in NYC crashes, summed from number_of_pedestrians_killed.",
+      "denominator": "None; a raw count of recorded pedestrian deaths, not a risk or rate.",
+      "grouping": "Calendar year of crash_date, 2013 through 2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "A yearly fatality count is a direct and readily interpretable measure of the recorded pedestrian-fatality burden.",
+      "probability": 0.55,
+      "answer": "The data cannot say whether older pedestrians were more likely to die, but recorded pedestrian deaths fell from 176 in 2013 to 119 in 2025, with annual fluctuations.",
+      "interpretation": "This chart answers only how many pedestrians were recorded killed each year: it sums number_of_pedestrians_killed across all NYC crash rows by calendar year, and the plotted total is 176 in 2013 versus 119 in 2025. This is a defensible view of recorded fatality burden, but the dataset has no ages or person-level records and the count has no pedestrian-risk denominator, so it cannot compare older and younger pedestrians' likelihood of death. All 13 years are complete; all 2,132,218 dated crash rows are retained, with zero rows missing or carrying an impossible value for the summed count, and zero-count rows contribute zero rather than being dropped (check_1.csv). The underlying crash-row count fell from 211,486 in 2019 to 112,918 in 2020, down 98,568, so a change in total deaths across those years could partly reflect fewer recorded crash rows rather than a change in per-crash fatality likelihood."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of NYC crash rows with number_of_pedestrians_killed greater than zero.",
+      "denominator": "All NYC crash rows in that year with a valid nonnegative number_of_pedestrians_killed value; zero-count crash rows are included. This is a crash-report denominator, not a pedestrian risk denominator.",
+      "grouping": "Calendar year of crash_date, 2013 through 2025 inclusive.",
+      "chart_type": "Line chart",
+      "reason": "A within-year share adjusts the count of fatal-pedestrian crash reports for the total number of crash reports in each year.",
+      "probability": 0.45,
+      "answer": "The age comparison is unavailable, but the share of NYC crash reports with a pedestrian fatality rose from 0.085% in 2013 to 0.133% in 2025, the highest plotted year.",
+      "interpretation": "This chart compares the yearly share of crash reports with at least one pedestrian recorded killed: numerator rows have number_of_pedestrians_killed > 0 and the denominator is all valid nonnegative-count crash rows in the calendar year, yielding 0.085% in 2013 and 0.133% in 2025. This is a defensible within-year comparison of fatal-pedestrian crashes among reported crashes, but it leaves unanswered whether older pedestrians were more likely than younger pedestrians to die because there are no age or person-level records and crash rows are not a pedestrian-exposure denominator. All 13 years are complete and 0 of 2,132,218 rows have a missing or impossible count; for example, 203,569 zero-count rows in 2013 are valid and remain in the denominator, while 173 positive-count rows form that year's numerator (check_2.csv). The denominator contracts by 98,568 rows from 211,486 in 2019 to 112,918 in 2020, so a change in the share across those years can arise partly from that denominator change and not solely from a change in fatal-pedestrian crash counts; missing/impossible shares are 0% each year, so the check finds no year-specific missingness shift in this field."
+    }
+  ]
+}

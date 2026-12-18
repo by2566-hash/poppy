@@ -1,0 +1,80 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percentage of complete-outcome crash records with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+      "denominator": "Per year and group, crash records with a matching vehicle-type label and both person-outcome fields observed",
+      "grouping": "Calendar year (2013-2025) and overlapping taxi-labeled versus private-passenger-car-labeled proxy groups; group membership requires any matching exact normalized label among vehicle_type_code1-5",
+      "chart_type": "line chart",
+      "reason": "This compares how often a crash record involving each vehicle-type proxy reports any human injury or death, a broad and interpretable crash-severity measure.",
+      "probability": 0.65,
+      "answer": "The data cannot establish safety per trip: taxi-labeled crash records had lower injury-or-fatality shares in 2013-2016 but higher shares from 2017 onward, reaching 52.17% versus 41.11% for the private-car-labeled proxy in 2025.",
+      "interpretation": "For complete-outcome NYC crash records in 2013-2025, this plots the share with number_of_persons_injured > 0 or number_of_persons_killed > 0, a defensible crash-severity measure that cannot answer safety per trip because trips and distance are absent. Taxi means any of vehicle_type_code1-5 is 'taxi'; the overlapping private-car proxy means any slot is '2 dr sedan', '4 dr sedan', 'black suv', 'car/suv', 'convertible', 'coupe', 'passenger vehicle', 'sedan', 'sport utility / station wagon', 'station wagon/sport utility vehicle', 'suv', 'suv /', or 'sw/suv' (a crash can be in both groups); taxi shares were lower in 2013-2016 and higher in 2017-2025, reaching 52.17% versus 41.11% in 2025, but outcomes cover everyone in a crash, not a specific vehicle or its occupants. Matching-record denominators fell most from 2019 to 2020: taxi 15,879 to 5,749 (-10,130) and the private-car proxy 195,788 to 103,841 (-91,947), so share changes can reflect denominator changes as well as outcomes; vehicle_type_code1-5 labels shifted from 2015 to 2016 (passenger vehicle 150,701 to 28,033; sedan 79 to 75,061; sport utility / station wagon 83,760 to 16,656; station wagon/sport utility vehicle 78 to 86,403), and vehicle_type_code2 missingness rose from 20.0-21.0% in 2013-2019 to 30.3% in 2020 and 33.4-34.4% in 2021-2025, so changes can also reflect recording rather than outcomes. We exclude crashes with no selected label or unknown/other-only labels and records missing either outcome field (injured missing: 2 taxi and 14 private-car-proxy records; killed missing: 4 and 25); generic passenger-vehicle labels cannot verify private ownership.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1-5",
+          "found": "Private-car category labels changed sharply between 2015 and 2016: passenger vehicle went from 150,701 to 28,033 matching records, sedan from 79 to 75,061, sport utility / station wagon from 83,760 to 16,656, and station wagon/sport utility vehicle from 78 to 86,403; there is no supplied allowed-label dictionary, and 2,090 distinct nonmissing labels do not match the selected groups.",
+          "limits": "Combining these aliases maintains a broad proxy, but changes in how vehicle classes were labeled can change group membership and make year-to-year differences partly reflect recording rather than crash outcomes."
+        },
+        {
+          "column": "vehicle_type_code1 and vehicle_type_code2",
+          "found": "Code1 missingness was 2.4-2.8% in 2013-2015, 0.58-0.65% in 2017-2019, and 0.96-1.76% in 2020-2025. Code2 missingness was 20.0-21.0% in 2013-2019, 30.3% in 2020, and 33.4-34.4% in 2021-2025; code1/code2 also contain 16,868/71,272 unknown and 20,257/19,141 other value entries respectively.",
+          "limits": "Rows with unrecorded, unknown, or other vehicle types may not be classifiable; if no selected class is present in another slot, they are omitted, which can alter denominators across years."
+        },
+        {
+          "column": "vehicle_type_code3-5",
+          "found": "Across the 2013-2025 rows, these slots are missing in roughly 90-94%, 97-99%, and 99.2-99.7% of rows respectively; unknown/other value entries number 2,828/915 in code3, 501/172 in code4, and 82/45 in code5.",
+          "limits": "Group assignment checks every available slot, but a taxi or passenger-car type missing from a later slot cannot be recognized; the data do not show whether a blank slot means no additional vehicle or an unrecorded one."
+        },
+        {
+          "column": "number_of_persons_injured and number_of_persons_killed",
+          "found": "Among taxi-labeled records, injured is missing in 2 rows and killed in 4; among private-car-proxy records, injured is missing in 14 and killed in 25.",
+          "limits": "Records missing either outcome field are excluded from this complete-outcome metric, so those crashes do not contribute to numerator or denominator."
+        },
+        {
+          "column": "vehicle_type_code1-5",
+          "found": "The observed generic passenger vehicle label accounts for 147,932 private-car-proxy records in 2013, and the type codes do not identify ownership or use.",
+          "limits": "The comparison is a passenger-car-labeled proxy, not a verified set of privately owned cars; commercial or other passenger vehicles may be included."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crash records with number_of_persons_killed > 0",
+      "denominator": "Per year and group, crash records with a matching vehicle-type label and number_of_persons_killed observed",
+      "grouping": "Calendar year (2013-2025) and overlapping taxi-labeled versus private-passenger-car-labeled proxy groups; group membership requires any matching exact normalized label among vehicle_type_code1-5",
+      "chart_type": "line chart",
+      "reason": "A fatal-crash share isolates the most severe recorded crash outcome and gives a distinct severity comparison from any-injury-or-death crashes.",
+      "probability": 0.35,
+      "answer": "The data cannot establish safety per trip: taxi-labeled crash records had a lower fatal-crash share in 11 of 13 years (higher in 2017 and 2024), and in 2025 the shares were 0.190% versus 0.200% for the private-car-labeled proxy.",
+      "interpretation": "For NYC crash records in 2013-2025 with a recorded killed count, this plots the share with number_of_persons_killed > 0, a defensible measure of the most severe recorded crash outcome but not safety per trip because trip and distance counts are absent. Taxi means any of vehicle_type_code1-5 is 'taxi'; the overlapping private-car proxy means any slot is '2 dr sedan', '4 dr sedan', 'black suv', 'car/suv', 'convertible', 'coupe', 'passenger vehicle', 'sedan', 'sport utility / station wagon', 'station wagon/sport utility vehicle', 'suv', 'suv /', or 'sw/suv' (a crash can be in both groups); taxi-labeled records had lower fatal-crash shares in 11 of 13 years, higher in 2017 and 2024, and 0.190% versus 0.200% in 2025, but fatalities are for the whole crash and not linked to a taxi or private-car occupant. Matching-record denominators fell most from 2019 to 2020: taxi 15,879 to 5,749 (-10,130) and the private-car proxy 195,788 to 103,841 (-91,947), so share changes can reflect denominator changes as well as outcomes; vehicle_type_code1-5 labels shifted from 2015 to 2016 (passenger vehicle 150,701 to 28,033; sedan 79 to 75,061; sport utility / station wagon 83,760 to 16,656; station wagon/sport utility vehicle 78 to 86,403), and vehicle_type_code2 missingness rose from 20.0-21.0% in 2013-2019 to 30.3% in 2020 and 33.4-34.4% in 2021-2025, so changes can also reflect recording rather than outcomes. We exclude crashes with no selected label or unknown/other-only labels and records with killed counts missing (4 taxi-labeled and 25 private-car-proxy records); generic passenger-vehicle labels cannot verify private ownership.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1-5",
+          "found": "Private-car category labels changed sharply between 2015 and 2016: passenger vehicle went from 150,701 to 28,033 matching records, sedan from 79 to 75,061, sport utility / station wagon from 83,760 to 16,656, and station wagon/sport utility vehicle from 78 to 86,403; there is no supplied allowed-label dictionary, and 2,090 distinct nonmissing labels do not match the selected groups.",
+          "limits": "Combining these aliases maintains a broad proxy, but changes in how vehicle classes were labeled can change group membership and make year-to-year differences partly reflect recording rather than crash outcomes."
+        },
+        {
+          "column": "vehicle_type_code1 and vehicle_type_code2",
+          "found": "Code1 missingness was 2.4-2.8% in 2013-2015, 0.58-0.65% in 2017-2019, and 0.96-1.76% in 2020-2025. Code2 missingness was 20.0-21.0% in 2013-2019, 30.3% in 2020, and 33.4-34.4% in 2021-2025; code1/code2 also contain 16,868/71,272 unknown and 20,257/19,141 other value entries respectively.",
+          "limits": "Rows with unrecorded, unknown, or other vehicle types may not be classifiable; if no selected class is present in another slot, they are omitted, which can alter denominators across years."
+        },
+        {
+          "column": "vehicle_type_code3-5",
+          "found": "Across the 2013-2025 rows, these slots are missing in roughly 90-94%, 97-99%, and 99.2-99.7% of rows respectively; unknown/other value entries number 2,828/915 in code3, 501/172 in code4, and 82/45 in code5.",
+          "limits": "Group assignment checks every available slot, but a taxi or passenger-car type missing from a later slot cannot be recognized; the data do not show whether a blank slot means no additional vehicle or an unrecorded one."
+        },
+        {
+          "column": "number_of_persons_killed",
+          "found": "Among taxi-labeled records, the killed count is missing in 4 rows; among private-car-proxy records, it is missing in 25.",
+          "limits": "Records with missing fatality counts are excluded from this metric, so those crashes do not contribute to numerator or denominator."
+        },
+        {
+          "column": "vehicle_type_code1-5",
+          "found": "The observed generic passenger vehicle label accounts for 147,932 private-car-proxy records in 2013, and the type codes do not identify ownership or use.",
+          "limits": "The comparison is a passenger-car-labeled proxy, not a verified set of privately owned cars; commercial or other passenger vehicles may be included."
+        }
+      ]
+    }
+  ]
+}

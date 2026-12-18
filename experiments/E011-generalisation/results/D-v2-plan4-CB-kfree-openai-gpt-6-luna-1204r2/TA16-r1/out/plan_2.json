@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can show the annual share of police-reported crashes with alcohol involvement recorded as a contributing factor, but cannot establish all crashes where alcohol played a role or causality",
+    "metric": "Annual percentage of crash rows with Alcohol Involvement recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "All police-reported crash rows with a usable crash_date in the calendar year, including rows with unknown contributing factors",
+    "population": "All police-reported crash rows with a usable crash_date in each calendar year; numerator comprises rows where at least one of the five contributing-factor fields exactly records Alcohol Involvement",
+    "filters": ["Numerator: at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement; no factor-based exclusion from denominator"],
+    "years": "All calendar years present in the file, based on crash_date",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_implications_and_decisions": {
+      "partial_years": "The file begins on 2012-07-01 and ends on 2026-06-11; exclude 2012 and 2026 because partial-year crash counts would distort the annual denominator and share.",
+      "missing_factor_values": "Contributing-factor fields are often NULL or Unspecified. Keep these crash rows in the all-crash denominator, but only count numerator rows with an explicit Alcohol Involvement value in any field; these missing factors make the recorded share potentially lower than the true share.",
+      "date_rows": "There are no NULL crash dates or checked placeholder dates; dates outside 2013-2025 are excluded with the partial years.",
+      "decision": "Change the year range to complete calendar years 2013-2025. Retain all dated crashes in each year's denominator, including rows with unknown factors, and disclose that only explicit alcohol records enter the numerator. The factor checks found 2,074 impossible/non-category values in vehicle factor 1, 77 in factor 2, and 5 in factor 3 (values '1', '80', or 'Illnes'); retain these crashes in the denominator and treat those factor fields as unknown for alcohol classification."
+  },
+  "final_plan": {
+      "can_answer": "partly: answers whether the share of police-reported crashes with alcohol explicitly recorded as a contributing factor has gone down; does not establish all alcohol-involved crashes or alcohol-caused crashes",
+      "metric": "Annual percentage of all crash rows with a case-insensitive exact 'Alcohol Involvement' match (after trimming) in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows with non-NULL crash_date in the same complete calendar year, including rows with missing, Unspecified, or invalid contributing-factor entries",
+      "population": "All police-reported crashes with crash_date in 2013-2025; numerator consists of crashes with an explicit Alcohol Involvement match in at least one of the five contributing-factor fields",
+      "filters": ["Keep calendar years 2013 through 2025 inclusive", "Numerator: any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, after trim and case normalization, exactly equals 'Alcohol Involvement'; no contributing-factor exclusion from denominator"],
+      "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+      "grouping": "Calendar year of crash_date",
+      "limitations": "The file's observed date span is 2012-07-01 to 2026-06-11; 2012 and 2026 are partial and excluded (136,969 crash rows: 100,545 in 2012 and 36,424 in 2026). All factor fields have substantial missing/unknown/Unspecified values, including 697,076 vehicle-1 entries and 2,131,639 vehicle-5 entries across 2013-2025; keep these crash rows in the denominator, but they cannot enter the numerator unless another field explicitly records alcohol. This measures police-recorded contributing-factor codes, not all alcohol-related or alcohol-caused crashes, and the file contains no exposure denominator."
+  }
+}

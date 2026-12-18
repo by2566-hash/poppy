@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash records with case-insensitive, trimmed value Unsafe Speed in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "None; count qualifying crash records",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A count is useful for tracking the total annual burden of crashes where police recorded speed as a contributing factor.",
+      "probability": 0.35,
+      "answer": "Crashes with police-recorded Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, with a pronounced step-up in 2016 and a 2023 peak of 4,333; this does not establish that underlying speeding itself increased.",
+      "interpretation": "This framing answers the question as a trend in the annual count of NYC police-reported crashes with a trimmed, case-insensitive Unsafe Speed label in any of the five contributing-factor fields, grouped by crash year in complete years 2013-2025. The recorded count rose from 216 in 2013 to 3,326 in 2025, with a pronounced increase from 338 in 2015 to 3,803 in 2016 and a 2023 high of 4,333. Counts are a defensible measure of recorded crash burden, but they do not measure all speeding or establish that speed caused a crash. The check’s 2013-onward population includes 41,273 speed matches, of which factor 2 is missing/unknown/default for 30,216 and factor 3 for 40,730; positive matches were retained despite missing other slots, while the 1,124 matches in partial 2026 (through June 11) were excluded."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crash records with case-insensitive, trimmed value Unsafe Speed in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "All police-reported NYC crash records with a non-missing crash_date in that calendar year",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A share adjusts for changes in the total number of police-reported crashes from year to year.",
+      "probability": 0.4,
+      "answer": "The share with police-recorded Unsafe Speed rose from 0.11% of crashes in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, though changing factor documentation may contribute to the rise.",
+      "interpretation": "This framing compares each complete calendar year from 2013 through 2025: the numerator is crashes with trimmed, case-insensitive Unsafe Speed in any of five factor fields, and the denominator is all dated NYC police-reported crashes that year. The share rose from 0.11% (216 of 203,742) in 2013 to 3.89% (3,326 of 85,546) in 2025, peaking at 4.49% in 2023. This is defensible because it adjusts for annual crash volume, but it remains a measure of police-recorded factors rather than all speeding or causal involvement. The check found vehicle_1 was Unspecified on 119,125 of 203,742 crashes in 2013 (58.5%) versus 21,957 of 85,546 in 2025 (25.7%); these records remained in the denominator, and the lack of a speed label was not treated as proof that speeding was absent, while 36,424 records in partial 2026 (through June 11) were excluded."
+    },
+    {
+      "id": 3,
+      "metric": "Annual sum of number_of_persons_injured across distinct crash records with case-insensitive, trimmed value Unsafe Speed in any contributing_factor_vehicle_1 through contributing_factor_vehicle_5 field",
+      "denominator": "None; total reported persons injured in qualifying crash records",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "Injury totals show whether the reported harm in speed-coded crashes has changed, beyond the number of crashes alone.",
+      "probability": 0.25,
+      "answer": "Reported injuries in crashes with police-recorded Unsafe Speed rose from 72 in 2013 to 2,818 in 2025, after peaking at 3,541 in 2023; these injuries are not shown to have been caused by speed.",
+      "interpretation": "This framing tracks the annual sum of number_of_persons_injured in NYC police-reported crashes from complete calendar years 2013-2025 where any of the five trimmed, case-insensitive factor fields says Unsafe Speed. Reported injuries rose from 72 in 2013 to 2,818 in 2025, with a 2023 high of 3,541. This is a defensible measure of reported injury burden in speed-coded crashes, but it cannot establish that speed caused the injuries or include speed-related crashes without that recorded factor. The check found no missing injury values among 41,273 speed matches from 2013 onward, so none were dropped for outcome missingness; factor 2 was missing/unknown/default in 30,216 and factor 3 in 40,730, but positive matches were retained, and the 1,124 matches in partial 2026 (through June 11) were excluded."
+    }
+  ]
+}

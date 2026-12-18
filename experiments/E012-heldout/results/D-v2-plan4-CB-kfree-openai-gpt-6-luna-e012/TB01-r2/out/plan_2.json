@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show whether the share of recorded crash rows involving a bus has changed, but cannot show bus crash risk per trip, mile, or bus on the road",
+    "metric": "annual percentage of police-reported crash rows with at least one vehicle type code identifying a bus",
+    "denominator": "all crash rows with a usable crash_date in that calendar year",
+    "population": "one row per police-reported NYC crash with a usable crash_date; numerator rows have BUS in any of vehicle_type_code1 through vehicle_type_code5 after trimming and case normalization; all dated crash rows, including those with missing or unknown vehicle type codes, remain in the denominator",
+    "filters": ["usable crash_date year; no borough filter"],
+    "years": "all calendar years represented by usable crash_date values; partial endpoints determined during data check",
+    "grouping": "calendar year of crash_date",
+    "chart_type": "line chart"
+  },
+  "data_check_interpretation_and_decisions": {
+    "facts": "All 2,269,187 file rows have a usable crash_date. Coverage runs from 2012-07-01 through 2026-06-11; 2012 and 2026 are partial. Of dated rows, 25,853 have all five vehicle-code slots blank or unknown and five more have only no-letter values. The vehicle-type fields 3–5 are frequently blank, as a crash can list fewer than five vehicles.",
+    "meaning": "Unknown vehicle coding does not remove a dated crash row from this denominator, but an all-unknown row cannot be recognized as bus-involved in the numerator. Slot blanks in rows with other populated slots likewise do not exclude crashes.",
+    "decisions": "Exclude partial 2012 and 2026; keep all dated crash rows from complete years in the denominator, including rows with unknown vehicle codes, and disclose that bus involvement may be missed in 25,858 all-uninformative rows."
+  },
+  "final_plan": {
+    "answerability": "partly: measures the share of all police-reported crash rows identified as bus-involved, not bus exposure-adjusted risk",
+    "metric": "annual percentage = 100 × bus-identified crash rows / all dated crash rows",
+    "denominator": "all police-reported crash rows dated in the same calendar year, including rows with blank or unknown vehicle-type codes",
+    "population": "all NYC crash rows in complete calendar years 2013–2025; numerator rows have BUS in at least one of five vehicle-type codes after trimming and case normalization",
+    "filters": ["crash_date year 2013–2025 inclusive", "no borough filter"],
+    "years": "2013–2025 inclusive; complete calendar years only",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The denominator retains all dated crash rows, but 25,858 rows with all five vehicle codes blank, unknown, or no-letter-only (about 1.1% of dated rows) cannot be identified as bus-positive and may lower the measured share. Annual crash-row totals are not vehicle exposure, so the share is not a per-trip or per-mile risk. Partial 2012 and 2026 are excluded.",
+    "chart_type": "line chart"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "final",
+  "answerability": "partly: crash reports can compare the number of reported crashes per calendar day in a defined year-end holiday window with other days, but cannot measure crash risk per trip or vehicle-mile because traffic exposure is absent",
+  "metric": "number of police-reported crashes divided by calendar days in the period, reported as crashes per 100 calendar days",
+  "denominator": "calendar days in the holiday or comparison period within each complete season year",
+  "population": "police-reported NYC crashes on dates from December 24 through January 1 inclusive, or on other dates in the same holiday-season year; January 1 is assigned to the preceding December's season year",
+  "filters": ["retain complete season years 2013 through 2025", "exclude rows missing crash_date"],
+  "years": "season years 2013 through 2025; each season year y spans January 2 of y through January 1 of y+1",
+  "grouping": "holiday window (December 24 through January 1) versus other dates (January 2 through December 23), with January 1 assigned to the preceding season year; show each group by season year",
+  "data_check_decisions": "The file's observed crash_date range is 2012-07-01 through 2026-06-11, with 0 missing dates and no selected rows at the checked default-date sentinels; DATE values cannot contain impossible calendar dates. Calendar years 2012 and 2026 are partial at the file boundaries, so only full season years 2013-2025 are retained. All dated crash rows in these selected seasons are kept; check_2.csv records their yearly period counts. No injury or death fields are used or filtered.",
+  "limitations": "This is the number of police-reported crashes per calendar day in the defined December 24-January 1 holiday window versus January 2-December 23, not risk adjusted for how many people or vehicles travel on those days; traffic exposure is absent. It omits the 2012 and 2026 partial boundary seasons."
+}

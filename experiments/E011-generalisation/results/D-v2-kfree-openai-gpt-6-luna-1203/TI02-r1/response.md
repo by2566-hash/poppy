@@ -1,0 +1,4 @@
+The dataset covers the full 2013–2025 period, but it has no population or resident denominator, so a per-resident crash rate cannot be calculated from this file. I’m preparing two supported alternatives: borough crash counts and each borough’s share of crashes with a recorded borough; I’ll also make the large number of records with no borough explicit.
+ANSWER:
+A per-resident crash rate cannot be determined because the file has no population data; Brooklyn had the most borough-attributed crashes, with 473,801.
+A per-resident crash rate cannot be determined; Brooklyn accounted for the largest share of borough-attributed crashes, 32.2% of 1,472,505.

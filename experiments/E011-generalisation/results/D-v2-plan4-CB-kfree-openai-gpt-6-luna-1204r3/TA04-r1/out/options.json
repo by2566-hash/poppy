@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal, after trimming and case normalization, to Driver Inattention/Distraction",
+      "denominator": "All dated crash rows in each selected calendar year, one row per crash",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A direct annual count is a clear measure of the number of police-recorded crashes attributed to distraction.",
+      "probability": 0.45,
+      "answer": "Police-recorded distraction-attributed crashes rose from 23,634 in 2013 to a 2018 peak of 60,304, then fell to 22,353 by 2025, so the series does not show sustained worsening through the latest complete year.",
+      "interpretation": "The chart answers whether the count of crashes police records attributed to distraction increased: it rose through 2018 and then declined below its 2013 level by 2025. It counts each crash once when any of its five vehicle-factor fields, after trimming and case normalization, says Driver Inattention/Distraction; the denominator is all dated police-reported NYC crash rows in complete calendar years 2013–2025, grouped by crash year, making this a direct recorded-crash tally. It cannot establish actual distracted-driving prevalence or risk because factor attribution is incomplete and the file has no traffic-exposure denominator; the largest neighboring-year denominator change is a drop of 98,568 rows, from 211,486 in 2019 to 112,918 in 2020, so a change in the count can reflect a change in crash volume rather than distraction and should be compared with that caution. The check found no informative factor value in 119,377/203,742 rows (58.6%) in 2013 and 22,619/85,546 (26.4%) in 2025; these rows are retained in the denominator but are not classified as distraction-identified, while partial years 2012 and 2026 are excluded."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of informative-factor crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal, after trimming and case normalization, to Driver Inattention/Distraction",
+      "denominator": "Crash rows in the selected year with at least one informative value across the five contributing_factor_vehicle fields; one row per crash",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A share among crashes with informative factor reports accounts for differing total crash counts and differing volumes of usable factor information.",
+      "probability": 0.55,
+      "answer": "Among crashes with at least one informative factor, the distraction-attributed share rose from 28.0% in 2013 to 35.5% in 2025, peaking at 36.5% in 2020.",
+      "interpretation": "The chart answers whether distraction makes up a larger share of crashes with usable contributing-factor information: it rises from 28.0% in 2013 to 35.5% in 2025, with a 36.5% high in 2020. For each complete calendar year 2013–2025, the numerator counts a crash once if any of its five factor fields, after trimming and case normalization, says Driver Inattention/Distraction; the denominator is crash rows with at least one informative factor, excluding NULL, blank, Unknown/Unspecified or equivalent noninformative values and numeric/punctuation-only values, and grouping is by crash year. This conditional share is defensible for comparing recorded attributions among crashes with factor information, but it does not establish actual distracted-driving prevalence or risk because police attribution and recording may change and there is no traffic-exposure denominator. The check found no informative factor in 119,377/203,742 rows (58.6%) in 2013 and 22,619/85,546 (26.4%) in 2025; these rows are excluded from the denominator because their factor values cannot support classification, and partial years 2012 and 2026 are also excluded."
+    }
+  ]
+}

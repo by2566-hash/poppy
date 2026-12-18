@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can track crashes police coded with distraction-related contributing factors, but cannot establish all actual distracted driving or its causal prevalence",
+    "metric": "Annual count of crashes with at least one distraction-related contributing-factor code",
+    "denominator": "No separate denominator; count of crash rows",
+    "population": "One row per police-reported NYC crash, grouped by the calendar year of crash_date",
+    "filters": [
+      "Use years represented by crash_date in the file",
+      "Mark a crash as distraction-related when any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains a code referring to driver inattention/distraction, cell phone use, texting, or on-board navigation"
+    ],
+    "years": "All calendar years represented in crash_date; assess edge years for partial coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_check": "Rows with nonmissing crash_date span 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years, while 2013-2025 have Jan 1-Dec 31 date coverage. Across 2,269,187 dated rows, contributing_factor_vehicle_1 is missing/unknown in 764,845 rows (33.7%); slots 2-5 are even sparser because additional factor slots are often unused. No crash_date is missing. Keep all crashes in complete years, including rows without usable factor codes, but count only rows with a matching code as coded-distraction crashes and disclose that missing coding can understate the measure. Exclude partial years 2012 and 2026 to avoid comparing incomplete annual totals. No change to the measure; narrow the plotted years to complete calendar years 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "partly: measures police-coded distraction-related crashes, not all actual distracted driving or its causal prevalence",
+    "metric": "Annual count of crash rows with any of the five contributing-factor fields matching driver inattention/distraction, cell phone use, texting, or on-board navigation",
+    "denominator": "All dated crash rows in the year; no separate denominator",
+    "population": "Police-reported NYC crash rows with crash_date in complete calendar years 2013-2025",
+    "filters": [
+      "Keep 2013 through 2025; exclude partial 2012 and 2026",
+      "Use a case-insensitive match in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 for inattention, distraction, cell phone, texting, or on-board navigation",
+      "Rows without any matching usable factor code remain in the population and are not counted as coded-distraction crashes"
+    ],
+    "years": "2013-2025 inclusive; complete calendar years according to observed date coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_check_limitations": "The dataset is police-reported and the proxy depends on contributing-factor coding. Of 2,269,187 dated rows overall, 764,845 (33.7%) have no usable factor code in any slot; these remain in the count denominator but cannot enter the coded-distraction numerator. Factor slots 2-5 are frequently missing/unspecified, so absence of a matching code is not evidence that a driver was not distracted. 2012 (first date July 1) and 2026 (last date June 11) are partial and excluded; 2013-2025 have date coverage from January 1 through December 31."
+  }
+}

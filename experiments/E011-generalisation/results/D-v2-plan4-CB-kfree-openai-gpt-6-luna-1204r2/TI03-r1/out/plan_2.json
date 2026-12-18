@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer_question": "no: the file has no rain observation or traffic-exposure denominator; a listed Pavement Slippery contributing factor is only a limited proxy and cannot identify rain or estimate rain-related crash risk",
+    "metric": "share of police-reported crash rows per calendar year with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Pavement Slippery",
+    "denominator": "all police-reported crash rows with a usable crash_date in that calendar year",
+    "population": "all police-reported crashes with crash_date in 2013 through 2025 inclusive; crashes are counted once even if multiple factor columns match",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year derived from crash_date",
+    "factor_definition": "a crash is proxy-positive if any of the five vehicle contributing-factor columns, after trimming surrounding whitespace and case normalization, equals Pavement Slippery",
+    "chart_type": "line chart of yearly percentage"
+  },
+  "data_check": {
+    "facts": "check_2.csv records 2,132,218 crashes in the 2013-2025 population, 0 crash_date values missing/unassignable in the file, and full January 1-December 31 observed date spans for every year. Factor-slot checks show missing values in 7,966 rows for vehicle_1 and 349,166, 1,977,334, 2,096,656, and 2,122,441 rows for vehicle_2 through vehicle_5, respectively; blank strings are 0 in each slot. Unknown-token values occur in 687,036 rows for vehicle_1, 1,495,174 for vehicle_2, 144,122 for vehicle_3, 33,484 for vehicle_4, and 9,198 for vehicle_5; these column counts overlap across crashes. The broad 'Other' category occurs 0 times in each factor slot.",
+    "impact_and_decisions": "No crashes are dropped for missing or unknown contributing factors: the denominator remains all plan-year crashes. A crash enters the proxy-positive numerator only when at least one factor slot explicitly says Pavement Slippery, so crashes with only missing or unknown factor values remain in the denominator but are not proxy-positive. The factor-slot missingness, especially in later slots, may reflect unavailable or inapplicable slots; this file does not distinguish those cases. Keep all rows and disclose this classification limitation. No change to the metric or population."
+  },
+  "final_plan": {
+    "can_answer_question": "no: the file has no rain observation or traffic-exposure denominator; a listed Pavement Slippery factor is only a limited proxy and cannot identify rain or estimate rain-related crash risk",
+    "metric": "percentage of annual police-reported crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Pavement Slippery",
+    "denominator": "all police-reported crashes with a nonmissing crash_date in that calendar year, including crashes with missing or unknown factor entries",
+    "population": "all police-reported crashes dated from 2013-01-01 through 2025-12-31 inclusive; each crash is counted once",
+    "filters": ["crash_date is within 2013-01-01 through 2025-12-31"],
+    "years": "2013-2025 inclusive; observed dates span January 1-December 31 in every year, but date endpoints do not prove reporting completeness",
+    "grouping": "calendar year derived from crash_date",
+    "factor_definition": "a crash is proxy-positive if any of the five vehicle contributing-factor values, after trimming surrounding whitespace and case normalization, equals Pavement Slippery; all other crashes remain in the denominator and are not proxy-positive",
+    "limitations": "This proxy is a recorded contributing factor, not a weather observation: it cannot establish rain, causation, risk, or a rate per rainy-day traffic exposure. Factor data are often missing or unspecified; these rows remain in the denominator and only explicit Pavement Slippery entries count in the numerator. The file has 0 missing crash dates and full calendar-year date spans for all plan years, but observed endpoints do not verify reporting completeness.",
+    "chart_type": "line chart of yearly percentage"
+  }
+}

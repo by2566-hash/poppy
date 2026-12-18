@@ -1,4 +1,12 @@
-# Validation — 2026-12-04
+# Validation
+
+## 2026-12-05: switch to the final harness prompt
+
+- `settings.json` now points to `prompts/generate.final.md`, a byte-for-byte copy of `D_enumerate.v2-plan5-CBTW.md` (sha256 `7ff11fa9…`), the final harness tested on held-out questions in E012. The v4 prompt file is kept for the record and no longer used.
+- Offline checks, no model calls: 7 unit tests pass; `tests/replay_saved.py` now replays the 20 saved E012 final-harness runs (10 questions × 2 reps): every rendered prompt is byte-identical to the one E012 sent, all 44 option PNGs export byte-identically, and every highest-probability selection matches. See `replay_validation.json`.
+- **Not re-done:** the live example below ran on v4. A live run with the final prompt (one API call) has not been made.
+
+## 2026-12-04 (v4 prompt)
 
 The harness completed one real GPT-6 Luna run, and all local/offline checks passed. No original environment setup, model experiment source or frozen prompt was changed. No dependencies were installed.
 

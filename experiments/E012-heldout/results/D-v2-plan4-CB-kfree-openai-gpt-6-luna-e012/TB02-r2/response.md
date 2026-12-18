@@ -1,0 +1,3 @@
+ANSWER:
+[Annual-count chart](out/option_1.png) shows police-reported crashes tagged “Aggressive Driving/Road Rage” peaked at 1,166 in 2016, reached 945 in 2024, then fell to 763 in 2025—not a steady increase.
+[Crash-share chart](out/option_2.png) shows the tagged share rose from 0.309% in 2013 to 1.035% in 2024 before easing to 0.892% in 2025; the 2020 share jump coincided with 98,568 fewer crash rows and a lower tagged-crash count, so it does not establish that road rage itself increased.

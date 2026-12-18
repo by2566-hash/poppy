@@ -1,0 +1,42 @@
+{
+  "status": "final",
+  "initial_plan": {
+    "answerability": "partly: crash-level injury involvement can be compared, but the data has no trip counts, distance, or vehicle-specific person linkage, so it cannot establish which mode is safer per trip.",
+    "metric": "Share of group crash rows with at least one person injured or killed.",
+    "denominator": "Crash rows in each vehicle group and year with nonmissing injury and death counts.",
+    "population": "NYC police-reported crash rows dated 2013–2025 with a taxi-coded or private-passenger-car-coded vehicle.",
+    "filters": "2013–2025; match vehicle type codes in any of slots 1–5; exclude rows with missing outcome counts.",
+    "years": "2013–2025 by calendar year",
+    "grouping": "Taxi-coded crash versus private-passenger-car-coded crash; groups may overlap.",
+    "initial_private_car_definition": "Explicit vehicle type labels indicating passenger vehicle or passenger-car body style; finalize after data check."
+  },
+  "data_check_assessment": {
+    "facts": [
+      "The file has 2,132,218 crash rows dated in the plan years; all 13 years have January 1–December 31 coverage and crash_date is not missing.",
+      "The five vehicle type slots have missing/default shares that vary by slot and year: code1 0.58%–2.81%, code2 19.91%–34.40%, code3 90.44%–94.06%, code4 97.34%–98.79%, and code5 99.16%–99.69%.",
+      "Taxi and passenger-car group labels shift across years in vehicle_type_code1: PASSENGER VEHICLE occurs 113,859 times in 2013, 112,947 in 2015, 20,889 in 2016 and not in 2017–2025; SEDAN occurs 27 times in 2013, 54,864 in 2016 and 113,311 in 2017. The other selected label counts by year and slot are in check_1.csv.",
+      "The selected group definitions identify 1,990,194 unique crash rows; 142,024 of 2,132,218 rows have no selected taxi or passenger-car label and are excluded. There are 80,800 rows in both groups, counted once in each group.",
+      "The annual taxi-group row count falls from 15,879 in 2019 to 5,749 in 2020; the passenger-car group falls from 195,439 to 103,650.",
+      "Among classifiable rows, number_of_persons_injured is missing on 16 rows (2 taxi-group, 14 passenger-car-group); number_of_persons_killed is missing on 28 rows (4 taxi-group, 25 passenger-car-group). Group counts may overlap.",
+      "All yearly row counts and annual field-level missing/default shares and selected-code counts are recorded in check_1.csv."
+    ],
+    "meaning_and_decisions": [
+      "Keep all full calendar years. Exclude only rows with missing outcome counts from the metric denominator; the small missing counts mean the denominator then consists of crashes with reported outcome fields.",
+      "Define taxi using an explicit TAXI vehicle label in any of vehicle_type_code1–5. Define the comparison category as passenger-car-coded, not verified privately owned or operated: include exact labels PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, COUPE, HATCHBACK, STATION WAGON, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, SUV, SUV /, and SW/SUV in any slot. Keep ambiguous labels such as generic CAR variants out.",
+      "Exclude rows without one of these explicit labels from the respective group denominators (142,024 rows have neither group); disclose that this estimates group-specific crash-row proportions among classified crash involvement, not safety per trip.",
+      "Retain overlapping groups rather than forcing mixed taxi/passenger-car crashes into one category; disclose that 80,800 crashes are in both denominators.",
+      "Use all five type slots to reduce omission when a matched vehicle is not in slot 1. Keep the annual comparison, but disclose the year-to-year vehicle-label and missingness changes because they may alter classification completeness."
+    ],
+    "changed_from_initial_plan": "Specified exact passenger-car code labels after the check; renamed the proxy passenger-car-coded; explicitly excluded the 142,024 unclassified rows from group populations and retained 80,800 overlapping crashes in both groups."
+  },
+  "final_plan": {
+    "answerability": "Partly: this data can show the yearly share of taxi-coded versus passenger-car-coded crash rows that involved reported injury or death. It cannot determine safety per trip because it has no trip/exposure denominator and cannot attribute crash casualties to a particular vehicle.",
+    "metric": "For each group and year, 100 × crash rows with number_of_persons_injured > 0 OR number_of_persons_killed > 0 divided by group crash rows with both outcome counts reported.",
+    "denominator": "Number of group crash rows with nonmissing number_of_persons_injured and number_of_persons_killed. Each row is one police-reported crash, not a trip or vehicle.",
+    "population": "NYC police-reported crash rows dated 2013–2025 with a matching type code in any of vehicle_type_code1–5. Taxi and passenger-car groups are separately defined and overlap if both types are recorded.",
+    "filters": "Calendar years 2013–2025; taxi if any type slot contains TAXI; passenger-car-coded if any slot exactly matches PASSENGER VEHICLE, SEDAN, 2 DR SEDAN, 4 DR SEDAN, COUPE, HATCHBACK, STATION WAGON, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, SUV, SUV /, or SW/SUV; exclude rows missing either outcome count from both numerator and denominator of this metric.",
+    "years": "2013–2025, by calendar year",
+    "grouping": "Year × crash involvement group: any taxi-coded vehicle versus any passenger-car-coded vehicle. A crash can belong to both; groups are not mutually exclusive.",
+    "limitations": "No trip counts, vehicle miles, occupancy, or linkage of casualties to a vehicle are available, so the metric is not risk per trip and cannot establish whether a taxi ride is safer than a private-car trip. Passenger-car type codes do not establish private ownership/use. The 142,024 rows without either explicit group code are excluded; 80,800 crashes appear in both groups. Vehicle-type label distribution and missing/default rates change by slot and year (notably code1's PASSENGER VEHICLE-to-SEDAN shift and code2 missingness rise in 2020), affecting who is classified. The denominator also changes sharply from 2019 to 2020. Outcome-missing rows are excluded: 16 injury-count and 28 death-count missing in the classifiable population. All years have full calendar-date coverage."
+  }
+}

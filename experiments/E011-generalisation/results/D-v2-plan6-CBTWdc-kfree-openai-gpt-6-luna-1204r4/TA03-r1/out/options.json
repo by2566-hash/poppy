@@ -1,0 +1,90 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of NYC police-reported motor-vehicle crash rows with exact 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5; each qualifying crash counted once.",
+      "denominator": "Not a rate; one crash row per reported crash, with the annual total crash-row count serving as population size.",
+      "grouping": "crash_date calendar year, 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A count directly shows how many police-reported crashes were assigned a speeding-related contributing factor each year.",
+      "probability": 0.45,
+      "answer": "The recorded count increased from 216 crashes in 2013 to 3,326 in 2025, but the sharp jumps coincide with changes in factor-field completeness, so this does not establish that speeding itself became more common.",
+      "interpretation": "This framing answers the trend in documented speeding-associated crash counts: for each full calendar year from 2013 through 2025, it counts each NYC police-reported crash once if any of its five contributing_factor_vehicle fields is exactly 'Unsafe Speed'; that count rose from 216 in 2013 to 3,326 in 2025 and peaked at 4,452 in 2021. This is a defensible count of crashes explicitly assigned that contributing factor, but it cannot show speeding prevalence on roads, unreported crashes, or prove that speed caused a crash. The factor fields were recorded differently across years: contributing_factor_vehicle_1 missing/unknown/'Unspecified' values fell from 45.04% in 2015 to 27.96% in 2016 (and from 58.59% in 2013 to 21.76% in 2017), contributing_factor_vehicle_2 ranged from 84.21% in 2015 to 90.50% in 2013, and fields 3-5 were each over 99% missing/unknown/'Unspecified' in every year; therefore increases can reflect recording changes rather than the underlying speeding outcome. All rows, including unknown or anomalous factor rows, were retained and only exact positive matches counted; the full-year crash-row population fell by 98,568 between neighboring years 2019 (211,486) and 2020 (112,918), so a rise or fall in the count can also reflect that change in total crashes, not only speeding-related incidence; factor 1 additionally has 101 '80', 10 '1', and 1,963 'Illnes' labels.",
+      "data_caveats": [
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing/unknown/'Unspecified'-like values were 45.04% in 2015, 27.96% in 2016, 58.59% in 2013, and 21.76% in 2017; the field also contains 101 '80', 10 '1', and 1,963 'Illnes' labels.",
+          "limits": "The sharp 2015-2016 completeness change coincides with the jump in recorded Unsafe Speed counts; missing or malformed values can hide qualifying crashes, and year-to-year recorded counts are not a clean measure of the real-world trend."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 84.21% in 2015 to 90.50% in 2013 (89.12% in 2021); this field also contains 22 '80', 5 '1', and 50 'Illnes' labels.",
+          "limits": "Most crashes have no usable secondary factor in this slot, so an Unsafe Speed factor not recorded elsewhere may be missed; the recorded share of such labels can vary with field completeness."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.31% in 2024 to 99.67% in 2013; there are 3 '80', 1 '1', and 1 'Illnes' labels.",
+          "limits": "This slot is almost always unavailable, so the measure captures only crashes with an explicit Unsafe Speed label in the sparse recorded values."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.84% in 2024 to 99.94% in 2013.",
+          "limits": "This slot is almost always unavailable and cannot reliably recover unrecorded speeding-related crashes."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.950406% in 2020 to 99.983158% in 2018.",
+          "limits": "This slot is almost always unavailable and cannot reliably recover unrecorded speeding-related crashes."
+        },
+        {
+          "column": "crash_date / annual crash-row population",
+          "found": "All years 2013-2025 have Jan 1-Dec 31 date boundaries; total crash rows decreased by 98,568 from 211,486 in 2019 to 112,918 in 2020.",
+          "limits": "Counts partly reflect the size of the overall police-reported crash population and are not adjusted for traffic volume or road exposure."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all NYC police-reported motor-vehicle crash rows with exact 'Unsafe Speed' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5; each crash counted once.",
+      "denominator": "All NYC police-reported crash rows dated in the same calendar year; numerator is qualifying rows divided by that annual total.",
+      "grouping": "crash_date calendar year, 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "The within-year share adjusts the recorded speeding-factor count for changes in the total number of police-reported crashes.",
+      "probability": 0.55,
+      "answer": "The recorded share rose from 0.11% of crashes in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, but changing factor recording means this is not proof of a real-world increase in speeding.",
+      "interpretation": "This framing answers whether the share of reported crashes assigned a speeding-related factor changed: for each full calendar year from 2013 through 2025, the numerator is crashes with an exact 'Unsafe Speed' value in any of the five contributing_factor_vehicle fields, counted once, and the denominator is all NYC police-reported crash rows that year; the share rose from 0.11% in 2013 to 3.89% in 2025 and peaked at 4.49% in 2023. It is a defensible measure of the recorded crash mix, but cannot show speeding prevalence on roads, unreported crashes, or prove a causal effect. The factor fields were recorded differently across years: contributing_factor_vehicle_1 missing/unknown/'Unspecified' values fell from 45.04% in 2015 to 27.96% in 2016 (and from 58.59% in 2013 to 21.76% in 2017), contributing_factor_vehicle_2 ranged from 84.21% in 2015 to 90.50% in 2013, and fields 3-5 were each over 99% missing/unknown/'Unspecified' in every year; therefore share changes can reflect how factors were recorded, not an outcome change. All crash rows, including unknown or anomalous factor rows, stayed in the annual denominator and only exact positive matches entered the numerator; the largest neighboring-year denominator change was a drop of 98,568 rows from 2019 (211,486) to 2020 (112,918), so a percentage rise or fall may partly reflect this denominator shift rather than speeding-related incidence; factor 1 also contains 101 '80', 10 '1', and 1,963 'Illnes' labels.",
+      "data_caveats": [
+        {
+          "column": "contributing_factor_vehicle_1",
+          "found": "Missing/unknown/'Unspecified'-like values were 45.04% in 2015, 27.96% in 2016, 58.59% in 2013, and 21.76% in 2017; the field also contains 101 '80', 10 '1', and 1,963 'Illnes' labels.",
+          "limits": "The sharp 2015-2016 completeness change coincides with the jump in the recorded share; missing or malformed values can conceal Unsafe Speed records and make the time comparison sensitive to recording practice."
+        },
+        {
+          "column": "contributing_factor_vehicle_2",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 84.21% in 2015 to 90.50% in 2013 (89.12% in 2021); this field also contains 22 '80', 5 '1', and 50 'Illnes' labels.",
+          "limits": "Most crashes have no usable secondary factor in this slot, so the numerator can omit crashes whose speeding factor was not recorded elsewhere."
+        },
+        {
+          "column": "contributing_factor_vehicle_3",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.31% in 2024 to 99.67% in 2013; there are 3 '80', 1 '1', and 1 'Illnes' labels.",
+          "limits": "This slot is almost always unavailable, limiting the numerator to explicitly recorded Unsafe Speed labels."
+        },
+        {
+          "column": "contributing_factor_vehicle_4",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.84% in 2024 to 99.94% in 2013.",
+          "limits": "This slot is almost always unavailable and cannot reliably recover unrecorded speeding-related crashes."
+        },
+        {
+          "column": "contributing_factor_vehicle_5",
+          "found": "Missing/unknown/'Unspecified'-like values ranged from 99.950406% in 2020 to 99.983158% in 2018.",
+          "limits": "This slot is almost always unavailable and cannot reliably recover unrecorded speeding-related crashes."
+        },
+        {
+          "column": "crash_date / annual crash-row denominator",
+          "found": "All years 2013-2025 have Jan 1-Dec 31 date boundaries; total crash rows decreased by 98,568 from 211,486 in 2019 to 112,918 in 2020.",
+          "limits": "The share is relative to police-reported crash rows, not a rate per miles driven or road exposure; a changing crash population affects interpretation."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of persons injured plus persons killed per weekday rush-hour reported crash",
+      "denominator": "Weekday rush-hour crashes in complete calendar years 2013-2025 with nonmissing values for both total-person injury and death counts",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A per-crash average captures recorded harm severity, including multiple people harmed in a single crash.",
+      "probability": 0.45,
+      "answer": "This answers only part of the question: mean recorded persons injured or killed per weekday NYC rush-hour crash was 0.257 in 2013 and 0.577 in 2025, with a 2013-2025 high of 0.587 in 2024.",
+      "interpretation": "This dataset answers only part of whether rush hour has become more dangerous: among police-reported weekday crashes from 07:00-09:59 or 16:00-18:59 in complete years 2013-2025, the mean number of persons injured plus killed per crash was 0.257 in 2013, reached 0.587 in 2024, and was 0.577 in 2025. This is a defensible per-crash harm measure because it sums people injured and killed and divides by complete-case crashes, but it cannot estimate risk per trip or by traffic exposure, and it gives each crash equal weight. The check found 5 missing injury counts and 9 missing death counts among final-period weekday rush-hour candidates (possibly overlapping), so crashes missing either count were excluded; no dates or times were missing, while 23,787 full-year records from 2013-2025 had an exact-midnight time and fall outside the defined windows, with their true hour uncertain. I excluded 2012 (coverage starts July 1) and 2026 (coverage ends June 11; 2,233 rush-hour candidates there also lacked death counts), so exposure-adjusted danger remains unanswered."
+    },
+    {
+      "id": 2,
+      "metric": "Percentage of weekday rush-hour reported crashes involving at least one person injured or killed",
+      "denominator": "Weekday rush-hour crashes in complete calendar years 2013-2025 with nonmissing values for both total-person injury and death counts",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "The share of crashes with any recorded harm is an intuitive crash-level frequency measure that is not dominated by crashes with many injured people.",
+      "probability": 0.55,
+      "answer": "This answers only part of the question: the share of weekday NYC rush-hour crashes involving injury or death was 19.3% in 2013 and 45.1% in 2025, with a 2013-2025 high of 45.3% in 2024.",
+      "interpretation": "This dataset answers only part of whether rush hour has become more dangerous: among police-reported weekday crashes from 07:00-09:59 or 16:00-18:59 in complete years 2013-2025, 19.3% involved at least one person injured or killed in 2013, the share reached 45.3% in 2024, and it was 45.1% in 2025. A crash-level share is a defensible frequency measure because every complete-case crash is classified once as with or without recorded harm, but it does not show how many people were harmed in each crash or measure risk per trip or traffic exposure. The check found 5 missing injury counts and 9 missing death counts among final-period weekday rush-hour candidates (possibly overlapping), so crashes missing either count were excluded; no dates or times were missing, while 23,787 full-year records from 2013-2025 had an exact-midnight time and fall outside the defined windows, with their true hour uncertain. I excluded 2012 (coverage starts July 1) and 2026 (coverage ends June 11; 2,233 rush-hour candidates there also lacked death counts), so exposure-adjusted danger remains unanswered."
+    }
+  ]
+}

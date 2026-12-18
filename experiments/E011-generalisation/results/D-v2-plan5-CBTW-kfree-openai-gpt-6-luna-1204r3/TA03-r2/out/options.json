@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of crashes per calendar year with Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "No denominator; count one qualifying crash row per crash, with all dated crash rows in each year as the population",
+      "grouping": "Calendar year of crash_date, 2013-2025",
+      "chart_type": "Line chart",
+      "reason": "A count shows the annual scale of police-reported crashes explicitly attributed to Unsafe Speed.",
+      "probability": 0.35,
+      "answer": "Crashes with Unsafe Speed recorded rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021, but a sharp 2016 recording shift means the increase cannot establish that actual speeding became more common.",
+      "interpretation": "This framing answers whether the number of crashes with a recorded speeding factor grew: it counts each police-reported crash once when any of the five contributing_factor_vehicle fields equals Unsafe Speed, grouped by crash year for full years 2013-2025; the count rose from 216 to 3,326, with a 2021 peak of 4,452. That count is a defensible measure of recorded crash burden, but cannot establish whether actual speeding prevalence or speed-caused harm rose. The check shows contributing_factor_vehicle_1 missing/default share fell from 45.0% (2015) to 28.0% (2016) as its Unsafe Speed rows rose from 273 to 3,198 (field 2 rose from 74 to 688), so the jump may reflect changed recording; missing/default rows stay in the population but qualify only if another field records Unsafe Speed, and 142 numeric non-category factor entries in 2016 stay included but do not match. 2026's 36,424 rows through June 11 are excluded as partial; the crash-row population fell by 98,568 from 2019 to 2020, so counts can also move with the number of reported crashes and require caution across those years."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of police-reported crashes with Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+      "denominator": "All police-reported crash rows with crash_date in each calendar year, including rows with missing/default contributing-factor fields",
+      "grouping": "Calendar year of crash_date, 2013-2025",
+      "chart_type": "Line chart",
+      "reason": "A share normalizes recorded speeding-attributed crashes by the annual number of crash rows and makes changes in their proportion visible.",
+      "probability": 0.65,
+      "answer": "The share with Unsafe Speed recorded increased from 0.106% in 2013 to 3.888% in 2025 and peaked at 4.485% in 2023, but recording changes prevent interpreting this as evidence that speeding itself became more common.",
+      "interpretation": "This framing answers whether crashes tagged with Unsafe Speed became a larger share of police-reported crashes: it counts a crash once if any of the five contributing_factor_vehicle fields equals Unsafe Speed, divides by all crash rows in that year, and groups full years 2013-2025; the share rose from 0.106% to 3.888%, peaking at 4.485% in 2023. This is a defensible denominator-adjusted view of the recorded crash mix, but leaves actual speeding prevalence and causation unanswered. The check shows contributing_factor_vehicle_1 missing/default share fell from 45.0% (2015) to 28.0% (2016) while its Unsafe Speed rows rose from 273 to 3,198 (field 2 rose from 74 to 688), so change may reflect recording; missing/default rows remain in the denominator but are not numerator matches unless another field records Unsafe Speed, and 142 numeric non-category factor entries in 2016 are retained but do not match. 2026's 36,424 rows through June 11 are excluded as partial; the denominator fell by 98,568 rows from 211,486 (2019) to 112,918 (2020), the largest neighboring-year change, so a change across those years can result from the denominator rather than the outcome and warrants caution."
+    }
+  ]
+}

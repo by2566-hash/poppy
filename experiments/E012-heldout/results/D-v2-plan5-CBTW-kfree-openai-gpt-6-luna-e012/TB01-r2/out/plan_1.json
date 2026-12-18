@@ -1,0 +1,11 @@
+{
+  "status": "yes, for changes in the annual number of police-reported crashes with a bus-coded vehicle; this does not measure crash risk or exposure per bus/mile driven",
+  "metric": "Annual count of unique crashes with at least one of vehicle_type_code1–5 containing a bus label (case-insensitive text match)",
+  "denominator": "None (count)",
+  "population": "One row per NYC police-reported motor vehicle crash with a valid crash_date year; count a crash once if any of its five vehicle type fields identifies a bus",
+  "filters": ["Use rows with valid crash_date in complete calendar years 2013–2025; a bus is identified by a case-insensitive substring match for 'bus' in any of vehicle_type_code1–5; null, blank, unknown/default labels, and numeric-only impossible type values are unclassifiable"],
+  "years": "2013–2025 (complete calendar years only; exclude partial 2012 and 2026)",
+  "grouping": "Calendar year, with rows missing/unknown/invalid in all five vehicle fields displayed as a separate unclassifiable-type series",
+  "data_check_meaning_and_decisions": "The file has 25,879 crashes (1.14%) with all five vehicle type fields missing/unknown/invalid; retain these as a separate unclassifiable-type series rather than silently treating them as non-bus. Numeric-only type values are treated as impossible (21 in vehicle_type_code1 and 30 in vehicle_type_code2; these may overlap by crash). vehicle_type_code1 missing/unknown/invalid share changes from 1.81% in 2016 to 0.58% in 2017, and vehicle_type_code2 changes from 21.03% in 2019 to 30.28% in 2020; disclose that type recording changes can affect identified bus counts. Exclude partial boundary years 2012 and 2026. A bus-label text match includes labels such as BUS, SCHOOL BUS, MTA BUS, and rare mixed labels containing 'bus'.",
+  "limitations": "Counts indicate identifiable bus-labeled involvement in police-reported crashes, not bus crash rates, fleet size, vehicle miles, or fault. The incomplete or inconsistently recorded type fields can affect bus identification; 2012 and 2026 are partial and excluded."
+}

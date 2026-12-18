@@ -1,0 +1,16 @@
+{
+  "status": "partly",
+  "answerable_part": "This crash-only dataset cannot determine whether rain raised crash risk because it has no weather, traffic exposure, or non-crash observations. It can show the annual number of injured persons recorded in police-reported NYC crashes, a crash-consequence trend rather than weather-specific risk.",
+  "metric": "Sum of recorded number_of_persons_injured per calendar year, excluding rows where that value is missing.",
+  "denominator": "No denominator; this is an annual total summed across eligible crash rows, not a rate.",
+  "population": "All crash rows with crash_date in calendar years 2013–2025 and a nonmissing number_of_persons_injured value.",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+  "years": "2013–2025 inclusive; calendar year derived from crash_date.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_and_decisions": {
+    "facts": "There are 2,132,218 dated crash rows across 2013–2025; crash_date is nonmissing for all rows, and each year has observed dates from January 1 through December 31. number_of_persons_injured is missing for 18 rows total: 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; it is nonmissing in other years.",
+    "meaning": "Missing injury counts make those 18 crashes contribute no known injured-person count. The omission is small relative to annual row counts, but its distribution varies by year. The observed date bounds do not establish that every crash was reported.",
+    "decisions": "Keep the calendar-year rows and exclude only the 18 rows with missing number_of_persons_injured from the annual injury sum; report this omission. No change to the metric or years."
+  },
+  "limitations": "No weather or traffic exposure/non-crash observations are present, so the annual injury total cannot estimate a rain-related crash risk or a per-trip/per-vehicle risk. It counts injury consequences, not crash risk."
+}

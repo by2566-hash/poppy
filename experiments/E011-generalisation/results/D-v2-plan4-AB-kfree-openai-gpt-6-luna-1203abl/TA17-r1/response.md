@@ -1,0 +1,4 @@
+I’ll treat “end-of-year holidays” as a clearly defined Dec. 24–Jan. 1 window, then compare it with non-holiday dates in complete calendar years. I’m checking both crash frequency per day and the share of crashes involving injury or death; neither alone measures risk per trip because traffic exposure is not in this file.
+ANSWER:
+Partly: police-reported crashes averaged 353.4 per day on the Dec. 24–Jan. 1 dates, versus 451.5 per day on other dates; the data cannot establish danger per trip.
+Partly: 24.88% of known-outcome crashes on those year-end dates involved injury or death, compared with 24.65% on other dates; this does not measure danger per trip.

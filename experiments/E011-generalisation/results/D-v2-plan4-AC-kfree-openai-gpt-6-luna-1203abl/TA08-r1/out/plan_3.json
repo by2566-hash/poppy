@@ -1,0 +1,30 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: it can compare the share of reported crashes with at least one person injured or killed by season, but not individual risk or danger per trip/person because exposure is absent",
+    "metric": "Share of complete-outcome crash records with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "All police-reported crashes with nonmissing values in both person outcome columns",
+    "population": "Police-reported NYC motor vehicle crashes in the years covered by the file with nonmissing values in both person outcome columns",
+    "filters": ["Keep rows only when number_of_persons_injured and number_of_persons_killed are both nonmissing"],
+    "years": "All calendar years represented in the file; assess partial edge years in the data check",
+    "grouping": "Meteorological season by crash_date month: winter = December–February, spring = March–May, summer = June–August, fall = September–November; combine seasons across years"
+  },
+  "data_check_and_decisions": {
+    "findings": [
+      "The initial all-years period had no missing crash_date and no dates at the checked 0001-01-01, 1900-01-01, or 1970-01-01 sentinels.",
+      "2012 had 100,545 rows from July 1 through December 31 and 2026 had 36,424 rows from January 1 through June 11; both are partial calendar years by observed endpoints. Each year from 2013 through 2025 spans January 1 through December 31.",
+      "Within 2013-2025, 18 rows have number_of_persons_injured missing and 36 have number_of_persons_killed missing; 42 rows have at least one of those fields missing. The eligible complete-outcome denominator is 2,132,176 of 2,132,218 crashes."
+    ],
+    "decisions": "Exclude partial years 2012 and 2026 and exclude the 42 rows in 2013-2025 missing either outcome field; do not impute missing values or treat them as zero. The final share is among crashes with both person outcome fields reported."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures how often a reported crash involved any reported injury or death, but cannot establish seasonal risk per trip/person because traffic or population exposure is absent",
+    "metric": "Share of eligible crash records with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "All police-reported NYC motor vehicle crashes in the season with nonmissing values in both person outcome columns",
+    "population": "Police-reported NYC motor vehicle crashes in complete calendar years 2013-2025 with nonmissing values in both person outcome columns",
+    "filters": ["Exclude partial calendar years 2012 and 2026", "Keep rows only when number_of_persons_injured and number_of_persons_killed are both nonmissing"],
+    "years": "2013-2025 inclusive; each year has observed dates January 1 through December 31",
+    "grouping": "Meteorological season by crash_date month: winter = December-February, spring = March-May, summer = June-August, fall = September-November; aggregate season-specific numerators and denominators across the 13 included calendar years",
+    "limitations": "This measures the share of reported crashes involving harm, not an exposure-adjusted risk or the number of people harmed. 2012 (July 1-December 31) and 2026 (January 1-June 11) are partial by observed endpoints and are excluded; 42 of 2,132,218 crashes in 2013-2025 have at least one missing person outcome and are excluded rather than imputed."
+  }
+}

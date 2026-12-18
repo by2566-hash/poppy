@@ -1,0 +1,2 @@
+ANSWER:
+Annual recorded crashes peaked at 231,564 in 2018 and fell to 85,546 in 2025, but this dataset has no weather or rain-exposure data to determine whether rain raised crash risk; chart: `out/option_1.png`.

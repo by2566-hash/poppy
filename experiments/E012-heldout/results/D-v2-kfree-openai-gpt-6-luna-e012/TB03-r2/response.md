@@ -1,0 +1,4 @@
+I’ll treat a reported cross-street name as an intersection proxy and distinguish crash burden from severity per crash. The data has no traffic or pedestrian exposure denominator, so it can show where more crashes or injuries were recorded, but not which location is riskier per trip or crossing.
+ANSWER: The dataset records 1,399,023 crashes with a cross street named versus 778,092 with street detail but no cross street named, but those counts don’t establish whether intersections are more dangerous than midblock locations.
+Among street-detailed crashes with injury status reported, 25.8% of cross-street-named crashes versus 23.2% of records without a cross street had at least one person injured, though this isn’t an intersection-versus-midblock risk rate.
+There were 34.5 injured people per 100 crashes with a cross street named versus 31.7 per 100 with street detail but no cross street, a comparison of injury burden per reported crash rather than risk per traveler.

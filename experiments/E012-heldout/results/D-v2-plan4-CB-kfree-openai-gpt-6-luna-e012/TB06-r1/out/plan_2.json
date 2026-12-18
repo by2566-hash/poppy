@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "yes: the file can compare annual counts of reported crashes by ZIP code and identify ZIP codes with the largest increases; it cannot establish why crashes rose or estimate risk per resident, trip, or mile traveled.",
+    "metric": "Annual count of police-reported crashes, with the fastest rise identified by the largest increase in annual counts between neighboring included years.",
+    "denominator": "No separate denominator; each crash row counts once.",
+    "population": "All police-reported motor vehicle crash rows assigned to a calendar year by crash_date.",
+    "filters": "None initially; assess coverage of all observed years before deciding whether to exclude partial calendar years.",
+    "years": "All calendar years represented in the file, subject to review of partial first or last years.",
+    "grouping": "ZIP code as recorded; missing, blank, unknown, or noncanonical ZIP values will be assessed and may be shown as an unknown/other group.",
+    "chart_type": "Line chart of annual crash counts by ZIP code, with the largest increase identified across groups."
+  },
+  "data_check_findings_and_decisions": {
+    "year_coverage": "The file spans 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and 2026 has 36,424 rows; both are partial calendar years, so exclude them and use complete years 2013-2025 (2,132,218 rows).",
+    "grouping_column": "In 2013-2025, 660,670 rows (30.99%) have NULL, blank, unknown, noncanonical ZIP values, or the default-like value 10000. The value 10000 occurs 701 times in the full file (644 times in 2013-2025). Keep such rows in a distinct Unknown/nonstandard group rather than dropping them; exclude that group from the ranking of named ZIP codes.",
+    "denominator_comparability": "The number of all crash rows changes most between neighboring included years from 2019 to 2020, decreasing by 98,568 (211,486 to 112,918).",
+    "change_from_initial_plan": "Exclude partial first and last years after checking date coverage; classify missing/noncanonical values and default-like ZIP 10000 together as Unknown/nonstandard and retain those rows, but do not treat that group as a geographic ZIP in the ranking."
+  },
+  "answerability": "yes: the file supports comparisons of reported crash counts by ZIP code, but cannot identify causes or estimate risk per resident, trip, or mile traveled.",
+  "metric": "Annual count of police-reported crashes per ZIP code; the fastest rise is the largest ordinary-least-squares linear trend slope in annual counts over the included years, expressed as crashes per year.",
+  "denominator": "Count of crash rows for each ZIP code and year (one row per crash); there is no population, traffic, or travel-exposure denominator.",
+  "population": "All police-reported motor vehicle crash rows with crash_date in a complete included calendar year, assigned once to a ZIP group.",
+  "filters": "Include complete calendar years 2013-2025 only. Retain missing, blank, unknown, and noncanonical ZIP values together as Unknown/nonstandard. Rank only canonical five-digit ZIP groups; show Unknown/nonstandard separately.",
+  "years": "2013-2025 inclusive.",
+  "grouping": "Canonical ZIP codes defined as exactly five decimal digits after trimming, excluding default-like 00000, 10000, and 99999; all other values are grouped as Unknown/nonstandard and retained, but that group is not ranked or shown as a place. Rank and display the ten canonical ZIP codes with the largest trend slopes.",
+  "chart_type": "Horizontal bar chart of fitted linear trend slopes for the ten canonical ZIP codes with the largest slopes.",
+  "limitations": "2012 and 2026 are partial years and excluded. In the included years, 660,670 rows (30.99%) are missing, noncanonical, or default-like (including 644 rows coded 10000); these records are retained as Unknown/nonstandard but not assigned to a ranked ZIP. Crash counts are not exposure-adjusted, ZIP labels are not mapped to boundaries by this file, and overall recorded row volume fell by 98,568 between 2019 and 2020, so changes across those years may reflect changing crash-record volume rather than a change in underlying risk."
+}

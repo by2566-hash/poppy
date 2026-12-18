@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can count recorded crashes involving taxi or private-passenger vehicle codes, but cannot compare safety per trip because trip exposure is absent and the crash row does not identify which vehicle's occupants were injured.",
+    "metric": "Annual number of police-reported crashes involving at least one taxi versus at least one private passenger car; groups can overlap when both types are present.",
+    "denominator": "No rate denominator; count of distinct crash rows in each vehicle-involvement group and year.",
+    "population": "All police-reported NYC crash rows dated 2013-01-01 through 2025-12-31, classified by any of vehicle_type_code1 through vehicle_type_code5.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "Include in taxi group if any vehicle type code equals Taxi (case-insensitive)", "Include in private-car group if any vehicle type code equals Sedan or Station Wagon/Sport Utility Vehicle (case-insensitive); include a crash in both groups if both occur"],
+    "years": "Calendar years 2013 through 2025 inclusive; assess whether first or last year is partial.",
+    "grouping": "Year and vehicle-involvement group (Taxi-involved, Private-car-involved; overlapping groups)."
+  },
+  "data_check": {
+    "population": "2,132,218 crash rows from 2013 through 2025; each of the 13 years has rows from January 1 through December 31.",
+    "vehicle_code_missingness": "Across those rows, missing/unknown/default-coded or clearly invalid sentinel counts in vehicle_type_code1 through vehicle_type_code5 are 33,475 (1.57%), 511,575 (23.99%), 1,986,491 (93.17%), 2,098,501 (98.42%), and 2,122,845 (99.56%), respectively. Later vehicle slots are often blank; do not drop a crash for a missing slot if another slot identifies a target type. 23,641 rows have all five slots missing/unknown/default-coded or sentinel and cannot be assigned to either target group from these fields.",
+    "mapping_change": "The initial private-car mapping omitted several common recorded codes. Check frequencies showed PASSENGER VEHICLE and SPORT UTILITY / STATION WAGON as well as the original Sedan and Station Wagon/Sport Utility Vehicle labels; the final mapping includes these, plus exact 2 DR SEDAN, 4 DR SEDAN, PASSENGER, CAR and CAR/SUV codes. This avoids treating common recorded aliases as non-car crashes. Other free-text or unrecognized labels remain outside the defined groups.",
+    "group_overlap": "80,798 crashes contain a taxi code and a private-car code; keep the groups overlapping and count those crash rows once in each applicable group.",
+    "decisions": "Keep rows with a missing value in one or more vehicle-code slots and disclose slot missingness; classify by any recognized target code in any slot. Count blank/null, unknown/not-applicable words, numeric-only values and punctuation-only sentinels as missing/default/impossible; the dataset has no authoritative codebook to validate arbitrary free-text descriptions, so leave unrecognized labels outside the compared groups rather than guess. Retain the full-year date range."
+  },
+  "final_plan": {
+    "answerability": "partly: this can compare recorded crash involvement counts for the defined taxi and private-car vehicle codes, but not safety per trip because the data contain no trip or mileage exposure and crash-level outcomes are not assigned to one vehicle's occupants.",
+    "metric": "Annual count of distinct police-reported crash rows with any vehicle_type_code1-5 equal (case-insensitive) to TAXI versus any equal to a defined private-car code: SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, PASSENGER VEHICLE, PASSENGER, CAR, or CAR/SUV.",
+    "denominator": "Count of qualifying distinct crash rows per year and vehicle group; no trips, miles, or other exposure denominator. A crash containing both target types counts once in each group.",
+    "population": "All police-reported NYC crash rows dated 2013-01-01 through 2025-12-31; a row enters a plotted group if any of the five vehicle type fields matches that group's exact normalized code list.",
+    "filters": ["Keep crash_date in calendar years 2013-2025 inclusive", "Taxi group uses exact case-insensitive TAXI code in any vehicle_type_code1-5", "Private-car group uses exact case-insensitive SEDAN, 2 DR SEDAN, 4 DR SEDAN, STATION WAGON/SPORT UTILITY VEHICLE, SPORT UTILITY / STATION WAGON, PASSENGER VEHICLE, PASSENGER, CAR, or CAR/SUV in any vehicle_type_code1-5", "Groups overlap where both code lists appear in a crash; rows with neither recognized type are not in either plotted group"],
+    "years": "Calendar years 2013 through 2025 inclusive; date checks show both January 1 and December 31 represented in every year.",
+    "grouping": "Calendar year and overlapping vehicle-involvement group: Taxi-involved or Private-car-involved.",
+    "limitations": "This is recorded crash involvement, not risk per trip: no trip or vehicle-mile denominators are available, and counts include collisions without exposure adjustment. The vehicle code fields contain frequent blanks in later slots (from 23.99% missing/unknown/default/sentinel in code2 to 99.56% in code5); matching any of the five preserves a target classification found in another slot, but 23,641 rows have all five slots missing/unknown/default/sentinel. Exact-code grouping leaves other free-text or unrecognized vehicle descriptions unclassified; 80,798 crashes are counted in both target groups. All years have full-year endpoints."
+  }
+}

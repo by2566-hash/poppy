@@ -1,0 +1,3 @@
+ANSWER:
+1. In 2025, 59.4% of taxi-only crash rows versus 41.0% of passenger-car-type-only rows involved injury or death; this does not establish per-trip safety. [Chart](out/option_1.png) · [Values](out/values_1.csv)
+2. In 2025, fatal crashes were 0.21% of taxi-only rows versus 0.20% of passenger-car-type-only rows; these crash-level shares cannot establish per-trip safety. [Chart](out/option_2.png) · [Values](out/values_2.csv)

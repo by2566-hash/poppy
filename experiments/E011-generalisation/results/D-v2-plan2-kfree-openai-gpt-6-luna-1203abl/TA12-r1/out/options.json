@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Percent of eligible crashes with one or more people injured or killed",
+      "denominator": "Eligible crash records from 2013–2025 with valid crash_date and nonmissing number_of_persons_injured and number_of_persons_killed",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "This broad crash-level indicator captures both nonfatal injuries and deaths while adjusting for the number of reported crashes each year.",
+      "probability": 0.5,
+      "answer": "The share of crashes with at least one person injured or killed rose from 19.77% in 2013 to 43.74% in 2025, peaking at 44.05% in 2024.",
+      "interpretation": "This framing answers whether the share of crashes involving any casualty increased: for each calendar year from 2013 through 2025, its numerator is crashes where number_of_persons_injured plus number_of_persons_killed is greater than zero, divided by eligible crash records with both counts present. The plotted share rose from 19.77% in 2013 to 43.74% in 2025, with a 44.05% peak in 2024. It is defensible as a broad measure of crash-level casualty incidence, but it cannot distinguish slight from severe injuries or measure risk per trip or person. Checks found no missing/default dates; partial 2012 (100,545 rows) and 2026 (36,424 rows, including 8,877 missing death counts) were excluded, and 42 of 2,132,218 candidate 2013–2025 rows missing either required outcome count (18 injury fields and 36 death fields, with overlap) were excluded while the rest were retained."
+    },
+    {
+      "id": 2,
+      "metric": "Recorded persons killed per 100 eligible crashes",
+      "denominator": "Eligible crash records from 2013–2025 with valid crash_date and nonmissing number_of_persons_killed",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "A death count per crash denominator shows fatal burden relative to the volume of reported crashes, rather than raw death totals alone.",
+      "probability": 0.3,
+      "answer": "Recorded deaths increased from 0.146 per 100 crashes in 2013 to 0.268 in 2025, after peaking at 0.293 in 2024.",
+      "interpretation": "This framing measures fatal burden as the annual sum of number_of_persons_killed divided by eligible crash records, multiplied by 100, for 2013–2025. It increased from 0.146 recorded deaths per 100 crashes in 2013 to 0.268 in 2025, after reaching 0.293 in 2024. This is defensible because it captures the number of recorded deaths relative to crash volume, but it leaves nonfatal injury severity and population- or traffic-exposure-adjusted risk unanswered. Checks found no missing/default dates; partial 2012 (100,545 rows) and 2026 (36,424 rows, including 8,877 missing death counts) were excluded, and the 36 of 2,132,218 candidate 2013–2025 rows missing death counts were excluded while all other eligible rows were retained."
+    },
+    {
+      "id": 3,
+      "metric": "Percent of eligible crashes with one or more people killed",
+      "denominator": "Eligible crash records from 2013–2025 with valid crash_date and nonmissing number_of_persons_killed",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "line chart",
+      "reason": "Focusing on whether any death occurred isolates the most severe crash outcomes as a distinct, crash-level severity indicator.",
+      "probability": 0.2,
+      "answer": "The share of crashes with a recorded death rose from 0.139% in 2013 to 0.253% in 2025, peaking at 0.278% in 2023.",
+      "interpretation": "This framing narrowly answers whether fatal crashes became more common: for each year from 2013 through 2025, it divides crash records with number_of_persons_killed greater than zero by eligible crash records with that count present. The share rose from 0.139% in 2013 to 0.253% in 2025, peaked at 0.278% in 2023, and declined in 2024 and 2025. It is defensible as a direct indicator of the frequency of fatal crashes, but does not reflect the number of deaths per fatal crash or nonfatal injury severity. Checks found no missing/default dates; partial 2012 (100,545 rows) and 2026 (36,424 rows, including 8,877 missing death counts) were excluded, and the 36 of 2,132,218 candidate 2013–2025 rows missing death counts were excluded while all other eligible rows were retained."
+    }
+  ]
+}

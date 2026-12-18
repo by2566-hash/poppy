@@ -1,0 +1,4 @@
+The file contains full calendar-year records for 2013–2025, but only for NYC. I’ll show NYC’s reported death-count trend and its change relative to 2013; neither can establish whether NYC declined faster than other cities because no comparator-city data is present.
+ANSWER:
+1. NYC’s reported traffic deaths fell from 297 in 2013 to 229 in 2025, but the NYC-only data cannot establish whether that decline was faster than in other large US cities ([chart](out/option_1.png)).
+2. NYC’s reported deaths in 2025 were 22.9% below 2013, but the data cannot show whether other large US cities declined faster ([chart](out/option_2.png)).

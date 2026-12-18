@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the dataset cannot compare rainy and non-rainy conditions or estimate crash risk, but it can show annual counts of reported crashes as context",
+    "metric": "number of police-reported crash rows per calendar year",
+    "denominator": "none; a count of crash rows",
+    "population": "all police-reported NYC motor vehicle crashes",
+    "filters": "crash_date from 2013-01-01 through 2025-12-31",
+    "years": "2013-2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "check_file": "out/check_1.csv",
+    "findings": "The 2013-2025 date range contains 2,132,218 rows, with no NULL crash_date rows dropped by the date filter. For each planned year, the first and last observed crash_date are January 1 and December 31 respectively, so all planned years span full calendar-year boundaries. There are no other filter or grouping columns.",
+    "implications_and_decisions": "No rows in the planned date range are dropped for missing crash_date. Keep all crash rows in the date range and disclose that this is a count of reported events, not a weather-specific rate or a population/exposure-adjusted risk measure."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: rain-related risk cannot be assessed; annual reported crash volume is contextual information only",
+    "metric": "number of police-reported crash rows per calendar year",
+    "denominator": "none; a count of crash rows",
+    "population": "all police-reported NYC motor vehicle crashes dated 2013-2025",
+    "filters": "crash_date >= 2013-01-01 and crash_date < 2026-01-01; no additional exclusions",
+    "years": "2013-2025 inclusive; all years have date values spanning the calendar-year boundaries",
+    "grouping": "calendar year derived from crash_date",
+    "limitations": "The data has no weather conditions or exposure denominator such as traffic volume or travel; annual crash counts cannot show whether rain raises crash risk or establish a causal effect."
+  }
+}

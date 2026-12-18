@@ -1,0 +1,28 @@
+{
+  "id": 3,
+  "status": "final",
+  "initial_plan": {
+    "can_answer": "partly: the data can show, among crashes with at least one usable contributing-factor entry, what share have a field identifying driver inattention/distraction; it cannot measure all distracted driving or rates among trips/drivers",
+    "metric": "annual percentage of crashes with at least one usable contributing-factor entry that have at least one of the five contributing-factor fields equal to 'Driver Inattention/Distraction'",
+    "denominator": "crash rows with at least one contributing-factor value other than NULL, blank, or a recognized unknown/not-reported label",
+    "population": "police-reported NYC crash rows in planned years with at least one usable contributing-factor entry; each qualifying crash counted once",
+    "filters": ["calendar years 2012-2026", "exclude rows with no usable contributing-factor value"],
+    "years": "2012-2026 annual, pending data check",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "rows_and_coverage": "The file has 100,545 rows in 2012, covered only from 2012-07-01 through 2012-12-31, and 36,424 rows in 2026, covered only from 2026-01-01 through 2026-06-11. 2013-2025 have full calendar-year coverage.",
+    "factor_recording": "contributing_factor_vehicle_1 is missing/unknown on 45.0360% of all crash rows in 2015 and 27.9555% in 2016; its selected category appears on 32,034 versus 49,283 rows. This field is recorded differently across those years. In 2016, numeric values 1 or 80 occur in factor slots 1-3 (111, 27, and 4 rows by slot); these are not recognized factor categories and are not treated as usable entries. The all-five-fields unusable population changes substantially by year; see check_3.csv for rows per year.",
+    "decisions": "Exclude partial calendar years 2012 and 2026. Define usable as a recognized factor category, excluding NULL, blank, unknown/not-reported labels and unexpected numeric codes. Exclude a crash only if none of its five fields has a usable category; retain and disclose year-varying missingness and the 2015-2016 recording change."
+  },
+  "final_plan": {
+    "can_answer": "partly: shows the reported-distraction share among crashes with a recognized contributing-factor entry, not all distracted driving or prevalence among drivers/trips",
+    "metric": "100 times distinct crashes with at least one of the five contributing-factor fields equal to 'Driver Inattention/Distraction' divided by crashes with at least one recognized contributing-factor category",
+    "denominator": "crash rows with at least one recognized category in contributing_factor_vehicle_1 through contributing_factor_vehicle_5; NULL, blank, Unspecified/unknown/not-reported labels, and unexpected numeric values are not recognized",
+    "population": "police-reported NYC crash rows dated 2013-01-01 through 2025-12-31 with at least one recognized factor category; include a crash in the numerator at most once",
+    "filters": ["crash_date from 2013-01-01 inclusive to 2026-01-01 exclusive", "require at least one recognized category among the five contributing-factor fields"],
+    "years": "complete calendar years 2013-2025, annual; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is conditional on at least one factor being reported in a recognized category; changing completeness or coding can change the denominator. The source attribution is police-reported and does not capture all distracted driving."
+  }
+}

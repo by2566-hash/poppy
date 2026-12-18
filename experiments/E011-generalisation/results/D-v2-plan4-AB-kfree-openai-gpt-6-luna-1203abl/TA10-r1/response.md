@@ -1,0 +1,4 @@
+The file spans 2012-07-01 through 2026-06-11, so I’m limiting both charts to complete years (2013–2025). I’m checking two distinct measures: the annual count of motorcycle-coded crashes and their share of all crash reports.
+ANSWER:
+1. [Annual count chart](./out/option_1.png): This data answers the question only partly—the annual count of NYC police reports with a vehicle-type code containing MOTORCYCLE was 2,194 in 2013, reached a low of 1,515 in 2020, and stood at 2,028 in 2025; these are unadjusted report counts, not motorcycle-risk rates.
+2. [Share chart](./out/option_2.png): This data answers the question only partly—reports identified as motorcycle-involved accounted for 0.92% of all NYC crash reports in 2019, 1.34% in 2020, and 2.37% in 2025; this is a share of reports, not risk per motorcycle trip.

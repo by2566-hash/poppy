@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can compare reported casualties per crash over time, but cannot establish unreported injuries, long-term outcomes, or the full severity of crashes beyond these recorded counts",
+    "metric": "Reported persons injured plus persons killed per 1,000 eligible crashes",
+    "denominator": "Crash rows with nonmissing number_of_persons_injured and number_of_persons_killed; each crash has equal denominator weight",
+    "population": "One row per police-reported NYC motor vehicle crash",
+    "filters": ["all observed calendar years; initially include all rows, then assess partial years and missing outcome fields in the data check", "exclude crashes missing either number_of_persons_injured or number_of_persons_killed from the denominator and casualty total"],
+    "years": "All calendar years represented by crash_date; use complete calendar years in the final plan if endpoints are partial",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "facts_and_meaning": "There are 2,132,218 crash rows with dates in complete years 2013–2025. The file also has 100,545 rows in partial 2012 (July–December) and 36,424 rows in partial 2026 (January 1–June 11); those endpoint rows are excluded to avoid comparing partial-year totals. Within 2013–2025, no crash_date values are missing and none match the checked placeholder dates 0001-01-01, 1900-01-01, 1970-01-01, or 9999-12-31. Among 2013–2025, 42 rows (0.00197% of the rows) are missing at least one of the two columns being summed; individual year counts are in check_3.csv. Excluding those 42 rows leaves a known injury-plus-death total and eligible crash denominator; zero values remain valid totals. Numeric fields do not use blank strings or unknown words.",
+    "decisions": ["Exclude partial years 2012 and 2026; retain complete calendar years 2013–2025.", "Exclude 42 rows with either summed outcome missing from both the numerator and denominator, because their casualty total is unknown; disclose the small exclusion.", "Retain valid zero values; do not infer an outcome for rows with a missing input."],
+    "changes": "Selected the complete-year interval 2013–2025 after the date-range check showed that 2012 and 2026 are partial; the casualty rate and grouping are unchanged."
+  },
+  "final_plan": {
+    "answerability": "partly: this measures the number of recorded injured and killed persons per crash, not unreported injuries, long-term outcomes, or the full severity of crashes",
+    "metric": "Annual reported casualty rate: sum of number_of_persons_injured plus number_of_persons_killed divided by eligible crashes, multiplied by 1,000",
+    "denominator": "Crash rows dated 2013–2025 with both number_of_persons_injured and number_of_persons_killed present",
+    "population": "One row per police-reported NYC motor vehicle crash; each eligible crash row contributes equally to the denominator",
+    "filters": ["complete calendar years 2013–2025", "exclude rows missing either number_of_persons_injured or number_of_persons_killed from the numerator and denominator"],
+    "years": "2013–2025 inclusive",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The check found partial endpoint years 2012 and 2026, which are excluded; 42 of 2,132,218 rows in 2013–2025 (0.00197%) lack one or both casualty inputs and are excluded. The rate is limited to casualties recorded in these fields and uses crash rows as its denominator, whose annual count changes substantially, particularly from 2019 to 2020."
+  }
+}

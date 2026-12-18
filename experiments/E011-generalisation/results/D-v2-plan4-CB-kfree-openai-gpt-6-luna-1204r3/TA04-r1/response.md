@@ -1,0 +1,4 @@
+The usable time series is 2013–2025: 2012 begins on July 1 and 2026 ends on June 11, so I’ll exclude both partial years. The factor fields also contain substantial “Unspecified”/missing data; I’ll preserve those crashes in the count framing, while the share framing will use only crashes with at least one informative factor and report that narrower population.
+ANSWER:
+1. Police-recorded distraction-attributed crashes rose from 23,634 in 2013 to a 2018 peak of 60,304, then fell to 22,353 by 2025, so the count does not show sustained worsening through the latest complete year.
+2. Among crashes with at least one informative contributing factor, distraction’s recorded share rose from 28.0% in 2013 to 35.5% in 2025, peaking at 36.5% in 2020; this is a higher share among eligible records, not proof that actual risk rose.

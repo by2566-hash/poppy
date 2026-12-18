@@ -1,0 +1,2 @@
+ANSWER: By total reported deaths, 2024 had the deadliest first six months among complete comparable years from 2013–2025, with 139 people killed.
+By fatal-crash count, 2024 also ranked highest, with 132 crashes involving at least one reported death.

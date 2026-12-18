@@ -1,0 +1,5 @@
+The file covers 2012–2026, with both endpoint years incomplete, so I’m comparing complete calendar years 2013–2025. I’ll chart three crash-level severity measures; they show rising reported-injury shares, while the data alone cannot establish changes in exposure-adjusted crash risk.
+ANSWER:
+1. Among reported crashes in complete years 2013–2025, the share with at least one person injured or killed rose from 19.8% to 43.7%, after peaking at 44.1% in 2024 ([chart](out/option_1.png) · [values](out/values_1.csv)).
+2. Fatal crashes rose from 0.14 to 0.25 per 100 reported crashes between 2013 and 2025, peaking at 0.28 in 2023 ([chart](out/option_2.png) · [values](out/values_2.csv)).
+3. Injured and killed people per 100 reported crashes increased from 27.2 in 2013 to 58.3 in 2025, peaking at 59.5 in 2024 ([chart](out/option_3.png) · [values](out/values_3.csv)).

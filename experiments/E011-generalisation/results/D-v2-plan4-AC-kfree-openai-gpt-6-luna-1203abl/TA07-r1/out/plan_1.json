@@ -1,0 +1,15 @@
+{
+  "status": "final",
+  "can_answer": "partly: can describe recorded injury and death burden per reported rush-hour crash over time, but cannot measure crash risk per trip, mile, person, or traffic volume or establish that rush-hour travel became more dangerous in an exposure-adjusted sense",
+  "metric": "mean number of persons injured plus persons killed per weekday rush-hour reported crash",
+  "denominator": "weekday rush-hour crashes with nonmissing values for both number_of_persons_injured and number_of_persons_killed",
+  "population": "police-reported NYC motor vehicle crashes dated in complete calendar years 2013-2025, on weekdays (Monday-Friday), with crash_time from 07:00 inclusive to 10:00 exclusive or from 16:00 inclusive to 19:00 exclusive, and with nonmissing total-person injury and death counts",
+  "filters": ["weekday derived from crash_date", "crash_time in 07:00-10:00 or 16:00-19:00", "complete injury and death counts"],
+  "years": "complete calendar years 2013-2025; exclude 2012 (coverage begins July 1) and 2026 (coverage ends June 11)",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "facts": "There are 2,269,187 source rows and no missing crash dates. Crash times are nonmissing; among complete years, 23,787 rows have crash_time exactly 00:00, a default-like value outside the rush-hour windows. Rush-hour weekday candidates in 2013-2025 have 5 missing number_of_persons_injured values and 9 missing number_of_persons_killed values; these may overlap. In partial 2026, 2,233 rush-hour candidates have a missing death count.",
+    "decisions": "Exclude partial years 2012 and 2026 because their date coverage does not span the full calendar year. Exclude any otherwise eligible rush-hour crash missing either outcome count, rather than treating missing values as zero. Keep the defined time windows; disclose that midnight records (25 in 2013; 21 in 2014; 24 in 2015; 2,895 in 2016; 3,819 in 2017; 3,490 in 2018; 3,145 in 2019; 1,841 in 2020; 1,912 in 2021; 1,615 in 2022; 1,616 in 2023; 1,642 in 2024; and 1,742 in 2025) are outside the windows and their true time cannot be inferred. No missing crash_time values were found. The initial plan was narrowed to complete years and complete outcome records because of partial coverage and missing outcome fields."
+  },
+  "limitations": "This measures recorded people injured or killed per reported crash, not risk per trip, mile, person, or traffic volume, because no exposure data are provided. Police-reported crashes only are observed. The weekday rush-hour windows are operational definitions; exact-midnight records are excluded by the time filter and may represent default or uncertain times."
+}

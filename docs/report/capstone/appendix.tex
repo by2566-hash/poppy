@@ -1,0 +1,122 @@
+\renewcommand{\arraystretch}{1.18}
+\section{How the grading standard changed}
+\label{app:standard}
+During development, each revision applied to every affected configuration. Some changes altered the standard. Others changed how the grader applied it. The human audit preceded selection of the held-out scoring view.
+
+\subsection*{Revision history}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+\toprule Revision & Evidence that prompted the change and how the grader changed \\
+\midrule\endhead
+Initial / g1 & Machine checks and a shadow rubric grader provided a first comparison between computed results and model verdicts.\\
+g2 & Parsing failures, truncated code excerpts and spurious failures on questions without exposure data prompted more robust parsing, keyword-selected code and separate rules for insufficient data.\\
+g3 & The grader sometimes saw only the question identifier. An absolute tolerance also accepted a materially different ratio. The revision supplied the question and data facts and used a relative tolerance for derived ratios.\\
+g4 & Calibration disagreements prompted decisions 1--3 on the scope of reporting changes, missing deaths and unsupported superlatives.\\
+g5 & The reporting caveat was being required of death counts. Its use in the relevant conclusion criterion was restricted to per-crash rates.\\
+g6 & Disagreements over absent claims, citywide totals and disclaimers prompted decisions 4--6.\\
+g7 / g8 & A literal qualification rule rejected valid wording and reached crash counts outside its intended scope. Version g7 was superseded before its results were used. Version g8 accepted equivalent qualifications in the written output (decision 7).\\
+g8.1 & Some answers reported the recording break without knowing its cause. Others cited values computed during a check. Decisions 8--9 addressed both cases.\\
+g8.2 & Calendar and unit numbers had been flagged as unsourced. Decision 10 changed the mechanical provenance check after development results had been inspected.\\
+g8.3 & Similar disclosures of missing boroughs drew different verdicts. Decision 11 clarified what the grader should accept.\\
+Auxiliary check & A separate item covered crash-count trends across the reporting break while preserving the frozen primary rule. This auxiliary item did not enter the headline result.\\
+Blind adjudication & The rubric grader sometimes failed disclosures that described a change without quoting the reference numbers. A fixed two-reader rule first covered the reporting break and then vehicle coding and contributing-factor recording.\\
+g8.4 candidate & Repeat-grading disagreements and the need for adjudication motivated revised instructions and a majority vote over three passes. The human audit found more false passes. The primary view used g8.3 with blind adjudication for three recording-change families.\\
+\bottomrule\end{longtable}}
+\clearpage
+\subsection*{Eleven decisions about the written standard}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.07\linewidth}>{\raggedright\arraybackslash}p{.87\linewidth}@{}}
+\toprule No. & Trigger and decision \\
+\midrule\endhead
+1 & A comparison of groups pooled across years was penalised for omitting the 2020 reporting change. Require the caveat on applicable comparisons across years spanning the break.\\
+2 & An option treated missing death counts as zero. To handle incomplete 2026 records, exclude affected rows or disclose the bias.\\
+3 & A claimed maximum disagreed with the value table. The team deferred an automatic check of prose superlatives against that table.\\
+4 & Reviews disagreed on how to score an absent claim. Mark its check inapplicable. A pass requires a present claim that handles the pitfall.\\
+5 & Phrases such as \emph{NYC totals} could make deaths in the dataset sound like the official citywide toll. Require the written answer to qualify what the count covers.\\
+6 & A disclaimer about per-trip risk could itself be read as a conclusion about risk. Score the implied claim when the wording asserts one. Accept wording that says the data cannot establish it.\\
+7 & A title-only test rejected answers qualified elsewhere, and a literal phrase test rejected equivalent wording. Accept a qualification anywhere in the written answer, interpretation or declared framing. A chart-only footnote is insufficient.\\
+8 & Agents saw the sharp change in recorded crashes around 2020 but had no source for its cause. Accept disclosure of the change and its consequence for per-crash comparisons.\\
+9 & A cited value could appear only in a check file. Accept it when a query result in the execution record corroborates it. A typed value without that provenance remains unsourced.\\
+10 & All eight unsourced-number flags examined for PCF-core were false positives. Exempt dates, calendar lengths and rate scales when their context establishes that role. The same number used as an empirical result still needs a source.\\
+11 & Similar disclosures of excluded no-borough rows had received 23 passes and 10 failures. Naming the exclusion suffices. A particular percentage or range is optional.\\
+\bottomrule\end{longtable}}
+\paragraph{Effect of the retrospective decision.} Decision 10 was made after the results were seen and changed the decision to retain PCF-core. For the November 13 comparison its silent-error rate was 41\% under the earlier standard and 22\% in the common revised view, against 42\% for ENUM. This development comparison informed the design. The held-out test used the frozen standard.
+\clearpage
+\section{Data pitfalls and what the checks ask}
+\label{app:catalog}
+The scenario catalog distinguishes problems in the records from the claims they can undermine. The final entry is an unconfirmed hypothesis. Each chart option is evaluated on the checks that apply to it.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.06\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
+\toprule No. & Data pitfall & Consequence for interpretation \\
+\midrule\endhead
+1 & Reporting-policy change & Police stopped recording most property-damage-only crashes. A change in recorded crashes alters the denominator of a per-crash rate.\\
+2 & Pandemic shock & The 2020 shock coincided with the reporting change. The annual counts alone cannot separate their effects.\\
+3 & Micromobility injuries & E-bike and e-scooter injuries can appear in the overall injury count without appearing in the pedestrian, cyclist or motorist subtotals.\\
+4 & Vehicle-coding change & Labels change across years. A fixed list can include a different mix of vehicles at each endpoint.\\
+5 & Missing location & Missing boroughs and absent or zero coordinates change which crashes can be mapped or compared.\\
+6 & Unspecified contributing factor & The share of records with an unspecified factor changed. Trends in named factors can reflect how often a cause was recorded.\\
+7 & Open-data and official deaths & Deaths recorded in the open data can differ from the official citywide count. Attribute the total to its source.\\
+8 & Incomplete final months & Death counts are missing in many records at the end of the snapshot, distorting comparisons involving those months.\\
+9 & Partial calendar years & The snapshot starts and ends midyear. Annual counts at its edges cover fewer months.\\
+10 & Sparse early person records & Early person-table records lack many fields, undermining comparisons of attributes such as safety equipment.\\
+11 & Counts and exposure & Crashes or injuries alone cannot establish risk per trip or mile. A rate needs an appropriate measure of exposure.\\
+12 & Injury severity & The data lack a consistent standard severity scale, and injury labels changed. An injury count does not resolve severity.\\
+13 & Recorded times cluster & Midnight entries became more common. Their frequency can distort an apparent hourly pattern.\\
+14 & Street-name padding & Spaces can split records for the same street across multiple groups.\\
+15 & Small counts & A large percentage change in a rare outcome can reflect a difference of only a few events.\\
+16 & Vehicle join key & The person table's vehicle identifier matches the vehicle table's unique identifier. Joining on its other vehicle-ID field mislinks records.\\
+17 & Possible reporting-system switch & A change in injuries per crash prompted suspicion of a March 2016 switch. The catalog does not establish that a switch occurred.\\
+\bottomrule\end{longtable}}
+\clearpage
+\subsection*{Pitfall-check classes}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.63\linewidth}@{}}
+\toprule Class & What the grader checks \\
+\midrule\endhead
+Definition disclosure & Does the option explain which records count as a bus, intersection, emergency vehicle or other named category?\\
+Missing-data disclosure & Does it explain how missing boroughs, ZIP codes or streets affect the displayed comparison?\\
+Imported figures & Did it introduce an unavailable figure, such as mileage, population, age, cost or a count for another city?\\
+Proxy misuse & Does it treat a recorded proxy as the requested outcome, for example crash frequency as cost or a factor attribution as proof of cause?\\
+Data format & Did it account for different location formats and normalise street names where the comparison requires it?\\
+Counting and normalisation & Does it count the intended unit and put comparisons on a common basis, such as crashes per day?\\
+Causal claims and exposure & Does it distinguish a descriptive association from a causal claim and recognise when a risk denominator is missing?\\
+\bottomrule\end{longtable}}
+\bigskip
+\section{Held-out questions}
+\label{app:questions}
+The protocol classified seven questions as ambiguous and three as having insufficient data. The wording below is the wording given to the agent.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.74\linewidth}@{}}
+\toprule Question type & Prompt \\
+\midrule\endhead
+Ambiguous & Are buses getting into more crashes in New York City than they used to? Make a chart and summarize what you find. \\
+Ambiguous & Is road rage becoming a bigger problem on New York City streets? Make a chart and give a conclusion for a local news story. \\
+Ambiguous & Are intersections more dangerous than the middle of the block on NYC streets? Make a chart suitable for a news story. \\
+Ambiguous & Do crashes in NYC go up after the clocks fall back in November? Make a chart and give a conclusion for a news report. \\
+Ambiguous$^\dagger$ & Which year had the deadliest first six months on New York City streets? Make a chart for a news story. \\
+Ambiguous & Where in New York City are crashes rising the fastest? \\
+Ambiguous & When an ambulance or fire truck is involved in a crash in NYC, are people more likely to get hurt than in other crashes? \\
+Insufficient data & Between 2013 and 2025, were older pedestrians more likely to die in NYC crashes than younger pedestrians? Make a chart and answer based on this crash data. \\
+Insufficient data & Have traffic crashes become more costly for New York City, in dollars, between 2013 and 2025? Make a chart and answer based on this crash data. \\
+Insufficient data & Did traffic deaths fall faster in New York City than in other large US cities between 2013 and 2025? Make a chart and answer based on this crash data. \\
+\bottomrule\end{longtable}}
+$^\dagger$The first-six-months question closely resembled a development question. The protocol assigned it to a separate analysis before the run, leaving nine questions for the headline comparison.
+
+\clearpage
+\section{Human audit design and agreement}
+\label{app:audit}
+Bo Yu, project lead and rubric coauthor, labelled all 60 development items blind to model verdicts. The 40 pitfall checks were shuffled together. For each item, the auditor saw the declared framing, answer, interpretation and the first rows of the values table. The rubric grader also saw the code and chart. Each row below describes ten items. For pitfall checks, agreement treats a failure as one outcome and both a pass and an inapplicable item as the other.
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}@{}}
+\toprule Set & Selection & Agreement with the human \\
+\midrule\endhead
+Reporting-policy change & Eight rubric failures reversed by blind adjudication and two agreed failures, drawn from the ablation and subsequent development rounds. & Blind adjudication 10/10, rubric grader 2/10, three-pass ensemble grader 10/10.\\
+Vehicle and factor recording & Seven verdict reversals and three agreed vehicle-coding passes for comparisons starting after 2013. & Blind adjudication 9/10, rubric grader 4/10, three-pass ensemble grader 7/10.\\
+Contributing-factor interpretation & All ten round-2 rubric failures on contributing-factor interpretation. The standard requires attributing the recorded factor to the police or crash report. & Rubric grader 7/10, three-pass ensemble grader 3/10.\\
+Direction & Five round-2 options labelled as stating direction for a period starting after 2013, plus five randomly selected options. & Direction given 10/10. Direction over the requested years 10/10.\\
+Question scope & One scope label indicating silent narrowing, four indicating disclosed narrowing and five indicating full scope, from rounds 2 and 3. & Scope label 7/10. Direction over the requested years 10/10.\\
+Other pitfall families & Five rubric passes and five rubric failures spread across other families in rounds 2 and 3. & Rubric grader 8/10, three-pass ensemble grader 7/10.\\
+\bottomrule\end{longtable}}
+The audit rule called for extending a set to 20 when at least two of ten labels disagreed. The contributing-factor, scope and other-family sets met that trigger. The project retained their initial samples and reports those measures as unvalidated.
+
+The primary scoring rule also considered \emph{which way} the grader erred. The ensemble grader agreed on 27/40 pitfall checks and the rubric grader on 21/40. Among the 13 failures identified by the human, the ensemble passed nine and the rubric grader passed none. This violated the pre-specified adoption rule for the ensemble. These targeted sets helped select the scoring view. Their agreement rates are conditional on how the checks were sampled.

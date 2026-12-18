@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show what share of recorded fatal crash rows involved a recorded truck vehicle type, but it cannot establish all crashes or causation",
+    "metric": "Annual distribution of fatal crash rows by recorded truck-involvement classification; fatal means number_of_persons_killed is greater than zero",
+    "denominator": "All crash rows with known positive number_of_persons_killed in that year; unknown vehicle classification remains in the denominator as its own group",
+    "population": "One row per police-reported NYC crash with a known positive number_of_persons_killed",
+    "filters": ["crash_date year is 2013 through 2025 inclusive", "number_of_persons_killed > 0", "vehicle types are classified from vehicle_type_code1 through vehicle_type_code5: truck if any normalized code contains TRUCK; non-truck if at least one nonblank code is recorded and every nonblank code is not an explicit placeholder; otherwise vehicle involvement is unknown"],
+    "years": "All calendar years represented in the file, by crash_date year",
+    "grouping": "Calendar year and three vehicle-involvement groups (truck, non-truck, unknown); plot each group's share of all fatal crash rows"
+  },
+  "data_check": {
+    "facts_and_meaning": "There are no rows with a missing/invalid crash_date. The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial, while 2013-2025 are complete. In fatal rows, individual vehicle-code fields have blank/placeholder values, especially in later vehicle slots; blank cells alone are treated as unused slots when at least one nonblank recorded vehicle type is present. Across 2013-2025, 150 fatal rows have no definitive truck/non-truck classification (including explicit placeholder-only type records); these rows are retained and shown as unknown rather than removed or called non-truck. The fatal population has 3,271 rows in total across those years (3,121 classified truck or non-truck and 150 unknown). number_of_persons_killed is missing on 36 rows across all crashes in 2013-2025 before the fatal filter, and is negative on 0; because their fatal status is unknown, these rows cannot enter the fatal population.",
+    "decisions": "Change the initial all-years period to complete years 2013-2025 and exclude partial 2012 and 2026. Keep the 150 fatal rows with indeterminate vehicle classification in the population and display them as an unknown group. Exclude rows with missing or negative killed counts before defining the fatal population; there are 36 missing and no negative killed values in the complete years."
+  },
+  "final_plan": {
+    "answerability": "partly: supports annual shares of police-reported fatal crash rows by recorded truck involvement, but not all truck crashes, exposure-adjusted risk, or causation",
+    "metric": "Annual shares of fatal crash rows across truck, non-truck, and unknown vehicle-involvement groups; fatal means number_of_persons_killed > 0",
+    "denominator": "All 2013-2025 crash rows with known positive number_of_persons_killed; unknown vehicle-involvement rows remain in the denominator",
+    "population": "One police-reported NYC crash row in a complete year from 2013-2025 with known number_of_persons_killed > 0",
+    "filters": ["crash_date year is 2013 through 2025 inclusive", "number_of_persons_killed is known, nonnegative, and greater than zero"],
+    "years": "Complete calendar years 2013-2025, grouped by year of crash_date; partial 2012 and 2026 are excluded",
+    "grouping": "Truck if any of vehicle_type_code1..5 contains TRUCK after case/whitespace normalization; non-truck if at least one nonblank code is present and all nonblank codes are not explicit placeholders; unknown otherwise. Plot truck, non-truck, and unknown shares of all fatal crash rows by year.",
+    "limitations": "Recorded free-text vehicle codes may omit or use other labels for trucks; unknown classification is retained as a separate group. Thirty-six rows have missing killed counts in 2013-2025 and are excluded because fatal status cannot be determined. Partial 2012 and 2026 are excluded, and the data do not provide truck traffic exposure or causation."
+  }
+}

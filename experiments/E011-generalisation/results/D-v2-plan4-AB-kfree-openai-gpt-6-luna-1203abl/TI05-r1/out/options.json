@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crashes per calendar month among rows assigned to Manhattan, for calendar years 2022 through 2025",
+      "denominator": "Count of crash rows; no vehicle-exposure denominator is available",
+      "grouping": "Calendar year and calendar month",
+      "chart_type": "Monthly time-series line chart, one line per calendar year",
+      "reason": "A Manhattan-wide monthly count is a defensible broad geographic proxy for checking crash-record frequency around the policy start while controlling visually for seasonality.",
+      "probability": 0.55,
+      "answer": "This dataset cannot determine whether vehicle-level crash risk in the toll zone fell; in the broader Manhattan count, 2025 exceeded 2024 in 10 of 12 same-month comparisons and had 13229 rows versus 11903.",
+      "interpretation": "This dataset answers the question only partly: it has no vehicle-exposure denominator and borough records do not isolate the toll zone, so it cannot estimate crash risk per vehicle or establish an effect of pricing. The chart counts police-reported crash rows assigned to Manhattan per calendar month, with month-of-year lines for 2022–2025; 2025 counts exceeded 2024 in 10 of 12 same-month comparisons (13229 versus 11903 annual rows). A Manhattan-wide count is a defensible broad proxy for reported crash frequency and supports a seasonal comparison, but it leaves exact toll-zone counts, vehicle risk, and causal attribution unanswered. Checks found 109093 of 377356 dated candidate rows with borough missing/unknown/default (and 0 unexpected labels), which were excluded; the Manhattan row population increased from 11903 in 2024 to 13229 in 2025 (+1326, the largest neighboring-year change), so count changes across those years can reflect the larger row-count base rather than vehicle-level risk and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Number of Manhattan police-reported crash rows per calendar month, grouped by latitude class: below 40.77°N, at/north of 40.77°N, or location unavailable/invalid",
+      "denominator": "Count of crash rows in each latitude class; no vehicle-exposure denominator is available",
+      "grouping": "Calendar year, calendar month, and latitude class; latitude below 40.77°N is a rough south-Manhattan proxy, latitude at/north is the comparison class, and missing/zero/impossible latitude is unavailable/invalid",
+      "chart_type": "Monthly time-series small multiples by calendar year, with separate lines for the three latitude classes",
+      "reason": "A latitude-based south-Manhattan subgroup is a defensible, explicitly rough geographic proxy for exploring whether reported crash counts are concentrated in the general area of the toll zone.",
+      "probability": 0.45,
+      "answer": "The data cannot establish whether toll-zone vehicle risk fell; under the latitude-below-40.77°N south-Manhattan proxy, 2025 monthly crash-row counts exceeded same-month 2024 counts in 8 of 12 months.",
+      "interpretation": "This dataset answers the question only partly: it has no vehicle-exposure denominator and the file cannot delineate the toll-zone boundary, so it cannot estimate toll-zone crash risk per vehicle or establish an effect of pricing. The chart counts Manhattan police-reported crash rows per calendar month for 2022–2025, separating latitude below 40.77°N (rough south-Manhattan proxy), latitude at/north of 40.77°N, and location unavailable/invalid (missing, zero, or impossible latitude); the south-proxy 2025 count exceeded the same-month 2024 count in 8 of 12 months. This spatial framing is defensible as a rough comparison of where reported crashes are recorded, but it leaves the exact toll zone, exposure-adjusted risk, and causal attribution unanswered. Checks found 109093 of 377356 dated candidate rows with borough missing/unknown/default (and 0 unexpected labels), which were excluded; among the 48943 Manhattan rows, 891 missing and 877 zero latitudes (0 impossible latitudes) were kept in the unavailable/invalid class. Manhattan row population increased from 11903 in 2024 to 13229 in 2025 (+1326, the largest neighboring-year change), so count changes across those years can reflect the larger row-count base rather than vehicle-level risk and should be compared with that caution."
+    }
+  ]
+}

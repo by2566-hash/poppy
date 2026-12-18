@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show crashes where a contributing-factor field records Alcohol Involvement, but cannot establish all alcohol-related crashes or driver impairment beyond those recorded fields",
+    "metric": "Annual number of police-reported crashes with Alcohol Involvement recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "No denominator; count of qualifying crash rows",
+    "population": "One row per police-reported NYC motor-vehicle crash, with at least one of the five vehicle contributing-factor fields exactly equal to Alcohol Involvement",
+    "filters": ["crash_date is within a calendar year represented in the file", "at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement"],
+    "years": "All calendar years represented in the file; use full calendar years if the data check shows endpoint years are partial",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_meaning_and_decisions": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11; 2012 (100545 rows) and 2026 (36424 rows) are partial. In the included full years, contributing_factor_vehicle_1 has missing, unspecified, or impossible values from 21.8% to 58.6% depending on year (58.6% in 2013, 21.8% in 2017, 26.4% in 2025); fields 2-5 are even more often missing, especially positions 3-5. These filter columns have varied recording completeness. The checks also found explicit Unspecified labels, NULLs, and a small number of nonstandard numeric values; no blanks were found.",
+    "meaning_and_decisions": "Changed the year range from all represented years to complete calendar years 2013-2025 to avoid comparing partial 2012 and 2026 with full years. Do not drop rows for missing factor slots: a crash can still have Alcohol Involvement in another slot, and requiring complete slots would discard most rows. Keep and disclose missing/unspecified/nonstandard values; they do not qualify by themselves, so the measure is crashes with alcohol explicitly recorded in any slot, not all alcohol-related crashes. Because contributing-factor recording completeness changes, a trend may partly reflect documentation rather than crash incidence."
+  },
+  "final_plan": {
+    "answerability": "partly: answers the trend in crashes explicitly recorded with Alcohol Involvement in a vehicle contributing-factor field, not every alcohol-related crash",
+    "metric": "Annual count of police-reported crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Alcohol Involvement",
+    "denominator": "No denominator; count of qualifying crash rows",
+    "population": "Police-reported NYC motor-vehicle crash rows from 2013 through 2025 with Alcohol Involvement recorded in any one of the five vehicle contributing-factor fields",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "at least one factor field exactly equals Alcohol Involvement"],
+    "years": "2013-2025 inclusive, complete calendar years; partial 2012 and 2026 excluded",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "Alcohol involvement is identified only by an exact Alcohol Involvement label in one of five vehicle contributing-factor fields. The factor fields have substantial missing/Unspecified values, and factor_1 missingness varies sharply across years (58.6% in 2013, 21.8% in 2017, 26.4% in 2025); trends may reflect changing recording as well as incidence."
+  }
+}

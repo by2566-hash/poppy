@@ -1,0 +1,46 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can compare fatal-crash shares for qualifying SUV-involved versus sedan-involved crashes, but cannot estimate per-vehicle risk or assign a crash death to a vehicle type",
+    "metric": "annual percentage of qualifying crashes with number_of_persons_killed > 0",
+    "denominator": "number of qualifying crashes in the group and calendar year",
+    "population": "one row per crash in every calendar year represented by crash_date, with at least one clearly classified SUV or sedan among vehicle_type_code1 through vehicle_type_code5; crashes with both types, neither type, or no clear classification are outside the comparison",
+    "filters": [
+      "Use all calendar years present in crash_date; exclude rows with missing crash_date",
+      "Classify a crash as SUV-only if any of vehicle_type_code1 through vehicle_type_code5 clearly identifies an SUV/sport utility vehicle and none clearly identifies a sedan",
+      "Classify a crash as sedan-only if any of vehicle_type_code1 through vehicle_type_code5 clearly identifies a sedan and none clearly identifies an SUV/sport utility vehicle",
+      "Exclude crashes that identify both types, neither type, or only ambiguous/unknown vehicle types"
+    ],
+    "years": "all calendar years represented by valid crash_date values in the file",
+    "grouping": "exclusive crash involvement group: SUV-only versus sedan-only; vehicle type is inferred from the five vehicle_type_code fields, using clear SUV/sport utility and sedan labels"
+  },
+  "data_check": {
+    "findings": [
+      "The initial all-years screening is saved in screening_check_2.csv. The sedan-only labeled crash counts for 2012-2015 were only 8, 25, 66, and 76 versus SUV-only counts of 31,932, 70,441, 74,133, and 83,800; 2012 covers July-December only. 2026 covers January 1-June 11 only and has large missing fatality-outcome counts.",
+      "In the final 2016-2025 check, all ten years span January 1 through December 31 and there are zero missing crash dates.",
+      "Within 2016-2025, 319,579 crashes identify both types and 151,203 identify neither clearly; they are excluded from the exclusive comparison. Twenty-four qualifying crashes have missing number_of_persons_killed.",
+      "Vehicle-code columns contain missing/unknown markers (for example, 16,721 in vehicle_type_code1, 384,171 in vehicle_type_code2, and larger counts in later slots); the code fields are free text and impossible labels cannot be validated against an allowed-value list. A missing slot does not remove a crash when another slot clearly identifies a type."
+    ],
+    "decisions": [
+      "Change the analysis years to 2016-2025 inclusive: retain ten full calendar years with substantial labeled sedan and SUV groups, and exclude the partial 2012 and 2026 years and the 2012-2015 years with extremely sparse sedan labels.",
+      "Exclude crashes with both types, neither clear type, or only ambiguous/unknown labels; do not infer type from unclassified labels.",
+      "Exclude the 24 rows with missing fatality outcome from their year/group denominators; do not treat missing as no fatality.",
+      "Keep the clear-label vehicle classification and disclose that free-text labels without a supplied value dictionary may leave out some intended cars or SUVs."
+    ],
+    "change_from_initial_plan": "Restricted years from all years in the file to 2016-2025 based on sparse sedan labels in 2012-2015 and partial coverage at the first and last file years; refined the denominator to crashes with an observed fatality outcome."
+  },
+  "final_plan": {
+    "answerability": "partly: this is a fatal-crash comparison among labeled crash-involvement groups, not per-vehicle risk, and crash-level fatalities cannot be assigned to a specific vehicle",
+    "metric": "annual percentage of qualifying crashes with at least one person killed (number_of_persons_killed > 0)",
+    "denominator": "qualifying SUV-only or sedan-only crashes in that calendar year with a nonmissing number_of_persons_killed value",
+    "population": "one police-reported crash row per qualifying crash in NYC, 2016-2025; a crash qualifies if the five vehicle-type fields clearly identify exactly one of SUV/sport utility or sedan and the fatality outcome is observed",
+    "filters": [
+      "Keep crash_date from 2016-01-01 through 2025-12-31 inclusive; exclude missing crash_date",
+      "SUV if any of vehicle_type_code1 through vehicle_type_code5 contains SUV or SPORT UTILITY; sedan if any contains SEDAN",
+      "Exclude both-type crashes, crashes with neither clear type, ambiguous/unknown-only vehicle labels, and crashes with missing number_of_persons_killed",
+      "Count a fatal crash when number_of_persons_killed > 0; missing outcomes are not imputed"
+    ],
+    "years": "2016-2025 inclusive (ten full calendar years)",
+    "grouping": "exclusive SUV-only crash involvement versus exclusive sedan-only crash involvement (sedan labels are the available proxy for regular cars), inferred from clear text in vehicle_type_code1-5",
+    "limitations": "Vehicle labels are free text and a missing or ambiguous label in all five fields prevents classification; other labels are not interpreted as sedan or SUV. Sedan-labeled crashes are only a proxy for regular cars. The broad check found 319,579 crashes with both types and 151,203 with neither type clearly identified in 2016-2025, so these are outside the comparison. Twenty-four qualifying crashes lack the fatality outcome and are excluded from their year/group denominators. Earlier years have very sparse sedan labels and 2012 and 2026 are partial, so those years are excluded. This crash-level comparison does not control for miles driven, trips, vehicle counts, or which vehicle's occupants died and cannot establish comparative per-vehicle danger."
+  }
+}

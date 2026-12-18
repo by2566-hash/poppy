@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows divided by the number of calendar days in that season across complete years 2013-2025 (crashes per calendar day)",
+      "denominator": "Calendar days belonging to each meteorological season within complete calendar years 2013-2025",
+      "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+      "chart_type": "bar chart",
+      "reason": "A season-length-standardized rate of all reported crashes is a defensible measure of how frequently crashes occur, while remaining straightforward to interpret.",
+      "probability": 0.4,
+      "answer": "Only partly: among all police-reported crashes, summer had the highest average at 461.40 crashes per calendar day, narrowly above fall's 461.10.",
+      "interpretation": "Only partly: this measures the count of all police-reported motor-vehicle crash rows divided by the calendar days assigned to each meteorological season—winter (December-February), spring (March-May), summer (June-August), and fall (September-November)—over complete years 2013-2025; summer is 461.40 per day, just above fall's 461.10. This is defensible because it standardizes crash frequency for the number of days in each season while retaining the absolute count of reported crash events. It does not establish overall street danger because it cannot account for travel exposure or crash severity and does not include unreported crashes. The check found 2012 partial (100,545 rows, July 1-December 31) and 2026 partial (36,424 rows, January 1-June 11), which were excluded; all 2,132,218 rows in 2013-2025 were kept, with zero missing dates, default dates, invalid months, or missing/impossible season groups."
+    },
+    {
+      "id": 2,
+      "metric": "Sum of number_of_persons_injured plus number_of_persons_killed, divided by calendar days in that season across complete years 2013-2025 (recorded persons injured or killed per calendar day)",
+      "denominator": "Calendar days belonging to each meteorological season within complete calendar years 2013-2025",
+      "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+      "chart_type": "bar chart",
+      "reason": "Combining recorded injuries and deaths captures a broader human-harm burden than crash counts alone, while expressing it per season day.",
+      "probability": 0.35,
+      "answer": "Only partly: recorded injuries plus deaths were highest in summer at 163.85 persons per calendar day, compared with 159.56 in fall.",
+      "interpretation": "Only partly: this measures the sum of number_of_persons_injured and number_of_persons_killed divided by the calendar days assigned to winter (December-February), spring (March-May), summer (June-August), and fall (September-November) across complete years 2013-2025, using crashes with both counts recorded; summer is 163.85 per day, compared with fall's 159.56. This is a defensible human-harm measure because it counts people recorded as injured or killed rather than treating every crash as equally consequential, though it combines the two outcomes. It does not establish overall danger because it does not adjust for travel exposure, distinguish injury severity, or include unreported crashes. The check found partial 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11), excluded; of 2,132,218 rows in 2013-2025, 42 (0.0020%) were excluded for missing either required count (18 missing injury counts and 36 missing death counts, with overlap), while no date or season-group quality issues were found."
+    },
+    {
+      "id": 3,
+      "metric": "Sum of number_of_persons_killed divided by calendar days in that season across complete years 2013-2025 (recorded persons killed per calendar day)",
+      "denominator": "Calendar days belonging to each meteorological season within complete calendar years 2013-2025",
+      "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+      "chart_type": "bar chart",
+      "reason": "A death-only measure isolates the most severe recorded outcome and avoids blending fatalities with nonfatal injuries.",
+      "probability": 0.25,
+      "answer": "Only partly: recorded deaths were highest in summer at 0.814 persons killed per calendar day, followed by fall at 0.797.",
+      "interpretation": "Only partly: this measures the sum of number_of_persons_killed divided by the calendar days assigned to winter (December-February), spring (March-May), summer (June-August), and fall (September-November) across complete years 2013-2025, using crashes with a recorded death count; summer is 0.814 per day, followed by fall at 0.797. Focusing on deaths is defensible when danger is defined as the most severe recorded harm, without combining fatalities and injuries. It leaves nonfatal harm and travel exposure unanswered and does not include unreported crashes, so it cannot establish overall street danger. The check found partial 2012 (100,545 rows, July 1-December 31) and 2026 (36,424 rows, January 1-June 11), excluded; 36 of 2,132,218 rows in 2013-2025 (0.0017%) were excluded because number_of_persons_killed was missing, and there were no date or season-group quality issues."
+    }
+  ]
+}

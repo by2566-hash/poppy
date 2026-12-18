@@ -1,0 +1,33 @@
+{
+  "id": 1,
+  "question_support": "partly — crash records include counts of pedestrians killed, but no pedestrian ages or person-level records, so older-versus-younger fatality likelihood cannot be compared.",
+  "metric": "Annual total number of pedestrians recorded killed in NYC crashes, summed from number_of_pedestrians_killed.",
+  "denominator": "None; this is a count of recorded pedestrian deaths, not a risk or rate.",
+  "population": "All crash rows dated from 2013-01-01 through 2025-12-31 in the available file; sum the recorded pedestrian-killed count on each row.",
+  "filters": "No row filters; use crash_date to assign calendar year.",
+  "years": "2013 through 2025 inclusive, subject to file coverage at the beginning or end of the period.",
+  "grouping": "Calendar year of crash_date.",
+  "initial_plan": {
+    "metric": "Annual total number of pedestrians recorded killed in NYC crashes, summed from number_of_pedestrians_killed.",
+    "denominator": "None; this is a count of recorded pedestrian deaths, not a risk or rate.",
+    "population": "All crash rows dated from 2013-01-01 through 2025-12-31 in the available file.",
+    "filters": "No row filters; use crash_date to assign calendar year.",
+    "years": "2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_interpretation_and_decisions": {
+    "coverage": "All 13 planned years are complete calendar years, from January 1 through December 31. The file has 2,132,218 crash rows in these years.",
+    "outcome_quality": "number_of_pedestrians_killed has 0 NULL or impossible negative values in every year (see check_1.csv). The INTEGER field cannot contain empty strings or unknown words.",
+    "decisions": "Keep all dated crash rows, including crashes with a zero pedestrian-killed count; no rows are excluded for outcome missingness because none are missing or impossible. Sum the recorded counts as specified. The file contains no age or person-level fields, so it cannot distinguish older from younger pedestrians or calculate their relative likelihood of death."
+  },
+  "final_plan": {
+    "metric": "Annual total number of pedestrians recorded killed in NYC crashes, summed from number_of_pedestrians_killed.",
+    "denominator": "None; a raw count of recorded pedestrian deaths, not a risk or rate.",
+    "population": "All 2,132,218 crash rows with crash_date in calendar years 2013-2025; each row contributes its recorded number_of_pedestrians_killed count.",
+    "filters": "No row filters. Use crash_date in the inclusive range 2013-01-01 through 2025-12-31.",
+    "years": "2013 through 2025 inclusive; all 13 years are complete in the file.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The data have no pedestrian ages or person-level records, so older-versus-younger fatality likelihood cannot be answered. A count is not a pedestrian risk rate and has no pedestrian-exposure denominator. All years are complete and the summed count field has no missing or impossible values in the planned rows. Crash-row volume fell by 98,568 between 2019 and 2020, so total-count movement across those years can partly reflect fewer reported crash rows."
+  },
+  "change_after_check": "No change to the initial metric or population; the check confirmed full-year coverage and no missing/impossible values in the summed field."
+}

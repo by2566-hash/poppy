@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "Partly: this can track crashes where any listed vehicle's primary contributing-factor field is explicitly labeled Aggressive Driving/Road Rage, but it cannot measure unreported or differently coded road rage or prove underlying behavior changed.",
+    "metric": "Annual number of distinct crash rows with the exact Aggressive Driving/Road Rage label in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "Absolute count of distinct crash rows; one row represents one police-reported crash.",
+    "population": "All police-reported NYC motor vehicle crash rows in calendar years 2012 through 2025; a crash is counted once if any of its five vehicle-factor fields has the exact label.",
+    "filters": ["crash_date year 2012-2025", "at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Aggressive Driving/Road Rage; missing/unusable slots do not qualify as a match"],
+    "years": "Calendar years 2012-2025 initially; data check will identify partial years and the final plan will use only fully covered calendar years within this range.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check_review": {
+    "facts": "The file covers 2012 only from 2012-07-01 through 2012-12-31; each year from 2013 through 2025 covers January 1 through December 31, with 2,132,218 crash rows in 2013-2025. Across those rows, NULL counts in vehicle-factor fields 1-5 are 7,966, 349,166, 1,977,334, 2,096,656, and 2,122,441; Unspecified counts are 687,036, 1,495,174, 144,122, 33,484, and 9,198; numeric-only impossible strings are 111, 27, 4, 0, and 0. Blank strings and recognized unknown markers are 0 for each field.",
+    "decisions": "Exclude partial 2012. Keep every row in the all-crash population; count a crash once if any of its five factor fields exactly matches the label, while missing, Unspecified, or numeric-only slots do not count as a match. Quality counts are per field and overlap across columns; incomplete secondary vehicle slots remain in the population, so the metric only captures the exact label when present in an available slot."
+  },
+  "final_plan": {
+    "answerability": "Partly: tracks crashes where any of the five vehicle-specific primary contributing-factor fields is explicitly labeled Aggressive Driving/Road Rage; cannot identify unreported or differently coded road rage or establish a change in behavior.",
+    "metric": "Annual count of distinct crash rows with contributing_factor_vehicle_1, _2, _3, _4, or _5 exactly equal to Aggressive Driving/Road Rage; each crash is counted once regardless of how many slots match.",
+    "denominator": "Absolute number of distinct police-reported crash rows with an exact match in any vehicle-factor slot per year; one row represents one crash, with no rate denominator.",
+    "population": "All police-reported NYC motor vehicle crash rows in complete calendar years 2013-2025.",
+    "filters": ["crash_date year 2013-2025", "a row qualifies if at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals Aggressive Driving/Road Rage; missing, blank, unknown, Unspecified, numeric-only, or other factor values do not match"],
+    "years": "Calendar years 2013-2025 inclusive. 2012 is excluded because the file begins on July 1; 2013-2025 each span January 1 through December 31.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "The fields are vehicle-specific reported factors, not a comprehensive measure of road rage. Secondary factor slots are often NULL or Unspecified; their missing/unusable values remain in the all-crash population but cannot supply an exact label. The quality counts by slot overlap and are not counts of distinct crashes. The 2012 partial year is excluded."
+  }
+}

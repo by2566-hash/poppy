@@ -1,0 +1,4 @@
+I’ll compare crash-level injury severity for crashes involving an SUV versus a passenger car, while checking whether vehicle labels are consistent enough over time to support that comparison. Crash-level records cannot attribute an injury to a particular vehicle, so I’ll make that limitation explicit and avoid implying per-vehicle risk.
+ANSWER:
+For full-year 2017–2025 crashes, the share involving at least one injury was slightly higher for SUV/sport-utility-coded crashes than sedan-coded crashes in 2021–2025, reaching 41.35% versus 40.55% in 2025.
+The fatal-crash share was higher for SUV/sport-utility-coded crashes in every year shown, including 0.25% versus 0.15% in 2025; these are crash-level comparisons, not vehicle-specific risk estimates.

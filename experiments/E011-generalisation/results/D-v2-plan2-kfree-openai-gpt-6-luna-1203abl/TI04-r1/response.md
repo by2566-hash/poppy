@@ -1,0 +1,4 @@
+The crash file can support observed fatality trends, but not a causal count of lives saved. I’m using recorded deaths by year and a descriptive year-by-year comparison with 2013; neither treats the observed change as an effect caused by Vision Zero. The date endpoints span full calendar years in the selected range, with a small number of missing death counts to account for.
+ANSWER:
+1. The [annual-count chart](out/option_1.png) records 229 people killed in 2025 versus 297 in 2013—68 fewer observed deaths, but not evidence that Vision Zero saved 68 lives.
+2. The [difference-from-2013 chart](out/option_2.png) shows 2025 at 68 fewer recorded deaths than 2013; this is a descriptive comparison, not an estimate of lives saved.

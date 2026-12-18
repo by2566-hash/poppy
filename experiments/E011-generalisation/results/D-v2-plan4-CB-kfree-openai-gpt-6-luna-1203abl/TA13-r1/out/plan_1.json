@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can identify the ZIP code with the largest reported crash count, but it has no population, traffic, or road-mile exposure denominator to identify the highest crash risk or establish a complete notion of 'worst'.",
+    "metric": "Number of police-reported crashes",
+    "denominator": "Count of crash rows; no exposure denominator",
+    "population": "Police-reported NYC crash rows with a usable ZIP code in complete calendar years",
+    "filters": ["complete calendar years in the file (boundary years to be decided after checking coverage)", "exclude rows with missing, placeholder, or invalid ZIP codes"],
+    "years": "All years represented in the file, subject to excluding incomplete boundary years after checking coverage",
+    "grouping": "ZIP code"
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP code with the most records among the ZIP-known crashes, not the highest crash risk or an overall 'worst' place after accounting for exposure.",
+    "metric": "Count of police-reported crash rows by ZIP code",
+    "denominator": "Crash-row count; no traffic, population, or road-mile exposure denominator",
+    "population": "Police-reported NYC crashes with a usable five-digit ZIP code during complete calendar years 2013-2025",
+    "filters": ["retain 2013-2025, the calendar years whose observed date bounds span the full year", "exclude crashes with missing/unknown, placeholder, or invalid ZIP code"],
+    "years": "2013-2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "ZIP code",
+    "data_check_findings": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 have partial date coverage and are excluded. In 2013-2025, 660,026 of 2,132,218 crash rows (30.954902%) lack a usable ZIP, while zero rows have a detected placeholder or invalid-format ZIP; 1,472,192 rows across 235 ZIP codes remain.",
+    "decisions": "Exclude rows with missing/unknown ZIP because they cannot be assigned to a ZIP group; retain all rows with valid five-digit ZIP codes. Exclude partial boundary years to keep the compared period to full calendar years.",
+    "limitations": "This is an observed crash-volume ranking, not a risk ranking: the data has no exposure denominator. The ZIP-known analysis excludes 660,026 rows (30.954902%) of candidate rows, and date bounds do not prove uniform reporting within each full-year period. The annual population count fell by 63,298 rows from 2019 to 2020, so changes across those years may reflect the number of included records as well as crash occurrence."
+  }
+}

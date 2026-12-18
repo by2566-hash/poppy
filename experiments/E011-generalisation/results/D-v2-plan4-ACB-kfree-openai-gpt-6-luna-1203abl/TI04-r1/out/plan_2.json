@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "stage": "final_plan",
+  "can_answer_question": "partly: a 2013-to-2025 change in reported crash deaths is observable if both years are covered, but it is not the number Vision Zero saved and does not identify what would have happened without the program",
+  "metric": "difference in reported persons killed in crashes between 2013 and 2025 (2025 count minus 2013 count)",
+  "denominator": "none; yearly counts are sums of the crash-level number_of_persons_killed field",
+  "population": "all police-reported NYC motor vehicle crashes dated in calendar year 2013 or 2025",
+  "filters": ["crash_date year is 2013 or 2025"],
+  "years": "2013 and 2025",
+  "grouping": "calendar year of crash_date, shown as two endpoint totals",
+  "columns_used": ["crash_date", "number_of_persons_killed"],
+  "data_check_assessment": {
+    "facts": "The endpoint population has 289,288 crash rows. Both selected years are complete calendar years: 2013-01-01 through 2013-12-31 and 2025-01-01 through 2025-12-31. There are 0 missing/default crash_date rows before the year filter. number_of_persons_killed is missing on 3 rows in 2025 and 0 rows in 2013.",
+    "decision": "Keep all crash rows in the planned population. A missing number_of_persons_killed value contributes no observed count to its year's total; disclose the missing rows rather than treating their outcomes as known zeros or dropping their crashes. Both endpoint years are complete, so neither needs exclusion or a partial-year group.",
+    "change": "No change to the initial endpoint years, population, measure, or grouping. The endpoint totals will sum nonmissing reported values, with missingness disclosed."
+  },
+  "limitations": "The 2013-to-2025 observed difference is not an estimate of deaths avoided by Vision Zero and cannot attribute the difference to the program. Both years are complete calendar years, with no missing crash dates before the year filter. The persons-killed field is missing for 3 of 85,546 crash rows in 2025 (0.0035%) and none of 203,742 rows in 2013; missing rows remain in the population but contribute no known count."
+}

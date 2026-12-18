@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "answerability": "partly: can compare reported crash frequency by season, but not street danger per traveler or mile because exposure data are absent",
+    "metric": "Mean reported motor-vehicle crashes per calendar day by meteorological season across eligible calendar years",
+    "denominator": "Calendar days in the season across eligible years",
+    "population": "All police-reported motor-vehicle crashes with a usable crash_date in the file's observed years",
+    "filters": ["Keep only calendar years whose observed coverage includes the full January-to-December year, as assessed in the data check."],
+    "years": "All years represented in the file, subject to excluding years covered only in part",
+    "grouping": "Meteorological season by month: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November. Seasons are assigned within calendar year.",
+    "data_check_interpretation": null,
+    "limitations": null
+  },
+  "data_check_interpretation": "The file has 2,269,187 dated rows; crash_date is a DATE field with 0 missing values and 0 occurrences of the checked default dates 0001-01-01, 1900-01-01, and 1970-01-01. The data cover 2012-07-01 through 2026-06-11; 2012 (100,545 rows) and 2026 (36,424 rows) lack January or December boundary-month coverage and are excluded. Keep all dated crash rows in the 13 years 2013-2025 (2,132,218 rows); date validity/missingness does not require any further drops. The boundary-month rule confirms that each retained year has January and December records but cannot establish completeness on every intervening date.",
+  "final_plan": {
+    "answerability": "partly: compares the frequency of reported crashes by season, not danger per traveler or mile because exposure data are absent",
+    "metric": "Mean reported motor-vehicle crashes per calendar day by meteorological season across 2013-2025",
+    "denominator": "Calendar days in the season across the 13 eligible full calendar years",
+    "population": "All 2,132,218 police-reported motor-vehicle crashes with usable crash_date values in 2013-2025",
+    "filters": ["Include only 2013-2025, the years represented from January through December; exclude partial years 2012 and 2026.", "Retain all dated rows; no missing or checked default crash_date values were found."],
+    "years": "2013-2025 inclusive",
+    "grouping": "Meteorological season by month within calendar year: winter = December, January, February; spring = March-May; summer = June-August; fall = September-November.",
+    "data_check_interpretation": "2012 is observed only from July 1 through December 31 (100,545 dated rows), and 2026 only from January 1 through June 11 (36,424 rows); both are excluded. The retained years have 2,132,218 dated crash rows; crash_date has 0 missing values and 0 checked default dates. The boundary-month check requires January and December records and does not verify every date between them.",
+    "limitations": "This measures reported crash counts per calendar day, not risk per trip, person, vehicle, or mile; traffic exposure is unavailable. It includes police-reported crashes only, excludes partial years 2012 and 2026, and uses meteorological month seasons assigned within calendar years."
+  }
+}

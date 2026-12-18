@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Count of police-reported crashes",
+      "denominator": "None; this is an unadjusted count, not a rate",
+      "grouping": "Borough; Bronx, Brooklyn, Manhattan, Queens, Staten Island, and '(missing)' for NULL borough",
+      "chart_type": "horizontal bar chart",
+      "reason": "A pooled borough comparison is a clear summary of recorded crash volume over the full requested period.",
+      "probability": 0.65,
+      "answer": "The file cannot identify the highest per-resident crash rate; by unadjusted 2013–2025 crash count among named boroughs, Brooklyn is highest with 473,801 records, while 659,713 records (30.9%) have no borough.",
+      "interpretation": "This only partly answers the question: the chart counts police-reported crash rows dated January 1, 2013 through December 31, 2025 by recorded borough, with NULL borough shown as '(missing)'. As an unadjusted pooled count, it shows Brooklyn has the largest count among borough-labeled groups, which is a defensible comparison of recorded crash volumes. It leaves the per-resident rate unanswered because this file has no resident-population denominator. The check found no missing crash dates and observed January 1–December 31 bounds for every included year; 659,713 of 2,132,218 rows (30.94%) have NULL borough and are kept as '(missing)' rather than assigned or excluded, and no blank, unknown-token, or unrecognized borough values were found."
+    },
+    {
+      "id": 2,
+      "metric": "Count of police-reported crashes in each calendar year",
+      "denominator": "None; these are annual counts, not rates",
+      "grouping": "Calendar year and borough; Bronx, Brooklyn, Manhattan, Queens, Staten Island, and '(missing)' for NULL borough",
+      "chart_type": "multi-series line chart",
+      "reason": "Annual borough counts show whether the pooled comparison is consistent across the requested years.",
+      "probability": 0.35,
+      "answer": "The file cannot identify the highest per-resident crash rate; Brooklyn has the largest annual raw crash count among the five named boroughs in each of 2013–2025, while 659,713 records overall have no borough.",
+      "interpretation": "This only partly answers the question: the chart counts police-reported crash rows in each calendar year from 2013 through 2025 by recorded borough, showing NULL borough as '(missing)'. Annual counts make it possible to compare borough crash volumes year by year; among the five named boroughs, Brooklyn has the largest count in every included year. The chart cannot compare per-resident rates because no resident-population denominator is present. The check found no missing crash dates and observed January 1–December 31 bounds for each included year; 659,713 of 2,132,218 rows (30.94%) have NULL borough and are retained as '(missing)' in their year's count rather than attributed to a borough, while no blank, unknown-token, or unrecognized values were found."
+    }
+  ]
+}

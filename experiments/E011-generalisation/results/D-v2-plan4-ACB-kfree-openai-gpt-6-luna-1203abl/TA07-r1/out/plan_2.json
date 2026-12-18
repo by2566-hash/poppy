@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "data_can_answer": "partly: the file can compare the average number of people injured or killed per reported rush-hour crash, but has no traffic exposure denominator and cannot establish danger per trip or distance traveled.",
+    "metric": "Annual mean number of people injured or killed per eligible rush-hour police-reported crash (injured plus killed persons per crash).",
+    "denominator": "Eligible rush-hour reported crashes with nonmissing injury and death counts.",
+    "population": "All NYC police-reported motor vehicle crashes occurring in the defined rush-hour periods, with valid crash date/time and known injury and death counts.",
+    "filters": "Rush hour means 07:00–09:59 or 16:00–18:59 local recorded crash time; include only records with valid date/time and nonmissing number_of_persons_injured and number_of_persons_killed. Do not filter by borough.",
+    "years": "All calendar years represented in the file; identify partial calendar years in the data check and use complete years for annual comparison.",
+    "grouping": "Calendar year.",
+    "data_check_requirements": "Check row counts by calendar year and eligible rush-hour rows; coverage/partial years; missing, unknown, impossible, or default values in crash_date and crash_time on candidate-year rows before date/time selection; and missing values in each summed injury or death field on the rush-hour population. Do not calculate outcomes or sums in the check."
+  },
+  "data_check_interpretation_and_decisions": {
+    "facts": "The file has 2,269,187 rows, no missing crash dates, observed date coverage 2012-07-01 through 2026-06-11, and all dates fall in typed DATE fields with no rows at the checked sentinel dates. The 2012 edge year covers only July 1–December 31 (100,545 dated rows) and 2026 covers January 1–June 11 (36,424 dated rows), so both are partial and excluded. Complete years are 2013–2025. In these years crash_time has no NULL/unknown or impossible typed values; 23,787 rows are recorded exactly at midnight. Midnight is outside the defined rush-hour periods, so these rows are not assigned to rush hour; whether any midnight value is a placeholder cannot be determined. In rush-hour rows in 2013–2025, number_of_persons_injured is missing in 6 rows and number_of_persons_killed in 13 rows (15 distinct rows have either missing); those rows are excluded because the mean cannot be calculated. Typed DATE/TIME fields cannot contain free-form unknown words.",
+    "decisions": "Use complete calendar years 2013–2025 only; keep recorded valid rush-hour timestamps as defined, including midnight timestamps only as outside-window rows; exclude the 15 rush-hour rows with either outcome count missing and disclose them. There are no date/time NULLs, checked sentinel dates, or impossible time values among date-assigned years."
+  },
+  "final_plan": {
+    "data_can_answer": "partly: it compares the average number of people injured or killed per police-reported rush-hour crash, but without traffic exposure it cannot determine danger per trip, person, or distance traveled.",
+    "metric": "For each calendar year, mean injured-plus-killed persons per eligible rush-hour reported crash, calculated as the total number_of_persons_injured plus number_of_persons_killed divided by eligible crashes.",
+    "denominator": "Eligible rush-hour police-reported crashes with both number_of_persons_injured and number_of_persons_killed nonmissing.",
+    "population": "NYC police-reported crashes from complete calendar years 2013–2025, recorded in either defined rush-hour window, with known injury and death counts.",
+    "filters": "Rush hour is 07:00–09:59 or 16:00–18:59 using crash_time; do not filter borough. Exclude 2012 and 2026 as partial calendar years and exclude rush-hour rows with either injury/death count missing. Count injured and killed persons in the per-crash measure.",
+    "years": "2013–2025 inclusive; annual chart grouped by calendar year.",
+    "grouping": "Calendar year.",
+    "limitations": "The measure is mean casualties per reported rush-hour crash, not risk per trip or distance traveled, because no exposure data are present. The 2012 and 2026 partial years are omitted; 15 rush-hour rows in the complete years are omitted for missing injury/death counts. Midnight-coded times are outside the chosen windows (23,787 in 2013–2025), and their validity as exact times versus placeholders cannot be distinguished. The eligible-crash denominator changes substantially, especially from 2019 to 2020."
+  }
+}

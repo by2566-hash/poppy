@@ -1,0 +1,62 @@
+{
+  "id": 1,
+  "question": "Has alcohol-related crashing gone down in NYC?",
+  "initial_plan": {
+    "answerability": "partly: the data can track crashes whose recorded contributing factors mention alcohol, but cannot establish alcohol involvement beyond what police recorded or explain why the trend changed",
+    "metric": "annual count of crashes with at least one alcohol-related contributing factor recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "none for a count; each qualifying crash row counts once",
+    "population": "all police-reported NYC motor-vehicle crash rows with a usable crash_date, grouped by calendar year",
+    "filters": ["none beyond requiring crash_date to assign a calendar year"],
+    "years": "all calendar years represented in crash_date; assess partial first or last years in the data check",
+    "grouping": "calendar year and a binary recorded-alcohol indicator derived across all five contributing-factor fields; plot the alcohol-positive count"
+  },
+  "data_check": {
+    "facts": {
+      "usable_date_span": "2012-07-01 through 2026-06-11; no rows have a missing crash_date",
+      "annual_population_rows": {
+        "2012": 100545,
+        "2013": 203742,
+        "2014": 206046,
+        "2015": 217708,
+        "2016": 229833,
+        "2017": 231007,
+        "2018": 231564,
+        "2019": 211486,
+        "2020": 112918,
+        "2021": 110558,
+        "2022": 103887,
+        "2023": 96607,
+        "2024": 91316,
+        "2025": 85546,
+        "2026": 36424
+      },
+      "partial_years": "2012 starts July 1 and 2026 ends June 11; exclude both from the final year-over-year comparison",
+      "final_population_rows_2013_2025": 2132218,
+      "contributing_factor_missing_unknown_or_invalid_rows_by_field": {
+        "contributing_factor_vehicle_1": {"rows": 695113, "unspecified_default_rows": 687036, "numeric_invalid_rows": 111},
+        "contributing_factor_vehicle_2": {"rows": 1844367, "unspecified_default_rows": 1495174, "numeric_invalid_rows": 27},
+        "contributing_factor_vehicle_3": {"rows": 2121460, "unspecified_default_rows": 144122, "numeric_invalid_rows": 4},
+        "contributing_factor_vehicle_4": {"rows": 2130140, "unspecified_default_rows": 33484, "numeric_invalid_rows": 0},
+        "contributing_factor_vehicle_5": {"rows": 2131639, "unspecified_default_rows": 9198, "numeric_invalid_rows": 0}
+      },
+      "factor_field_completeness": "2,131,639 rows have at least one missing, unspecified, unknown, or numeric-invalid factor field; 579 rows have all five fields populated with a nonmissing categorical label",
+      "meaning_and_decisions": [
+        "The two observed boundary years are incomplete and their row counts are not comparable with full years; exclude 2012 and 2026. The final population is complete calendar years 2013-2025.",
+        "The contributing-factor fields are the grouping inputs. Missing, blank, unspecified/unknown, and numeric-only entries cannot establish alcohol status. Keep all dated rows in the count population; count only an explicit recorded alcohol label as positive and disclose that absent or invalid labels are not evidence that alcohol was absent.",
+        "Use the observed label Alcohol Involvement (case-insensitive match containing 'alcohol') across any of the five factor fields. Numeric-only labels such as 1, 35, 36, 37, 52, 70, and 80 are invalid categorical values and do not qualify as alcohol labels."
+      ],
+      "changed_from_initial_plan": "Restrict years to full calendar years 2013-2025 after finding partial boundary years; retain all rows within those years and use only an explicitly recorded alcohol factor for the positive classification."
+    },
+    "limitations": "The measure is recorded police contributing-factor mentions, not independently verified alcohol involvement. Factor fields have extensive missing or unspecified entries (2,131,639 of 2,132,218 rows have at least one such or numeric-invalid field), which remain in the population and are not counted positive unless an alcohol label is explicitly present. Partial boundary years 2012 and 2026 are excluded."
+  },
+  "final_plan": {
+    "answerability": "partly: tracks the annual number of crashes with an explicitly recorded alcohol-related contributing factor; it cannot establish unrecorded alcohol involvement or explain causes of trend changes",
+    "metric": "annual count of crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 label containing 'alcohol'",
+    "denominator": "all police-reported NYC crash rows in each year form the population base; the metric is a count, not normalized by that base, and each qualifying row counts once",
+    "population": "all police-reported NYC crash rows dated in complete calendar years 2013-2025",
+    "filters": ["crash_date year is 2013 through 2025", "no alcohol-factor fields are required to be complete; only an explicit alcohol label qualifies as positive"],
+    "years": "2013-2025 inclusive; partial boundary years 2012 and 2026 excluded",
+    "grouping": "calendar year; binary indicator derived across the five contributing-factor fields; count rows with a recorded alcohol label",
+    "limitations": "Recorded contributing-factor mentions are not independent confirmation of alcohol involvement. Missing, blank, unspecified/unknown, or numeric-invalid factor entries remain in the population and cannot establish alcohol absence; 2,131,639 of 2,132,218 final-population rows have at least one such factor field."
+  }
+}

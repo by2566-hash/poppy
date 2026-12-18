@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "partly: the data can compare police-reported crash counts by season, but it has no traffic or travel exposure denominator and therefore cannot establish per-trip or per-mile danger",
+  "metric": "Mean number of police-reported motor vehicle crashes per complete calendar year, by meteorological season",
+  "denominator": "Number of complete calendar years represented in the file",
+  "population": "All police-reported crash rows dated in complete calendar years 2013-2025",
+  "filters": ["Use 2013-2025 only; omit partial years 2012 and 2026; omit rows with missing or impossible crash_date (none found)"],
+  "years": "2013-2025 inclusive (13 complete calendar years); 2012 and 2026 are partial file-coverage years and are excluded",
+  "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+  "data_check_meaning_and_decisions": "The file spans 2012-07-01 through 2026-06-11, so 2012 and 2026 are partial and their 136,969 rows are excluded; all rows in 2013-2025 are retained (2,132,218 rows). No crash_date was NULL, before 1900, after the current date, or one of the checked default dates 1900-01-01, 1970-01-01, and 2000-01-01; the date-derived month/season was valid for all included rows. Thus no in-period rows are dropped or reclassified for date quality; the population is dated police-reported crashes in the 13 complete years.",
+  "limitations": "Seasonal counts describe police-reported crash volume, not danger per trip, mile, or time spent on NYC streets; the dataset has no exposure denominator. Partial endpoint years 2012 and 2026 are excluded, and police-reported data may not include every crash."
+}

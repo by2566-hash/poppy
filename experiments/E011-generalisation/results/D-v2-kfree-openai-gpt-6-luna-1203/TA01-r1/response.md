@@ -1,0 +1,4 @@
+The dataset covers complete years 2013–2025, plus partial years at both ends. It records crash harm but not how much cycling occurred, so I’ll compare annual injuries, crashes involving cyclist casualties, and cyclist deaths as counts—not as exposure-adjusted risk.
+ANSWER: Recorded cyclist injuries rose from 721 in 2013 to 943 in 2025 (31%), so injury counts show no improvement, though they cannot establish whether risk per cyclist fell; see `out/option_1.png` and `out/values_1.csv`.
+Crashes involving a cyclist injury or death rose from 716 in 2013 to 932 in 2025, so harmful crash events did not decline, but the data cannot establish risk per cyclist; see `out/option_2.png` and `out/values_2.csv`.
+Cyclist deaths ranged from 1 to 7 per year and reached a period high of 7 in 2025, but these counts alone cannot show whether fatality risk per cyclist is increasing; see `out/option_3.png` and `out/values_3.csv`.

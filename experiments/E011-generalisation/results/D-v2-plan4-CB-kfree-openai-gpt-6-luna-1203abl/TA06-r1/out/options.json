@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "motorist injuries per 100 police-reported crashes",
+      "denominator": "count of police-reported crashes in the borough and calendar year",
+      "grouping": "calendar year of crash_date and borough (Bronx or Manhattan)",
+      "chart_type": "line chart",
+      "reason": "This captures the overall burden of motor-vehicle-occupant injuries while scaling it to the number of reported crashes in each borough-year.",
+      "probability": 0.4,
+      "answer": "On this occupant-injury-per-crash measure, the Bronx is higher than Manhattan in every year from 2013 through 2025, including 38.20 versus 20.39 injuries per 100 crashes in 2025.",
+      "interpretation": "For complete calendar years 2013–2025, this groups police-reported Bronx and Manhattan crash rows by borough and year and divides summed number_of_motorist_injured (motor-vehicle occupants, not driver-only) by included crash rows, per 100 crashes; the Bronx is higher in every year and in 2025 is 38.20 versus Manhattan's 20.39. This is a defensible comparison of occupant injury burden per reported crash, but it cannot identify driver-specific injury risk or risk per trip or mile. The data check found 2012 partial (from 2012-07-01) and 2026 partial (through 2026-06-11), so both years were excluded; 659713 of 2132218 dated 2013–2025 rows (30.9%) have missing/blank borough and were excluded, no unknown/default or impossible borough values were found, and 0 Bronx/Manhattan rows had a missing or negative injury field. The largest adjacent-year denominator change was Manhattan down 15738 crash rows from 2019 to 2020 (Bronx down 8131); because the denominator is crash-row count, a rise or fall in the measure across those years can result from the denominator change rather than the injury outcome, so compare them cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "percentage of police-reported crashes with at least one motorist injured",
+      "denominator": "count of police-reported crashes in the borough and calendar year with nonmissing number_of_motorist_injured",
+      "grouping": "calendar year of crash_date and borough (Bronx or Manhattan)",
+      "chart_type": "line chart",
+      "reason": "This expresses the frequency of crashes involving occupant injury without letting multi-person injury crashes dominate the measure.",
+      "probability": 0.35,
+      "answer": "On the share of reported crashes with at least one motor-vehicle occupant injured, the Bronx is higher than Manhattan in every year from 2013 through 2025, at 24.33% versus 14.61% in 2025.",
+      "interpretation": "For complete calendar years 2013–2025, this groups police-reported Bronx and Manhattan crash rows by borough and year and counts rows with number_of_motorist_injured greater than zero as a share of all included crash rows; the Bronx share is higher in every year and in 2025 is 24.33% versus Manhattan's 14.61%. This is a defensible crash-level measure of how often motor-vehicle occupants are injured, but it cannot identify driver-only risk or risk per trip or mile. The data check found 2012 partial (from 2012-07-01) and 2026 partial (through 2026-06-11), so both years were excluded; 659713 of 2132218 dated 2013–2025 rows (30.9%) have missing/blank borough and were excluded, no unknown/default or impossible borough values were found, and 0 Bronx/Manhattan rows had a missing or negative injury field. The largest adjacent-year denominator change was Manhattan down 15738 crash rows from 2019 to 2020 (Bronx down 8131); since the denominator is crash-row count, a change in the share across those years can reflect the denominator change and not only the injury outcome, so compare them cautiously."
+    },
+    {
+      "id": 3,
+      "metric": "motorist deaths per 100000 police-reported crashes",
+      "denominator": "count of police-reported crashes in the borough and calendar year",
+      "grouping": "calendar year of crash_date and borough (Bronx or Manhattan)",
+      "chart_type": "line chart",
+      "reason": "Fatalities are a direct severe-outcome framing of danger, although annual counts are small and volatile.",
+      "probability": 0.25,
+      "answer": "On the occupant-fatality-per-crash measure, the Bronx is higher in 12 of 13 years (Manhattan is higher in 2020), and in 2025 the rates are 58.50 versus 30.24 deaths per 100000 crashes.",
+      "interpretation": "For complete calendar years 2013–2025, this groups police-reported Bronx and Manhattan crash rows by borough and year and divides summed number_of_motorist_killed (motor-vehicle occupants, not driver-only) by included crash rows, per 100000 crashes; the Bronx is higher in 12 of 13 years, while Manhattan is higher in 2020, and 2025 rates are 58.50 versus 30.24. This severe-outcome measure is a defensible proxy for fatal danger but cannot isolate drivers or measure risk per trip or mile, and the small annual fatal counts make the series volatile. The data check found 2012 partial (from 2012-07-01) and 2026 partial (through 2026-06-11), so both were excluded; 659713 of 2132218 dated 2013–2025 rows (30.9%) have missing/blank borough and were excluded, no unknown/default or impossible borough values were found, and 0 Bronx/Manhattan rows had a missing or negative death field. The largest adjacent-year denominator change was Manhattan down 15738 crash rows from 2019 to 2020 (Bronx down 8131); because the denominator is crash-row count, a change in the rate across those years can reflect that denominator change rather than the fatality outcome, so compare them cautiously."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+The check confirms a major break in factor recording around 2016: the primary factor field’s missing/default share fell from 45.0% in 2015 to 28.0% in 2016, while Unsafe Speed labels there rose from 273 to 3,198. I’ve kept the requested 2013–2025 comparison and will flag that discontinuity; 2026 is excluded because coverage ends June 11.
+ANSWER:
+1. [Crash-count chart](out/option_1.png): Crashes with “Unsafe Speed” recorded rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021, but the sharp 2016 recording shift means this does not establish that actual speeding became more common.
+2. [Crash-share chart](out/option_2.png): The share of crash rows with “Unsafe Speed” recorded rose from 0.106% in 2013 to 3.888% in 2025, peaking at 4.485% in 2023, but recording changes and a shrinking crash-row denominator limit what this says about actual speeding.

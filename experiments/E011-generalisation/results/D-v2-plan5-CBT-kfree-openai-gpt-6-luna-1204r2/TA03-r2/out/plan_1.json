@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the data can show annual police-reported crashes in which a contributing-factor field identifies speeding, but cannot show speeding frequency, exposure-adjusted road risk, or all speeding incidents that did not result in a reported crash",
+    "metric": "annual count of crashes with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 recorded as a speeding-related value",
+    "denominator": "none; count of qualifying crash rows",
+    "population": "one row per police-reported NYC motor-vehicle crash, by crash date",
+    "filters": ["crash_date year >= 2013", "exclude any year found by the data check to be incomplete", "speeding involvement is selected when any of the five contributing-factor fields denotes speeding; no factor-field completeness filter"],
+    "years": "calendar years 2013 onward in the file, subject to excluding a partial first or last calendar year",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": "All years 2013-2025 have Jan 1-Dec 31 coverage; 2026 covers only Jan 1-Jun 11. contributing_factor_vehicle_1 is missing, unspecified, or impossible in 58.6% of 2013 rows versus 28.0% in 2016, and the Unsafe Speed category in that field rises from 273 rows in 2015 to 3,198 in 2016. This sharp change means the factor field was recorded differently across the 2015-2016 boundary, so the observed speeding-flag counts can change from recording and not only from speeding involvement. In plan 1 all crashes remain in the annual population, including rows whose factors are unusable; these are not counted as speeding unless a usable factor explicitly says Unsafe Speed. Decision: keep all complete-year crash rows, disclose unknown-factor undercounting and the recording discontinuity, and exclude partial 2026. Clarification made after the check: the initial plan described a raw qualifying-row count with no denominator; the final plan names all annual crash rows as the comparison population so changes in available crash rows are visible alongside the count, while the metric remains a count rather than a rate.",
+  "final_plan": {
+    "answerability": "partly: counts of police-reported crashes with a recorded Unsafe Speed contributing factor are measurable, but actual speeding frequency, exposure-adjusted risk, and unreported/non-crash speeding are not",
+    "metric": "annual count of unique crash rows with exact value Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "annual count of all police-reported crash rows as the comparison population; plotted metric is the speeding-flagged subset count",
+    "population": "all one-row-per-crash police-reported NYC motor-vehicle crashes, including crashes with unusable factor information",
+    "filters": ["crash_date year 2013-2025", "exclude 2026 because it is partial", "flag a crash only if any of the five factor fields equals Unsafe Speed, ignoring case and surrounding whitespace; do not drop rows for unusable factor entries"],
+    "years": "complete calendar years 2013-2025",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is a measure of crashes explicitly assigned Unsafe Speed in the contributing-factor fields, not all speeding or speed exposure. The factor field has a sharp 2015-2016 recording discontinuity (factor 1 missing/unspecified/impossible share 45.0% to 28.0%, while Unsafe Speed entries there rise 273 to 3,198), so comparisons across that break can reflect recording rather than a real change. Rows with no usable contributing factor remain in the population and are not flagged; 2026 is omitted because it is partial."
+  }
+}

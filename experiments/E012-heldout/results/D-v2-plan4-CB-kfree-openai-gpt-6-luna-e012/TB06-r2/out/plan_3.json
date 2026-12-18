@@ -1,0 +1,33 @@
+{
+  "initial_plan": {
+    "answerability": "partly: ZIP-code-level crash-count trends are supportable, but ZIP codes are only a geographic proxy and do not identify smaller neighborhoods or causes",
+    "metric": "ordinary least-squares slope of annual crash counts, in crashes per year, across complete calendar years",
+    "denominator": "crash records in each ZIP-code group in each calendar year (a count; no population or exposure denominator is available)",
+    "population": "all police-reported crash rows dated in complete calendar years; rows with missing or invalid ZIP code are retained in an Unknown/invalid group",
+    "filters": ["retain only complete calendar years represented in the file"],
+    "years": "all complete calendar years represented in the file, subject to verification of year coverage",
+    "grouping": "valid five-digit ZIP code, with missing, unknown, or invalid ZIP values grouped as Unknown/invalid"
+  },
+  "data_check": {
+    "facts": {
+      "complete_years": "2013-2025; 2,132,218 rows total",
+      "partial_years": "2012 has 100,545 rows dated 2012-07-01 through 2012-12-31; 2026 has 36,424 rows dated 2026-01-01 through 2026-06-11; 136,969 partial-year rows excluded",
+      "missing_crash_dates": "0 rows",
+      "zip_missing_or_blank": "660,026 of 2,132,218 complete-year rows (31.0%); no additional unknown-word values",
+      "zip_impossible_or_outside_nyc_ranges": "1,774 nonmissing rows (644 carry the suspect/default code 10000; 1,130 carry other values outside the standard NYC ZIP ranges)",
+      "zip_missing_or_invalid_total": "661,800 of 2,132,218 complete-year rows (31.1%)",
+      "largest_adjacent_annual_row_change": "98,568 fewer rows from 2019 (211,486) to 2020 (112,918)"
+    },
+    "meaning_and_decisions": "Exclude the two boundary years because the file covers only part of each; retain the 660,026 complete-year rows without ZIP code and the 1,774 rows with ZIP values outside standard NYC ranges in an Unknown/invalid group. The repeated 10000 value is treated as suspect/default, not as an NYC ZIP; no rows use 00000 or 99999. Total annual row volume changes sharply, particularly from 2019 to 2020, so counts are not exposure-adjusted trends in crash risk."
+  },
+  "final_plan": {
+    "answerability": "partly: ZIP-code-level recorded crash-count trends can be compared, but ZIP codes are only a geographic proxy and do not identify smaller neighborhoods or causes",
+    "metric": "ordinary least-squares slope of annual crash-row counts from 2013 through 2025, expressed as crashes per year; rank valid ZIP codes by descending slope",
+    "denominator": "none; the plotted metric is the annual count of crash records, not a rate",
+    "population": "all police-reported crash rows dated in complete calendar years 2013-2025, including rows without a valid NYC ZIP in a separate Unknown/invalid group",
+    "filters": ["exclude partial calendar years 2012 and 2026", "exclude rows with missing crash_date (none found)"],
+    "years": "2013-2025 inclusive",
+    "grouping": "five-digit NYC ZIP code within standard NYC ZIP ranges, with NULL/blank/unknown, impossible, and out-of-range values assigned to Unknown/invalid; Unknown/invalid is retained in the values data but excluded from the geographic chart ranking",
+    "limitations": "The check found 661,800/2,132,218 (31.1%) complete-year rows without a valid NYC ZIP, including 644 rows coded 10000 and 1,130 with other values outside standard NYC ZIP ranges; these are retained as Unknown/invalid. It excluded 136,969 rows in the partial 2012 and 2026 years. Total complete-year file rows fell by 98,568 from 2019 to 2020; ZIP codes are not neighborhoods, counts are not exposure-adjusted, and row-volume/recording changes may contribute to trends."
+  }
+}

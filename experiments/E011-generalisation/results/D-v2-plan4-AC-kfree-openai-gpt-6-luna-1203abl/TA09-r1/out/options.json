@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual percentage of eligible crash reports with at least two usable vehicle-type entries among vehicle_type_code1 through vehicle_type_code5.",
+      "denominator": "Crash reports in that year with at least one usable vehicle-type entry in those five fields.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart of annual percentages",
+      "reason": "A yearly share accounts for differences in total crash-report volume and directly describes the composition of reports with vehicle coding.",
+      "probability": 0.65,
+      "answer": "Partly: the share of eligible crash reports with at least two usable vehicle-type entries as a proxy is 79.7% in 2013, peaks at 80.5% in 2016, and is 66.8% in 2025.",
+      "interpretation": "Partly, this answers only how the proxy share changes: in complete calendar years 2013–2025, the share of reports with at least two usable recorded vehicle-type entries was 79.7% in 2013, reached 80.5% in 2016, and was 66.8% in 2025. This is a defensible composition measure because its denominator is reports with at least one usable entry in the five vehicle_type_code slots, where usable means non-NULL, non-empty, and not unknown, unspecified, not reported, n/a, na, null, none, no data, '-', or '0'; years are grouped by crash_date's calendar year. It cannot establish whether the actual share of crashes involving at least two vehicles changed, because there is no authoritative vehicle count and an unusable later slot can mean either no additional vehicle or incomplete reporting. Checks show 1,079–3,425 reports per year (0.6–1.8%) have zero usable codes and are excluded from this denominator, while slot 2 is unusable in 21.0% of reports in 2019 versus 30.3% in 2020; partially coded reports are retained, this ambiguity is disclosed, and partial years 2012 and 2026 are excluded."
+    },
+    {
+      "id": 2,
+      "metric": "Annual count of crash reports with at least two usable vehicle-type entries among vehicle_type_code1 through vehicle_type_code5.",
+      "denominator": "No denominator; this is an annual count of qualifying crash reports.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart of annual counts",
+      "reason": "An annual count shows the volume of recorded multi-slot crash reports without converting it to a proportion.",
+      "probability": 0.35,
+      "answer": "Partly: reports with at least two usable vehicle-type entries number 160,628 in 2013, peak at 184,752 in 2017, and number 56,114 in 2025.",
+      "interpretation": "Partly, this measures annual counts of reports with at least two usable vehicle-type entries—non-NULL, non-empty, and not unknown, unspecified, not reported, n/a, na, null, none, no data, '-', or '0'—in the five slots: there were 160,628 in 2013, a high of 184,752 in 2017, and 56,114 in 2025, grouped by crash_date calendar year for complete years 2013–2025. This is a defensible count framing because it describes the yearly volume of qualifying reports; it has no denominator, and its population is all police-reported crash rows in each included year. A count of recorded slots does not establish the true number or share of crashes involving multiple vehicles, because the file has no authoritative vehicle count and unusable later slots may indicate either no additional vehicle or incomplete reporting. Checks show 1,079–3,425 reports per year (0.6–1.8%) have zero usable codes and remain in the population but cannot qualify, while slot 2 is unusable in 21.0% of reports in 2019 versus 30.3% in 2020; those reports are not counted as qualifying, the recording ambiguity is disclosed, and partial years 2012 and 2026 are excluded."
+    }
+  ]
+}

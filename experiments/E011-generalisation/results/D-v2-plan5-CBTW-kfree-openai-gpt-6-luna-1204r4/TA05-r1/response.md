@@ -1,0 +1,3 @@
+ANSWER:
+1. The crash-level harm chart (`out/option_1.png`) shows the combined SUV/station-wagon proxy below the sedan proxy through 2020, then above it from 2021 onward, reaching 592.5 versus 572.3 reported injured-or-killed people per 1,000 crashes in 2025.
+2. The harmful-crash share chart (`out/option_2.png`) shows a similar pattern, with the combined SUV/station-wagon proxy at 41.6% versus 40.7% for the sedan proxy in 2025; neither comparison isolates SUV-specific danger.

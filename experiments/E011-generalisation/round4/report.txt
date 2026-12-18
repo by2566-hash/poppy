@@ -1,0 +1,34 @@
+options (headline): {'base': 30, 'field': 28}
+
+[PRIMARY (field visible; re-judged)] TR04+TR06 failing: base 0, field 1, fall -1 -> c1 NO (floor: base <= 4); per rep [(0, 1), (0, 0)] -> c2 NO
+  TR04: base 0, field 1
+  TR06: base 0, field 0
+  TR01: base 1, field 0
+  silent-error: base 16/30 = 53%, field 8/28 = 29%; field − base -0.25 [95% CI -0.45, -0.09] (7 q) -> c3 OK
+
+[HIDDEN (plain g8.3, no re-judgement)] TR04+TR06 failing: base 9, field 10, fall -1 -> c1 NO; per rep [(4, 7), (5, 3)] -> c2 NO
+  TR04: base 0, field 4
+  TR06: base 9, field 6
+  TR01: base 10, field 5
+  silent-error: base 21/30 = 70%, field 16/28 = 57%; field − base -0.13 [95% CI -0.37, +0.11] (7 q)
+
+[PRIMARY, g8.3dc without re-judgement] TR04+TR06 failing: base 9, field 4, fall 5 -> c1 OK; per rep [(4, 4), (5, 0)] -> c2 NO
+  TR04: base 0, field 3
+  TR06: base 9, field 1
+  TR01: base 1, field 0
+  silent-error: base 16/30 = 53%, field 8/28 = 29%; field − base -0.25 [95% CI -0.45, -0.09] (7 q)
+
+c6 TR01 failing (re-judged): base 1, field 0 -> OK
+c4 DGR Time, asked window: base 14/18 = 78%, field 11/18 = 61% -> NO; field − base -0.17 [95% CI -0.32, +0.00] (4 q)
+   DG-1 as labelled (Time): base 14/18, field 12/18
+c5 question fidelity: base {'FULL': 30}; field {'FULL': 28} -> OK
+c7 step-limit hits: base 1, field 1 -> OK
+c8 FACTOR failing (g8.3dc): base 1, field 1 -> OK
+c9 L1b recording-change misses per rep (base, field): [(1, 0), (0, 0)] -> NO; NOT TESTABLE in a rep with base 0
+  (hidden view) L1b recording-change misses per rep (base, field): [(4, 2), (5, 2)] -> OK
+c10 field well-formed: 28/28 = 100% -> OK
+   field entries: 163 (5.8 per option); naming >= 2 years: 121; 'none found' options: 0
+length base: answer median 29.0 words, interpretation 205.5, field 1.0
+length field: answer median 32.0 words, interpretation 208.0, field 326.5
+gold no_key: base 8/30
+gold no_key: field 8/28

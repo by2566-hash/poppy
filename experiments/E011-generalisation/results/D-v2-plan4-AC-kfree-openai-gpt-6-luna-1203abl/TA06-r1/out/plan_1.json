@@ -1,0 +1,30 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: crash reports can compare recorded motorist injury/fatality involvement in the Bronx and Manhattan, but cannot measure driver-level danger or risk without driver/travel exposure data; the motorist fields may include occupants other than drivers",
+    "metric": "share of reported crashes with at least one recorded motorist injury or death",
+    "denominator": "Bronx or Manhattan reported crashes with nonmissing motorist injury and death counts",
+    "population": "one police-reported motor vehicle crash per row in the Bronx or Manhattan, counted once regardless of how many people or vehicles were involved",
+    "filters": ["borough is Bronx or Manhattan", "crash date belongs to a calendar year represented in the file", "both motorist injured and motorist killed counts are observed"],
+    "years": "all calendar years represented by crash_date in the file; check for and decide treatment of incomplete years",
+    "grouping": "borough (Bronx, Manhattan)"
+  },
+  "data_check": {
+    "coverage": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 are partial by observed date bounds. The plans will use complete calendar years 2013-2025. In those years there are 542,510 Bronx/Manhattan crash rows before the outcome-observation filter: 220,044 Bronx and 322,466 Manhattan.",
+    "filters_and_groups": "Before the borough filter, 659,713 rows in 2013-2025 have NULL borough; no non-NULL empty/unknown borough labels, impossible borough values, or borough defaults were found. Those unassignable rows are excluded by the borough filter. No target-borough rows in any represented year have a missing crash_date. The selected borough grouping values are Bronx and Manhattan by construction.",
+    "outcomes": "For each borough, the motorist injured and motorist killed columns each have 0 missing rows in 2013-2025 (and 0 in every represented year). No outcome-observation rows need to be dropped.",
+    "partial_year_rows": "The target boroughs have 30,231 crash rows in partial 2012 and 9,832 in partial 2026; exclude both incomplete years rather than comparing unequal periods.",
+    "decisions": ["Exclude partial calendar years 2012 and 2026.", "Exclude rows with missing/unknown borough because they cannot be assigned to either requested borough; 659,713 such rows occur in the retained years.", "Exclude no rows for missing motorist outcomes because there are none in the target boroughs in retained years.", "Keep Bronx and Manhattan as the only groups; no impossible/default borough values were found."],
+    "changed_from_initial": "The initial plan included all represented years; after the date check, restrict to complete calendar years 2013-2025."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares crash-level recorded motorist harm in the two boroughs, but cannot establish danger or risk per driver because the data have no driver counts, travel exposure, or driver-only injury classification",
+    "metric": "percentage of police-reported crashes with at least one recorded motorist injury or death",
+    "denominator": "all police-reported crashes assigned to the Bronx or Manhattan in complete calendar years 2013-2025; both motorist injury and death fields are observed",
+    "population": "one police-reported motor vehicle crash per row, in Bronx or Manhattan, 2013-2025; each crash counts once regardless of number of people or vehicles",
+    "filters": ["crash_date in 2013-2025", "borough is Bronx or Manhattan", "motorist injured and motorist killed counts are observed"],
+    "years": "complete calendar years 2013 through 2025 inclusive",
+    "grouping": "borough (Bronx, Manhattan)",
+    "limitations": "Police-reported crash involvement is not per-driver risk: there are no driver or travel-exposure denominators, and the motorist casualty fields may include occupants other than drivers. Borough is missing on 659,713 rows during retained years and these cannot be assigned; the 2012 and 2026 partial years are excluded. Neither outcome field is missing among the selected borough-year rows."
+  }
+}

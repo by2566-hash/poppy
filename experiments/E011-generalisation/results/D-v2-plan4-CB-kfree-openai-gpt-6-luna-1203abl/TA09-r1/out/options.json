@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crash rows with at least one recorded non-missing, non-default value in vehicle_type_code2 through vehicle_type_code5",
+      "denominator": "All crash rows with crash_date in each full calendar year 2013-2025; the plotted value is a count and this denominator provides yearly row-volume context",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "line chart",
+      "reason": "Absolute annual counts show whether the number of police-reported crashes identified as involving additional vehicles is rising or falling.",
+      "probability": 0.35,
+      "answer": "Recorded multi-vehicle crash rows declined from 162,930 in 2013 to 56,077 in 2025, after peaking at 184,724 in 2017, so they are not becoming more common by this count.",
+      "interpretation": "For NYC police-reported motor vehicle crashes of all boroughs and crash types in full calendar years 2013-2025, grouped by calendar year from crash_date, this counts rows with any vehicle_type_code2-5 value other than NULL, blank, 0, -1, or a case/space-normalized token UNKNOWN, UNK, UNSPECIFIED, N/A, NA, NONE, NULL, NOT REPORTED, NOT PROVIDED, UNAVAILABLE, NO DATA, ?, or -; all crash rows in each year provide the population context, and the count falls from 162,930 in 2013 to 56,077 in 2025 after a 2017 peak of 184,724. This answers whether the absolute number of reports positively identifying additional vehicles is rising, but leaves the multi-vehicle share and true involvement rate unanswered because unrecorded vehicle slots may conceal additional vehicles. The check found 0 missing crash dates and, in 2025, 29,469, 79,053, 83,866, and 85,058 missing entries in code slots 2-5 respectively (overlapping column counts); these rows remain in the crash population and count only if another slot has a valid code, while 0/-1 themselves were not treated as evidence of another vehicle (five code2 cases across 2017, 2021, 2022, and 2024). We excluded partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June); among included neighboring years, total crash rows fell by 98,568 from 2019 to 2020, so the count's fall can partly reflect fewer rows in its population rather than a change in multi-vehicle occurrence, and comparisons across those years need that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crash rows with at least one recorded non-missing, non-default value in vehicle_type_code2 through vehicle_type_code5",
+      "denominator": "All crash rows with crash_date in each full calendar year 2013-2025",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "line chart",
+      "reason": "The annual share normalizes for the changing number of recorded crash rows and focuses on how common identified multi-vehicle reports are within the crash population.",
+      "probability": 0.65,
+      "answer": "The share of crash rows with a recorded additional vehicle fell from 79.97% in 2013 to 65.55% in 2025, a 14.42 percentage-point decline, so it did not become more common by this measure.",
+      "interpretation": "For NYC police-reported motor vehicle crashes of all boroughs and crash types in full calendar years 2013-2025, grouped by calendar year from crash_date, this plots 100 times the number of rows with any vehicle_type_code2-5 value other than NULL, blank, 0, -1, or a case/space-normalized token UNKNOWN, UNK, UNSPECIFIED, N/A, NA, NONE, NULL, NOT REPORTED, NOT PROVIDED, UNAVAILABLE, NO DATA, ?, or - divided by all crash rows in that year; the share declines from 79.97% in 2013 to 65.55% in 2025. This answers whether positively identified multi-vehicle reports make up a growing part of reported crashes, but leaves the absolute number of crashes and the true multi-vehicle share under incomplete reporting unresolved. The check found 0 missing crash dates and, in 2025, 29,469, 79,053, 83,866, and 85,058 missing entries in code slots 2-5 respectively (overlapping column counts); these crash rows stay in the denominator and qualify only if another slot has a valid code, while 0/-1 themselves were not treated as evidence of another vehicle (five code2 cases across 2017, 2021, 2022, and 2024). We excluded partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June); total rows fell by 98,568 between included neighboring years 2019 and 2020, so the share is a ratio over a substantially changed set of reported crashes and can shift with changes in the denominator's composition without a corresponding change in underlying multi-vehicle occurrence, warranting caution in comparison."
+    }
+  ]
+}

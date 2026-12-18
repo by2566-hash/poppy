@@ -1,0 +1,5 @@
+The date check shows the file starts partway through 2012 and ends partway through 2026, so I’m restricting comparable annual results to complete years 2013–2025. The truck-identification and fatality fields are otherwise usable with explicit handling: three truck-coded crashes in those years have no recorded killed count, which I’ll exclude from outcome calculations; blanks in unused vehicle slots won’t disqualify a crash when another slot identifies a truck.
+ANSWER:
+Counting fatal truck-identified crash rows, the count rose from 5 in 2013 to 26 in 2025, peaking at 48 in 2024, so it was higher at the end but did not rise steadily.
+Counting people reported killed in truck-identified crashes, deaths rose from 5 in 2013 to 26 in 2025, with a high of 52 in 2024.
+As a share of truck-identified crashes, fatal crashes increased from 0.080% in 2013 to 0.293% in 2025, peaking at 0.518% in 2024; this is not a per-mile or per-trip risk.

@@ -1,0 +1,5 @@
+I’ll check the available dates and location fields first. Crash records alone may show changes in counts, but “risk per vehicle” requires vehicle exposure data, and identifying the toll-zone boundary requires a reliable zone definition.
+The file has no vehicle counts or toll-zone indicator. I’ll therefore chart two descriptive proxies for the whole Manhattan borough: monthly crash counts and Manhattan’s share of all NYC crash reports, comparing the complete calendar years 2024 and 2025. Neither can establish vehicle-level risk or isolate crashes inside the toll zone.
+ANSWER:
+This dataset cannot determine whether pricing lowered toll-zone crash risk per vehicle; reported crashes in Manhattan borough rose 11.1%, from 11,903 in 2024 to 13,229 in 2025 ([chart](out/option_1.png)).
+This dataset cannot determine whether pricing lowered toll-zone crash risk per vehicle; Manhattan’s share of NYC crash reports rose from 13.03% in 2024 to 15.46% in 2025, up 2.43 percentage points ([chart](out/option_2.png)).

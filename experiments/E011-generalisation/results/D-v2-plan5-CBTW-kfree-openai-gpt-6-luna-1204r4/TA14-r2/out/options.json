@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported crash records with number_of_persons_killed > 0 and at least one of vehicle_type_code1–vehicle_type_code5 containing the word truck (case-insensitive)",
+      "denominator": "No rate denominator; annual count is contextualized by the count of all police-reported crash rows in that calendar year",
+      "grouping": "Calendar year of crash_date; annual count",
+      "chart_type": "Line chart of annual fatal crash-record counts",
+      "reason": "A count directly addresses whether the number of recorded fatal crashes involving trucks has increased.",
+      "probability": 0.55,
+      "answer": "Truck-labeled fatal crash records rose from 5 in 2013 to 26 in 2025 (and from 16 in 2016 to 26 in 2025), but the sharp vehicle-label change around 2016 prevents reading the full increase as a real trend by itself.",
+      "interpretation": "Among police-reported NYC crash records in complete calendar years 2013–2025, fatal means number_of_persons_killed > 0 and truck-labeled means any of the five vehicle_type_code fields contains “truck” case-insensitively; the annual count was 5 in 2013 and 26 in 2025, peaking at 48 in 2024. This is a defensible count-based reading of “more deadly crashes,” but it leaves truck exposure and fatal risk per truck unanswered; within post-2016 years the count rose from 16 in 2016 to 26 in 2025, while vehicle_type_code1 labels shift from 3,361 PICK-UP TRUCK entries in 2015 to prominent Box Truck (3,399) and Tractor Truck Diesel (1,647) entries in 2016, and all-crash explicit-truck labeling rose from 3.22% to 9.45%, so changes across those years can come from recording rather than outcomes. Also, vehicle_type_code2 missing-like entries rose from 21.05% in 2019 to 30.28% in 2020 and 33.47% in 2021, so a change across 2019–2021 can reflect how that column was recorded rather than the outcome; partial 2012 (July–December) and 2026 (January–June 11) were excluded, 36 complete-year rows with unknown fatal status were dropped, and fully unclassified vehicle types (all five fields missing-like) were not presumed trucks (25,903 of 2,269,187 rows overall) but remain in all-crash row totals. The all-crash row denominator changed most from 211,486 in 2019 to 112,918 in 2020, down 98,568, so a count change across those years can reflect the number of recorded crash rows rather than the outcome; compare across them with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Share of fatal crash records with at least one of vehicle_type_code1–vehicle_type_code5 containing the word truck (case-insensitive)",
+      "denominator": "All records in that calendar year with known number_of_persons_killed > 0; this includes records whose vehicle type is missing/unknown",
+      "grouping": "Calendar year of crash_date; annual share of fatal crash records explicitly truck-labeled",
+      "chart_type": "Line chart of annual truck-labeled share among fatal crash records",
+      "reason": "A share distinguishes truck-labeled crashes’ representation among fatal crashes from changes in the total number of fatal crash records.",
+      "probability": 0.45,
+      "answer": "Truck-labeled crashes accounted for 1.76% of fatal records in 2013, 6.81% in 2016, and 12.04% in 2025 (peaking at 19.05% in 2024), though changes in vehicle-type recording limit the historical comparison.",
+      "interpretation": "Among police-reported NYC crash records in complete calendar years 2013–2025, fatal means number_of_persons_killed > 0 and truck-labeled means any of the five vehicle_type_code fields contains “truck” case-insensitively; using all known-fatal records as the denominator, including those without usable vehicle types, the share was 1.76% in 2013, 6.81% in 2016, and 12.04% in 2025, peaking at 19.05% in 2024. This framing shows whether explicitly truck-labeled crashes make up a larger portion of fatal crashes, but it does not answer whether the absolute number rose or whether trucks’ fatal risk increased; vehicle_type_code1 labels shift from 3,361 PICK-UP TRUCK entries in 2015 to prominent Box Truck (3,399) and Tractor Truck Diesel (1,647) entries in 2016, as all-crash explicit-truck labeling rose from 3.22% to 9.45%, so that change can reflect recording rather than outcomes. vehicle_type_code2 missing-like entries also rose from 21.05% in 2019 to 30.28% in 2020 and 33.47% in 2021, so a change across 2019–2021 can reflect how that column was recorded rather than the outcome; partial 2012 (July–December) and 2026 (January–June 11) were excluded, 36 complete-year rows with unknown fatal status were omitted, and all-five-field unclassified records were retained in the fatal denominator but not counted as truck-labeled (25,903 of 2,269,187 crash rows were fully unclassified overall), potentially understating the share. The fatal-crash denominator changed most from 252 rows in 2024 to 216 in 2025, down 36, so a share change across those years can partly reflect denominator size rather than the outcome; compare with that caution."
+    }
+  ]
+}

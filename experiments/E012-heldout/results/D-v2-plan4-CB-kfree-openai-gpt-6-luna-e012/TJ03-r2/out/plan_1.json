@@ -1,0 +1,25 @@
+{
+  "status": "partly",
+  "answerable_part": "The file can describe annual reported traffic deaths in NYC from 2013 through 2025, but it cannot compare NYC with other US cities or determine whether NYC fell faster.",
+  "metric": "Annual sum of number_of_persons_killed, interpreted as reported persons killed in NYC crashes.",
+  "denominator": "None; this is an annual count, not a rate.",
+  "population": "Police-reported NYC crash rows dated 2013-01-01 through 2025-12-31 with a nonmissing number_of_persons_killed value; 36 year-range crash rows are omitted from the outcome sum because that field is missing.",
+  "filters": ["crash_date calendar year is 2013-2025", "number_of_persons_killed must be nonmissing to contribute to the sum"],
+  "years": "2013-2025 inclusive; observed minimum and maximum crash dates span every calendar year in the interval.",
+  "grouping": "Calendar year extracted from crash_date",
+  "data_check": {
+    "population_rows": 2132218,
+    "outcome_missing_rows": 36,
+    "missing_by_year": {"2016": 2, "2017": 16, "2018": 14, "2020": 1, "2025": 3},
+    "date_coverage": "Each year has observations from January 1 through December 31; this date-bound check does not independently establish reporting completeness.",
+    "decisions": "Exclude rows with a missing number_of_persons_killed from the annual sum rather than treating missing as zero. Keep all other dated crash rows."
+  },
+  "limitations": "Only NYC is represented, so the comparison with other large US cities is not answerable. The measure is an unadjusted annual count, not a population- or travel-exposure rate. 36 crash rows have missing outcome values and are excluded from sums; all years have observations on both calendar boundaries, but date bounds alone do not prove reporting completeness.",
+  "changes_from_initial_plan": "No metric, population, years, or grouping changes; the data check confirmed the planned exclusion of rows with a missing outcome value.",
+  "initial_plan": {
+    "metric": "Annual sum of number_of_persons_killed.",
+    "denominator": "None; annual count.",
+    "population": "NYC crashes dated 2013-2025 with a nonmissing number_of_persons_killed value.",
+    "grouping": "Calendar year."
+  }
+}

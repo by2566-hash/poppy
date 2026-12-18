@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows with any of the five contributing-factor fields matching driver inattention/distraction, cell phone use, texting, or on-board navigation",
+      "denominator": "All dated crash rows in the year; no separate denominator",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A yearly count directly tracks the number of police-reported crashes recorded with a distraction-related factor.",
+      "probability": 0.4,
+      "answer": "Police-coded distraction-related crashes rose from 27,521 in 2013 to a peak of 61,821 in 2018, then declined to 22,888 in 2025, so the annual count does not show continued worsening through the latest complete year.",
+      "interpretation": "Across complete years 2013–2025, the annual count of crash rows with at least one of five contributing-factor fields matching inattention, distraction, cell phone, texting, or on-board navigation peaked at 61,821 in 2018 and fell to 22,888 in 2025 from 27,521 in 2013. This count is defensible for tracking how many police-reported NYC crashes were coded with those factors, but it does not establish actual distracted-driving prevalence or driver risk. The check found 764,845 of 2,269,187 dated rows (33.7%) had no known code in any field; these were kept in the all-crash denominator but could not match the numerator, while partial 2012 and 2026 were excluded (the file runs July 1, 2012 through June 11, 2026). The all-crash row denominator fell most between 2019 and 2020, from 211,486 to 112,918 (down 98,568); across those years a count change can come from this denominator change and not the outcome, so compare with caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of eligible crash rows with any of the five contributing-factor fields matching driver inattention/distraction, cell phone use, texting, or on-board navigation",
+      "denominator": "Crash rows in the year with at least one factor value in slots 1-5 that is not NULL or blank and is not an unknown/default sentinel (unknown, unspecified, not known, not stated, not reported, not applicable, n/a, na, none, no data, null, or nan)",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A share among crashes with usable factor information tracks the fraction coded for distraction-related factors while adjusting for annual crash volume.",
+      "probability": 0.6,
+      "answer": "The police-coded share among crashes with a known contributing-factor code rose from 32.6% in 2013 to 36.4% in 2025, with a peak of 37.2% in 2020, suggesting a higher coded fraction but not proving that actual distracted driving worsened.",
+      "interpretation": "Among complete years 2013–2025, this is the share of crash rows with at least one factor value in slots 1–5 that is not NULL or blank and is not an unknown/default sentinel (unknown, unspecified, not known, not stated, not reported, not applicable, n/a, na, none, no data, null, or nan), and that also have a matching inattention/distraction, cell phone, texting, or on-board navigation code in any slot; it rose from 32.6% in 2013 to 36.4% in 2025, peaking at 37.2% in 2020. A share among crashes with usable factor information asks whether distraction-related coding became a larger fraction despite changes in total crash volume, but it cannot measure actual distraction or exposure-based driver risk. The check found 764,845 of 2,269,187 dated rows (33.7%) had no known factor code and were excluded from the denominator, leaving 1,504,342 eligible rows (66.3%); partial 2012 and 2026 were also excluded because only July 1, 2012 through June 11, 2026 are covered at the file edges. The eligible-row denominator fell most between 2019 and 2020, from 161,641 to 82,890 (down 78,751); across those years a share change can come from this denominator/population change and not the outcome, so compare with caution."
+    }
+  ]
+}

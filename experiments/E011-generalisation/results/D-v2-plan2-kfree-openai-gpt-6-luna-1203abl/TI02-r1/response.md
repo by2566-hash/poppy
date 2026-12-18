@@ -1,0 +1,2 @@
+ANSWER: Total crash counts show Brooklyn highest among named boroughs, with 473,801 recorded crashes ([chart](out/option_1.png)); the data cannot establish the highest per-resident rate because it lacks population denominators.
+Mean annual crash counts also show Brooklyn highest among named boroughs, at about 36,446 crashes per year ([chart](out/option_2.png)); the data cannot establish the highest per-resident rate because it lacks population denominators.

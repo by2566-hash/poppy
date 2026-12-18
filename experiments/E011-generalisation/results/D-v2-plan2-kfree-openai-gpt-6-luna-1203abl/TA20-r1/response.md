@@ -1,0 +1,2 @@
+ANSWER: By cumulative police-reported crash volume in complete 2013–2025 data, Broadway leads named Manhattan streets with 7,799 crashes, followed by 2 Avenue with 7,052; 69,575 records lack a street name, and these counts do not measure risk per mile or trip.
+By known reported fatalities in complete 2013–2025 data, 3 Avenue leads with 14; 1 Avenue, 8 Avenue, and Broadway each have 11, as does the unrecorded-street group, but these totals are not exposure-adjusted risk.

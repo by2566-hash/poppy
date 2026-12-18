@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash records with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Pavement Slippery' (case-insensitive after trimming).",
+      "denominator": "None; this is a count, not a risk rate.",
+      "grouping": "Calendar year, 2013 through 2025 inclusive.",
+      "chart_type": "bar chart",
+      "reason": "A raw annual count transparently shows how many NYC crash reports carry the closest pavement-condition proxy available in this file.",
+      "probability": 0.3,
+      "answer": "This crash data cannot establish whether rain raised NYC crash risk; reports listing 'Pavement Slippery' numbered 1,893 in 2013, peaked at 3,053 in 2015, and numbered 673 in 2025.",
+      "interpretation": "Rain-specific crash risk cannot be answered from this file because it has neither rain/weather observations nor a traffic-exposure denominator; this chart instead counts 2013–2025 NYC crash records with at least one of five contributing-factor fields matching 'Pavement Slippery' after trimming and case normalization, counting each crash once. This is a defensible descriptive count of reports carrying the closest slippery-pavement proxy available, and the count was 1,893 in 2013, peaked at 3,053 in 2015, and was 673 in 2025. It leaves unanswered crashes per rainy hour, trip, or vehicle-mile and whether rain caused any crash. The check found 2,132,218 in-scope records, no year partial at the observed Jan 1–Dec 31 date boundaries (though this does not verify every day), and zero null crash dates; factor-slot missing/unknown counts were 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639, including 687,036, 1,495,174, 144,122, 33,484, and 9,198 Unspecified defaults, plus 111, 27, and 4 numeric-looking values and 2,014 'Illnes' typo values across the first three slots, so all records were kept while missing/invalid values do not themselves qualify (and these per-slot counts may overlap; another slot can qualify)."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of all crash records that have at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to 'Pavement Slippery' (case-insensitive after trimming).",
+      "denominator": "All police-reported NYC motor-vehicle crash records dated in the same calendar year from 2013 through 2025, including records with missing/unknown contributing factors; numerator is the subset meeting the proxy definition. Each crash record is counted at most once.",
+      "grouping": "Calendar year, 2013 through 2025 inclusive.",
+      "chart_type": "line chart",
+      "reason": "The annual share puts slippery-pavement-associated reports in relation to all crash reports that year, which is more informative than raw counts when overall crash volume varies.",
+      "probability": 0.7,
+      "answer": "This crash data cannot establish whether rain raised NYC crash risk; the share of reports listing 'Pavement Slippery' was 0.93% in 2013, peaked at 1.40% in 2015, and was 0.79% in 2025.",
+      "interpretation": "Rain-specific crash risk cannot be answered from this file because it has neither rain/weather observations nor a traffic-exposure denominator; this chart instead shows, for each calendar year from 2013 through 2025, the share of all NYC crash records with at least one of five contributing-factor fields matching 'Pavement Slippery' after trimming and case normalization, counting each crash once. This is a defensible way to describe the proxy's share of recorded crashes while accounting for each year's total crash-report count; the share was 0.93% in 2013, peaked at 1.40% in 2015, and was 0.79% in 2025. It leaves unanswered crashes per rainy hour, trip, or vehicle-mile and whether rain caused any crash. The check found 2,132,218 in-scope records, no year partial at the observed Jan 1–Dec 31 date boundaries (though this does not verify every day), and zero null crash dates; factor-slot missing/unknown counts were 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639, including 687,036, 1,495,174, 144,122, 33,484, and 9,198 Unspecified defaults, plus 111, 27, and 4 numeric-looking values and 2,014 'Illnes' typo values across the first three slots, so all records—including those with incomplete factors—were kept in the denominator while missing/invalid values do not themselves qualify for the numerator (per-slot counts can overlap; another slot can qualify)."
+    }
+  ]
+}

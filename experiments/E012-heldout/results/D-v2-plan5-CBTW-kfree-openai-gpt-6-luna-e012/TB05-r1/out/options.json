@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual total of known reported persons killed in police-reported motor vehicle crashes dated January 1 through June 30, inclusive; sum number_of_persons_killed, with NULL values omitted.",
+      "denominator": "No rate denominator; each eligible crash row contributes its non-NULL reported number_of_persons_killed.",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Vertical bar chart",
+      "reason": "This is the most direct count-based definition of the deadliest first half across all road users represented in the crash records.",
+      "probability": 0.85,
+      "answer": "By total known reported deaths in complete January–June crash periods, 2024 had the highest count, with 139.",
+      "interpretation": "Summing number_of_persons_killed over NYC police-reported crash rows dated January 1–June 30 inclusive and grouping by crash year for complete 2013–2025 periods, 2024 leads with 139; each crash contributes its reported person-death count, so this is an overall count rather than a rate. This directly defines “deadliest” across all people represented in the crash records, but does not adjust for exposure or traffic volume. The check found no NULL/default crash_date values; crash_date coverage is incomplete in 2012 (no January–June rows; file starts July 1) and 2026 (36,424 January–June rows through June 11), so those years were excluded because apparent low totals could reflect incomplete coverage rather than deaths; 21 included rows have NULL number_of_persons_killed (2016: 2, 2017: 11, 2018: 5, 2020: 1, 2025: 2), kept in the population but omitted by summation, and 2026 has 8,877 such rows among its 36,424 partial-period rows. First-half crash rows fell by 49,596 from 106,686 in 2019 to 57,090 in 2020, so a change in this total can reflect how many crash rows contribute as well as deaths per crash."
+    },
+    {
+      "id": 2,
+      "metric": "Annual total of pedestrians reported killed in police-reported motor vehicle crashes dated January 1 through June 30, inclusive; sum number_of_pedestrians_killed.",
+      "denominator": "No rate denominator; each eligible crash row contributes its reported number_of_pedestrians_killed.",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Vertical bar chart",
+      "reason": "A pedestrian-only count offers a defensible, focused lens on one particularly salient group of people harmed on city streets.",
+      "probability": 0.15,
+      "answer": "For pedestrian deaths only, 2013 had the highest complete January–June count, with 78, which does not establish the overall deadliest year.",
+      "interpretation": "Summing number_of_pedestrians_killed over all NYC police-reported crash rows dated January 1–June 30 inclusive and grouping by crash year for complete 2013–2025 periods, 2013 leads with 78 pedestrian deaths; each crash contributes its reported pedestrian-death count. This is a defensible pedestrian safety lens, but it leaves motorists, cyclists, and other occupants out, so it cannot by itself name the overall deadliest year. The check found no NULL/default/impossible crash_date values; crash_date coverage is incomplete in 2012 (no first-half rows; file starts July 1) and 2026 (36,424 January–June rows through June 11), so those years were excluded because apparent low totals could reflect incomplete coverage rather than deaths; pedestrian-killed values are nonmissing in all included population rows. Eligible crash rows dropped by 49,596 from 106,686 in 2019 to 57,090 in 2020, so a change in pedestrian-death count can reflect how many crash rows contribute as well as pedestrian deaths per crash."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+I’ll compare speeding-related crash counts across years, while checking how the contributing-factor field was recorded and whether any years are incomplete. That field supports a crash-based proxy for speeding involvement, but it cannot establish how often drivers speed or the citywide risk per trip.
+The data check finds a clear break in factor reporting: “Unsafe Speed” in vehicle 1 jumps from 273 crashes in 2015 to 3,198 in 2016, while its unusable share falls from 45.0% to 28.0%. I’ll show both reported crash counts and the share among crashes with usable factor information, treating that break and the incomplete 2026 data as limitations.
+ANSWER:
+Count framing — [chart](out/option_1.png): crashes tagged “Unsafe Speed” rose from 216 in 2013 to 3,326 in 2025, but the sharp 2015–2016 recording shift means this does not establish a real increase in speeding.
+Share framing — [chart](out/option_2.png): the share of crashes with usable factor information tagged “Unsafe Speed” rose from 0.26% in 2013 to 5.29% in 2025, though the recording shift limits comparison across those years.

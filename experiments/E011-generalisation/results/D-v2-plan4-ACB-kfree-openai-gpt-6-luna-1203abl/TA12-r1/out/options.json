@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean reported persons injured plus persons killed per crash",
+      "denominator": "Eligible crash rows with both person outcome fields nonmissing; annual eligible-row count",
+      "grouping": "Calendar year of crash_date, complete calendar years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "A mean casualty count per crash standardizes reported human harm by the number of eligible crash records.",
+      "probability": 0.4,
+      "answer": "This answers only part of whether NYC crashes are getting more severe: the annual mean of reported injured plus killed people per eligible crash ranges from 0.237 in 2015 to 0.595 in 2024 and is 0.583 in 2025.",
+      "interpretation": "This answers only part of whether NYC crashes are getting more severe: the chart gives the annual mean of reported people injured plus killed per eligible crash, grouped by crash year for complete calendar years 2013-2025; all boroughs, including rows with a NULL borough, are included, and a crash is eligible only when both person outcome fields are nonmissing. Values range from 0.237 in 2015 to 0.595 in 2024 and are 0.583 in 2025; a per-crash average defensibly standardizes the recorded casualty count by the number of crashes. It does not distinguish injury severity levels or establish causes, and police-reported counts may not capture every crash or casualty. The checks found partial years 2012 (100,545 candidate rows) and 2026 (36,424), both excluded; among full-year candidates, 18 injury fields and 36 death fields were NULL on 42 distinct rows (about 0.002%), also excluded, and eligible rows fell by 98,569 from 2019 to 2020, so a rise or fall in this average across those years can come from the denominator rather than the casualty outcome and should be compared cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "Share of eligible crash rows with at least one person injured or killed",
+      "denominator": "Eligible crash rows with both person outcome fields nonmissing; annual eligible-row count",
+      "grouping": "Calendar year of crash_date, complete calendar years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "The any-casualty share describes how prevalent casualty-producing crashes are without being driven by multiple casualties in a single crash.",
+      "probability": 0.35,
+      "answer": "This answers only part of whether NYC crashes are getting more severe: crashes with a reported injury or death account for 17.5% of eligible crashes in 2015, 44.1% in 2024, and 43.7% in 2025.",
+      "interpretation": "This answers only part of whether NYC crashes are getting more severe: the chart shows, by crash year in complete calendar years 2013-2025 and across all boroughs including rows with a NULL borough, the share of eligible crashes with at least one reported person injured or killed; eligibility requires both person outcome fields to be nonmissing. The share ranges from 17.5% in 2015 to 44.1% in 2024 and is 43.7% in 2025; this prevalence measure defensibly separates how often a crash has any reported casualty from how many people are hurt in each such crash. It leaves unanswered how severe nonfatal injuries are and why the share differs over time. The checks found partial years 2012 (100,545 candidate rows) and 2026 (36,424), both excluded; among full-year candidates, 18 injury fields and 36 death fields were NULL on 42 distinct rows (about 0.002%), also excluded, and eligible rows fell by 98,569 from 2019 to 2020, so a rise or fall in this share across those years can come from the denominator rather than the casualty outcome and should be compared cautiously."
+    },
+    {
+      "id": 3,
+      "metric": "Share of eligible crash rows with at least one person killed",
+      "denominator": "Eligible crash rows with number_of_persons_killed nonmissing; annual eligible-row count",
+      "grouping": "Calendar year of crash_date, complete calendar years 2013-2025",
+      "chart_type": "line chart",
+      "reason": "The fatal-crash share isolates the most severe outcome available in the data while using all eligible crashes as its denominator.",
+      "probability": 0.25,
+      "answer": "This answers only part of whether NYC crashes are getting more severe: fatal crashes account for 0.098% of eligible crashes in 2018, 0.278% in 2023, and 0.253% in 2025.",
+      "interpretation": "This answers only part of whether NYC crashes are getting more severe: the chart shows the share of crashes with at least one reported death, grouped by crash year for complete calendar years 2013-2025 across all boroughs including rows with a NULL borough; eligibility requires number_of_persons_killed to be nonmissing. The share ranges from 0.098% in 2018 to 0.278% in 2023 and is 0.253% in 2025; this is a defensible fatal-outcome measure because the denominator includes all eligible crashes, not only crashes with casualties. It does not capture nonfatal injury severity or explain the year-to-year differences. The checks found partial years 2012 (100,545 candidate rows) and 2026 (36,424), both excluded; 36 of 2,132,218 full-year candidate rows (about 0.0017%) had a NULL death field and were excluded, and eligible rows fell by 98,569 from 2019 to 2020, so a rise or fall in this share across those years can come from the denominator rather than the fatal-crash count and should be compared cautiously."
+    }
+  ]
+}

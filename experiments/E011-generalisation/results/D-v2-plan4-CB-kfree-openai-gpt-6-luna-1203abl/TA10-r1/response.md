@@ -1,0 +1,4 @@
+The data supports two useful trend views: the annual count of motorcycle-coded crashes and their share of all reported crashes. I’ve excluded 2012 and 2026 because the file covers only part of each year; both charts will flag that vehicle-type coding can miss involvement.
+ANSWER:
+1. The bar chart (`out/option_1.png`) shows no sustained increase in the annual count of motorcycle-coded crashes: it fell from 2,194 in 2013 to 2,028 in 2025, despite rebounding from 1,515 in 2020.
+2. The line chart (`out/option_2.png`) shows motorcycle-coded crashes more than doubled as a share of reported crashes—from 10.77 to 23.71 per 1,000 between 2013 and 2025—though the shrinking overall-crash denominator contributes to that rise.

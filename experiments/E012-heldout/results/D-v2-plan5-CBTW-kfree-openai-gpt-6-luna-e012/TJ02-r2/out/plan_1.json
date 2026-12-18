@@ -1,0 +1,13 @@
+{
+  "status": "partly",
+  "answerable_part": "The file cannot measure crash costs in dollars; it can show the annual number of police-reported crashes as a non-monetary activity proxy.",
+  "metric": "Count of police-reported crash rows per calendar year",
+  "denominator": "No denominator; annual count of rows",
+  "population": "All police-reported crashes with a nonmissing crash_date in calendar years 2013 through 2025",
+  "filters": ["crash_date year is 2013–2025", "crash_date is present"],
+  "years": "2013–2025 inclusive",
+  "grouping": "Calendar year derived from crash_date",
+  "initial_data_check": "Count eligible rows by year, inspect crash_date missingness and year coverage/partial years. No crash outcome columns are summed.",
+  "data_check_meaning_and_decisions": "The file has 0 rows with missing crash_date, and there are 0 rows at the checked default dates 1900-01-01 or 1970-01-01 within the target-year window. All years 2013–2025 have date bounds from January 1 through December 31, so none is partial by available date bounds; retain all rows assigned to those years. Annual eligible row counts range from 231,564 in 2018 to 85,546 in 2025. The largest neighboring-year change is a decrease of 98,568 rows from 2019 (211,486) to 2020 (112,918); this changes the volume being counted, rather than an outcome recording filter. No rows are excluded by the final date filter among the target years.",
+  "limitations": "No dollar cost, property damage, medical expense, or economic valuation is present, so annual crash counts are only a volume indicator and cannot answer whether crashes became more costly in dollars. Crash_date is complete and every target calendar year has full date bounds."
+}

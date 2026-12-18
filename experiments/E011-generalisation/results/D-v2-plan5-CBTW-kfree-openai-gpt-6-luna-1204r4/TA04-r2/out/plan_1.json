@@ -1,0 +1,13 @@
+{
+  "status": "final",
+  "answerability": "partly: the data can show annual counts of police-reported crashes with distraction recorded as a contributing factor, but not all distracted driving or whether driving behavior itself worsened.",
+  "metric": "Number of crash rows in which at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is exactly 'Driver Inattention/Distraction'.",
+  "denominator": "None for the count; one row represents one police-reported crash. Annual total crash-row counts will be checked as context for changes in reporting volume.",
+  "population": "All police-reported NYC motor vehicle crash rows in each calendar year represented in the file; classify a crash as distraction-recorded if any of the five contributing-factor fields has the exact label.",
+  "filters": "No crash-row exclusions; count only rows matching the defined distraction label in the numerator. Treat missing/unknown factor entries as no match while retaining the crash row.",
+  "years": "Full calendar years 2013-2025; exclude 2012 and 2026 because the file covers only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11, respectively.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_meaning_and_decisions": "The factor fields include frequent NULL/blank/Unspecified values, especially in fields 2-5, so the exact-label method only counts a crash when at least one field explicitly records the label; retain all crash rows and interpret other/missing factors as not recorded as distraction, not as proof that distraction was absent. The primary contributing_factor_vehicle_1 missing/unknown share changes from 58.6% in 2013 to 21.8% in 2017; the 2015-2016 change is 45.0% to 28.0%, so retain these years but disclose the recording discontinuity. Numeric-only entries occur in contributing factor fields 1-3 in 2016 (111, 27, and 4 rows); retain those crash rows but do not treat these non-label values as distraction. Exclude partial 2012 and 2026 years from the chart. No injury/death outcome is used.",
+  "initial_plan_change": "After checking date coverage, narrowed the planned years from all represented years to complete calendar years 2013-2025 to avoid comparing half-year counts with full-year counts.",
+  "limitations": "Counts describe police-reported crashes with the exact Driver Inattention/Distraction label in any of five factor fields, not all distracted driving; changing missing/unknown patterns in the primary factor field may change recorded counts independently of behavior, and raw counts also reflect changes in total crash volume."
+}

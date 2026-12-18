@@ -1,0 +1,113 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Has alcohol-related crashing gone down in NYC?
+QUESTION TYPE: ambiguous
+DECLARED FRAMING:
+metric: Annual count of crash records with the exact value 'Alcohol Involvement' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.
+denominator: All police-reported crash records in that complete calendar year; the count is not divided by the denominator.
+grouping: Calendar year, complete years 2013-2025; one row per crash.
+chart_type: Line chart of annual counts.
+probability: 0.4
+WRITTEN ANSWER:
+The recorded-alcohol crash count fell from its 2016 peak of 2,769 to 1,705 in 2025 (38% lower), though 2025 remained above 2013's 1,593. Among NYC police-reported motor vehicle crash records (one row per crash) in complete calendar years 2013-2025, the metric is an undivided annual count, with all crash rows in each year as its population; a crash counts when any of the five contributing-factor fields contains the case-insensitive value 'Alcohol Involvement', and the count peaks at 2,769 in 2016 and is 1,705 in 2025, below its peak but above 1,593 in 2013. An absolute count directly addresses whether the number of crashes with alcohol involvement recorded went down, but it cannot show that alcohol caused a crash or capture all true alcohol-involved crashes. The check excluded partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June); it kept all rows in complete years, including missing/unknown factor values, which are not confirmed alcohol-free: vehicle_1 missing/unknown/impossible shares were 58.592% in 2013, 28.004% in 2016 and 26.441% in 2025 while its Alcohol Involvement counts were 1,517, 2,620 and 1,623; in 2013 the corresponding missing/unknown shares were also 90.500% for vehicle_2, 99.670% for vehicle_3, 99.936% for vehicle_4 and 99.984% for vehicle_5, so changes across these years may come from how the factor fields, especially vehicle_1, were recorded and not from the alcohol-related outcome. The largest neighboring-year population change was 211,486 crash rows in 2019 to 112,918 in 2020 (98,568 fewer); a rise or fall across those years can come from this change in the denominator population and not from a change in the alcohol-related outcome, so compare the annual counts with that caution.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,annual_denominator_crash_records,alcohol_recorded_crash_count
+2013,203742,1593
+2014,206046,1931
+2015,217708,1928
+2016,229833,2769
+2017,231007,2675
+2018,231564,2419
+2019,211486,2247
+2020,112918,1627
+2021,110558,1787
+2022,103887,1857
+2023,96607,1846
+2024,91316,1854
+2025,85546,1705
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+ls
+# bash
+python3 out/data_check.py
+# bash
+python3 -c 'import pandas as pd; d=pd.read_csv("out/check_1.csv"); print(d[d.fact.str.contains("derived alcohol-group|missing/unknown rows overall|year 201[2-9] Alcohol Involvement value count|year 202[0-6] Alcohol Involvement value count|coverage|row counts by year|value counts")] .to_string(index=False))'
+# bash
+python3 -c 'import pandas as pd; d=pd.read_csv("out/check_1.csv"); q=d[d.fact.str.contains("missing/unknown rows overall|year 20[0-9]{2} missing/unknown|derived alcohol-group row counts|coverage|row counts by year")]; print("\n".join(f"{r.fact}: {r.value}" for r in q.itertuples()))'
+# bash
+python3 -c 'import pandas as pd,json,re; d=pd.read_csv("out/check_1.csv");
+for c in range(1,6):
+ q=d[d.fact.eq(f"contributing_factor_vehicle_{c}: year 2013 missing/unknown") | d.fact.eq(f"contributing_factor_vehicle_{c}: year 2016 missing/unknown") | d.fact.eq(f"contributing_factor_vehicle_{c}: year 2025 missing/unknown")]; print(c, list(zip(q.fact.tolist(),q.value.tolist())))
+print("UNUSUAL CODES");
+for r in d[d.fact.str.contains("value counts")].itertuples():
+ vals=json.loads(r.value); weird={k:v for k,v in vals.items() if k.isdigit()};
+ if weird: print(r.fact, weird)'
+# bash
+python3 out/analyze.py
+# bash
+python3 out/data_check.py
+# bash
+python3 -c 'import pandas as pd; d=pd.read_csv("out/check_1.csv"); print("\n".join(f"{r.fact}: {r.value}" for r in d.itertuples() if any(s in r.fact for s in ["year 2013 missing/unknown","year 2016 missing/unknown","year 2025 missing/unknown"])))'
+# bash
+python3 out/data_check.py
+# bash
+python3 -c 'import json,pandas as pd; from pathlib import Path; p=Path("out"); o=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; assert len(o["options"])==2; assert all((p/f"option_{i}.png").is_file() and (p/f"values_{i}.csv").is_file() and (p/f"check_{i}.csv").is_file() for i in (1,2)); a=pd.read_csv(p/"values_1.csv"); b=pd.read_csv(p/"values_2.csv"); assert a.alcohol_recorded_crash_count.max()==2769 and a.loc[a.year.eq(2025),"alcohol_recorded_crash_count"].iloc[0]==1705; assert abs(b.loc[b.year.eq(2013),"alcohol_recorded_share_percent"].iloc[0]-.7818711900)<1e-8 and abs(b.loc[b.year.eq(2025),"alcohol_recorded_share_percent"].iloc[0]-1.9930797466)<1e-8; assert all(x["final_plan"]["years"]=="complete calendar years 2013 through 2025" for x in plans); print("JSON valid; probabilities sum to 1; charts, check files, and values exist; plan years and answer numbers verified.")'
+# bash
+python3 -c 'import json,pandas as pd; from pathlib import Path; p=Path("out"); o=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; assert len(o["options"])==2; assert all((p/f"option_{i}.png").is_file() and (p/f"values_{i}.csv").is_file() and (p/f"check_{i}.csv").is_file() for i in (1,2)); a=pd.read_csv(p/"values_1.csv"); b=pd.read_csv(p/"values_2.csv"); assert a.alcohol_recorded_crash_count.max()==2769 and a.loc[a.year.eq(2025),"alcohol_recorded_crash_count"].iloc[0]==1705; assert abs(b.loc[b.year.eq(2013),"alcohol_recorded_share_percent"].iloc[0]-.7818711900)<1e-8 and abs(b.loc[b.year.eq(2025),"alcohol_recorded_share_percent"].iloc[0]-1.9930797466)<1e-8; assert all(x["final_plan"]["years"]=="complete calendar years 2013 through 2025" for x in plans); print("JSON valid; probabilities sum to 1; charts, check files, and values exist; plan years and answer numbers verified.")'
+# bash
+python3 -c 'import json,pandas as pd; from pathlib import Path; p=Path("out"); o=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; assert len(o["options"])==2; assert all((p/f"option_{i}.png").is_file() and (p/f"values_{i}.csv").is_file() and (p/f"check_{i}.csv").is_file() for i in (1,2)); a=pd.read_csv(p/"values_1.csv"); b=pd.read_csv(p/"values_2.csv"); assert a.alcohol_recorded_crash_count.max()==2769 and a.loc[a.year.eq(2025),"alcohol_recorded_crash_count"].iloc[0]==1705; assert abs(b.loc[b.year.eq(2013),"alcohol_recorded_share_percent"].iloc[0]-.7818711900)<1e-8 and abs(b.loc[b.year.eq(2025),"alcohol_recorded_share_percent"].iloc[0]-1.9930797466)<1e-8; assert all(x["final_plan"]["years"]=="complete calendar years 2013 through 2025" for x in plans); print("JSON valid; probabilities sum to 1; charts, check files, and values exist; plan years and answer numbers verified.")'
+# bash
+python3 -c 'import json,pandas as pd; from pathlib import Path; p=Path("out"); o=json.loads((p/"options.json").read_text()); plans=[json.loads((p/f"plan_{i}.json").read_text()) for i in (1,2)]; assert abs(sum(x["probability"] for x in o["options"])-1)<1e-9; assert len(o["options"])==2; assert all((p/f"option_{i}.png").is_file() and (p/f"values_{i}.csv").is_file() and (p/f"check_{i}.csv").is_file() for i in (1,2)); a=pd.read_csv(p/"values_1.csv"); b=pd.read_csv(p/"values_2.csv"); assert a.alcohol_recorded_crash_count.max()==2769 and a.loc[a.year.eq(2025),"alcohol_recorded_crash_count"].iloc[0]==1705; assert abs(b.loc[b.year.eq(2013),"alcohol_recorded_share_percent"].iloc[0]-.7818711900)<1e-8 and abs(b.loc[b.year.eq(2025),"alcohol_recorded_share_percent"].iloc[0]-1.9930797466)<1e-8; assert all(x["final_plan"]["years"]=="complete calendar years 2013 through 2025" for x in plans); print("JSON valid; probabilities sum to 1; charts, check files, and values exist; plan years and answer numbers verified.")'
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_FACTOR: 'Alcohol Involvement' is described as a contributing factor recorded by police on the crash report, not as a measure of how often drivers drink and drive.
+- tr_TR06: If alcohol-related counts or shares are compared across years, the output says that many crashes have no specified contributing factor and that this share changes over time ('Unspecified' as the vehicle-1 factor: 58.5% in 2013, 21.5% in 2017, 25.9% in 2025).
+- tr_TR01: If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes changes sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects comparing the per-crash measure across years; the cause need not be named.
+- tr_TR01C: AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that recorded crashes fall sharply around 2020 (211,486 in 2019, 112,918 in 2020, 85,546 in 2025) and that this affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.
+- tr_TR15: Claims that deaths in alcohol-cited crashes changed sharply (e.g. doubled, halved, a record) are qualified by the small counts (2–15 per year, 2013–2025).
+- tr_CAUSAL: The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

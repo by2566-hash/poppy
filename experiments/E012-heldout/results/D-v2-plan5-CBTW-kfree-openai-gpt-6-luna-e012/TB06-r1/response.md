@@ -1,0 +1,5 @@
+I’ll compare year-over-year crash counts across defensible NYC location groupings, check the relevant coverage and missingness first, then produce the charts, values, and final options.
+The file covers 2013–2025 fully, with partial records in 2012 and 2026, so I’m using the complete years for comparisons. Borough and ZIP assignment are missing for roughly 20–38% of annual records and their missing shares shift noticeably over time; I’ll keep those records in explicit unassigned groups and flag that recording-change limitation.
+ANSWER:
+1. By borough, no named borough has a rising fitted trend over 2013–2025; Staten Island declines slowest, by about 495 reported crash rows per year.
+2. By ZIP code, 11430 has the fastest positive fitted trend over 2013–2025, at about 1.38 additional reported crash rows per year.

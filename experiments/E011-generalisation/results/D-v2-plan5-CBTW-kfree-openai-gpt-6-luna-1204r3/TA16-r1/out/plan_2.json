@@ -1,0 +1,28 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the data can show the share of crashes with a named contributing factor that explicitly identify alcohol, but cannot establish actual alcohol involvement when it was not recorded",
+    "metric": "annual percentage of crashes with at least one named contributing factor that have Alcohol Involvement in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "crash rows with at least one contributing-factor value other than missing, blank, or an unknown/unspecified placeholder",
+    "population": "police-reported NYC motor vehicle crashes in the calendar years represented in the file, restricted to rows with at least one named (not unknown/unspecified) contributing factor",
+    "filters": ["Denominator includes a row only if at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is a named factor, excluding missing, blank, and unknown/unspecified placeholders."],
+    "years": "all calendar years represented by crash_date; endpoint completeness to be checked",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "population_and_years": "The file contains 2,269,187 crash rows from 2012-07-01 through 2026-06-11. 2012 has only 2012-07-01 through 2012-12-31 (100,545 rows), and 2026 only 2026-01-01 through 2026-06-11 (36,424 rows); 2013-2025 are complete calendar years. Rows with at least one named contributing-factor value number 84,365 of 203,742 in 2013 and 180,750 of 231,007 in 2017.",
+    "recording_findings": "Unspecified/missing factor values are common and change over time. For contributing_factor_vehicle_1, the unspecified/missing share is 58.6% in 2013 and 21.8% in 2017 (26.4% in 2025); the corresponding shares are 90.5% and 84.6% for factor 2, and above 99% for factors 3-5. In 2016, factor fields also contain numeric-like values 80 and 1, which are invalid factor labels.",
+    "decisions": "Exclude partial 2012 and 2026. For the denominator, include a crash only if at least one of the five factor fields has a named value other than missing, blank, unspecified/unknown, or the 2016 numeric-like invalid values 80 and 1; exclude rows without a named factor. Count a crash as alcohol-identified if any of the five fields explicitly says Alcohol Involvement, and count each crash once.",
+    "plan_changes": "Changed the comparison range to complete calendar years 2013-2025 and made the initial denominator rule explicit by excluding numeric-like invalid values 80 and 1 found in 2016. The large shift in factor-1 unspecified/missing prevalence means the denominator population changes with recording practices; retain the years but disclose this limitation."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show the share of crashes with at least one named contributing factor that explicitly identify Alcohol Involvement, but cannot identify true alcohol involvement when it was not recorded",
+    "metric": "annual percentage of eligible crash rows with Alcohol Involvement explicitly recorded in any contributing-factor field",
+    "denominator": "crash rows in that year with at least one named contributing-factor value, excluding missing, blank, unspecified/unknown, and invalid numeric-like values 80 and 1",
+    "population": "police-reported NYC motor vehicle crashes with crash_date in complete calendar years 2013-2025 and at least one valid named value in contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "filters": ["Include a row in the denominator if any contributing-factor field is a named, valid factor; exclude missing, blank, unspecified/unknown, and invalid numeric-like values 80 and 1.", "The numerator is the distinct eligible crash rows with Alcohol Involvement, case-insensitively after trimming, in any of the five factor fields."],
+    "years": "complete calendar years 2013-2025; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The denominator excludes crashes for which all five factor fields lack a valid named factor, so this is a share among crashes with named contributing factors, not among all crashes. The eligible denominator itself changes substantially as recording changes: contributing_factor_vehicle_1 is unspecified/missing for 58.6% of all rows in 2013 versus 21.8% in 2017 (26.4% in 2025), and eligible rows grow from 84,365 in 2013 to 180,750 in 2017. These factor fields are police-recorded and do not independently verify alcohol use or causal responsibility."
+  }
+}

@@ -33,3 +33,33 @@ The answer is produced before any number exists. Either let the model execute an
 
 **2026-10-14 — On a free tier, a "hang" is usually rate limiting; make the harness say so.**
 OpenCode retries a rate-limited call three times and then waits, with an empty event stream. Our batch spent 600 s per item and logged six "timeouts" that were not model behaviour; two earlier batches had also been polluted. Run with `--print-logs --log-level ERROR`, match "Rate limit exceeded", stop at once and back off. Budget free-tier throughput before designing the number of runs (here: 3 arms × 10 questions × 3 repeats plus review calls ≈ 120+ runs).
+
+**2026-10-21 — Check the claim, not the number.**
+We checked whether every number in an answer could be derived from the data: 307 numbers, 99% derivable, 0 real errors found. The numbers were right; the conclusions built on them were wrong (a wrong denominator, a recording change ignored). Score what the answer claims, against a written standard.
+
+**2026-11-08 — Compare only against a baseline run the same day.**
+A change looked harmful against an older baseline (55% vs 33% silent errors). Re-running the baseline the same day gave 51%: no effect. Model, grader and standard all drift between sessions, so a stored baseline is not a control.
+
+**2026-11-08 — Give the agent a step to do, not facts to know.**
+A data profile in the prompt did not reduce silent errors (55% vs 51%), and the agent ran fewer checks of its own (0.7 → 0.1 per run). Making the check a required step before computing (Plan → Check → Finalize) cut trap errors and unsupported claims from 42% to 22% on development questions.
+
+**2026-11-08 — When the metric jumps, read the outputs before believing it.**
+Four prompt variants raised the silent-error rate to as much as 80% vs 51%. The agent was not worse: the grader scored coverage numbers the agent had computed itself as unsourced. Each large move in a score was first a question about the scorer.
+
+**2026-11-19 — Change one thing at a time.**
+A bundle of two changes gave 38% vs 22% and we could not say which part did it. Single-change arms scored the same day gave a readable answer (19%, 36%, 22%, 11%) and showed that one rule hurt on its own.
+
+**2026-12-03 — Pair the main metric with a guardrail that catches the opposite failure.**
+On 21 new questions the silent-error rate fell 74% → 45%, and the share of time-question answers that stated a trend fell 84% → 18%. The agent avoided errors by not answering. An error metric counts wrong statements, not missing ones. Removing the rule responsible restored trends (1/23 → 22/23) with no clear cost in errors (−4 points [−27, +21]).
+
+**2026-12-04 — Finding a problem is not reporting it; require the report.**
+Where the agent found a recording change in its own check, it left it out of the written answer in 73% of cases without a rule and 6% with one (saved outputs, observational). A check step needs a matching write step. But a required caveat field went too far: it made answers longer and less direct, and failed its gate.
+
+**2026-12-04 — Measure same-prompt noise before reading a difference.**
+Two arms with the same prompt differed by 12 points, and the grader flipped 13% of verdicts (21/156) on identical evidence. With about 20 questions, a 10-point difference is not a result. Use repeats, run all arms in the same blocks, and report intervals.
+
+**2026-12-05 — Audit the grader against a human; higher agreement is not enough.**
+An ensemble grader agreed with the human more often (27/40 vs 21/40) but passed 9 of 13 items the human failed, vs 0 of 13 for the grader we kept. Look at which way a grader is wrong, not only how often. One human and 60 non-random items is a small audit; parts of our instrument stay unvalidated.
+
+**2026-12-05 — Freeze, pre-register and hold out the final test.**
+On development questions the final change cut silent errors 76% → 31%. On nine held-out questions, run once, it was 70% → 38% (−32 points [−55, −12]). Against the baseline it was −25 [−52, −1], and under two other scoring methods that interval includes zero. The held-out number is the one to report.

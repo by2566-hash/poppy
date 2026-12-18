@@ -1,0 +1,19 @@
+{
+  "status": "final",
+  "answerability": {
+    "assessment": "partly",
+    "which_part": "The data can compare the share of exact Taxi-coded and exact Sedan-coded crash rows with at least one reported injury; it cannot establish whether taxi trips are safer than private-car trips, because it has neither trip counts nor distance/time exposure, exact Sedan-coded crashes are not a complete private-car group, and crash-level injuries are not attributable to an individual vehicle."
+  },
+  "metric": "Annual percentage of type-involved reported crash rows with number_of_persons_injured greater than zero.",
+  "denominator": "For each group and year, crash rows with at least one exact Taxi or Sedan vehicle_type_code among vehicle_type_code1 through vehicle_type_code5 and nonmissing number_of_persons_injured; a crash can appear in both groups.",
+  "population": "NYC police-reported motor vehicle crashes dated 2013-01-01 through 2025-12-31, counted in the Taxi-coded group if any vehicle slot is exactly Taxi (case-insensitive after trimming), or in the Sedan-coded group if any slot is exactly Sedan (case-insensitive after trimming). These are vehicle-code groups, not verified taxi trips or privately used cars.",
+  "filters": [
+    "crash_date from 2013-01-01 through 2025-12-31 inclusive",
+    "for a group, at least one of vehicle_type_code1 through vehicle_type_code5 matches its exact normalized code (Taxi or Sedan)",
+    "exclude rows with missing number_of_persons_injured from the metric denominator"
+  ],
+  "years": "Calendar years 2013 through 2025 inclusive; the data check found full calendar-date coverage in every year.",
+  "grouping": "Calendar year and overlapping crash-involvement group (Taxi; Sedan).",
+  "initial_data_check_decisions": "Kept the specified exact normalized Taxi and Sedan code matches, but narrowed the interpretation to code-defined crash groups after the data check found only 29, 85, and 79 Sedan-coded crash rows in 2013–2015 followed by 75,061 in 2016. Exclude rows with missing number_of_persons_injured from each metric denominator. Keep all complete years and disclose overlapping groups, unclassified rows, and missing optional vehicle-code slots; do not expand Sedan to other vehicle codes without a supplied classification dictionary.",
+  "limitations": "This is a comparison of injury occurrence among reported crashes with exact Taxi or Sedan codes, not risk per trip or per mile. No trip/exposure denominator exists, the vehicle codes do not verify a taxi trip or private use, and the overall crash injury count cannot be attributed to a particular involved vehicle. Both groups include 30,539 shared crash rows; 1,149,569 of the 2,132,218 rows match neither exact code. There are 2 missing injury outcomes among 136,657 Taxi-coded rows and 5 among 876,531 Sedan-coded rows; these are excluded. All years have full calendar-date coverage. Vehicle-code missing/placeholder counts across all in-scope rows are 33,357, 511,073, 1,986,490, 2,098,501, and 2,122,845 for slots 1–5, respectively; later slots may be unfilled when fewer vehicles are recorded, no Unspecified defaults occurred in any slot, and only exact code matches are grouped."
+}

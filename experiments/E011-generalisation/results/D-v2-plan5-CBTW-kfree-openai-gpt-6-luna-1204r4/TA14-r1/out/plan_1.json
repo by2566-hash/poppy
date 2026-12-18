@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "yes, for yearly counts of police-reported crashes recorded as deadly and truck-involved; this does not measure severity beyond at least one death or truck exposure",
+    "metric": "annual count of crashes with at least one person killed and at least one vehicle type code explicitly containing 'truck'",
+    "denominator": "none; each qualifying crash record contributes one to the count",
+    "population": "one row per police-reported NYC motor vehicle crash in each calendar year present in the file",
+    "filters": ["number_of_persons_killed >= 1", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively"],
+    "years": "all calendar years represented by crash_date; assess endpoint completeness in the data check",
+    "grouping": ["calendar year", "truck involvement defined by a 'truck' substring in any of the five vehicle type code fields"]
+  },
+  "data_check_assessment": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11. The 2012 and 2026 endpoints are partial years. number_of_persons_killed is missing/impossible in 2 rows in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025; it is missing in 8,877/36,424 rows in partial 2026. Truck labels have a major recording discontinuity in vehicle_type_code1 between 2015 and 2016: 'PICK-UP TRUCK' goes from 3,361 to 637 while 'Pick-up Truck' changes from 5 to 4,737 and 'Box Truck' from 5 to 3,399. Rows with a truck label rise from 7,008 in 2015 to 21,729 in 2016; all-five-code-unclassifiable rows are 2,471 in 2015 and 3,425 in 2016. This is evidence that truck type coding changed, not proof of a real-world truck crash change.",
+    "decisions": "Exclude partial 2012 and 2026 from the final comparison. Exclude crashes with missing/impossible number_of_persons_killed from the count because their deadly status cannot be determined. Count only crashes with at least one explicitly truck-containing code; rows without a truck label, including all-five-code-unclassifiable rows, do not enter the numerator. Keep all complete years, including the 2015-2016 discontinuity, and disclose the vehicle-code recording change. The counts of truck labels are used as a grouping check only; no death values or outcome counts were tabulated in the check file.",
+    "plan_change": "Narrowed the year range to complete years 2013-2025 after finding partial endpoint years; operationalized trucks using an explicit substring rule after inspecting recorded code values."
+  },
+  "final_plan": {
+    "answerability": "yes, for the count of deadly crash records with an explicit truck label, with important limitations from vehicle-code recording changes and no exposure adjustment",
+    "metric": "annual count of police-reported crashes with number_of_persons_killed >= 1 and at least one vehicle type code containing 'truck' case-insensitively",
+    "denominator": "none; each qualifying crash record contributes one to the count",
+    "population": "all police-reported NYC motor vehicle crash records in complete calendar years 2013-2025",
+    "filters": ["complete calendar years 2013-2025", "number_of_persons_killed is present and >= 1", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively"],
+    "years": "2013-2025 inclusive",
+    "grouping": ["calendar year", "truck label present in any of five vehicle type code fields"],
+    "limitations": "Truck involvement means a recorded vehicle-type string contains 'truck'; this includes labels such as pick-up truck, fire truck, and tow truck, and can miss trucks hidden by missing or differently worded codes. The type-code distribution changed materially in 2015-2016, so the trend is not a clean measure of real-world change. The file counts crashes, not truck exposure or culpability. Partial 2012 and 2026 are excluded; unknown death counts cannot qualify."
+  }
+}

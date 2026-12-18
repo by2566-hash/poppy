@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of eligible crash rows where any of the five contributing-factor fields equals Unsafe Speed.",
+      "denominator": "None; raw count of one-row-per-crash police reports with at least one known contributing-factor entry.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart of annual crash counts.",
+      "reason": "A raw count directly describes the yearly volume of crash reports that record Unsafe Speed as a contributing factor.",
+      "probability": 0.25,
+      "answer": "Crashes listing Unsafe Speed rose from 216 in 2013 to 3,326 in 2025, but the sharp 2016 jump and later declines mean this does not establish that actual speeding worsened.",
+      "interpretation": "For each complete calendar year 2013-2025, this counts police-reported crash rows where any of the five contributing_factor_vehicle fields equals Unsafe Speed, among rows with at least one known factor; known excludes NULL, blank, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing and literal Null. The count rises from 216 in 2013 to 3,326 in 2025 and peaks at 4,333 in 2023; a raw count is a direct measure of speed-labeled report volume, but cannot establish a change in speeding behavior or causality, and the jump from 338 in 2015 to 3,803 in 2016 is a recording discontinuity whose source is not identified here. The check found zero missing crash dates and 705,237 of 2,168,642 dated rows since 2013 (32.5%) with no known factor entry; those factor-unavailable rows were excluded, and 2026 was excluded as partial through June 11."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of eligible crash rows where any of the five contributing-factor fields equals Unsafe Speed.",
+      "denominator": "All crash rows in that year with at least one known contributing-factor entry.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart of annual percentages.",
+      "reason": "A share adjusts the recorded Unsafe Speed count for year-to-year changes in the number of crashes with usable factor information.",
+      "probability": 0.5,
+      "answer": "The share listing Unsafe Speed rose from 0.26% in 2013 to 5.29% in 2025 and peaked at 5.94% in 2023, indicating a higher recorded share but not proving that speeding itself became more prevalent.",
+      "interpretation": "For each complete calendar year 2013-2025, this is the percentage of eligible one-row-per-crash police reports in which any of the five contributing-factor fields equals Unsafe Speed; the denominator includes rows with at least one known factor, where known excludes NULL, blank, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing and literal Null. The share rises from 0.26% (216/84,365) in 2013 to 5.29% (3,326/62,927) in 2025, with a 5.94% peak in 2023. The largest neighbouring-year denominator change was a decrease of 78,751 eligible rows, from 161,641 in 2019 to 82,890 in 2020; across those years, a rise or fall in the share can come from this denominator change rather than a change in speed-recorded crashes, so compare it with that caution. A share adjusts for crash volume but still measures recorded factor labels, not all speeding or causality; the check found zero missing crash dates and 705,237 of 2,168,642 dated rows since 2013 (32.5%) with no known factor entry and excluded them, and 2026 was excluded as partial through June 11; the abrupt 2015-2016 rise may reflect a recording change."
+    },
+    {
+      "id": 3,
+      "metric": "Annual sum of number_of_persons_injured in eligible crashes where any of the five contributing-factor fields equals Unsafe Speed.",
+      "denominator": "None; sum of recorded injured persons in eligible speed-recorded crash rows.",
+      "grouping": "Calendar year of crash_date, complete years 2013-2025.",
+      "chart_type": "Line chart of annual reported injured-person counts.",
+      "reason": "The injury total adds a consequential harm measure to the count of crashes that list Unsafe Speed.",
+      "probability": 0.25,
+      "answer": "Reported injuries in crashes listing Unsafe Speed increased from 72 in 2013 to 2,818 in 2025 and peaked at 3,541 in 2023, although this does not show that speeding caused the injuries.",
+      "interpretation": "For each complete calendar year 2013-2025, this sums number_of_persons_injured in police-reported rows where any of the five contributing-factor fields equals Unsafe Speed, at least one factor is known, and the injury count is recorded; known excludes NULL, blank, Unknown, Unspecified, Not Known, Not Reported, N/A, NA, Missing and literal Null. The total rises from 72 in 2013 to 2,818 in 2025 and peaks at 3,541 in 2023; this is a defensible reported-injury burden measure, but cannot establish that speeding caused those injuries or that all speed-related crashes were identified, and the jump from 102 in 2015 to 2,455 in 2016 is a marked change in recorded category counts. The check found zero missing crash dates and 705,237 of 2,168,642 dated rows since 2013 (32.5%) with no known factor entry and excluded them, and 2026 was excluded because it is partial through June 11. Of 41,273 speed-recorded rows checked for injury missingness (including partial 2026), zero were missing number_of_persons_injured, so no rows were removed for that reason."
+    }
+  ]
+}

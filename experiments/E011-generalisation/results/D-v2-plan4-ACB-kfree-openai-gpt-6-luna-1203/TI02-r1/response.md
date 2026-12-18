@@ -1,0 +1,4 @@
+The data contains no resident-population denominator, so a per-resident rate cannot be calculated. The checks found 2,132,218 crash records dated 2013–2025, including 659,713 (30.94%) with no borough; I’m retaining those as an Unassigned/other group and preparing two clearly labeled record-count views.
+ANSWER:
+The data cannot identify the highest crash rate per resident; in cumulative 2013–2025 counts, Brooklyn leads the named boroughs with 473,801 records, while 659,713 are Unassigned/other ([chart](out/option_1.png)).
+The data cannot identify the highest crash rate per resident; Brooklyn had the largest annual share among the five named boroughs in all 13 years, from 23.08% in 2013 to 28.41% in 2025 ([chart](out/option_2.png)).

@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Share of eligible crashes with at least one person injured (number_of_persons_injured > 0).",
+      "denominator": "For each group, crash rows with that vehicle type reported and a nonmissing number_of_persons_injured; crashes reporting both types are in both group denominators.",
+      "grouping": "Two presence-based crash groups: SUV-reported and regular-car-reported; a crash reporting both types is counted once in each group.",
+      "chart_type": "Two-category bar chart",
+      "reason": "The share of crashes with any injury is a straightforward crash-level severity indicator that is less dominated by multi-person crashes than a casualty count.",
+      "probability": 0.4,
+      "answer": "Across the pooled records, 23.39% of SUV-reported crashes and 25.79% of regular-car-reported crashes involved at least one injury, a 2.40 percentage-point higher share for regular-car-reported crashes.",
+      "interpretation": "This compares NYC police-reported crashes dated 2012-07-01 through 2026-06-11: SUV-reported means one of the five vehicle codes contains SUV or SPORT UTILITY or equals SUBN, while regular-car-reported means a code contains SEDAN, COUPE, or HATCHBACK or equals 2 DR, 2DR, 4 DR, or 4DR; crashes reporting both types appear in both groups. An injury crash is one with number_of_persons_injured > 0, and the chart shows a higher injury-crash share for regular-car-reported crashes (25.79%, n=954,180) than SUV-reported crashes (23.39%, n=1,016,490). The check found 1,646,158 of 2,269,187 dated rows had a recognized type and excluded the 623,029 with none; 324,527 both-type rows are counted in each group, while missing/unknown/default entries in vehicle_type_code1-5 (37,246; 545,874; 2,114,667; 2,233,541; 2,259,294) are ignored slot-by-slot if another slot identifies a target. Fourteen eligible rows lacked an injured-person count and were excluded; 2012 and 2026 are partial years, both retained, and absent vehicle-specific attribution and travel exposure mean this describes crash-level outcomes rather than intrinsic vehicle danger."
+    },
+    {
+      "id": 2,
+      "metric": "Share of eligible crashes with at least one person killed (number_of_persons_killed > 0).",
+      "denominator": "For each group, crash rows with that vehicle type reported and a nonmissing number_of_persons_killed; crashes reporting both types are in both group denominators.",
+      "grouping": "Two presence-based crash groups: SUV-reported and regular-car-reported; a crash reporting both types is counted once in each group.",
+      "chart_type": "Two-category bar chart",
+      "reason": "Fatal-crash incidence focuses on the most severe reported outcome and provides a distinct safety comparison from nonfatal injury incidence.",
+      "probability": 0.25,
+      "answer": "The reported fatal-crash share was 0.133% for SUV-reported crashes and 0.104% for regular-car-reported crashes, about 0.028 percentage points higher for SUV-reported crashes.",
+      "interpretation": "This compares NYC police-reported crashes dated 2012-07-01 through 2026-06-11: SUV-reported means one of the five vehicle codes contains SUV or SPORT UTILITY or equals SUBN, while regular-car-reported means a code contains SEDAN, COUPE, or HATCHBACK or equals 2 DR, 2DR, 4 DR, or 4DR; crashes reporting both types appear in both groups. A fatal crash is one with number_of_persons_killed > 0, and the chart shows a higher fatal-crash share among SUV-reported crashes (0.133%, n=1,013,283) than regular-car-reported crashes (0.104%, n=948,902). The check found 1,646,158 of 2,269,187 dated rows had a recognized type and excluded the 623,029 with none; 324,527 both-type rows are counted in each group, while missing/unknown/default entries in vehicle_type_code1-5 (37,246; 545,874; 2,114,667; 2,233,541; 2,259,294) are ignored slot-by-slot if another slot identifies a target. We excluded 7,499 eligible rows lacking a killed-person count, including 7,474 of 31,893 eligible crashes in partial 2026; 2012 and 2026 are partial years and retained, and missing vehicle attribution and travel exposure mean this is not intrinsic vehicle danger."
+    },
+    {
+      "id": 3,
+      "metric": "Mean reported people injured per eligible crash (sum of number_of_persons_injured divided by eligible crash rows).",
+      "denominator": "For each group, crash rows with that vehicle type reported and a nonmissing number_of_persons_injured; crashes reporting both types are in both group denominators.",
+      "grouping": "Two presence-based crash groups: SUV-reported and regular-car-reported; a crash reporting both types is counted once in each group.",
+      "chart_type": "Two-category bar chart",
+      "reason": "Average injured people per crash captures the size of the reported injury burden, not only whether any injury occurred.",
+      "probability": 0.35,
+      "answer": "SUV-reported crashes averaged 0.337 injured people per crash versus 0.368 for regular-car-reported crashes, a difference of about 0.030 injured people per crash.",
+      "interpretation": "This compares NYC police-reported crashes dated 2012-07-01 through 2026-06-11: SUV-reported means one of the five vehicle codes contains SUV or SPORT UTILITY or equals SUBN, while regular-car-reported means a code contains SEDAN, COUPE, or HATCHBACK or equals 2 DR, 2DR, 4 DR, or 4DR; crashes reporting both types appear in both groups. The metric is the sum of reported injured people divided by crash rows with a nonmissing injury count, and the chart shows a lower mean for SUV-reported crashes (0.337, n=1,016,490) than regular-car-reported crashes (0.368, n=954,180). The check found 1,646,158 of 2,269,187 dated rows had a recognized type and excluded the 623,029 with none; 324,527 both-type rows are counted in each group, while missing/unknown/default entries in vehicle_type_code1-5 (37,246; 545,874; 2,114,667; 2,233,541; 2,259,294) are ignored slot-by-slot if another slot identifies a target. Fourteen eligible rows lacked an injured-person count and were excluded; 2012 and 2026 are partial years, both retained, and absent vehicle-specific attribution and travel exposure mean this compares crash-level injury burden rather than inherent vehicle risk."
+    }
+  ]
+}

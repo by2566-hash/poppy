@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly — the file can compare police-reported crash-record counts by borough, but has no population, travel, or vehicle-mile exposure denominator, so it cannot establish which borough is safest in terms of risk.",
+    "metric": "Number of police-reported crash rows.",
+    "denominator": "No denominator; an annual count of rows.",
+    "population": "All police-reported crashes recorded in each calendar year, including rows with missing borough, which will be displayed as Unknown borough.",
+    "filters": "Use full calendar years only; do not filter crash rows by outcome or borough.",
+    "years": "All calendar years represented in the file; determine full-year coverage from the data check and exclude partial boundary years.",
+    "grouping": "Calendar year and borough."
+  },
+  "data_check": {
+    "coverage": "2013–2025 are full calendar years. Exclude partial 2012 (July 1–December 31) and partial 2026 (January 1–June 11); there are no NULL crash dates.",
+    "population_and_group_quality": "Among full-year crash rows, 659,713 have NULL borough; there are no blank, unknown-token, or unrecognized borough values. Retain missing-borough rows as a separate Unknown borough group rather than drop them.",
+    "change_to_plan": "Set the analysis period to 2013–2025 and explicitly retain NULL borough rows as Unknown borough; this keeps them visible without attributing them to a named borough.",
+    "decision": "Exclude partial years; keep all full-year rows and show missing borough as its own group."
+  },
+  "final_plan": {
+    "answerability": "partly — this measures reported crash volume only, not safety risk; the file has no population, trip, or vehicle-mile exposure denominator.",
+    "metric": "Annual number of police-reported crash rows.",
+    "denominator": "No denominator; each plotted value is a count of crash rows in its borough-year group.",
+    "population": "All crash rows dated in full calendar years 2013–2025, with NULL borough mapped to Unknown borough.",
+    "filters": "Exclude partial calendar years 2012 and 2026. Do not exclude any full-year row by borough or injury/death value.",
+    "years": "2013–2025 inclusive.",
+    "grouping": "Calendar year and normalized borough (five named boroughs plus Unknown borough).",
+    "limitations": "Crash counts are police-reported volume, not exposure-adjusted risk; 659,713 full-year rows have no borough and are displayed as Unknown. Partial 2012 and 2026 are excluded.",
+    "largest_adjacent_year_row_count_change": "2019 to 2020: 98,568 fewer full-year crash rows (211,486 to 112,918), based on check_1.csv."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "yes: the data records persons killed in police-reported crashes, so it can compare reported crash deaths in the first six calendar months by year.",
+    "metric": "Total persons killed in police-reported motor vehicle crashes occurring January 1 through June 30, grouped by crash year.",
+    "denominator": "No denominator; a count of persons killed.",
+    "population": "Crash rows dated January 1 through June 30 in each year represented in the file; sum the reported number_of_persons_killed for rows with a usable, nonnegative value.",
+    "filters": ["crash_date falls in months 1 through 6", "number_of_persons_killed is present and nonnegative"],
+    "years": "Every year represented by crash_date in the file, restricted to January through June observations.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_decisions": null,
+    "limitations": null
+  },
+  "final_plan": {
+    "answerability": "yes for comparing reported first-half crash deaths in complete calendar years; this is a count from police-reported crash records, not a measure of individual risk.",
+    "metric": "Total persons killed in police-reported motor vehicle crashes occurring January 1 through June 30, grouped by crash year.",
+    "denominator": "No denominator; a count of persons killed.",
+    "population": "Crash rows dated January 1 through June 30 in 2013–2025 with a present, nonnegative number_of_persons_killed value; sum the reported number of persons killed.",
+    "filters": ["crash_date is in January 1–June 30", "crash year is 2013–2025", "number_of_persons_killed is present and nonnegative"],
+    "years": "2013–2025; exclude 2012 because the file starts July 1, and 2026 because the file ends June 11, before the six-month period is complete.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_decisions": {
+      "crash_date": "No missing dates or checked date sentinels were found. Keep valid dated rows; exclude 2012 for having no January–June rows (0 rows) and 2026 because the observed date span ends June 11, so it does not supply a complete first half.",
+      "number_of_persons_killed": "In 2013–2025 there are 21 missing values among 1,046,852 first-half rows (0.0020%) and no negative values. Exclude those 21 rows because their fatalities cannot be summed; retain and disclose all other valid rows.",
+      "population_change": "The file has 2,269,187 rows in represented years. In 2026, 8,877 of 36,424 first-half rows have missing fatality counts, but the year is excluded as incomplete; in 2012 there are no first-half records."
+    },
+    "limitations": "The data are police-reported crash records. The first-half comparison excludes 2012 (the file begins July 1) and 2026 (the file ends June 11); it also omits 21 first-half rows with missing fatality counts in 2013–2025 (0.0020% of 1,046,852 rows)."
+  }
+}

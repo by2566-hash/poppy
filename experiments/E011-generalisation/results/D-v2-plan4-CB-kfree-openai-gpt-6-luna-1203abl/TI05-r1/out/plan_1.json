@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the data can compare police-reported crash counts, but cannot measure risk per vehicle because vehicle-travel exposure is absent",
+    "metric": "number of police-reported crashes per calendar year",
+    "denominator": "one calendar year of observation; count of qualifying crash rows",
+    "population": "crashes in Manhattan south of an approximate 60th Street latitude boundary, using borough = Manhattan and latitude <= 40.768 degrees",
+    "filters": ["crash_date in 2024 or 2025", "borough = Manhattan", "latitude <= 40.768"],
+    "years": [2024, 2025],
+    "months": "January through December",
+    "grouping": "calendar year"
+  },
+  "data_check_and_decisions": {
+    "coverage": "Both planned years are complete in the file: 2024-01-01 through 2024-12-31 and 2025-01-01 through 2025-12-31, with all 12 months present.",
+    "row_counts": "The final geographic population contains 6,591 rows in 2024 and 6,846 in 2025. The largest neighboring-year change is an increase of 255 rows from 2024 to 2025.",
+    "quality_and_decisions": "Exclude rows without a usable geographic classification. Before borough filtering, borough is NULL for 26,085 rows in 2024 and 17,031 in 2025; these cannot be assigned to the Manhattan population from this field. Within rows labelled Manhattan, latitude is missing for 170 rows in 2024 and 59 in 2025, and latitude is the default zero for 90 and 501 respectively; exclude them. The initial upper-bound-only latitude filter would have admitted the zero coordinates, so the final plan adds latitude >= 40.70. The check also found 5,142 Manhattan rows in 2024 and 6,324 in 2025 with latitude outside the final band (the latter counts include zero-coordinate rows); exclude them as outside the approximate toll-zone band. The reported counts of zero coordinates and outside-band rows overlap.",
+    "plan_change": "Changed the initial latitude filter from latitude <= 40.768 to 40.70 <= latitude <= 40.768 after the check identified zero/default coordinates; use borough = Manhattan and this latitude band as an approximate zone proxy, not an official toll-zone boundary."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: compares reported crash counts before and after the start, but cannot establish per-vehicle crash risk or causal effect",
+    "metric": "number of police-reported crashes per calendar year",
+    "denominator": "one full calendar year of observation; count of qualifying crash rows",
+    "population": "crashes labelled Manhattan with usable latitude from 40.70 through 40.768 degrees, a proxy for Manhattan south of approximately 60th Street",
+    "filters": ["crash_date in 2024 or 2025", "borough = Manhattan", "latitude between 40.70 and 40.768 inclusive"],
+    "years": [2024, 2025],
+    "months": "January through December; both years are complete in the file",
+    "grouping": "calendar year",
+    "limitations": "No vehicle counts or vehicle-miles-traveled denominator are available, so crash risk per vehicle cannot be calculated. The borough-and-latitude band approximates rather than exactly identifies the legal toll zone and does not distinguish tolled roads from excluded roadways; rows missing usable borough or latitude are excluded. A two-year before/after comparison is descriptive and cannot attribute any change to congestion pricing."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the file can identify which ZIP has the most police-reported crash records, but it cannot establish which ZIP has the worst underlying crash risk because traffic exposure, road use, and population denominators are absent",
+    "metric": "number of police-reported crash rows",
+    "denominator": "count of crash rows assigned to each ZIP code; no exposure denominator",
+    "population": "all police-reported motor vehicle crashes in the file with a recorded crash_date, counted once per row",
+    "filters": ["all available crash years", "use ZIP code as reported; assess missing, unknown, and invalid ZIP values in the data check"],
+    "years": "all calendar years represented in crash_date, to be established in the data check",
+    "grouping": "reported ZIP code, with unusable ZIP values considered for a separate Unknown/invalid group"
+  },
+  "data_check": {
+    "file": "./out/check_1.csv",
+    "findings": "The file covers 2012-07-01 through 2026-06-11 (2012 and 2026 are partial calendar years); 0 rows have missing/unparseable crash_date. Of 2,269,187 dated rows, 691,661 have NULL ZIP and 42 have blank ZIP; there are no unknown-word, malformed, or listed default ZIP values. Thus 691,703 rows (30.5%) have unusable ZIP and 1,577,484 have a usable five-digit ZIP, spanning 235 groups.",
+    "decisions": "Exclude dated rows with missing or unusable ZIP instead of placing them in a pseudo-ZIP group; retain and disclose partial first and last calendar years. Count each remaining crash once."
+  },
+  "final_plan": {
+    "can_answer": "partly: this identifies the ZIP with the most police-reported crashes in the observed file, not the ZIP with the greatest underlying risk or crash rate, because exposure denominators are absent",
+    "metric": "count of police-reported crash rows",
+    "denominator": "count of rows, with each qualifying crash record contributing one; no traffic, population, or road-mile denominator",
+    "population": "dated police-reported motor vehicle crash records from 2012-07-01 through 2026-06-11 with a usable ZIP code, each counted once",
+    "filters": ["require a nonmissing parseable crash_date", "require a five-digit numeric ZIP other than 00000, 0, or 99999", "retain all available years including partial 2012 and 2026"],
+    "years": "2012-2026 in the file; 2012 covers July-December and 2026 covers January 1-June 11",
+    "grouping": "usable reported five-digit ZIP code",
+    "limitations": "691,703 of 2,269,187 dated rows (30.5%) are excluded for NULL or blank ZIP, so the ranking covers only the 1,577,484 rows with usable ZIP. The first and last years are partial. Counts reflect reported crash volume, not risk adjusted for traffic or population, and ZIP assignment quality is not independently validated."
+  }
+}

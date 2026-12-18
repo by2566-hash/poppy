@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "stage": "final plan",
+  "can_answer": "partly: the data can compare recorded injury-and-death burden across seasons, but it has no traffic or travel exposure denominator and therefore cannot establish per-trip or per-mile danger",
+  "metric": "Mean number of reported people injured plus reported people killed in police-reported motor vehicle crashes per complete calendar year, by meteorological season",
+  "denominator": "Number of complete calendar years represented in the file",
+  "population": "Police-reported crash rows dated in complete calendar years 2013-2025 and with both number_of_persons_injured and number_of_persons_killed reported; outcome counts reported persons injured plus reported persons killed in these crashes",
+  "filters": ["Use 2013-2025 only; omit partial years 2012 and 2026; omit rows with missing or impossible crash_date (none found); exclude any included-year crash row missing either summed outcome field"],
+  "years": "2013-2025 inclusive (13 complete calendar years); 2012 and 2026 are partial file-coverage years and are excluded",
+  "grouping": "Meteorological season from crash_date month: winter (December-February), spring (March-May), summer (June-August), fall (September-November)",
+  "data_check_meaning_and_decisions": "The file spans 2012-07-01 through 2026-06-11, so partial years 2012 and 2026 are excluded; 2,132,218 crash rows fall in the 13 complete years 2013-2025. No date values were missing, impossible, or equal to a checked default date, and the date-derived month/season was valid for all included rows. In the complete-year rows, number_of_persons_injured was missing in 18 rows and number_of_persons_killed in 36 rows; 42 distinct rows had either field missing (42/2,132,218, about 0.0020%). Exclude these 42 rows rather than treating an unknown outcome as zero, leaving 2,132,176 complete-outcome crash rows; the outcome population is therefore complete-case reported casualties, not all crashes.",
+  "limitations": "Reported injured-plus-killed totals count each reported person equally and do not measure danger per trip, mile, or time spent on NYC streets; the data has no exposure denominator. Partial endpoint years 2012 and 2026 and 42 complete-year rows with either outcome missing are excluded; police-reported data may not include every crash."
+}

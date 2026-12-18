@@ -1,0 +1,3 @@
+ANSWER:
+1. [The annual-count chart](out/option_1.png) shows road-rage-tagged crashes peaked at 1,166 in 2016 and fell to 763 in 2025, so the reported count does not show a steady increase.
+2. [The share chart](out/option_2.png) shows the tagged share among crashes with a known factor rose from 0.75% in 2013 to 1.21% in 2025, but changing factor completeness and denominator size make that rise inconclusive about whether road rage is becoming more common.

@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: crash reports can compare recorded motorist deaths per crash in the Bronx and Manhattan, but cannot measure driver-level danger or risk without driver/travel exposure data; motorist fields may include occupants other than drivers",
+    "metric": "recorded motorist deaths per reported crash",
+    "denominator": "Bronx or Manhattan reported crashes with an observed motorist death count",
+    "population": "one police-reported motor vehicle crash per row in the Bronx or Manhattan, counted once regardless of how many people or vehicles were involved",
+    "filters": ["borough is Bronx or Manhattan", "crash date belongs to a calendar year represented in the file", "motorist killed count is observed"],
+    "years": "all calendar years represented by crash_date in the file; check for and decide treatment of incomplete years",
+    "grouping": "borough (Bronx, Manhattan)"
+  },
+  "data_check": {
+    "coverage": "The file spans 2012-07-01 through 2026-06-11; 2012 and 2026 are partial by observed date bounds. The plans will use complete calendar years 2013-2025. In those years there are 542,510 Bronx/Manhattan crash rows before the outcome-observation filter: 220,044 Bronx and 322,466 Manhattan.",
+    "filters_and_groups": "Before the borough filter, 659,713 rows in 2013-2025 have NULL borough; no non-NULL empty/unknown borough labels, impossible borough values, or borough defaults were found. Those unassignable rows are excluded by the borough filter. No target-borough rows in any represented year have a missing crash_date. The selected borough grouping values are Bronx and Manhattan by construction.",
+    "outcomes": "For each borough, the motorist killed column has 0 missing rows in 2013-2025 (and 0 in every represented year). No outcome-observation rows need to be dropped.",
+    "partial_year_rows": "The target boroughs have 30,231 crash rows in partial 2012 and 9,832 in partial 2026; exclude both incomplete years rather than comparing unequal periods.",
+    "decisions": ["Exclude partial calendar years 2012 and 2026.", "Exclude rows with missing/unknown borough because they cannot be assigned to either requested borough; 659,713 such rows occur in the retained years.", "Exclude no rows for missing motorist death counts because there are none in the target boroughs in retained years.", "Keep Bronx and Manhattan as the only groups; no impossible/default borough values were found."],
+    "changed_from_initial": "The initial plan included all represented years; after the date check, restrict to complete calendar years 2013-2025."
+  },
+  "final_plan": {
+    "can_answer": "partly: compares the recorded motorist-death burden per crash in the two boroughs, but cannot establish danger or risk per driver because the data have no driver counts, travel exposure, or driver-only death classification",
+    "metric": "recorded motorist deaths per police-reported crash",
+    "denominator": "all police-reported crashes assigned to the Bronx or Manhattan in complete calendar years 2013-2025 with an observed motorist death count",
+    "population": "one police-reported motor vehicle crash per row, in Bronx or Manhattan, 2013-2025; each crash counts once, while the numerator counts all recorded motorist deaths",
+    "filters": ["crash_date in 2013-2025", "borough is Bronx or Manhattan", "motorist killed count is observed"],
+    "years": "complete calendar years 2013 through 2025 inclusive",
+    "grouping": "borough (Bronx, Manhattan)",
+    "limitations": "Deaths per crash is a crash-level burden measure, not per-driver risk: there are no driver or travel-exposure denominators, and the motorist casualty fields may include occupants other than drivers. Borough is missing on 659,713 rows during retained years and these cannot be assigned; the 2012 and 2026 partial years are excluded. Motorist death counts are not missing among selected borough-year rows."
+  }
+}

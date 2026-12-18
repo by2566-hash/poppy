@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file cannot identify rainy weather or estimate crash risk, but it can show the annual share of crash rows with a reported contributing factor of Pavement Slippery as a limited surface-condition proxy",
+    "metric": "annual share of crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equal to Pavement Slippery",
+    "denominator": "all police-reported crash rows with a nonmissing crash_date in the specified years",
+    "population": "one row per police-reported motor vehicle crash in NYC",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "2013 through 2025 inclusive",
+    "grouping": "calendar year of crash_date",
+    "proxy_definition": "a crash row qualifies if any of the five contributing_factor_vehicle fields equals Pavement Slippery, ignoring case and surrounding whitespace; missing or unknown factor entries alone do not qualify"
+  },
+  "data_check": {
+    "facts_file": "check_2.csv",
+    "findings": "There are 2,132,218 dated crash rows in 2013–2025, zero rows with a missing crash_date in the file, and observed date endpoints spanning every full calendar year. The five factor fields have substantial missing/unspecified values: 695,002; 1,844,340; 2,121,456; 2,130,140; and 2,131,639 rows respectively (out of 2,132,218 per field). Adjacent annual row counts change most from 2019 to 2020, falling by 98,568 rows.",
+    "decision": "Keep all crash rows in the denominator. A row qualifies only when one or more factor fields explicitly report Pavement Slippery; missing, blank, Unknown, or Unspecified factor entries do not qualify by themselves. This means the metric is the documented share, with extensive unreported/unspecified factor data limiting interpretation; no crash rows are excluded for these factor values."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: cannot identify rain or estimate crash risk; show only the annual documented share with a contributing factor of Pavement Slippery as a limited surface-condition proxy",
+    "metric": "annual percent of all dated crash rows with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value equal to Pavement Slippery, case-insensitively after trimming whitespace",
+    "denominator": "all police-reported crash rows with a nonmissing crash_date in each calendar year; missing/unknown factor fields remain in the denominator and are not considered a positive report",
+    "population": "all one-row-per-crash police-reported motor vehicle crashes in NYC with crash_date in 2013–2025 inclusive",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31"],
+    "years": "2013 through 2025 inclusive; observed date endpoints cover every calendar year and there are 0 missing crash_date rows in the file",
+    "grouping": "calendar year of crash_date",
+    "proxy_definition": "a crash row qualifies if any of the five contributing_factor_vehicle fields equals Pavement Slippery, ignoring case and surrounding whitespace; missing or unknown factor entries alone do not qualify",
+    "limitations": "Pavement Slippery is a reported contributing factor, not an observed rain condition, and the file has no non-crash travel exposure denominator, so this is neither a rain-specific measure nor crash risk. Among all 2,132,218 in-range rows, missing/unknown/unspecified values occur in 695,002 rows for factor 1, 1,844,340 for factor 2, 2,121,456 for factor 3, 2,130,140 for factor 4, and 2,131,639 for factor 5; these rows are retained and count as no documented positive unless another factor field explicitly matches. Annual denominator size changes most from 2019 to 2020, decreasing by 98,568 rows, so share comparisons across those years need caution."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the file can show the annual number of people injured in crashes with a recorded motorcycle vehicle type, but it cannot establish whether motorcycle crashes are a growing societal problem, identify whether those injured were motorcycle occupants, or explain why counts change.",
+    "metric": "Sum of number_of_persons_injured on distinct crash rows involving at least one recorded motorcycle.",
+    "denominator": "No rate denominator; annual total of reported injured people on qualifying crash rows.",
+    "population": "NYC police-reported motor vehicle crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 recorded as MOTORCYCLE after trimming whitespace and uppercasing.",
+    "filters": [
+      "Use every year represented by crash_date in the file.",
+      "A crash qualifies if any of vehicle_type_code1 through vehicle_type_code5 equals MOTORCYCLE after trimming whitespace and uppercasing; other vehicle codes and rows with no recorded motorcycle code do not qualify.",
+      "Exclude rows with missing number_of_persons_injured from the injury total."
+    ],
+    "years": "All calendar years represented in crash_date; check whether the first and last years are partial.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "facts": "See check_2.csv. The file spans 2012-07-01 to 2026-06-11, with 0 missing crash dates; 2012 and 2026 are partial boundary years. Before the motorcycle filter, vehicle_type_code1 through vehicle_type_code5 have 37,059, 544,847, 2,114,649, 2,233,538, and 2,259,293 rows, respectively, with NULL, blank, or common unknown/default markers; no empty strings were found. The counts overlap and do not identify unique crashes with unknown type. Within the recorded-motorcycle population, number_of_persons_injured is missing on 0 rows overall and in every year. No controlled vocabulary is provided to identify other impossible vehicle code strings.",
+    "meaning_and_decisions": "No rows are lost to missing crash dates or missing injury totals within the recorded-motorcycle population. Keep all qualifying crash rows in the average and disclose that the numerator counts all injured people in the crash, not just motorcycle riders. Rows without any exact motorcycle code cannot be confirmed as motorcycle-involved; retain the exact-code rule and disclose the unclassified population instead of assigning it to motorcycles. Exclude partial 2012 and 2026 so the comparison uses complete calendar years 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "partly: the file can show the annual average number of people injured across all participants in police-reported crashes with a recorded motorcycle vehicle type, but cannot establish injury risk per trip or whether the injured people were motorcycle riders.",
+    "metric": "Total number_of_persons_injured divided by the number of qualifying crash rows, yielding average injured people per recorded-motorcycle crash per complete calendar year.",
+    "denominator": "Count of qualifying crash rows in that year (one row per reported crash); include crashes with zero reported injuries.",
+    "population": "NYC police-reported motor vehicle crashes dated 2013-2025 with at least one of vehicle_type_code1 through vehicle_type_code5 equal to MOTORCYCLE after trimming whitespace and uppercasing; number_of_persons_injured is nonmissing.",
+    "filters": [
+      "Keep complete calendar years 2013 through 2025; exclude partial 2012 and 2026.",
+      "A crash qualifies if any of the five vehicle type fields is MOTORCYCLE after trimming whitespace and uppercasing. Rows without a recorded motorcycle code in any field are not counted as motorcycle crashes; other vehicle codes are not treated as motorcycles.",
+      "Include all qualifying crashes, including zero-injury crashes; use the reported injury count only when nonmissing."
+    ],
+    "years": "2013-2025 inclusive, complete calendar years only.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "This describes average injuries among all crash participants per recorded-motorcycle crash, not injuries specifically to motorcycle riders or risk per mile/trip. The denominator is a count of police-reported crashes, and motorcycle status requires an exact recorded MOTORCYCLE code in one of five vehicle slots. No qualifying crash had a missing injury count. The file begins partway through 2012 and ends on 2026-06-11, so those partial boundary years are excluded."
+  }
+}

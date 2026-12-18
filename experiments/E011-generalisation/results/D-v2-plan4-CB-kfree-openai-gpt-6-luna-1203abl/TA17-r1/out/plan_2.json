@@ -1,0 +1,16 @@
+{
+  "id": 2,
+  "status": "final",
+  "answerability": "partly: this can compare the share of reported crashes involving at least one person injured or killed on a defined year-end holiday period versus other dates, but cannot establish risk per trip or distance traveled.",
+  "metric": "share of reported crashes involving at least one person injured or killed",
+  "denominator": "crashes with nonmissing counts for both number_of_persons_injured and number_of_persons_killed in each period and complete calendar year",
+  "population": "police-reported crashes with valid crash_date values in complete calendar years 2013–2025 and known injury and death counts",
+  "filters": ["exclude years not covered from January 1 through December 31", "exclude rows missing either person injury or person death count", "year-end holiday dates are December 24–31 and January 1 within each calendar year; all other dates are non-holiday"],
+  "years": "2013–2025 inclusive",
+  "grouping": ["calendar year", "year-end holiday dates versus other dates"],
+  "data_check": {
+    "facts": "The file's valid dates range from 2012-07-01 to 2026-06-11; years 2013–2025 have Jan 1–Dec 31 date coverage, while 2012 and 2026 are partial. There are 0 NULL crash dates, 0 checked default sentinel dates, and 0 impossible dates (the source column is DATE typed). The eligible complete-year population is 2,132,218 crashes; 18 lack number_of_persons_injured, 36 lack number_of_persons_killed, and 42 lack either count (about 0.002% of eligible rows).",
+    "decision": "Exclude rows from partial years 2012 and 2026. Exclude the 42 complete-year rows missing either outcome count because casualty involvement cannot be classified; retain all other eligible rows."
+  },
+  "limitations": "This is the crash-level share involving casualties, not risk per trip or distance, and it does not distinguish casualty number or severity beyond at least one person injured or killed. Holiday dates are operationally defined as Dec 24–31 and Jan 1, not identified from an official holiday calendar."
+}

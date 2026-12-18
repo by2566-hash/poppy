@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Mean number of serious crashes per calendar day in each day-type group; serious means number_of_persons_injured > 0 or number_of_persons_killed > 0 in a crash.",
+      "denominator": "Calendar days in the day-type group across 2013-2025: Saturdays and Sundays for weekend, Mondays through Fridays for weekday.",
+      "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday-Friday), based on crash_date.",
+      "chart_type": "Bar chart",
+      "reason": "A calendar-day rate compares weekend and weekday serious-crash frequency while accounting for weekends having fewer days per week.",
+      "probability": 0.5,
+      "answer": "In 2013-2025, weekdays averaged 114.12 serious reported crashes per calendar day versus 102.27 on weekends, so weekends did not have the higher calendar-day count.",
+      "interpretation": "This framing answers whether a typical weekend calendar day has more serious police-reported NYC crashes than a typical weekday: it shows 102.27 per weekend day versus 114.12 per weekday day during 2013-2025. It defines serious as a crash with at least one person injured or killed, counts each dated reported crash with both person injury/death fields present once, and divides by all Saturdays/Sundays or Monday-Friday dates in those years; this accounts for the different number of weekend and weekday days but does not answer whether an individual reported crash is more likely to be serious or adjust for traffic exposure. The check found 0 missing crash dates and 0 occurrences of the three tested default dates; it excluded partial 2012 (100,545 rows) and 2026 (36,424 rows), and excluded 42 of 2,132,218 rows in 2013-2025 (about 0.002%) because at least one seriousness field was missing, leaving 2,132,176 classifiable crashes."
+    },
+    {
+      "id": 2,
+      "metric": "Serious-crash share among eligible police-reported crashes in each day-type group; serious means number_of_persons_injured > 0 or number_of_persons_killed > 0 in a crash.",
+      "denominator": "All eligible police-reported crashes in the same day-type group across 2013-2025.",
+      "grouping": "Weekend (Saturday or Sunday) versus weekday (Monday-Friday), based on crash_date.",
+      "chart_type": "Bar chart",
+      "reason": "A within-group share compares how often reported crashes meet the serious definition, separate from the total number of crashes on each type of day.",
+      "probability": 0.5,
+      "answer": "In 2013-2025, 25.40% of eligible weekend crashes were serious versus 24.40% of weekday crashes, so the serious-crash share was about 1.00 percentage point higher on weekends.",
+      "interpretation": "This framing answers whether a reported crash is more likely to be serious on weekends by comparing within-group shares: 25.40% of eligible weekend crashes and 24.40% of eligible weekday crashes in 2013-2025 met the definition. It defines serious as a crash with at least one person injured or killed, counts each police-reported NYC crash with both person injury/death fields present once, and divides serious crashes by all such crashes in the same group, with weekend meaning Saturday/Sunday and weekday meaning Monday-Friday; this comparison does not measure exposure-adjusted risk or how many serious crashes occur per day. The check found 0 missing crash dates and 0 occurrences of the three tested default dates; it excluded partial 2012 (100,545 rows) and 2026 (36,424 rows), and excluded 42 of 2,132,218 rows in 2013-2025 (about 0.002%) because at least one seriousness field was missing, leaving 2,132,176 classifiable crashes."
+    }
+  ]
+}

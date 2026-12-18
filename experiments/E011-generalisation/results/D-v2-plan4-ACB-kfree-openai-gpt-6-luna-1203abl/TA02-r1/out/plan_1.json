@@ -1,0 +1,22 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "partly: can compare the frequency of reported injury-or-fatality crashes per calendar day, but cannot compare risk per trip or vehicle-mile or establish clinical serious-injury severity",
+  "metric": "eligible police-reported crashes with at least one person injured or killed per calendar day",
+  "denominator": "number of calendar weekdays or weekend dates in each year's observed date interval, inclusive of the first and last crash_date",
+  "population": "police-reported crash rows dated 2012-01-01 through 2025-12-31 with nonmissing date and known, nonnegative person-injured and person-killed counts",
+  "filters": [
+    "include only years 2012-2025; exclude all 2026 rows because 2026 is partial and has substantial missing killed-person counts",
+    "exclude rows with missing crash_date",
+    "exclude rows with missing or negative number_of_persons_injured or number_of_persons_killed so injury-or-fatality status is classifiable",
+    "classify a row as an injury-or-fatality crash if either person count is greater than zero"
+  ],
+  "years": "2012-2025; 2012 uses 2012-07-01 through 2012-12-31, and 2013-2025 use their full calendar years",
+  "grouping": "year and day type, with Saturday/Sunday as weekend and Monday-Friday as weekday",
+  "data_check_and_decisions": {
+    "initial_plan_change": "Narrowed the years to 2012-2025: exclude all 36,424 records in partial 2026, where 8,877 (24.37%) have missing number_of_persons_killed; retain 2012 but use only its observed July-December date span.",
+    "outcome_missingness": "Across 2012-2025, 42 of 2,232,763 valid-date rows (0.0019%) have one or both person counts missing; column-specific missing counts are 18 for number_of_persons_injured and 36 for number_of_persons_killed. No negative counts and no missing crash dates were found.",
+    "decisions": "Exclude 2026 entirely; exclude the 42 rows with unknown injury-or-fatality status; retain all other rows. Every calendar date in the retained date intervals has at least one crash row, although source completeness cannot be independently verified from this file."
+  },
+  "limitations": "This is a reported injury-or-fatality crash frequency per calendar date, not a risk per trip, vehicle-mile, or traffic exposure; person counts do not identify a clinical serious-injury level. 2012 covers July-December only, 2026 is omitted as partial and highly incomplete for deaths, and 42 otherwise in-scope rows are excluded for missing person counts. The file cannot verify reporting completeness."
+}

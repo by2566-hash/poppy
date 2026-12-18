@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer_question": "partly: crash data can show which recorded borough has the most police-reported crashes in 2013–2025, but it cannot establish which borough has the highest crash rate per resident because no borough population denominator is supplied",
+  "metric": "number of police-reported crash rows in 2013–2025 by recorded borough",
+  "denominator": "none; raw crash-row count",
+  "population": "all crash rows with crash_date in calendar years 2013 through 2025 inclusive; each row represents one police-reported crash",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+  "years": "2013–2025 inclusive",
+  "grouping": "recorded borough, with the five recognized NYC borough names kept separately and missing/unrecognized values grouped as Borough not recorded / other",
+  "chart_type": "horizontal bar chart of period crash counts by borough",
+  "data_check_and_decisions": {
+    "period_coverage": "There are 2,132,218 dated crash rows in 2013–2025, with rows in every year and observed dates from January 1 through December 31 in each year; no partial years are indicated by the observed endpoints.",
+    "filter_column_check": "The file has 0 NULL crash_date rows, which cannot be assigned to the requested years and are excluded by the period filter.",
+    "group_column_check": "Among in-period rows, borough is NULL for 659,713 (30.9%); 0 rows have empty/whitespace, unknown/default-label, or unrecognized borough values. Keep all NULL borough rows and show them as Borough not recorded / other; do not assign them to any borough.",
+    "population_decision": "Count all in-period crash rows; no borough or year rows are dropped. No resident-population field or other resident denominator exists in the supplied data, so do not calculate or claim a per-resident rate."
+  },
+  "limitations": "This chart compares police-reported crash counts by the borough recorded in the file, not crashes per resident. Borough is absent for 659,713 in-period rows (30.9%), shown separately, and the supplied data has no borough resident-population denominators."
+}

@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of police-reported crashes with at least one death and at least one vehicle_type_code1-5 containing the literal word TRUCK (case-insensitive).",
+      "denominator": "No denominator; this is a count of crashes, not a rate.",
+      "grouping": "Calendar year of crash_date, 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "A direct interpretation of ‘more deadly crashes’ is the annual number of crashes that involved a vehicle labeled as a truck and had at least one death.",
+      "probability": 0.45,
+      "answer": "This data answers only partly: fatal crashes involving a vehicle-type label containing TRUCK numbered 5 in 2013, reached 48 in 2024, and numbered 26 in 2025.",
+      "interpretation": "This framing answers the observable part of the question with the annual count of NYC police-reported crashes in 2013-2025 where any of five vehicle-type fields contains the literal substring TRUCK, case-insensitively, and number_of_persons_killed is at least 1; the chart records 5 in 2013, 48 in 2024, and 26 in 2025. An absolute count is defensible if ‘more deadly crashes’ means more fatal crash events, but it does not establish that a truck caused the crash or normalize by truck travel or crash exposure. The data check found 2012 covered July-December and 2026 January-June, so those partial years are excluded; before the truck filter, NULL/blank/unknown-style vehicle codes appeared in 33,275, 510,611, 1,986,478, 2,098,498, and 2,122,844 rows for code slots 1-5, respectively, so a positive TRUCK label is retained despite another missing slot, while records with no positive label are not classified as truck-involved. Three of 181,516 truck-labeled crashes in 2013-2025 lacked number_of_persons_killed and are excluded because fatality status cannot be determined."
+    },
+    {
+      "id": 2,
+      "metric": "Annual sum of number_of_persons_killed in crashes with at least one vehicle_type_code1-5 containing the literal word TRUCK (case-insensitive).",
+      "denominator": "No denominator; this is a count of reported deaths, not a rate.",
+      "grouping": "Calendar year of crash_date, 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "Counting all recorded deaths in truck-labeled crashes captures fatality burden even when a crash has multiple people killed.",
+      "probability": 0.25,
+      "answer": "This data answers only partly: persons killed in crashes with a vehicle-type label containing TRUCK numbered 5 in 2013, reached 52 in 2024, and numbered 26 in 2025.",
+      "interpretation": "This framing answers the observable part of the question as an annual sum of number_of_persons_killed across NYC police-reported crashes in 2013-2025 with at least one of the five vehicle-type fields containing the literal substring TRUCK, case-insensitively; the chart records 5 deaths in 2013, 52 in 2024, and 26 in 2025. Summed deaths are defensible as a measure of fatality burden because a crash with several deaths contributes each recorded death, but the data does not attribute those deaths to the truck or adjust for exposure. The data check found 2012 covered July-December and 2026 January-June, so those partial years are excluded; NULL/blank/unknown-style vehicle codes before the truck filter appeared in 33,275, 510,611, 1,986,478, 2,098,498, and 2,122,844 rows for slots 1-5, respectively, so any positive TRUCK label is kept despite another missing slot and rows without a positive label are not counted as truck-involved. Three of 181,516 truck-labeled crashes in 2013-2025 had missing number_of_persons_killed and are excluded because their death totals cannot be summed."
+    },
+    {
+      "id": 3,
+      "metric": "Annual percentage of crashes with at least one literal TRUCK label that had at least one death: crashes with number_of_persons_killed at least 1 divided by truck-labeled crashes with a nonmissing number_of_persons_killed value.",
+      "denominator": "All police-reported crashes in 2013-2025 with at least one vehicle_type_code1-5 containing the literal word TRUCK (case-insensitive) and a nonmissing number_of_persons_killed value.",
+      "grouping": "Calendar year of crash_date, 2013-2025.",
+      "chart_type": "Line chart",
+      "reason": "A fatal-crash share compares fatal events with the yearly volume of truck-labeled crashes, offering a severity framing rather than a raw count.",
+      "probability": 0.3,
+      "answer": "This data answers only partly: fatal crashes were 0.08% of truck-labeled crashes in 2013, 0.52% in 2024, and 0.29% in 2025.",
+      "interpretation": "This framing answers the severity-share part of the question: for each 2013-2025 calendar year it divides truck-labeled crashes with number_of_persons_killed at least 1 by all such crashes with a nonmissing persons-killed value, where truck-labeled means a literal TRUCK substring in any of the five vehicle-type fields; the chart shows 0.08% in 2013, 0.52% in 2024, and 0.29% in 2025. This denominator is defensible because it accounts for the volume of truck-labeled crashes in each year, but it is not a risk per mile, trip, or truck and does not show that trucks caused the deaths. The data check found partial boundary years 2012 (July-December) and 2026 (January-June), which are excluded; before filtering, NULL/blank/unknown-style codes appeared in 33,275, 510,611, 1,986,478, 2,098,498, and 2,122,844 rows for vehicle slots 1-5, respectively, so records with any positive TRUCK label remain eligible despite another missing slot and records without a positive label are not classified as truck-involved. Three of 181,516 otherwise truck-labeled crashes in 2013-2025 had missing number_of_persons_killed and are excluded from both numerator and denominator."
+    }
+  ]
+}

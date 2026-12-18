@@ -1,0 +1,7 @@
+I’ll use crash-level severity as a proxy for “danger,” comparing records whose first coded vehicle is an SUV versus a sedan/passenger car. The dataset cannot establish vehicle-specific risk per mile or per vehicle, or identify which vehicle caused a recorded injury; I’ll make that limitation explicit and check vehicle-code coverage before settling the final group definitions.
+The check found the file’s edge years are partial, and vehicle-type text is noisy. I’ve narrowed the final period to complete years (2013–2025), made the two code-based groups explicit, and will exclude unmatched/unknown vehicle codes plus the 25 comparison-group records with missing injury or death counts. The results will describe crash-level severity associated with the first coded vehicle, not isolate that vehicle’s causal contribution.
+ANSWER:
+- For complete years 2013–2025, SUV-first-coded crash records had a slightly higher injury-or-death share than sedan/passenger-car-first-coded records in 2025: 41.26% versus 40.42%.
+- In 2025, the SUV-first-code group recorded 57.22 injured-plus-killed people per 100 eligible crashes, compared with 55.24 for the regular-car group.
+
+These are crash-level comparisons, not measures of vehicle-specific danger or causation. Charts, plotted values, checks, plans, and `options.json` are saved in `./out`.

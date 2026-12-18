@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file cannot identify rainy weather or estimate crash risk, but it can show annual counts of police-reported NYC crashes as background context",
+    "metric": "Number of police-reported crash rows per calendar year",
+    "denominator": "No rate denominator; each plotted value is a count of crash rows",
+    "population": "All police-reported motor vehicle crash rows in NYC with crash_date in 2013–2025 inclusive",
+    "filters": ["crash_date falls in 2013–2025"],
+    "years": "Calendar years 2013 through 2025 inclusive",
+    "grouping": "Calendar year derived from crash_date",
+    "columns_checked": ["crash_date"]
+  },
+  "data_check_interpretation": {
+    "facts": "The file has 0 rows with NULL crash_date and 0 sentinel dates (the checked sentinels are 0001-01-01, 1900-01-01, and 1970-01-01). There are 2,132,218 rows dated within 2013–2025. Each of the 13 years has rows whose observed minimum and maximum dates span January 1 through December 31; this checks date bounds, not completeness of reporting.",
+    "rows_dropped_or_counted_differently": "No in-period rows are removed for missing or sentinel dates. Rows outside 2013–2025 are outside the planned population. Annual row counts vary, with the largest neighboring-year change a decrease of 98,568 from 2019 (211,486) to 2020 (112,918).",
+    "decision": "Keep all rows with a non-null crash_date in 2013–2025 and disclose that the measure is crash volume, not weather-specific risk; retain annual counts as counts without normalizing them."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: this cannot establish whether rain raises crash risk because it has no weather conditions or exposure denominator; it shows annual volume of reported crashes as context",
+    "metric": "Number of police-reported crash rows per calendar year",
+    "denominator": "No rate denominator; each plotted value is a count of crash rows",
+    "population": "All police-reported motor vehicle crash rows in NYC with a non-null crash_date in 2013–2025 inclusive",
+    "filters": ["crash_date falls in 2013–2025"],
+    "years": "Calendar years 2013 through 2025 inclusive",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "Crash counts contain no rainy/dry classification and no measure of travel or other exposure, so they cannot estimate rain-associated risk. Observed date bounds span each full calendar year, but that does not prove the source is complete. The recorded annual volume has a particularly large drop between 2019 and 2020."
+  }
+}

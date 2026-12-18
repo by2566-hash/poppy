@@ -1,0 +1,4 @@
+The file supports a matched 7-day-before/7-day-after comparison for 2012–2025. The 2012 calendar year is partial but fully covers the November window; 2026 is partial before the window and will be excluded. I’m using both an overall per-day comparison and a day-by-day relative-time view, with the limits of observational crash data stated explicitly.
+ANSWER:
+The matched-window chart ([out/option_1.png](out/option_1.png)) shows a small decline, from 469.4 reported crashes per day in the seven days before fallback to 462.6 per day starting on fallback Sunday, across 2012–2025.
+The relative-day chart ([out/option_2.png](out/option_2.png)) shows no steady post-fallback rise: the daily mean dips to 366.1 on fallback Sunday, then rebounds to 487.2 the next day.

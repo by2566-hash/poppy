@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of police-reported NYC crashes listing Alcohol Involvement in any of the five contributing-factor fields, 2013–2025",
+      "denominator": "One crash row (one collision_id) per reported crash; an annual count, not a rate",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst may choose counts to answer whether the absolute number of crashes with alcohol explicitly reported as a contributing factor went down.",
+      "probability": 0.4,
+      "answer": "Reported alcohol-contributing crashes did not decline from 2013 to 2025 (1,593 to 1,705), although the series peaked at 2,769 in 2016.",
+      "interpretation": "The data answer only whether the number of NYC police-reported crashes with alcohol explicitly recorded as a contributing factor fell: the chart shows 1,593 such rows in 2013 and 1,705 in 2025, after a 2016 peak of 2,769, so there is no net decline across the included endpoints. This framing counts one crash row once when any of the five contributing_factor_vehicle fields, after trimming and case normalization, exactly equals ‘Alcohol Involvement,’ with calendar year of crash_date as the grouping and complete calendar years 2013–2025 as the period; it is a defensible direct count of reported crashes but does not measure all actual alcohol-involved crashes. The plan excludes the 100,545 rows from partial 2012 and 36,424 from partial 2026, with 0 rows lacking crash_date, while retaining blank, NULL, and ‘Unspecified’ factor rows in the population but counting them as positive only if another field explicitly reports alcohol; for 2013–2025, factor 1 is missing/unknown in 695,002 rows (32.60%) and factor 1 contains ‘Unspecified’ in 687,036 rows, with missing/unknown rates in factor fields 2–5 of 86.50%, 99.50%, 99.90%, and 99.97%, respectively. Total crash rows fell by 98,568 between neighboring years 2019 (211,486) and 2020 (112,918), so across those years a rise or fall in the count can reflect a change in the crash-row denominator rather than the alcohol-report outcome and should be compared with caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of police-reported NYC crashes listing Alcohol Involvement in any of the five contributing-factor fields, 2013–2025",
+      "denominator": "All police-reported crash rows in the same calendar year; numerator is rows with Alcohol Involvement explicitly listed",
+      "grouping": "Calendar year of crash_date, 2013–2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may choose a share to compare alcohol reports relative to the changing volume of all police-reported crashes.",
+      "probability": 0.6,
+      "answer": "The share of reported crashes listing alcohol rose from 0.78% in 2013 to 1.99% in 2025, with a 2.03% peak in 2024.",
+      "interpretation": "The data cannot establish whether actual alcohol-involved crashes decreased, but the share of all police-reported crash rows listing Alcohol Involvement rose from 0.78% in 2013 to 1.99% in 2025, peaking at 2.03% in 2024. This measure is the annual percentage with one row per crash in the numerator if any of the five factor fields, after trimming and case normalization, exactly matches ‘Alcohol Involvement,’ divided by all police-reported crash rows that year and grouped by crash_date calendar year over full years 2013–2025; it answers whether the reported alcohol share decreased, not all true involvement. The plan excludes 100,545 rows in partial 2012 and 36,424 in partial 2026, with 0 rows lacking crash_date, keeps blank, NULL, and ‘Unspecified’ fields in the denominator without treating them as positive, and the final-year check found factor 1 missing/unknown for 695,002 rows (32.60%; 687,036 ‘Unspecified’) and missing/unknown rates of 86.50%–99.97% in factor fields 2–5. The overall crash-row denominator dropped by 98,568 from 211,486 in 2019 to 112,918 in 2020, so a rise or fall in the share across those years can come from denominator change rather than changes in the count of alcohol reports and should be compared with caution."
+    }
+  ]
+}

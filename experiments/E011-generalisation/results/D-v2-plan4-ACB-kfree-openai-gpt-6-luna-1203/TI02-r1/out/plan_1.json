@@ -1,0 +1,21 @@
+{
+  "status": "final",
+  "can_answer_question": "partly: the file can compare counts of police-reported crash records by borough, but it has no resident-population denominator and cannot establish crashes per resident or which borough has the highest rate per resident.",
+  "metric": "Number of police-reported crash records in each borough over 2013–2025 inclusive.",
+  "denominator": "No denominator; this is a cumulative row count, not a population rate.",
+  "population": "One row per police-reported motor vehicle crash in New York City, restricted to crash dates in 2013–2025 inclusive; include rows with missing or unrecognized borough as an Unassigned/other group.",
+  "filters": ["crash_date year from 2013 through 2025 inclusive; no borough or outcome filter"],
+  "years": "2013–2025 inclusive",
+  "grouping": "Borough, preserving missing, blank, unknown, or impossible borough values as Unassigned/other rather than dropping their crash records.",
+  "data_check": {
+    "population_rows": 2132218,
+    "crash_date_null_rows_in_file": 0,
+    "rows_outside_2013_2025": 136969,
+    "borough_null_rows": 659713,
+    "borough_null_share": "30.940223%",
+    "borough_blank_unknown_or_unrecognized_rows": 0,
+    "year_coverage": "All included years 2013–2025 have observed dates from January 1 through December 31; no included year is partial by observed date range."
+  },
+  "decisions_after_data_check": "Exclude rows outside 2013–2025 because the plan is restricted to those calendar years. No rows have a NULL crash_date. Keep all 659,713 rows with NULL borough (30.940223% of the period population) in a separate Unassigned/other group so crash records are not silently discarded; there are no blank, unknown-marker, or other unrecognized borough values.",
+  "limitations": "This file contains no borough resident-population denominators, so it cannot answer which borough had the highest crashes-per-resident rate. The cumulative counts describe police-reported crash records, not individual risk; 30.940223% of period records lack a borough and remain visible as Unassigned/other. Observed dates span all calendar days in every included year, although full date coverage alone does not establish completeness of reporting."
+}

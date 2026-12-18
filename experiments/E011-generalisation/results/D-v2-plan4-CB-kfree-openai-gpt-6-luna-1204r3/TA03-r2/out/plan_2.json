@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: show the annual share of reported crashes where Unsafe Speed is recorded, not speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual percent of all crash rows with Unsafe Speed in any of the five contributing_factor_vehicle fields",
+    "denominator": "All police-reported crash rows in the same year, including rows with blank, unknown or Unspecified factor fields",
+    "population": "Police-reported motor vehicle crashes dated 2013 or later",
+    "filters": ["crash_date year >= 2013"],
+    "years": "2013 through latest year present; inspect partial boundary years",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "facts": "There are 2,168,642 crash rows dated 2013 or later and no missing crash_date values. Years 2013-2025 each span Jan 1-Dec 31 and show all 365/366 distinct calendar dates; 2026 has 36,424 rows only from Jan 1 to Jun 11 (162 of 365 dates), so it is partial. In final years 2013-2025 there are 2,132,218 rows. Missing/unknown and Unspecified counts by factor field 1-5 in those years are respectively 7,966/687,036; 349,166/1,495,174; 1,977,334/144,122; 2,096,656/33,484; and 2,122,441/9,198. Numeric-only impossible value counts are 111, 27, 4, 0 and 0. In 695,099 rows (32.6% of the final population), all five factor fields are unusable (missing, unknown, Unspecified or numeric-only); this was 119,377 rows in 2013 and 22,619 in 2025. The largest neighboring-year population change is a decrease of 98,568 rows from 2019 to 2020.",
+    "effect_and_decisions": "Exclude 2026 because its partial coverage makes its annual share incomparable to complete years; use 2013-2025. Keep missing, Unspecified, numeric-only and otherwise unusable factor rows in the denominator and count them as not having a recorded Unsafe Speed label in the numerator, rather than claiming they were not speeding. The share of usable factor data rises markedly over the period, so the 2013-2016 jump in recorded labels may reflect changes in label coverage; this dataset cannot distinguish that from changes in crashes. No crash rows are otherwise filtered out. The denominator changes markedly between 2019 and 2020, so compare shares with that row-volume change in mind."
+  },
+  "final_plan": {
+    "can_answer": "partly: share of police-reported crash records with an Unsafe Speed label, but not speeding prevalence, causal responsibility, or all speeding events on NYC roads",
+    "metric": "Annual percentage of eligible crash rows with a case-insensitive, trimmed exact label Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "All crash rows with crash_date in that calendar year, including those with missing, unknown, Unspecified or otherwise unusable factor labels",
+    "population": "All police-reported motor vehicle crash rows with crash_date from 2013-01-01 through 2025-12-31; a crash is in the numerator at most once",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This is the share of crash records with a reported Unsafe Speed contributing-factor label, not the share of road users speeding or a causal measure. In 695,099 (32.6%) of the 2,132,218 rows dated 2013-2025, all five factor fields are unusable (missing, unknown, Unspecified or numeric-only); these rows remain in the denominator and cannot contribute a recorded Unsafe Speed label. In final years, missing/unknown counts for fields 1-5 are 7,966, 349,166, 1,977,334, 2,096,656 and 2,122,441; Unspecified counts are 687,036, 1,495,174, 144,122, 33,484 and 9,198. No-usable-factor rows fell from 119,377 in 2013 to 22,619 in 2025, so improved factor-label coverage could partly explain the rise in recorded labels; the data cannot separate coverage change from underlying change. Exclude 2026 because data end June 11, 2026. The denominator falls by 98,568 crash rows from 2019 to 2020, potentially influencing cross-year share comparisons."
+  }
+}

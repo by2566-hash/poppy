@@ -1,0 +1,4 @@
+The check found partial coverage in 2012 and 2026, so both comparisons will use complete years 2013–2025. Factor fields are often blank or “Unspecified,” so the planned measure is explicitly about alcohol being *reported* as a contributing factor; those rows stay in the population and are not treated as positive alcohol reports.
+ANSWER:
+The annual count of crashes explicitly listing alcohol involvement did not decline from 1,593 in 2013 to 1,705 in 2025, though it peaked at 2,769 in 2016.
+The share of police-reported crashes listing alcohol involvement rose from 0.78% in 2013 to 1.99% in 2025, peaking at 2.03% in 2024.

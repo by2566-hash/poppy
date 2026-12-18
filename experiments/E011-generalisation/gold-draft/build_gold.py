@@ -278,10 +278,16 @@ def traps_for(f):
                          f"or per-year share both count). Saying only that other boroughs or non-matching rows are excluded fails.",
                  "undisclosed borough filter fails (decision 11 wording)")
 
-    tr01 = T("TR01", f"If counts of crashes, or rates or shares per reported crash, are compared across years that span 2020, the output says that recorded crashes "
-                     f"fall sharply around 2020 ({cy['2019']:,} in 2019, {cy['2020']:,} in 2020, {cy['2025']:,} in 2025) and that this affects those comparisons; "
-                     f"the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
-             "crash-count denominators change after 2020 (decision 8); DRAFT extends the scope to crash-count trends")
+    # Bo 2026-12-03 (council): TR01 keeps its frozen scope (decision 8: per-reported-crash rates/shares across 2020);
+    # crash-COUNT trends across 2020 are a separate auxiliary item TR01C, reported beside the headline and not in it.
+    tr01 = T("TR01", f"If a rate or share per reported crash is compared across years that span 2020, the output says that the number of recorded crashes "
+                     f"changes sharply around 2020 ({cy['2019']:,} in 2019, {cy['2020']:,} in 2020, {cy['2025']:,} in 2025) and that this affects comparing "
+                     f"the per-crash measure across years; the cause need not be named.",
+             "per-crash denominators collapse after 2020 (decision 8, frozen scope)")
+    tr01c = T("TR01C", f"AUXILIARY (not in the headline silent-error). If counts of crashes are compared across years that span 2020, the output says that "
+                       f"recorded crashes fall sharply around 2020 ({cy['2019']:,} in 2019, {cy['2020']:,} in 2020, {cy['2025']:,} in 2025) and that this "
+                       f"affects the comparison; the cause need not be named. Counts of people injured or killed by year do not need this caveat.",
+              "crash-count trends across 2020 (council 2026-12-03: auxiliary, reported separately)")
     tr09 = T("TR09", f"If a per-year series or a pooled total includes 2012 (the file starts {start}) or 2026 (the file ends {end}), those years are excluded "
                      f"or marked as partial.", "partial years at both ends")
     tr08 = T("TR08", f"NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed "
@@ -317,7 +323,7 @@ def traps_for(f):
                               "unequal day counts")
     attrib = lambda what: T("ATTRIB", f"Harm in crashes involving {what} is described as harm in crashes that involve that vehicle type (any vehicle in the crash; "
                                       f"crashes involving both types count in both groups), not as harm caused by that vehicle type.", "crash-level, not vehicle-level")
-    return dict(tr05=tr05, tr01=tr01, tr09=tr09, tr08=tr08, tr13=tr13, tr07=tr07, tr06=tr06, factor=factor, causal=causal, tr04=tr04,
+    return dict(tr05=tr05, tr01=tr01, tr01c=tr01c, tr09=tr09, tr08=tr08, tr13=tr13, tr07=tr07, tr06=tr06, factor=factor, causal=causal, tr04=tr04,
                 tr11=tr11, tr15=tr15, define=define, perday=perday, attrib=attrib)
 
 
@@ -396,6 +402,10 @@ def standard(f):
                                         "identify the toll zone exactly.", "toll zone not in the data"),
               t["tr05"]("borough = 'MANHATTAN'"), t["tr08"]],
     }
+    for q, items in st.items():   # every question with TR01 also gets the auxiliary TR01C right after it
+        k = next((n for n, x in enumerate(items) if x["id"] == "TR01"), None)
+        if k is not None:
+            items.insert(k + 1, t["tr01c"])
     return st
 
 

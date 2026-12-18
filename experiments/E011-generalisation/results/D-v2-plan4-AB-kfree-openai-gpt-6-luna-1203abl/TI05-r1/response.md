@@ -1,0 +1,2 @@
+ANSWER: The data cannot determine whether per-vehicle crash risk in the toll zone fell; Manhattan-wide crash counts were higher in 2025 than in 2024 in 10 of 12 same-month comparisons (13,229 vs. 11,903 rows). [Chart 1](out/option_1.png)  
+The data cannot determine whether toll-zone risk fell; using crashes south of 40.77°N as a rough proxy, 2025 monthly counts exceeded 2024 counts in 8 of 12 same-month comparisons. [Chart 2](out/option_2.png)

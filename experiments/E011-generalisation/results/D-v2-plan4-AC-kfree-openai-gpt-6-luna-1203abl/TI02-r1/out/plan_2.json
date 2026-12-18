@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file can show annual recorded crash counts by borough, but it has no resident-population denominator and cannot identify the highest crash rate per resident",
+    "metric": "Number of police-reported crashes per calendar year",
+    "denominator": "None; these are annual counts, not per-resident rates",
+    "population": "Police-reported crashes with a crash date in calendar years 2013 through 2025, inclusive, assigned to their calendar year and borough",
+    "filters": ["crash_date year is 2013–2025 inclusive"],
+    "years": "2013–2025 inclusive; assess boundary-year completeness before finalizing use",
+    "grouping": "calendar year and borough, retaining missing or unrecognized borough values as a separately labeled group"
+  },
+  "data_check_review": {
+    "facts_file": "check_2.csv",
+    "findings": "The plan-period population contains 2,132,218 rows across 2013–2025, with rows in every year and observed date bounds from January 1 through December 31 for each included year. No crash_date values are missing before the year filter is applied. Borough is NULL for 659,713 population rows (30.94%); there are no blank, recognized unknown-token, or unrecognized borough values. The remaining rows use the five NYC borough labels. The file has no resident-population field, so the requested per-resident denominator remains unavailable.",
+    "row_handling_decisions": "Keep all date-eligible crash rows. Retain NULL borough rows in their own '(missing)' group rather than dropping or assigning them to a borough; there are no other missing, default, or unrecognized borough values to handle separately. No rows are excluded for missing crash_date because the check found none.",
+    "changes_and_reasons": "No changes to the metric or period. Finalize the missing-borough category as '(missing)' so those rows remain visible without being attributed to a borough; retain all calendar years because observed bounds show complete coverage for each included year."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: shows annual recorded crash counts by borough, but cannot determine which borough had the highest crash rate per resident because the crash file contains no resident-population denominator",
+    "metric": "Count of police-reported crashes in each calendar year",
+    "denominator": "None; these are annual counts, not rates",
+    "population": "All police-reported crash rows dated in calendar years 2013–2025 inclusive, assigned to calendar year and borough",
+    "filters": ["crash_date from 2013-01-01 inclusive to 2026-01-01 exclusive"],
+    "years": "Calendar years 2013–2025 inclusive; all are covered as full years by observed date bounds",
+    "grouping": "Calendar year and borough; count each of Bronx, Brooklyn, Manhattan, Queens, and Staten Island separately, and show NULL borough as '(missing)' rather than assigning it to a borough",
+    "limitations": "No resident-population denominator is available, so the chart cannot show per-resident crash rates. Borough is missing on 659,713 of 2,132,218 rows (30.94%); these rows are shown as '(missing)' in each year's count and do not contribute to any borough's count. No crash dates are missing, and each included year has observed bounds from January 1 through December 31."
+  }
+}

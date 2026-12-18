@@ -1,0 +1,28 @@
+{
+  "question": "Between 2013 and 2025, were older pedestrians more likely to die in NYC crashes than younger pedestrians?",
+  "initial_plan": {
+    "answerability": "no for the older-versus-younger comparison; partly for the fatality share among crash-involved pedestrian casualties by year",
+    "metric": "Annual sum of number_of_pedestrians_killed divided by the sum of number_of_pedestrians_killed plus number_of_pedestrians_injured, expressed as a percentage",
+    "denominator": "Reported pedestrian casualties in crashes: summed pedestrian deaths plus summed pedestrian injuries; not all pedestrians or age-specific exposure",
+    "population": "Police-reported crash rows with a nonmissing crash_date in calendar years 2013 through 2025, inclusive",
+    "filters": ["crash_date is in 2013–2025"],
+    "years": "2013–2025 inclusive, subject to actual file coverage",
+    "grouping": "Calendar year of crash_date",
+    "data_limitations": ["No pedestrian age or age-group column", "No count of pedestrians who were not injured in crashes", "A casualty share is not the death risk among all pedestrians"]
+  },
+  "data_check": {
+    "findings": "The 2013–2025 population contains 2,132,218 dated crash rows, with every calendar year represented from January 1 through December 31. There are zero missing crash dates in the file, zero missing number_of_pedestrians_killed values, and zero missing number_of_pedestrians_injured values in the selected rows. The largest neighboring-year change in crash rows is a decrease of 98,568, from 211,486 in 2019 to 112,918 in 2020.",
+    "decisions": "Keep all dated rows: neither input to the casualty-share calculation is missing. No selected rows are dropped or counted differently because of missingness.",
+    "plan_change": "No population or metric change. Full-year date coverage is confirmed for every year."
+  },
+  "final_plan": {
+    "answerability": "no for the older-versus-younger comparison; partly for the fatality share among crash-involved pedestrian casualties by year",
+    "metric": "100 × sum(number_of_pedestrians_killed) / [sum(number_of_pedestrians_killed) + sum(number_of_pedestrians_injured)] by calendar year",
+    "denominator": "Summed reported pedestrian deaths plus summed reported pedestrian injuries in that year's dated crash rows; this is a casualty count, not all pedestrians or age-specific exposure",
+    "population": "All police-reported crash rows with crash_date in calendar years 2013 through 2025 inclusive; all 2,132,218 rows have both required outcome values",
+    "filters": ["crash_date is from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013–2025 inclusive; every year has full calendar-year coverage",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "No pedestrian age/age-group or count of pedestrians at risk is available; this casualty fatality share is not age-specific death risk or risk among all pedestrians. Crash-row counts fall by 98,568 between 2019 and 2020, so the volume of source records changes substantially across years."
+  }
+}

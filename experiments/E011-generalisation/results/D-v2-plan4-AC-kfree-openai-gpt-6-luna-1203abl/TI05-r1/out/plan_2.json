@@ -1,0 +1,26 @@
+{
+  "framing_id": 2,
+  "initial_plan": {
+    "answerability": "partly: the file can compare counts of injury-involved crashes in the Manhattan borough proxy, but cannot measure crash risk per vehicle or isolate the toll zone",
+    "metric": "Number of police-reported crashes with at least one person injured per calendar month",
+    "denominator": "No exposure denominator; raw count of crash records with at least one person injured",
+    "population": "Manhattan crash records dated in 2024 or 2025 with a reported number_of_persons_injured value; the plotted metric counts records with that value greater than zero",
+    "filters": ["crash_date in calendar years 2024 or 2025", "borough is Manhattan", "number_of_persons_injured is greater than zero"],
+    "years": [2024, 2025],
+    "grouping": ["calendar year", "calendar month"]
+  },
+  "data_check_interpretation": {
+    "findings": "The file has records spanning January 1 through December 31 in both 2024 and 2025, with all 12 months represented. Among 176,862 records dated in these years, 43,116 (24.38%) have a missing, unknown, or nonstandard borough value; these cannot be assigned to Manhattan and are excluded. The Manhattan analysis base contains 11,903 rows in 2024 and 13,229 in 2025; the injury field is missing on 0 of these rows, so none are dropped for missing injury reporting.",
+    "decision": "Keep Manhattan rows with observed injury values and define the plotted subset as records with number_of_persons_injured greater than zero; disclose the borough exclusions and the injury-field missingness check. No change to the years or grouping."
+  },
+  "final_plan": {
+    "answerability": "partly: this file supports a comparison of injury-involved reported crash counts for Manhattan borough records, but not per-vehicle risk or a toll-zone-specific estimate",
+    "metric": "Number of police-reported crash records with number_of_persons_injured greater than zero per calendar month",
+    "denominator": "No exposure denominator; raw count of crash records with a reported positive injury count",
+    "population": "Police-reported crash records dated in complete calendar years 2024 and 2025 whose borough value is explicitly Manhattan and whose number_of_persons_injured value is reported; the metric counts records with that value greater than zero",
+    "filters": ["crash_date from 2024-01-01 through 2025-12-31", "trimmed borough value equals Manhattan, case-insensitively", "number_of_persons_injured is nonmissing and greater than zero for the plotted metric"],
+    "years": [2024, 2025],
+    "grouping": ["calendar year", "calendar month"],
+    "limitations": "Manhattan borough is a broad proxy rather than the toll-zone geography, and no vehicle exposure is available to calculate crashes per vehicle. The 43,116 records (24.38%) in the planned years with missing, unknown, or nonstandard borough values are excluded because their geography cannot be assigned; records span January 1 through December 31 with all 12 months represented in both years. The injury field is missing on 0 Manhattan records in the analysis base."
+  }
+}

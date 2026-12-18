@@ -1,0 +1,29 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: annual shares can show the proportion of police-reported NYC crash rows with a motorcycle-coded vehicle, but not exposure-adjusted risk or all meanings of 'problem'.",
+    "metric": "Annual percentage of all crash rows with a nonmissing crash_date that have at least one vehicle_type_code1 through vehicle_type_code5 identifying a motorcycle.",
+    "denominator": "All police-reported crash rows in the same calendar year; numerator is the rows with a motorcycle-coded vehicle.",
+    "population": "All police-reported NYC crash rows in the dataset's observed calendar years; numerator rows have at least one motorcycle-coded vehicle field.",
+    "filters": ["Use crash_date to assign calendar year.", "Qualify numerator rows when any of vehicle_type_code1 through vehicle_type_code5 identifies a motorcycle after trimming and case normalization."],
+    "years": "All calendar years represented in crash_date, with incomplete boundary years excluded if the data check identifies them.",
+    "grouping": "Calendar year."
+  },
+  "data_check_findings": {
+    "date_coverage": "2012-07-01 through 2026-06-11; 2012 and 2026 are partial boundary years, and there are 0 rows with missing crash_date.",
+    "complete_year_populations": "The check file records the denominator population and motorcycle-identified row population for each complete year 2013-2025.",
+    "vehicle_type_quality": "In 2013-2025, 23,591 crash rows have all five vehicle-type fields missing or a placeholder; per-field NULL, blank and unknown/default counts are recorded in check_2.csv. The only observed label matching the filter is MOTORCYCLE (25,821 field occurrences). There are also 22 numeric/punctuation-only values in vehicle_type_code1 and 32 in vehicle_type_code2; no authoritative valid-code list is supplied to classify them conclusively.",
+    "interpretation_for_rows": "Partial 2012 and 2026 rows are excluded. All other crash rows remain in the denominator, including the 23,591 rows whose vehicle types cannot be identified from any slot and rows with 54 numeric/punctuation-only field entries; these are not in the numerator unless another field explicitly identifies a motorcycle."
+  },
+  "changes_after_check": "Final years narrowed to complete calendar years 2013-2025. Motorcycle identification is operationalized as a case-insensitive MOTORCYCLE substring in any of five vehicle-type fields because that was the only observed matching vehicle label. All crash rows remain in the denominator, including rows with missing/unknown vehicle types; incomplete boundary years are excluded.",
+  "final_plan": {
+    "answerability": "partly: this shows the share of police-reported NYC crash rows with an explicitly motorcycle-coded vehicle; it cannot establish exposure-adjusted risk, severity specific to motorcyclists, or all meanings of 'problem'.",
+    "metric": "Annual percentage of all dated police-reported NYC crash rows that have at least one vehicle_type_code1 through vehicle_type_code5 field containing MOTORCYCLE after trimming and case normalization.",
+    "denominator": "All police-reported crash rows with a crash_date in the same complete calendar year, including rows with missing or unknown vehicle-type fields; numerator is motorcycle-identified rows.",
+    "population": "All police-reported NYC crash rows dated in complete calendar years 2013-2025.",
+    "filters": ["Keep crash_date years 2013-2025 only.", "For the numerator, qualify each row once if any of the five vehicle_type_code fields contains MOTORCYCLE after trimming and case normalization."],
+    "years": "Complete calendar years 2013-2025; exclude partial 2012 (file starts July 1) and partial 2026 (file ends June 11).",
+    "grouping": "Calendar year.",
+    "limitations": "This share is relative to all reported crash rows, not motorcycle miles traveled, registered motorcycles, or another exposure measure; it therefore does not measure crash risk. Motorcycle involvement is limited to explicit MOTORCYCLE labels. The denominator retains 23,591 rows with all five vehicle-type fields missing or placeholders and 54 numeric/punctuation-only field entries in 2013-2025; these cannot be classified into the numerator from those entries alone."
+  }
+}

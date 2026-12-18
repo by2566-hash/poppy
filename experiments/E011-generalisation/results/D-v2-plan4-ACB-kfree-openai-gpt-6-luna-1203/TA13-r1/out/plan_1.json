@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: can identify the ZIP code(s) with the most police-reported crashes, but not which ZIP has the highest crash risk or a broader 'worst' problem because exposure and population denominators are absent",
+    "metric": "number of police-reported crash rows",
+    "denominator": "none; an absolute count of crash rows",
+    "population": "all police-reported crashes represented in crashes.parquet",
+    "filters": "none; retain missing or invalid ZIP values in a separately labeled group",
+    "years": "all calendar years represented by crash_date in the file",
+    "grouping": "ZIP code, with NULL, blank, unknown-sentinel, default, or invalid ZIP values combined as Unknown/invalid"
+  },
+  "data_check": {
+    "facts": "crash_date spans 2012-07-01 through 2026-06-11, with no missing dates; 2012 has 100,545 rows and 2026 has 36,424 rows and each is only partially covered. Within complete years 2013-2025, 660,026 rows (30.954902%) have a missing/unknown ZIP, 645 (0.030250%) have an impossible ZIP, and none have a default ZIP; 1,471,547 rows have a five-digit ZIP in the NYC range.",
+    "meaning_and_decisions": "Exclude the 136,969 rows from partial years 2012 and 2026 to avoid mixing unequal calendar coverage. Keep all rows in 2013-2025 and group the 660,671 rows with missing or invalid ZIP values together as Unknown/invalid; this group is not an actual ZIP and will not be used to choose the highest ZIP. No rows have missing crash_date. The broad ZIP validity check is syntactic and range-based, so the result remains a count by recorded ZIP rather than a crash-risk comparison."
+  },
+  "final_plan": {
+    "can_answer": "partly: identifies the ZIP code with the most reported crash rows in complete years, but cannot establish which ZIP has the highest crash risk or overall worst problem without exposure or population denominators",
+    "metric": "number of police-reported crash rows",
+    "denominator": "none; an absolute count of crash rows",
+    "population": "police-reported crashes with a nonmissing crash_date in calendar years 2013-2025",
+    "filters": "exclude partial boundary years 2012 and 2026; retain missing or invalid ZIP rows in a combined Unknown/invalid group",
+    "years": "2013-2025 inclusive (the complete calendar years between the observed partial boundary years)",
+    "grouping": "recorded five-digit numeric ZIP codes from 10001 through 11697; combine missing, unknown-sentinel, default, and invalid values as Unknown/invalid",
+    "limitations": "The measure is a raw total over 13 complete calendar years, not a rate adjusted for population, traffic, road use, or time at risk. ZIP is missing or invalid on 660,671 rows (30.985153% of this plan's crash rows), retained only as a non-ZIP group. Partial 2012 and 2026 are excluded."
+  }
+}

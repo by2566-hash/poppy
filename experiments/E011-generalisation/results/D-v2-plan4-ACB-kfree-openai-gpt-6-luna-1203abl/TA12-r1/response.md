@@ -1,0 +1,5 @@
+The three initial framings are set: mean people injured or killed per crash, the share of crashes with any casualty, and the share with a death. I’m checking their year coverage and reporting completeness before locking the plans.
+ANSWER:
+1. The annual mean of reported injured plus killed people per eligible crash ranges from **0.237 in 2015** to **0.595 in 2024**, and is **0.583 in 2025**—a partial view of severity ([chart](./out/option_1.png), [values](./out/values_1.csv)).
+2. Crashes with at least one reported injury or death account for **17.5% of eligible crashes in 2015**, **44.1% in 2024**, and **43.7% in 2025** ([chart](./out/option_2.png), [values](./out/values_2.csv)).
+3. Crashes with at least one reported death account for **0.098% of eligible crashes in 2018**, **0.278% in 2023**, and **0.253% in 2025** ([chart](./out/option_3.png), [values](./out/values_3.csv)).

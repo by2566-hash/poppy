@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "status": "final",
+  "can_answer_question": "partly: it can identify streets with the largest counts of police-reported crashes, but not crash risk or danger per vehicle, resident, street length, or travel exposure",
+  "metric": "Cumulative number of police-reported crashes",
+  "denominator": "No rate denominator; an absolute count of crash rows",
+  "population": "One row per police-reported crash in Manhattan from 2013 through 2025 with a named on_street_name",
+  "filters": ["borough, trimmed and uppercased, is MANHATTAN", "crash_date falls in a complete calendar year from 2013 through 2025", "on_street_name is not NULL, blank, or a recognized unknown placeholder"],
+  "years": "Complete calendar years 2013-2025; exclude 2012 and 2026 because the file contains only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11, respectively",
+  "grouping": "on_street_name, normalized by trimming whitespace and uppercasing; street aliases are not merged",
+  "chart_type": "Horizontal ranked bar chart of the 15 streets with the highest crash counts",
+  "data_check": {
+    "facts": "There are 322,466 Manhattan crash rows in the complete years 2013-2025. The reported street field is NULL, blank, or unknown in 69,575 rows (21.6%); this leaves 252,891 named-street rows. No Manhattan crash dates were missing or impossible. The partial endpoint years contain 23,816 named-street rows, which are not used.",
+    "decisions": "Exclude records without a usable on_street_name because they cannot be assigned to a street; exclude the partial years to avoid comparing incomplete annual coverage with full years. Keep all remaining crash rows."
+  },
+  "limitations": "This ranks recorded crash volume only; there is no vehicle, pedestrian, street-length, or travel exposure denominator, and 21.6% of complete-year Manhattan rows lack an assignable street name. Uppercasing and trimming do not merge aliases."
+}

@@ -1,0 +1,13 @@
+{
+  "id": 2,
+  "status": "partly",
+  "answerable_part": "The file has no weather or exposure measure, so it cannot determine whether rain raises crash risk. It can describe the annual count of persons injured per 100 police-reported crashes as a consequence/severity context, but this is not an injury-risk comparison by weather.",
+  "metric": "Number of persons injured per 100 police-reported crashes",
+  "denominator": "Count of crash rows in each calendar year, multiplied by 100; numerator is the sum of number_of_persons_injured over those rows",
+  "population": "Police-reported crash rows with crash_date in calendar years 2013 through 2025 and a nonmissing, nonnegative number_of_persons_injured count",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31", "exclude rows with missing or impossible (negative) number_of_persons_injured from numerator and denominator"],
+  "years": [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  "grouping": "Calendar year of crash_date",
+  "data_check": "There are 2,132,218 rows dated in 2013–2025. The injury count is missing or impossible on 18 rows (0.000844% overall): 1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021; all other years have none. Exclude these 18 rows from both the injury numerator and crash-row denominator, so the metric describes crashes with a known, nonnegative injury count. Crash dates are complete for each calendar year 2013–2025, with no missing dates, and all years cover January 1 through December 31. No other plan change.",
+  "limitations": "The file records injuries in crashes but has no rainy-weather indicator, weather exposure, traffic volume, or number of trips. Injuries per 100 crashes describe severity/consequence among recorded crashes, not whether rain changes the chance of a crash or injury per trip."
+}

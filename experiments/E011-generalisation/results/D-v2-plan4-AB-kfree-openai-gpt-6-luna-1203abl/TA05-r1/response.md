@@ -1,0 +1,2 @@
+ANSWER: This dataset answers only part of the danger question: in 2025, 41.57% of SUV-listed crashes and 40.66% of regular-car-listed crashes had at least one person injured or killed; this is a crash-level comparison, not vehicle-specific danger ([chart](out/option_1.png)).
+This dataset answers only part of the danger question: in 2025, SUV-listed crashes averaged 0.5925 injured or killed people per crash, compared with 0.5723 for regular-car-listed crashes; this is a crash-level comparison, not vehicle-specific danger ([chart](out/option_2.png)).

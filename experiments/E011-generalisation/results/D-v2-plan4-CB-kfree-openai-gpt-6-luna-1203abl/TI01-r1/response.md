@@ -1,0 +1,4 @@
+ANSWER:
+1. [Annual crash-count chart](out/option_1.png) shows fewer taxi-coded than passenger-car-coded crash rows every year—3,692 versus 75,375 in 2025—but these counts cannot establish safety per trip.
+2. [Casualty-crash-share chart](out/option_2.png) shows that in 2025, 52.17% of taxi-coded versus 41.11% of passenger-car-coded crash rows had an injury or death somewhere in the crash; this is not a per-trip comparison.
+3. [Fatal-crash-share chart](out/option_3.png) shows that in 2025, 0.190% of taxi-coded versus 0.199% of passenger-car-coded crash rows involved a death, also not a per-trip comparison.

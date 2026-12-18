@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "yes: the file can compare annual counts of reported crashes across NYC boroughs and identify the borough with the largest rise; it cannot establish why crashes rose or estimate risk per resident, trip, or mile traveled.",
+    "metric": "Annual count of police-reported crashes, with the fastest rise identified by the largest increase in annual counts between neighboring included years.",
+    "denominator": "No separate denominator; each crash row counts once.",
+    "population": "All police-reported motor vehicle crash rows assigned to a calendar year by crash_date.",
+    "filters": "None initially; assess coverage of all observed years before deciding whether to exclude partial calendar years.",
+    "years": "All calendar years represented in the file, subject to review of partial first or last years.",
+    "grouping": "Borough; missing, blank, unknown, or nonstandard borough values will be assessed and may be shown as an unknown/other group.",
+    "chart_type": "Line chart of annual crash counts by borough."
+  },
+  "data_check_findings_and_decisions": {
+    "year_coverage": "The file spans 2012-07-01 through 2026-06-11. 2012 has 100,545 rows and 2026 has 36,424 rows; both are partial calendar years, so exclude them and use complete years 2013-2025 (2,132,218 rows).",
+    "grouping_column": "In 2013-2025, 659,713 rows (30.94%) have NULL, blank, unknown, or nonstandard borough values. Keep these rows in a distinct Unknown/nonstandard group rather than dropping them; no default-coded borough rows were detected.",
+    "denominator_comparability": "The number of all crash rows changes most between neighboring included years from 2019 to 2020, decreasing by 98,568 (211,486 to 112,918).",
+    "change_from_initial_plan": "Exclude partial first and last years after checking date coverage; classify all missing/nonstandard borough values together as Unknown/nonstandard and retain those rows."
+  },
+  "answerability": "yes: the file supports comparisons of reported crash counts by borough, but cannot identify causes or estimate risk per resident, trip, or mile traveled.",
+  "metric": "Annual count of police-reported crashes per borough; the fastest rise is the largest ordinary-least-squares linear trend slope in annual counts over the included years, expressed as crashes per year.",
+  "denominator": "Count of crash rows for each borough and year (one row per crash); there is no population, traffic, or travel-exposure denominator.",
+  "population": "All police-reported motor vehicle crash rows with crash_date in a complete included calendar year, assigned once to a borough group.",
+  "filters": "Include complete calendar years 2013-2025 only. Retain missing, blank, unknown, and nonstandard borough values together as Unknown/nonstandard.",
+  "years": "2013-2025 inclusive.",
+  "grouping": "The five standard NYC borough names (normalized by trimming and uppercasing) plus Unknown/nonstandard for all other values.",
+  "chart_type": "Line chart of annual crash counts by borough with annual observed values and fitted linear trend lines.",
+  "limitations": "2012 and 2026 are partial years and excluded. In the included years, 30.94% of rows have no standard borough and appear in Unknown/nonstandard. Crash counts are not exposure-adjusted, and overall recorded row volume fell by 98,568 between 2019 and 2020, so changes across those years may reflect changing crash-record volume rather than a change in underlying risk."
+}

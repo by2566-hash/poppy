@@ -1,0 +1,18 @@
+{
+  "status": "final plan",
+  "can_answer_question": "partly: the file cannot compare crashes in rainy versus non-rainy conditions or estimate crash risk, but it can show the annual count of police-reported crash records over the requested years",
+  "metric": "annual count of crash rows",
+  "denominator": "count of rows (one row per police-reported motor vehicle crash); no person, trip, distance, time-at-risk, or weather exposure denominator is available",
+  "population": "all rows representing police-reported NYC motor vehicle crashes with a nonmissing crash_date in calendar years 2013 through 2025 inclusive",
+  "filters": ["crash_date is within 2013-01-01 through 2025-12-31 inclusive"],
+  "years": "2013-2025 inclusive; observed dates reach each calendar-year boundary, although source completeness is not verified",
+  "grouping": "calendar year derived from crash_date",
+  "data_check_implications_and_decisions": {
+    "crash_date_missing": "The check found 0 NULL crash_date rows in the file; none are excluded for a missing date. Since crash_date is typed DATE, empty-string and word-valued missing representations are not applicable.",
+    "default_or_impossible_date": "No 1900-01-01 or 1970-01-01 sentinel dates were found among the 2013-2025 rows. No date values were impossible in the DATE column. Keep all in-period rows.",
+    "year_coverage": "Each year from 2013 through 2025 has rows and observed minimum and maximum dates at that calendar year's boundaries. Keep all years; this boundary check does not establish that every date or record in the source is complete.",
+    "population_after_check": "2,132,218 dated crash rows from 2013 through 2025 inclusive; no rows were removed from this population by the checks.",
+    "change_from_initial_plan": "No change to the metric or scope. State that all years have observed boundary dates but source completeness is not verifiable from these checks."
+  },
+  "limitations": "The data contain no rain/weather conditions or exposure denominator (such as trips, traffic volume, or distance traveled), so they cannot compare rainy with non-rainy crash risk or attribute any change to rain. Annual row counts describe police-reported crash records, not risk. The 2013-2025 observed date ranges reach each calendar boundary, but this check cannot verify source completeness."
+}

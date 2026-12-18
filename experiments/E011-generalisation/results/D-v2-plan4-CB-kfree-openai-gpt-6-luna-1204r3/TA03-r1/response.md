@@ -1,0 +1,5 @@
+The file covers complete years 2013–2025; 2026 is partial (through June 11), so I’m excluding it from comparisons. The factor fields contain many “Unspecified” or empty entries, which I’ll keep in the crash population but identify as a limitation on how completely speeding can be flagged.
+ANSWER:
+The [annual count chart](./out/option_1.png) shows crashes labeled “Unsafe Speed” rising from 216 in 2013 to 3,326 in 2025, after peaking at 4,452 in 2021; the sharp 2015–16 jump is unexplained and may reflect reporting changes.
+The [crash-share chart](./out/option_2.png) shows the labeled share increasing from 0.11% in 2013 to 3.89% in 2025, with a 4.49% peak in 2023.
+The [casualty-share chart](./out/option_3.png) shows the share of recorded injuries and deaths in “Unsafe Speed”-labeled crashes rising from 0.13% in 2013 to 5.73% in 2025, after peaking at 6.59% in 2023.

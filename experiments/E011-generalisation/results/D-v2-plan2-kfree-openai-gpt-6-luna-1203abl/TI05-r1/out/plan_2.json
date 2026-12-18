@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can compare Manhattan's monthly share of borough-assigned NYC crashes before and after January 2025, but cannot identify the toll zone or measure crash risk per vehicle because no toll-zone boundary or vehicle-exposure denominator is provided.",
+    "metric": "Monthly share of borough-assigned NYC police-reported crashes coded to Manhattan.",
+    "denominator": "All police-reported crashes coded to one of the five NYC boroughs in the same month and year.",
+    "population": "Police-reported crashes with borough coded as Manhattan, Bronx, Brooklyn, Queens, or Staten Island.",
+    "filters": ["crash_date in calendar years 2024 and 2025", "borough is one of the five NYC boroughs"],
+    "years": [2024, 2025],
+    "grouping": "Calendar month within year, comparing January-December 2024 with January-December 2025.",
+    "chart_type": "Two-series monthly line chart of Manhattan's share of borough-assigned NYC crashes."
+  },
+  "data_check_decisions": {
+    "date_and_population_checks": "The observed date bounds cover 2024-01-01 through 2024-12-31 and 2025-01-01 through 2025-12-31; each year has zero missing crash_date rows, impossible DATE values, or tested sentinel dates. There are 65,231 borough-assigned crashes in 2024 and 68,515 in 2025.",
+    "borough_check": "The two-year candidate set has 176,862 rows, of which 43,116 (24.4%) have missing/blank borough and are omitted from the denominator. The five expected NYC borough values are present; no borough token indicating unknown appears among nonblank values. The selected population has no missing/blank borough values by construction.",
+    "decision": "Keep only the five explicitly coded NYC boroughs in the denominator and disclose the 43,116 missing/blank-borough exclusions; do not count unknown-location crashes in the denominator because they cannot be assigned to an NYC borough. No injury/death columns are summed."
+  },
+  "final_plan": {
+    "answerability": "partly: this compares Manhattan's relative share of borough-assigned NYC crashes, not toll-zone crash risk per vehicle or a causal estimate of the policy effect.",
+    "metric": "Monthly share of borough-assigned NYC police-reported crashes coded to Manhattan.",
+    "denominator": "All same-month/year crashes with borough coded as one of Manhattan, Bronx, Brooklyn, Queens, or Staten Island.",
+    "population": "Rows with crash_date in 2024 or 2025 and borough coded as one of the five NYC boroughs; crash_date dates are grouped by calendar month.",
+    "filters": ["calendar years 2024 and 2025", "borough is one of the five NYC boroughs"],
+    "years": [2024, 2025],
+    "grouping": "Calendar month, with separate 2024 and 2025 series.",
+    "chart_type": "Two-series monthly line chart of Manhattan's percentage share of borough-assigned NYC crashes.",
+    "limitations": "No toll-zone indicator/boundary or vehicle-exposure denominator is available, so the data cannot establish a change in risk per vehicle or isolate the toll zone. Among 176,862 candidate crash rows in 2024-2025, 43,116 (24.4%) have missing/blank borough and are excluded from numerator and denominator. The observed date bounds span all calendar days in both years, but bounds alone do not verify reporting completeness or equal coverage."
+  }
+}

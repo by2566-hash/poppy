@@ -1,0 +1,31 @@
+{
+  "framing": "1",
+  "initial_plan": {
+    "can_answer": "yes, for recorded deaths in police-reported NYC motor vehicle crashes; not for deaths outside the dataset's reporting scope",
+    "metric": "total persons killed in police-reported crashes during January 1 through June 30 of each calendar year",
+    "denominator": "not applicable; this is an annual count of people recorded killed",
+    "population": "crash records dated January 1 through June 30 in a year represented in the file, with a known number_of_persons_killed value",
+    "filters": ["crash_date is January 1 through June 30", "number_of_persons_killed is present"],
+    "years": "all calendar years represented in the file; inspect coverage in data check, and flag partial file years",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "facts": [
+      "The file has 2,269,187 rows, 0 NULL crash_date values, and DATE-typed dates; the represented years are 2012–2026.",
+      "2012 coverage starts July 1, so there are 0 January–June rows; 2026 coverage ends June 11, so the first half is partial.",
+      "The first-half periods for 2013–2025 have complete file endpoints and contain 1,046,852 candidate crash rows, of which 21 have number_of_persons_killed missing and 1,046,831 have it present.",
+      "The 21 missing values are in 2016 (2), 2017 (11), 2018 (5), 2020 (1), and 2025 (2)."
+    ],
+    "meaning_and_decisions": "Exclude 2012 and 2026 so every compared year has the full January–June period; this omits 0 first-half rows in 2012 and the incomplete 2026 period through June 11. Exclude the 21 first-half records with a missing killed count (about 0.002% of the 1,046,852 candidate records); include all other nonmissing values without filtering their values, because the check for a summed death column is limited to its missingness. The resulting population is 1,046,831 records across 2013–2025."
+  },
+  "final_plan": {
+    "can_answer": "yes, for recorded deaths in police-reported NYC motor vehicle crashes; not for deaths outside the dataset's reporting scope",
+    "metric": "sum of number_of_persons_killed, i.e. total people recorded killed in crash records dated January 1 through June 30",
+    "denominator": "not applicable; annual total count of people recorded killed",
+    "population": "crash records dated January 1 through June 30 in complete file years 2013–2025, with a nonmissing number_of_persons_killed value",
+    "filters": ["calendar years 2013–2025", "crash_date from January 1 through June 30 inclusive", "number_of_persons_killed is not NULL"],
+    "years": "2013–2025; exclude 2012 because file coverage begins July 1, and 2026 because coverage ends June 11",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Counts deaths recorded in police-reported crashes, not deaths per resident, trip, or vehicle-mile; 21 first-half crash rows with missing killed counts are excluded (about 0.002% of candidate rows), and incomplete first-half years 2012 and 2026 are excluded."
+  }
+}

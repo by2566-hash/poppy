@@ -1,0 +1,3 @@
+ANSWER:
+1. By annual count, truck-labeled fatal crash records rose from 5 in 2013 to 26 in 2025 (16 to 26 from 2016), peaking at 48 in 2024, though the vehicle-label shift around 2016 makes the historical increase uncertain.
+2. By share, truck-labeled crashes rose from 1.76% of fatal records in 2013 to 12.04% in 2025, peaking at 19.05% in 2024, with the same vehicle-recording changes limiting comparison.

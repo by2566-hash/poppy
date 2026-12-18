@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can compare how often reported crashes involved at least one injured or killed person in an explicitly defined year-end holiday window versus non-holiday dates, but cannot measure crash risk per trip or establish that holidays cause any difference",
+    "metric": "share of reported crashes involving at least one person injured or killed",
+    "denominator": "reported crashes with known number_of_persons_injured and number_of_persons_killed",
+    "population": "police-reported NYC motor-vehicle crashes with usable crash_date and both person injury/death fields known",
+    "filters": "year-end holiday window is December 24 through January 1 inclusive; comparator is all other dates in the same complete calendar years; use complete calendar years only",
+    "years": "all calendar years represented in the file, subject to excluding years covered only in part",
+    "grouping": "year-end holiday dates versus non-holiday dates, pooled across included years"
+  },
+  "data_check": {
+    "findings": "crash_date is present on every row and all non-NULL dates are valid DATE values; the file spans 2012-07-01 through 2026-06-11. 2012 is partial with 100545 rows and 2026 is partial with 36424 rows. Years 2013-2025 each span January 1 through December 31 and contain 2132218 crash rows, of which 2132176 have both outcome fields known. Among all full-year rows, number_of_persons_injured is missing for 18, number_of_persons_killed is missing for 36, and at least one of the two fields is missing for 42; known-outcome row counts by year are in check_2.csv.",
+    "decision": "Changed the initial scope of all represented years to complete calendar years only: exclude all rows in partial 2012 and 2026 (136969 rows combined), and retain dates in the 13 full calendar years 2013-2025. No date rows are missing. Exclude the 42 otherwise eligible rows missing either person outcome field rather than classify an unknown outcome as no injury/death; the analyzed population is therefore crashes with both person outcome counts known. The period grouping is the recurring calendar-date window December 24 through January 1 inclusive (December 24-31 plus January 1 in each included year), compared with every other calendar date in those same years."
+  },
+  "final_plan": {
+    "can_answer": "partly: this measures injury/fatality involvement among reported crashes, not danger per trip and not a causal holiday effect",
+    "metric": "percentage of police-reported NYC motor-vehicle crashes with at least one person injured or killed, defined by number_of_persons_injured > 0 or number_of_persons_killed > 0",
+    "denominator": "crashes with both number_of_persons_injured and number_of_persons_killed known",
+    "population": "police-reported NYC motor-vehicle crashes dated in complete calendar years 2013-2025 with both person outcome counts known",
+    "filters": "crash_date and both person outcome counts must be known; exclude partial file years 2012 and 2026 and exclude rows with either outcome field missing. Year-end holiday dates are December 24-31 and January 1 in each included calendar year; all other dates in those years form the comparison group.",
+    "years": "2013-2025 inclusive",
+    "grouping": "year-end holiday dates versus non-holiday dates, pooled across included years",
+    "limitations": "This is severity involvement conditional on a police-reported crash, not risk per trip or a causal holiday effect; it also treats any injury and any death equally in the binary indicator. Partial 2012 and 2026 are excluded. Of 2132218 crash rows in full years, 42 (18 with injured count missing, 36 with killed count missing, with overlap) are excluded because at least one outcome field is unknown."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can show the annual share of reported crashes with a recorded Driver Inattention/Distraction contributing factor, but not the underlying prevalence of distracted driving or risk per mile/trip",
+    "metric": "For each year, divide the number of crashes in which at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is exactly 'Driver Inattention/Distraction' by all crashes in that year; count each crash once in the numerator.",
+    "denominator": "All rows (police-reported motor vehicle crashes) with a nonmissing crash_date in that calendar year, including crashes with missing or other contributing-factor entries.",
+    "population": "All police-reported motor vehicle crashes in New York City represented by one row per crash.",
+    "filters": "No population filter. The numerator is classified using the exact recorded label 'Driver Inattention/Distraction' in any of the five contributing-factor fields.",
+    "years": "Every calendar year represented by crash_date in the file; assess whether the first and last represented years are partial before finalizing the period.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "rows_and_years": "There are 2,269,187 crashes total and none have a missing crash_date. The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial by date bounds. Complete years 2013-2025 have respectively 203,742; 206,046; 217,708; 229,833; 231,007; 231,564; 211,486; 112,918; 110,558; 103,887; 96,607; 91,316; and 85,546 crashes.",
+    "factor_quality": "In 2013-2025, missing/unknown entries by slot are 695,002 for vehicle_1 (687,036 explicitly Unspecified), 1,844,340 for vehicle_2 (1,495,174 Unspecified), 2,121,456 for vehicle_3 (144,122 Unspecified), 2,130,140 for vehicle_4 (33,484 Unspecified), and 2,131,639 for vehicle_5 (9,198 Unspecified); blank strings are zero in all five. Slot counts overlap across crashes. The supplied schema has no allowed-value vocabulary, so impossible factor labels cannot be independently tested.",
+    "decision": "Exclude the partial 2012 and 2026 years for comparable calendar-year shares. Keep every crash in 2013-2025, including crashes with missing or Unspecified factor entries in the denominator; such entries are not counted in the numerator unless another slot contains the exact target label. Disclose the possible downward distortion of the recorded-label share from unclassified factor entries."
+  },
+  "final_plan": {
+    "can_answer": "partly: the file measures the share of crashes with the specified distraction factor recorded, not distracted-driving prevalence or risk per mile/trip",
+    "metric": "For each complete calendar year, count crashes with the exact label 'Driver Inattention/Distraction' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5, counting each crash once, divided by all police-reported crashes that year.",
+    "denominator": "All crashes with a nonmissing crash_date in 2013-2025, including crashes with missing or Unspecified factor entries.",
+    "population": "Police-reported NYC motor vehicle crashes dated 2013-01-01 through 2025-12-31, one row per crash.",
+    "filters": "Keep only complete calendar years 2013-2025. Numerator requires an exact target label in any factor slot; retain all crashes in the denominator regardless of factor completeness.",
+    "years": "2013-2025 inclusive; exclude partial 2012 and 2026.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "This is the share of reported crashes attributed to a recorded factor, not distracted-driving prevalence or exposure-adjusted risk. Missing/Unspecified factor values remain in the denominator but may suppress the measured share unless another slot records the target factor; their slot counts are substantial (see data_check)."
+  }
+}

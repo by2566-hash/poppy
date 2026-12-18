@@ -1,0 +1,3 @@
+The first check shows the vehicle-code labels stop matching the planned groups after 2016, so those later years would otherwise be incorrectly treated as having no eligible crashes. I’m checking the vehicle-code values used in the file and will revise the grouping and time span before calculating outcomes.
+ANSWER: 1. In 2025, 41.6% of SUV/station-wagon-proxy crash rows involved an injury or death, versus 40.7% of sedan/passenger-car-proxy rows, but this cannot show that SUVs alone are more dangerous.
+2. In 2025, SUV/station-wagon-proxy crashes averaged 0.593 people injured or killed per crash, versus 0.572 for sedan/passenger-car-proxy crashes, but this cannot isolate SUVs or establish vehicle-level danger.

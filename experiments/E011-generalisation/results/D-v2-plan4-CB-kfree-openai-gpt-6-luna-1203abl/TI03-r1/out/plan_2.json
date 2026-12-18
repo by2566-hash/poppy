@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: the file cannot identify rainy weather or estimate crash risk, but it can show annual crash counts tagged with the recorded contributing factor Pavement Slippery as a limited road-condition proxy",
+    "metric": "Number of crashes per calendar year with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Pavement Slippery after trimming surrounding whitespace and case-folding",
+    "denominator": "No rate denominator; each plotted value is a count of qualifying crash rows",
+    "population": "All police-reported motor vehicle crash rows in NYC with crash_date in 2013–2025 inclusive; qualifying rows are the subset with the specified factor recorded in any of the five factor columns",
+    "filters": ["crash_date falls in 2013–2025", "at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Pavement Slippery after trimming and case-folding"],
+    "years": "Calendar years 2013 through 2025 inclusive",
+    "grouping": "Calendar year derived from crash_date; count separately whether the record has the factor or not for data checks, and plot the qualifying subset",
+    "columns_checked": ["crash_date", "contributing_factor_vehicle_1", "contributing_factor_vehicle_2", "contributing_factor_vehicle_3", "contributing_factor_vehicle_4", "contributing_factor_vehicle_5"]
+  },
+  "data_check_interpretation": {
+    "facts": "The file has 0 rows with NULL crash_date and 0 sentinel dates (0001-01-01, 1900-01-01, 1970-01-01); 2,132,218 rows fall in 2013–2025, and observed date bounds span January 1 through December 31 in every year. Missing-any-form factor values before the factor filter are: vehicle_1 695,002; vehicle_2 1,844,340; vehicle_3 2,121,456; vehicle_4 2,130,140; vehicle_5 2,131,639. The recognized unknown/blank forms are NULL, blank, unknown, unspecified, not stated, not reported, not applicable, N/A, NA, none, and '-'; there is no standard numeric default for these text fields, and no allowed-value codebook to classify other factor strings as impossible.",
+    "rows_dropped_or_counted_differently": "No dated in-period rows are dropped from the denominator because of missing factor values. The numerator requires an exact Pavement Slippery match in at least one of the five factor fields after trimming and case-folding; missing/unknown values in a field cannot match there, though another field can still qualify the row. Missing-any-form counts are 32.6%, 86.5%, 99.5%, 99.9%, and 100.0% of the 2,132,218-row population for vehicle factors 1–5 respectively (rounded to one decimal). These rates indicate that a factor tag is not an exhaustive rainfall or road-condition measure. The largest neighboring-year change in denominator rows is a decrease of 98,568 from 2019 (211,486) to 2020 (112,918).",
+    "decision": "Keep all dated in-period crash rows in the denominator; treat missing/unknown factor values as not matching the numerator unless another factor field matches, disclose the large field-level missingness, and describe the factor only as a limited road-condition proxy."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: the file cannot identify rainy weather, dry comparisons, or exposure, so it cannot estimate whether rain raises crash risk; it can show the share of reported crashes tagged with the recorded factor Pavement Slippery as a limited proxy",
+    "metric": "Annual percentage of all in-period crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Pavement Slippery after trimming surrounding whitespace and case-folding",
+    "denominator": "All police-reported crash rows with crash_date in that calendar year; numerator is the subset with the specified factor in any of the five factor fields",
+    "population": "All police-reported motor vehicle crash rows in NYC with a non-null crash_date in 2013–2025 inclusive; all rows remain in the denominator regardless of missing factor values",
+    "filters": ["crash_date falls in 2013–2025"],
+    "years": "Calendar years 2013 through 2025 inclusive",
+    "grouping": "Calendar year derived from crash_date",
+    "limitations": "Pavement Slippery is a recorded contributing-factor label, not an observation of rainfall; the file has no rainy/dry weather, rainfall intensity, or travel-exposure data. A share among crashes is not a crash risk comparison. Missing/unknown factor values remain in the denominator and cannot match in that field; per-field missingness is substantial, especially for factor slots 2–5. There is no allowed-value codebook to identify other impossible factor labels. Observed date bounds span each full calendar year but do not establish complete reporting."
+  }
+}

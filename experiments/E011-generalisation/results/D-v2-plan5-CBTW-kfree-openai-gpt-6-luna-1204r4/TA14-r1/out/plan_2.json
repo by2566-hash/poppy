@@ -1,0 +1,27 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "yes, for the yearly share of deadly crash records that are recorded as truck-involved; it does not establish truck-driver culpability or exposure-adjusted risk",
+    "metric": "annual share of crashes with at least one person killed that have at least one vehicle type code explicitly containing 'truck'",
+    "denominator": "all crashes with number_of_persons_killed >= 1 in that calendar year and a classifiable truck-involvement status",
+    "population": "all police-reported NYC motor vehicle crash records in each calendar year present in the file; the metric is calculated within the deadly-crash subset",
+    "filters": ["number_of_persons_killed >= 1", "retain only rows with classifiable truck-involvement status based on vehicle_type_code1 through vehicle_type_code5"],
+    "years": "all calendar years represented by crash_date; assess endpoint completeness in the data check",
+    "grouping": ["calendar year", "truck-involved versus not truck-involved, based on a 'truck' substring in any of the five vehicle type code fields"]
+  },
+  "data_check_assessment": {
+    "facts": "The file covers 2012-07-01 through 2026-06-11; 2012 and 2026 are partial. number_of_persons_killed is missing/impossible in 2 rows in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025; 8,877/36,424 rows are missing/impossible in partial 2026. Truck-code recording differs sharply across years: in vehicle_type_code1, 'PICK-UP TRUCK' falls from 3,361 in 2015 to 637 in 2016, while 'Pick-up Truck' rises from 5 to 4,737 and 'Box Truck' from 5 to 3,399. Across the five code fields, truck-label rows rise from 7,008 in 2015 to 21,729 in 2016, and all-five-code-unclassifiable rows rise from 2,471 to 3,425. The yearly base crash-row denominator also changes from 211,486 in 2019 to 112,918 in 2020 (down 98,568).",
+    "decisions": "Changed the final denominator from deadly crash rows to all crash records, making the yearly share a fraction with a checkable non-outcome denominator and retaining crashes whose death field is missing in that denominator. Missing/impossible death fields cannot enter the numerator. Partial 2012 and 2026 are excluded. Keep all complete years and disclose the major truck-type recording discontinuity; for the numerator, require a positive truck label. All-five-code-unclassifiable rows remain in the all-crash denominator but do not enter the numerator. No death values or outcome counts were tabulated in the check file.",
+    "plan_change": "Changed the denominator to all crash records to measure deadly truck-labelled crashes as a share of all reported crashes and to avoid defining the denominator with an outcome count during the data check. Narrowed to complete years 2013-2025."
+  },
+  "final_plan": {
+    "answerability": "yes, for the share of all recorded crashes that are both deadly and explicitly truck-labelled; not for truck exposure or culpability",
+    "metric": "annual percentage of all police-reported crashes with number_of_persons_killed >= 1 and at least one vehicle type code containing 'truck' case-insensitively",
+    "denominator": "all police-reported crash records in that complete calendar year",
+    "population": "all police-reported NYC motor vehicle crash records in complete calendar years 2013-2025; the numerator is the subset with a known deadly status and explicit truck label",
+    "filters": ["complete calendar years 2013-2025", "numerator requires present number_of_persons_killed >= 1", "numerator requires at least one of vehicle_type_code1 through vehicle_type_code5 to contain 'truck' case-insensitively"],
+    "years": "2013-2025 inclusive",
+    "grouping": ["calendar year"],
+    "limitations": "Truck means a recorded vehicle-type string contains 'truck', including pick-up, fire, and tow truck labels; missing or differently worded vehicle types can conceal involvement. The type-code distribution changed materially in 2015-2016, and the all-crash denominator fell sharply in 2020, so percentage changes can reflect recording or denominator changes as well as outcome changes. Partial 2012 and 2026 are excluded."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: the file can show trends in police-reported crashes with at least one recorded vehicle type containing the literal word TRUCK and at least one person killed, but it cannot establish all truck involvement or why a trend changed",
+    "metric": "annual count of crashes with a recorded truck and number_of_persons_killed > 0",
+    "denominator": "none; count of qualifying crash rows",
+    "population": "one row per police-reported NYC crash with a usable crash_date; truck involvement is identified when any of vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively",
+    "filters": ["number_of_persons_killed > 0", "at least one vehicle_type_code1 through vehicle_type_code5 contains TRUCK"],
+    "years": "all calendar years present in crash_date in the file; compare all represented years and identify partial endpoint years",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "findings": "There are no missing crash dates; dates span 2012-07-01 through 2026-06-11, making 2012 and 2026 partial endpoint years. Missing/unknown/sentinel shares in vehicle_type_code1 through vehicle_type_code5 are 1.633%, 24.012%, 93.236%, 98.437%, and 99.566%, respectively; vehicle_type_code2 missingness rises from 21.022% in 2019 to 30.260% in 2020 and 35.891% in 2026. Truck-identification counts jump from 7,008 in 2015 to 21,729 in 2016; in vehicle_type_code1, Box Truck rises from 5 to 3,399, while OTHER falls from 6,896 (3.168%) to 1,356 (0.590%); vehicle_type_code2 OTHER likewise falls from 6,652 (3.055%) to 1,264 (0.550%); vehicle_type_code3 through vehicle_type_code5 have 1,045, 189, and 49 OTHER values. number_of_persons_killed is missing in 361 of 187,998 truck-identified crashes (0.192%), including 358 of 3,394 (10.548%) in 2026.",
+    "decisions": "Keep all represented years and disclose that 2012 and 2026 are partial. Identify a truck only when a recorded vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively; values such as OTHER and rows without a literal match are not counted as truck-involved and are not asserted to be non-truck. Exclude truck-identified rows with missing number_of_persons_killed from the fatal-crash count. The truck category/count change and vehicle-code missingness mean the identification rule was not recorded consistently across years, so retain the full comparison but explicitly qualify it."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures recorded truck-identified fatal crashes, not every crash involving a truck or the cause of a trend",
+    "metric": "annual count of crashes with at least one recorded vehicle_type_code1 through vehicle_type_code5 containing TRUCK (case-insensitive) and a known number_of_persons_killed greater than zero",
+    "denominator": "none; count of qualifying crash rows",
+    "population": "one row per police-reported NYC crash with a valid crash_date; outcome is evaluated only when number_of_persons_killed is nonmissing",
+    "filters": ["at least one vehicle_type_code1 through vehicle_type_code5 contains TRUCK, case-insensitively", "number_of_persons_killed is nonmissing and greater than zero"],
+    "years": "all years in the file, 2012 through 2026; 2012 and 2026 are partial years",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Truck involvement is identified only from a literal TRUCK match in the five recorded vehicle-type fields; values such as OTHER, values outside this naming pattern, and missing vehicle codes can cause under-identification. Truck identification shows a sharp code/count discontinuity in 2016, including a shift from OTHER to more specific truck labels, so year-to-year changes may reflect recording as well as crash outcomes. Rows with unknown person-killed counts are omitted, particularly affecting partial-year 2026."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "stage": "final_plan",
+  "can_answer_question": "partly: the data can show reported deaths in crashes after the 2014 launch, but cannot establish how many deaths Vision Zero saved because it contains no no-policy counterfactual or causal attribution",
+  "metric": "annual sum of reported persons killed in police-reported motor vehicle crashes",
+  "denominator": "none; a yearly count of reported persons killed, summing the crash-level number_of_persons_killed field",
+  "population": "all police-reported NYC motor vehicle crashes dated 2014 through 2025",
+  "filters": ["crash_date year is 2014–2025"],
+  "years": "2014–2025 inclusive",
+  "grouping": "calendar year of crash_date",
+  "columns_used": ["crash_date", "number_of_persons_killed"],
+  "data_check_assessment": {
+    "facts": "The plan-year population has 1,928,476 crash rows and covers complete calendar years from 2014-01-01 through 2025-12-31. There are 0 missing/default crash_date rows before the year filter. number_of_persons_killed is missing on 36 rows across the period (2 in 2016, 16 in 2017, 14 in 2018, 1 in 2020, and 3 in 2025).",
+    "decision": "Keep all crash rows in the planned population. A missing number_of_persons_killed value contributes no observed count to the sum; disclose the missing rows rather than treating their outcomes as known zeros or dropping their crashes. No years are partial, so no year needs exclusion or a separate partial-year group.",
+    "change": "No change to the initial years, population, measure, or grouping. The plotted annual totals will be sums of nonmissing reported values, with missingness disclosed."
+  },
+  "limitations": "This data describes reported crash deaths, not a counterfactual estimate of deaths avoided by Vision Zero; it cannot attribute any temporal difference to the program. Each planned year is a complete calendar year, with no missing crash dates before the year filter. The crash-level persons-killed field is missing for 36 of 1,928,476 rows (0.0019%) across the period; those rows remain in the population but contribute no known count."
+}

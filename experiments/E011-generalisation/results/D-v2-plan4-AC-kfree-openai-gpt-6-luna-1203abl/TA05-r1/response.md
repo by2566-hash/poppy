@@ -1,0 +1,4 @@
+The file can support crash-level comparisons, but not vehicle-specific danger rates: casualties are not linked to a particular vehicle and there is no driving-exposure denominator. I’m using mean injuries and mean deaths per crash involving each vehicle category, with the partial 2012 and 2026 years excluded.
+ANSWER:
+Partly: in complete 2013–2025 years, SUV-involving crashes averaged 0.3357 persons injured per crash (969,026 crashes), versus 0.3231 for regular-car-involving crashes (1,409,715 crashes); [chart](./out/option_1.png).
+Partly: in complete 2013–2025 years, SUV-involving crashes averaged 0.001369 persons killed per crash (969,022 crashes), versus 0.001034 for regular-car-involving crashes (1,409,708 crashes); [chart](./out/option_2.png).

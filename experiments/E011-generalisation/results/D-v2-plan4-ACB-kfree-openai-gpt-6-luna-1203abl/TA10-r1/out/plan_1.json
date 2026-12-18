@@ -1,0 +1,40 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: can describe the yearly number of police-reported crashes with a recorded motorcycle vehicle type; cannot establish whether motorcycle travel became riskier or explain changes in rider exposure.",
+    "metric": "Annual count of distinct crash records (one row per crash) with at least one vehicle_type_code1–vehicle_type_code5 whose normalized value is MOTORCYCLE.",
+    "denominator": "Crash records; this is a count, not a rate per rider, motorcycle, trip, or distance travelled.",
+    "population": "Police-reported NYC crash records in the analyzed complete calendar years that have a recorded motorcycle code in one or more of the five vehicle type fields.",
+    "filters": ["A record qualifies if any of vehicle_type_code1–vehicle_type_code5, after trimming and uppercasing, equals MOTORCYCLE."],
+    "years": "All complete calendar years represented by crash_date in the file; exclude any boundary year that the data check identifies as covered only in part. Grouping year is calendar year from crash_date.",
+    "grouping": "Calendar year.",
+    "chart_type": "Line chart of annual crash-record counts."
+  },
+  "data_check_assessment": {
+    "facts": {
+      "file_date_range": "2012-07-01 through 2026-06-11; 0 crash_date values missing, 0 dates equal to the checked defaults 1900-01-01 or 1970-01-01, and impossible dates cannot occur in the DATE column.",
+      "partial_years": "2012 is represented from July 1 and 2026 only through June 11; exclude both. Analyze complete calendar years 2013–2025.",
+      "vehicle_type_missing_or_unknown_rows_in_2013_2025_before_filter": {
+        "vehicle_type_code1": {"null_or_blank": 16393, "unknown_or_default_token": 16964, "combined": 33357},
+        "vehicle_type_code2": {"null_or_blank": 439278, "unknown_or_default_token": 71800, "combined": 511078},
+        "vehicle_type_code3": {"null_or_blank": 1983647, "unknown_or_default_token": 2843, "combined": 1986490},
+        "vehicle_type_code4": {"null_or_blank": 2097997, "unknown_or_default_token": 504, "combined": 2098501},
+        "vehicle_type_code5": {"null_or_blank": 2122762, "unknown_or_default_token": 83, "combined": 2122845}
+      },
+      "all_five_vehicle_type_fields_missing_or_unknown": 23612,
+      "largest_adjacent_year_change_in_counted_population_rows": "438 fewer recorded-MOTORCYCLE crash rows from 2019 (1,953) to 2020 (1,515)."
+    },
+    "meaning_and_decisions": "The two file-edge years are excluded because the file only covers part of each. Vehicle-type fields are checked before the motorcycle filter; many later vehicle slots are blank, and blank/unknown values do not prove that a crash did or did not involve a motorcycle. The 23,612 rows with all five slots missing/unknown cannot enter the recorded-MOTORCYCLE population; keep every row with a positive exact MOTORCYCLE code, including rows with other blank slots, and disclose that the plotted count is a count of identified records rather than all motorcycle crashes. The 438-row change from 2019 to 2020 is the largest adjacent-year change in the counted row population; the count can change with the number of identified records and is not a separate injury, fatality, or exposure outcome."
+  },
+  "final_plan": {
+    "can_answer": "partly: measures recorded motorcycle-coded crash counts only, not total motorcycle crash incidence, motorcycle travel exposure, or risk per rider, vehicle, trip, or distance.",
+    "metric": "Annual count of distinct crash records (one row per crash) with at least one of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equal to MOTORCYCLE.",
+    "denominator": "One crash record per counted row; no exposure denominator or rate denominator.",
+    "population": "Police-reported NYC crash records from complete calendar years 2013–2025 with an exact MOTORCYCLE code in at least one of the five vehicle type fields.",
+    "filters": ["Include a record if any of vehicle_type_code1–vehicle_type_code5, trimmed and uppercased, exactly equals MOTORCYCLE."],
+    "years": "Calendar years 2013–2025 inclusive. Exclude 2012 (file starts 2012-07-01) and 2026 (file ends 2026-06-11) as partial years. Exclude records with a null crash_date; the check found 0 such records.",
+    "grouping": "Calendar year from crash_date.",
+    "chart_type": "Line chart of annual crash-record counts.",
+    "limitations": "Only crashes whose vehicle-type fields explicitly record MOTORCYCLE are counted; codes missing/unknown or coded under another label may omit motorcycle-involved crashes. The check found 23,612 records in 2013–2025 with all five vehicle-type fields missing/unknown. This is not a rate or a measure of rider exposure, and 2012 and 2026 are partial and excluded."
+  }
+}

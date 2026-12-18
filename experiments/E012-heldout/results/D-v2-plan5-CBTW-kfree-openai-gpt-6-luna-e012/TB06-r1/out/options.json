@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Ordinary-least-squares linear-trend slope of annual crash-row counts by borough over 2013–2025, in crash rows per year; rank boroughs by slope to identify the fastest increase.",
+      "denominator": "Count of police-reported crash rows in each borough-year; no exposure denominator is available.",
+      "grouping": "borough, with missing borough values shown as Unknown; rank each of the five named boroughs and Unknown by the fitted slope.",
+      "chart_type": "Line chart of annual counts by borough with OLS slope labels.",
+      "reason": "Boroughs are familiar, broad geographic units that provide a stable citywide comparison.",
+      "probability": 0.45,
+      "answer": "No named borough has a rising 2013–2025 fitted trend; Staten Island declines slowest, at about 495 fewer reported crash rows per year.",
+      "interpretation": "At borough scale, this compares the OLS slope of yearly police-reported crash-row counts in each borough over the complete years 2013–2025, with missing borough values grouped as Unknown; every named borough's fitted slope is negative and Staten Island is least negative at −495 rows per year. This is a defensible broad-area comparison, but it does not adjust counts for traffic exposure. The check excludes partial 2012 and 2026 (100,545 and 36,424 rows), retains borough-missing rows as Unknown (659,713 rows, or 30.940% of the final-plan population), and finds the missing share rises from 24.911% in 2015 to 38.117% in 2017 (+13.206 percentage points), so changes across those years can reflect borough recording rather than crashes; the largest change in total annual rows is −98,568 from 2019 to 2020, so a count change can come from this denominator shift and not from the outcome, and is compared with that caution. This framing leaves street- and ZIP-level locations unanswered."
+    },
+    {
+      "id": 2,
+      "metric": "Ordinary-least-squares linear-trend slope of annual crash-row counts by reported five-digit ZIP code over 2013–2025, in crash rows per year; rank ZIP codes by slope to identify the fastest increase.",
+      "denominator": "Count of police-reported crash rows in each ZIP-year; no exposure denominator is available.",
+      "grouping": "Reported five-digit ZIP values other than anomalous 10000; missing values grouped as Unknown and malformed/default values (including 10000) as Invalid ZIP; only geographic ZIP values are ranked, and Unknown/Invalid are not charted.",
+      "chart_type": "Line chart of annual counts for the five reported ZIP codes with the highest OLS slopes.",
+      "reason": "ZIP-code groups offer a more localized comparison than boroughs and can surface neighborhood-scale increases.",
+      "probability": 0.55,
+      "answer": "Among eligible reported ZIPs, 11430 has the fastest positive fitted trend at about 1.38 additional crash rows per year (16 rows in 2013 and 53 in 2025).",
+      "interpretation": "At ZIP scale, this compares OLS slopes of annual police-reported crash-row counts in complete years 2013–2025 and ranks reported five-digit ZIP labels, excluding anomalous 10000; ZIP 11430 leads with +1.38 rows per year, from 16 rows in 2013 to 53 in 2025. This is a defensible finer-grained view, although these are small counts and no traffic-exposure denominator is available. The check excludes partial 2012 and 2026 (100,545 and 36,424 rows), retains rows with missing/unusable ZIP in Unknown or Invalid ZIP groups but does not rank or plot them (660,670 rows, or 30.985% of the final-plan population), finds the missing/invalid share rises from 24.923% in 2015 to 38.171% in 2017 (+13.247 percentage points), and finds anomalous 10000 counts shift from 46 in 2024 to 180 in 2025 (644 final-plan rows, grouped as Invalid ZIP); these changes can reflect ZIP recording rather than crashes, while total annual rows also fall by 98,568 from 2019 to 2020, so count changes across those years can come from the denominator shift and not from the outcome and are compared with that caution. This framing leaves street/intersection hotspots and risk per trip unanswered."
+    }
+  ]
+}

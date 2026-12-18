@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can show annual deaths recorded in police-reported crashes, but cannot estimate how many deaths Vision Zero saved or establish a causal effect",
+    "metric": "Annual sum of number_of_persons_killed",
+    "denominator": "No rate denominator; sum the reported number of people killed across qualifying crash rows. The annual population consists of reported crash rows.",
+    "population": "All police-reported motor vehicle crashes with crash_date in calendar years 2014 through 2025, inclusive",
+    "filters": "None beyond calendar-year inclusion; retain rows with missing dates only if they can be assigned a year (otherwise impossible)",
+    "years": "2014-2025 inclusive",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "population_and_years": "1,928,476 crash rows across 2014-2025; each year has recorded dates from January 1 through December 31, so no year is partial by the observed date range.",
+    "field_quality": "Within the planned population, crash_date has 0 missing values and 0 values at the checked epoch-default date 1970-01-01. There are 4,151 January 1 dates overall (188-485 per year); this is not a large pile-up relative to the annual population and is retained as legitimate dates. number_of_persons_killed is NULL in 36 rows.",
+    "decisions": "Keep all crash rows with dates in 2014-2025. Keep the 36 rows with a missing number_of_persons_killed in the crash-row population, but their unknown outcome cannot contribute to the sum; disclose this without imputation. No date-based rows are excluded within the planned years."
+  },
+  "final_plan": {
+    "can_answer": "partly: annual recorded crash deaths can be counted, but this observational crash file has no counterfactual and cannot establish how many deaths Vision Zero saved",
+    "metric": "Annual sum of non-NULL number_of_persons_killed, representing recorded persons killed in police-reported crashes",
+    "denominator": "No rate denominator; sum reported deaths over crash rows. Annual crash-row count is reported as the population size, not as an exposure-adjusted denominator.",
+    "population": "All police-reported motor vehicle crash rows with non-NULL crash_date in calendar years 2014 through 2025, inclusive; rows whose number_of_persons_killed is NULL remain in the population but have no outcome value to add",
+    "filters": "crash_date from 2014-01-01 through 2025-12-31; no other row filters and no imputation of NULL death counts",
+    "years": "Calendar years 2014-2025 inclusive; observed date range covers January 1-December 31 in each year",
+    "grouping": "Calendar year of crash_date",
+    "chart_type": "Line chart of annual sum",
+    "limitations": "The measure is annual deaths recorded in crashes, not an estimate of lives saved or a causal Vision Zero effect. The file does not adjust for traffic exposure. 36 crash rows have NULL number_of_persons_killed and contribute no value to the sum. Crash-row volume changes sharply between 2019 and 2020, so raw annual counts are sensitive to changes in the number of reported crashes."
+  }
+}

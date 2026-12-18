@@ -1,0 +1,28 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can compare reported deaths per reported crash, but it cannot measure exposure such as traffic volume, distance traveled, or population, so this is not a general street-safety risk rate.",
+    "metric": "Reported persons killed per 100 police-reported crashes occurring January 1 through June 30, grouped by crash year.",
+    "denominator": "Count of January 1–June 30 crash rows in that year with a usable, nonnegative number_of_persons_killed value; 100 times sum of persons killed divided by that count.",
+    "population": "Crash rows dated January 1 through June 30 in each year represented in the file, retaining rows with a usable, nonnegative number_of_persons_killed value.",
+    "filters": ["crash_date falls in months 1 through 6", "number_of_persons_killed is present and nonnegative"],
+    "years": "Every year represented by crash_date in the file, restricted to January through June observations.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_decisions": null,
+    "limitations": null
+  },
+  "final_plan": {
+    "answerability": "partly: the data can compare reported deaths per reported crash in complete first-half periods, but it cannot measure traffic exposure, distance traveled, or population and therefore cannot establish general street-safety risk.",
+    "metric": "Reported persons killed per 100 police-reported crashes occurring January 1 through June 30, grouped by crash year.",
+    "denominator": "Count of January 1–June 30 crash rows in that year with a present, nonnegative number_of_persons_killed value; calculate 100 times the sum of persons killed divided by that crash-row count.",
+    "population": "Crash rows dated January 1 through June 30 in 2013–2025 with a present, nonnegative number_of_persons_killed value.",
+    "filters": ["crash_date is in January 1–June 30", "crash year is 2013–2025", "number_of_persons_killed is present and nonnegative"],
+    "years": "2013–2025; exclude 2012 because the file starts July 1, and 2026 because the file ends June 11, before the six-month period is complete.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_decisions": {
+      "crash_date": "No missing dates or checked date sentinels were found. Keep valid dated rows; exclude 2012 for having no January–June rows (0 rows) and 2026 because the observed date span ends June 11, so it does not supply a complete first half.",
+      "number_of_persons_killed": "In 2013–2025 there are 21 missing values among 1,046,852 first-half rows (0.0020%) and no negative values. Exclude those 21 rows from both the fatality count and crash denominator because their outcome is unknown; retain and disclose all other valid rows.",
+      "population_change": "The file has 2,269,187 rows in represented years. In 2026, 8,877 of 36,424 first-half rows have missing fatality counts, but the year is excluded as incomplete; in 2012 there are no first-half records."
+    },
+    "limitations": "This is deaths per 100 police-reported crashes, not a traffic-exposure or population risk rate. The first-half comparison excludes 2012 (the file begins July 1) and 2026 (the file ends June 11); it also omits 21 rows with missing fatality counts in 2013–2025 (0.0020% of 1,046,852 rows), from both numerator and denominator."
+  }
+}

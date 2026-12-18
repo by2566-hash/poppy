@@ -1,0 +1,6 @@
+I’ll treat “distracted driving” as the dataset’s police-reported **Driver Inattention/Distraction** factor, checked across the five vehicle-factor fields and counted once per crash. I’m setting up three trend framings: crash counts, share of all crashes, and share among crashes with a usable reported factor.
+The check shows a notable recording shift: the missing/unknown share in `contributing_factor_vehicle_1` fell from 45.04% in 2015 to 28.00% in 2016; fields 2–5 are mostly unavailable. I’m keeping the full set of complete years and will call out that recording change alongside the largest shifts in each framing’s row denominator.
+ANSWER:
+1. Recorded Driver Inattention/Distraction crashes rose from 23,634 in 2013 to 60,304 in 2018, then fell to 22,353 in 2025, so the reported count did not rise steadily; changing factor reporting limits the comparison.
+2. The share of all crashes with this factor increased from 11.60% in 2013 to 27.54% in 2019, then stayed around 25–27% and ended at 26.13% in 2025, which does not prove actual distracted driving worsened.
+3. Among crashes with at least one usable factor, the recorded-distraction share rose from 28.01% in 2013 to 35.52% in 2025 and peaked at 36.50% in 2020, though the eligible population changed substantially.

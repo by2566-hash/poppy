@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows where any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 contains 'alcohol' (case-insensitive), for 2013-2025.",
+      "denominator": "None; annual number of qualifying crash rows.",
+      "grouping": "Calendar year of crash_date; complete years 2013-2025, all NYC boroughs.",
+      "chart_type": "Bar chart of annual qualifying crash-row counts.",
+      "reason": "A raw count directly tracks the number of police-reported crashes carrying an alcohol entry, which matches a question about event volume.",
+      "probability": 0.45,
+      "answer": "This dataset can answer only partly: the annual count of NYC police-reported crash rows with alcohol recorded in at least one contributing-factor field was 1,593 in 2013, reached 2,769 in 2016, and was 1,705 in 2025.",
+      "interpretation": "This data can answer only partly: the chart counts, by crash calendar year 2013-2025, one row per police-reported NYC crash across all boroughs whenever any of the five contributing-factor fields contains 'alcohol' case-insensitively; it shows 1,593 such rows in 2013, a 2016 maximum of 2,769, and 1,705 in 2025. This raw count is a defensible measure of recorded crash volume, but it cannot establish all alcohol involvement or causal responsibility. The check excluded partial 2012 (the file starts 2012-07-01) and 2026 (it ends 2026-06-11), while retaining missing/blank/unknown/default factor slots; those values were present in 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows for fields 1-5 respectively, so alcohol involvement in unreported slots may not be counted."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of all crash rows with any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 containing 'alcohol' (case-insensitive), for 2013-2025.",
+      "denominator": "All police-reported NYC crash rows in the same complete calendar year, including rows with missing/unknown factor slots.",
+      "grouping": "Calendar year of crash_date; complete years 2013-2025, all NYC boroughs.",
+      "chart_type": "Line chart of annual shares of crash rows (%).",
+      "reason": "A yearly share adjusts for changes in the number of all reported crashes, describing the recorded composition of crashes rather than event volume alone.",
+      "probability": 0.55,
+      "answer": "This dataset can answer only partly: alcohol was recorded in 0.78% of police-reported NYC crash rows in 2013, a maximum of 2.03% in 2024, and 1.99% in 2025.",
+      "interpretation": "This data can answer only partly: for each complete calendar year 2013-2025, the chart shows the share of all NYC police-reported crash rows (one row per crash, all boroughs) for which any of the five contributing-factor fields contains 'alcohol' case-insensitively; the plotted share is 0.78% in 2013, reaches 2.03% in 2024, and is 1.99% in 2025. This is a defensible measure of alcohol-recorded crashes as a fraction of all reported crashes, but it cannot establish all alcohol involvement or causation. The check kept all 2,132,218 rows in 2013-2025 in the denominator and excluded partial 2012 (file starts 2012-07-01) and 2026 (ends 2026-06-11); missing/blank/unknown/default values occurred in 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows for factor fields 1-5 respectively, and were retained in the denominator but cannot qualify by themselves for the numerator. The largest adjacent-year denominator change was a decrease of 98,568 rows from 211,486 in 2019 to 112,918 in 2020; across those years a rise or fall in the share can reflect this denominator change rather than a change in alcohol-recorded crash counts, so the comparison warrants caution."
+    }
+  ]
+}

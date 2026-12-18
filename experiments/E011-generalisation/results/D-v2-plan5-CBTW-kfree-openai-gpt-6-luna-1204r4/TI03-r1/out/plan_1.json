@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer_question": "partly: this dataset has neither rainfall/weather observations nor traffic exposure, so it cannot estimate crash risk during rain; it can show annual crash counts where a slippery-pavement contributing factor was reported, as a proxy only.",
+    "metric": "Annual count of crashes with 'Pavement Slippery' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No rate denominator; this is a count of qualifying crash rows.",
+    "population": "Police-reported NYC motor vehicle crash rows dated 2013-01-01 through 2025-12-31; a row qualifies if any of the five factor fields reports 'Pavement Slippery'.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31", "normalized factor value equals 'Pavement Slippery' in at least one of factor fields 1 through 5"],
+    "years": "Calendar years 2013 through 2025 inclusive.",
+    "grouping": "Calendar year of crash_date.",
+    "data_check_scope": "Check date coverage and row counts; missing, unknown, default, or impossible factor values before applying the factor selection; and selected-value frequencies by year across the five contributing-factor fields."
+  },
+  "data_check": {
+    "facts": "All requested years have full calendar coverage. There are 2,132,218 dated crash rows in 2013-2025. contributing_factor_vehicle_1 is missing/unknown/default/impossible on 58.59% of 2013 rows versus 21.76% in 2017; factor fields 2-5 are also frequently unspecified or null (factor 2: 90.50% in 2013, 86.99% in 2025; factor 3: about 99.3-99.7%; factor 4: about 99.8-99.9%; factor 5: about 99.95-99.98%). Numeric-code values appear in factor fields 1-3 in 2016 (111, 27, and 4 field-values respectively); they are not the selected factor. The total annual crash-row count varies substantially (211,486 in 2019 and 112,918 in 2020).",
+    "decision": "Keep all dated years and do not drop rows because a contributing-factor field is missing or invalid. Count a row only when at least one of its five fields explicitly reports the selected factor; missing, 'Unspecified', and numeric-code entries cannot establish that factor and remain nonmatches. Disclose strong year-to-year differences in factor-field completeness/recording and the lack of rain observations."
+  },
+  "final_plan": {
+    "can_answer_question": "partly: the data cannot answer whether rain raised crash risk; the chart shows annual counts of crashes with a reported 'Pavement Slippery' factor, which is a non-specific reporting proxy and not a rain measure.",
+    "metric": "Annual count of unique crash rows with normalized 'Pavement Slippery' in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No rate denominator; annual count of matching crash rows.",
+    "population": "All police-reported NYC motor vehicle crash rows dated within calendar years 2013-2025; qualifying subset has the selected factor in one or more of the five fields.",
+    "filters": ["non-null crash_date from 2013-01-01 through 2025-12-31", "case-insensitive, trimmed value 'Pavement Slippery' in any of the five contributing-factor fields"],
+    "years": "Full calendar years 2013 through 2025, all present in the file.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "Rainfall and exposure (traffic volume, trips, or time/distance traveled) are absent. 'Pavement Slippery' does not identify rain, and a contributing factor is a reported attribution rather than a weather observation. Factor-field missing/unknown shares vary sharply by year, particularly factor 1 (58.59% in 2013 versus 21.76% in 2017), so trends may reflect reporting/recording changes. All 2013-2025 calendar years are complete; the total crash-row population changes substantially, including 211,486 rows in 2019 to 112,918 in 2020."
+  }
+}

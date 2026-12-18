@@ -1,0 +1,5 @@
+I’ll treat “speeding” as crashes reported with an “Unsafe Speed” contributing factor, and check whether that field supports a consistent comparison back to 2013 before choosing the final chart framings.
+The check shows the indicator is not consistently recorded across the full period: the share of rows with an unknown first contributing-factor field dropped from 58.6% in 2013 to 28.0% in 2016, while Unsafe Speed in that field jumped from 273 to 3,198 records. I’m retaining all crash rows and flagging this recording break, and will mark 2026 as partial-year data.
+ANSWER:
+- Unsafe-Speed-attributed crash reports increased from 216 in 2013 to 3,326 in 2025, peaking at 4,333 in 2023, but the recording shift around 2016 means this does not establish that speeding itself became more common ([chart](out/option_1.png)).
+- The recorded Unsafe Speed share rose from 0.11% of crash reports in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, though changes in factor recording limit that comparison ([chart](out/option_2.png)).

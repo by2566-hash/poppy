@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: compare crash-level injury-or-death occurrence among crashes listing an SUV or regular passenger car; the data cannot establish vehicle-specific danger or risk per mile/trip because it has no exposure or person-to-vehicle linkage",
+    "metric": "percentage of crash records in which at least one person was injured or killed",
+    "denominator": "crash records listing the vehicle category and with nonmissing total persons injured and killed fields; a crash can appear in both categories",
+    "population": "one row per police-reported NYC crash, classified as SUV-listed and/or regular-car-listed from vehicle_type_code1 through vehicle_type_code5",
+    "filters": "all represented years; SUV if any vehicle type field identifies an SUV or sport utility vehicle; regular car if any field identifies a sedan, coupe, hatchback, or passenger vehicle; exclude rows with neither category and rows missing either outcome field",
+    "years": "all calendar years represented by valid crash_date values; investigate partial first/last years in the data check",
+    "grouping": "year and listed vehicle category (SUV, regular passenger car); categories may overlap on a crash row"
+  },
+  "data_check": {
+    "facts": "The file has dated crashes from 2012-07-01 through 2026-06-11; 2012 covers July-December and 2026 January-June. In 2013-2025 there are 2,132,218 valid-date crash rows; 1,934,338 list at least one target type and 197,880 (9.28%) list neither target type. Of target-listed rows, 14 have persons-injured missing and 25 have persons-killed missing; 29 distinct rows have at least one of these fields missing. SUV is listed on 968,694 rows and regular car on 1,405,149; 439,505 rows list both. Vehicle type slots 3 and 5 are missing/blank/placeholder on 1,790,134 and 1,924,986 target-listed rows respectively, which commonly reflects unfilled later vehicle slots rather than a missing first/only target vehicle. The VARCHAR vehicle-type fields have no supplied controlled vocabulary, so semantic impossibility cannot be assessed beyond missing/placeholder values and the explicit matching rules.",
+    "decisions": "Exclude partial years 2012 and 2026 to compare complete calendar years. Exclude the 197,880 rows with neither recognized target type because they cannot be assigned to either comparison group. Exclude the 29 rows missing either total injury or death field so the outcome classification is defined. Keep a target-listed row if another vehicle-type slot is blank or has an unknown placeholder; such slots do not erase a recognized target mention. Count the 439,505 crashes listed in both categories once in each category, disclosing this overlap."
+  },
+  "final_plan": {
+    "can_answer": "partly: describes injury-or-death occurrence in crash records listing each vehicle type, not vehicle-specific danger or traffic risk",
+    "metric": "annual percentage of qualifying crash records with at least one person injured or killed (number_of_persons_injured + number_of_persons_killed > 0)",
+    "denominator": "qualifying crash rows listing the category, with both total injury and death fields present; rows are counted once per category and may be in both",
+    "population": "police-reported NYC crash rows dated in complete calendar years 2013-2025, with a listed SUV/sport utility or regular passenger car",
+    "filters": "SUV type matches SUV or sport utility wording in any vehicle_type_code1-5; regular car matches sedan, coupe, hatchback, passenger vehicle, or passenger car wording in any of those fields. Exclude rows matching neither group and rows missing either outcome field. Keep rows with blank/unknown other type slots when a target type is identified.",
+    "years": "calendar years 2013 through 2025 inclusive; exclude partial 2012 and 2026",
+    "grouping": "calendar year and listed vehicle category (SUV, regular passenger car); category membership may overlap",
+    "limitations": "This is a crash-level association, not a vehicle-specific injury attribution or a risk per trip/mile. The file covers only police-reported crashes. The vehicle-type matching rules may leave other vehicle descriptions outside these two groups, and the VARCHAR fields have no supplied controlled vocabulary for assessing semantically impossible labels; 197,880 (9.28%) valid-date rows in 2013-2025 list neither target type, and 29 target-listed rows lack an outcome field and are excluded. The partial boundary years 2012 and 2026 are excluded. Among target-listed rows, later type slots are often empty/placeholder (vehicle_type_code3: 1,790,134; vehicle_type_code5: 1,924,986); these slots are retained as blank when another slot establishes group membership. Rows listing both groups (439,505) contribute to both denominators."
+  }
+}

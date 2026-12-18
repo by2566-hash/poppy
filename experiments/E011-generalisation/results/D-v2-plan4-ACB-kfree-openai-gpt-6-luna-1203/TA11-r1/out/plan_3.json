@@ -1,0 +1,29 @@
+{
+  "initial_plan": {
+    "answerability": "partly — the file can compare the share of recorded crashes involving a fatality, but without exposure denominators it cannot establish which borough is safest in terms of risk.",
+    "metric": "Crash rows with at least one person killed per 100 eligible crash rows.",
+    "denominator": "All eligible police-reported crash rows assigned to a borough in that year.",
+    "population": "Police-reported crash rows in complete calendar years with nonnegative, nonmissing values for number_of_persons_killed; missing borough is retained as Unknown borough.",
+    "filters": "Use full calendar years only; exclude rows where number_of_persons_killed is missing or negative; retain zero values as valid.",
+    "years": "All calendar years represented in the file; determine full-year coverage from the data check and exclude partial boundary years.",
+    "grouping": "Calendar year and borough."
+  },
+  "data_check": {
+    "coverage": "2013–2025 are full calendar years. Exclude partial 2012 (July 1–December 31) and partial 2026 (January 1–June 11); there are no NULL crash dates.",
+    "outcome_quality": "In 2013–2025, number_of_persons_killed is missing in 36 rows and has no negative values. Zero is a valid value, not a missing-value code.",
+    "population_and_group_quality": "After outcome eligibility filters, 659,705 rows have NULL borough; there are no blank, unknown-token, or unrecognized borough values. Keep these rows in the denominator and display them as Unknown borough.",
+    "change_to_plan": "Set the analysis period to 2013–2025, exclude the 36 rows with missing fatality counts and any negative values (none observed), and retain missing borough as its own group.",
+    "decision": "Exclude partial years and rows with missing or negative fatality counts; keep valid zero values and keep missing borough as Unknown borough."
+  },
+  "final_plan": {
+    "answerability": "partly — the measure describes fatal-crash involvement among recorded crashes, not safety risk per resident or amount of travel.",
+    "metric": "Number of crash rows with at least one person killed, per 100 eligible crash rows.",
+    "denominator": "All eligible crash rows in the same borough and year, with a nonmissing, nonnegative number_of_persons_killed value.",
+    "population": "Crash rows dated in full calendar years 2013–2025, with a nonmissing, nonnegative number_of_persons_killed value; NULL borough is mapped to Unknown borough.",
+    "filters": "Exclude partial calendar years 2012 and 2026 and rows missing the fatality-count field; exclude negative values (none were found). Zero values are retained as valid no-fatality counts.",
+    "years": "2013–2025 inclusive.",
+    "grouping": "Calendar year and normalized borough (five named boroughs plus Unknown borough).",
+    "limitations": "This is the share of eligible police-reported crash rows involving a death, not exposure-adjusted safety. The check found 36 rows missing the fatality-count field and 659,705 eligible rows with no borough, which are displayed as Unknown; partial 2012 and 2026 are excluded.",
+    "largest_adjacent_year_denominator_change": "2019 to 2020: 98,569 fewer eligible rows (211,486 to 112,917), based on check_3.csv."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "number of police-reported crash records",
+      "denominator": "none; absolute count",
+      "grouping": "five-digit ZIP code, with a separate ZIP missing/invalid group",
+      "chart_type": "horizontal bar chart",
+      "reason": "Absolute crash volume is a direct way to identify where the largest number of reported crashes occurred.",
+      "probability": 0.6,
+      "answer": "Among usable five-digit ZIP groups, 11207 has the most police-reported crashes at 31,169; 691,703 records without usable ZIPs are shown separately.",
+      "interpretation": "Using every police-reported crash from 2012-07-01 through 2026-06-11, this framing counts records regardless of injury outcome by five-digit ZIP (excluding 00000 and 99999), with other ZIP values shown separately; 11207 leads the assignable ZIPs with 31,169 crashes. Absolute counts are defensible for comparing recorded crash volume, but do not measure risk per resident or traffic exposure. The check found 691,703 of 2,269,187 rows (30.48%) with missing, unknown, or unusable ZIPs, including 42 malformed non-NULL values; these were kept as a separate group, and no 00000/99999 placeholders occurred. ZIPs were checked for five-digit format but not validated against an external NYC ZIP directory; the partial years 2012 and 2026 were retained, so their shorter coverage remains a limitation."
+    },
+    {
+      "id": 2,
+      "metric": "sum of number_of_persons_injured plus number_of_persons_killed, using only crashes where both fields are nonmissing",
+      "denominator": "none; absolute reported people-harmed count",
+      "grouping": "five-digit ZIP code, with a separate ZIP missing/invalid group",
+      "chart_type": "horizontal bar chart",
+      "reason": "A people-harmed total captures crash severity as well as crash frequency.",
+      "probability": 0.4,
+      "answer": "By reported human toll, 11207 leads with 13,222 people injured or killed (13,178 injured and 44 killed) among crashes with complete outcome fields.",
+      "interpretation": "For crashes dated 2012-07-01 through 2026-06-11 with both total-person outcome fields present, this framing sums persons injured plus persons killed by five-digit ZIP (excluding 00000 and 99999) and uses no denominator; other ZIP values remain a separate group, and 11207 leads with 13,222 people (13,178 injured plus 44 killed). This is defensible if worst means the largest recorded human toll, but it does not show exposure-adjusted risk. The check found 691,703 of 2,269,187 rows (30.48%) with missing, unknown, or unusable ZIPs, retained separately; injury totals were missing in 18 rows and fatality totals in 8,913, so 8,919 rows (0.39%) missing either were excluded rather than imputed. Missing outcomes were concentrated in 2026 (8,877 of 36,424 rows, 24.37%); partial 2012 and 2026 were retained, and ZIP format was not validated against an external NYC ZIP directory."
+    }
+  ]
+}

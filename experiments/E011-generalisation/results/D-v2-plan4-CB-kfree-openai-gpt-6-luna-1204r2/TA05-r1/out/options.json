@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Percentage of crashes in each proxy group with number_of_persons_injured > 0 or number_of_persons_killed > 0",
+      "denominator": "Crash rows in that proxy group in 2013-2025 with both person-injury and person-killed counts nonmissing",
+      "grouping": "Two possibly overlapping crash-involvement proxies: SUV/station-wagon codes versus sedan/passenger-car codes",
+      "chart_type": "Annual two-series line chart",
+      "reason": "A careful analyst may define greater crash danger as a higher share of crashes involving the vehicle proxy that result in any recorded injury or death.",
+      "probability": 0.55,
+      "answer": "In 2025, 41.6% of SUV/station-wagon-proxy crash rows had an injury or death versus 40.7% of sedan/passenger-car-proxy rows, but this cannot establish that SUVs alone are more dangerous.",
+      "interpretation": "This framing compares the annual share of police-reported NYC crashes from 2013 through 2025 with at least one person injured or killed, using complete-outcome crash rows and exact code matches in any of five vehicle slots (SUV proxy: STATION WAGON/SPORT UTILITY VEHICLE or SPORT UTILITY / STATION WAGON; car proxy: SEDAN, 2 DR SEDAN, 4 DR SEDAN or PASSENGER VEHICLE); the 2025 values are 41.6% and 40.7%, respectively. The share is a defensible crash-level harm-frequency measure because its denominator is crashes involving a coded class, but it does not estimate per-mile or per-trip risk. It cannot isolate SUVs from station wagons or attribute whole-crash harm to the tagged vehicle; the groups can overlap (57,839 rows were in both in 2018), 15 incomplete-outcome rows per group over 2013-2025 are excluded, and partial endpoints are omitted (31,938 and 74,240 proxy rows in 2012; 15,544 and 21,085 in 2026); unmatched free-text codes stay unclassified, and 2013 slots 3-5 had 190,727, 201,034 and 203,082 blank/unknown entries (field counts, not unique crashes). Because the denominator counts rows, the largest neighboring-year decline was 59,029 SUV/station-wagon-proxy rows and 62,035 sedan/passenger-car-proxy rows from 2019 to 2020, so a share change across those years can come from denominator change rather than outcome change and should be compared with that caution."
+    },
+    {
+      "id": 2,
+      "metric": "Mean of number_of_persons_injured + number_of_persons_killed per proxy-group crash",
+      "denominator": "Crash rows in that proxy group in 2013-2025 with both person-injury and person-killed counts nonmissing",
+      "grouping": "Two possibly overlapping crash-involvement proxies: SUV/station-wagon codes versus sedan/passenger-car codes",
+      "chart_type": "Annual two-series line chart",
+      "reason": "A careful analyst may interpret greater danger as more people injured or killed per recorded crash involving a vehicle-class proxy.",
+      "probability": 0.45,
+      "answer": "In 2025, SUV/station-wagon-proxy crashes averaged 0.593 people injured or killed versus 0.572 for sedan/passenger-car-proxy crashes, a small difference that does not isolate SUVs.",
+      "interpretation": "This framing compares the annual mean of people injured plus killed per police-reported NYC crash from 2013 through 2025, using complete-outcome crash rows and exact code matches in any of five vehicle slots (SUV proxy: STATION WAGON/SPORT UTILITY VEHICLE or SPORT UTILITY / STATION WAGON; car proxy: SEDAN, 2 DR SEDAN, 4 DR SEDAN or PASSENGER VEHICLE); the 2025 values are 0.593 and 0.572 people per crash, respectively. The mean is a defensible severity-burden measure when danger means more people harmed in the average crash involving a coded class, but does not estimate per-mile or per-trip risk. It cannot isolate SUVs from station wagons or attribute whole-crash harm to the tagged vehicle; the groups can overlap (57,839 rows were in both in 2018), 15 incomplete-outcome rows per group over 2013-2025 are excluded, and partial endpoints are omitted (31,938 and 74,240 proxy rows in 2012; 15,544 and 21,085 in 2026); unmatched free-text codes stay unclassified, and 2013 slots 3-5 had 190,727, 201,034 and 203,082 blank/unknown entries (field counts, not unique crashes). Because the denominator counts rows, the largest neighboring-year decline was 59,029 SUV/station-wagon-proxy rows and 62,035 sedan/passenger-car-proxy rows from 2019 to 2020, so a change in the mean across those years can come from denominator change rather than outcome change and should be compared with that caution."
+    }
+  ]
+}

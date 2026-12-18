@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash rows with an exact Aggressive Driving/Road Rage label in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+      "denominator": "No rate denominator; count of all police-reported crash rows with usable crash_date in complete calendar years 2013–2025.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A raw count is a direct measure of the annual police-reported crash caseload explicitly tagged with the closest available road-rage label.",
+      "probability": 0.45,
+      "answer": "Reported Aggressive Driving/Road Rage-tagged crashes peaked at 1,166 in 2016 and fell to 763 in 2025, still above 629 in 2013, so the count does not show a steady increase and cannot alone establish that road rage became more common.",
+      "interpretation": "This chart groups by calendar year of crash_date and counts one row per police-reported crash when any of the five contributing-factor fields, trimmed and compared case-insensitively, says Aggressive Driving/Road Rage; among all dated crash rows in complete years 2013–2025, the count rose from 629 in 2013 to a peak of 1,166 in 2016, then fell to 763 in 2025. That is a defensible view of the reported caseload, but it cannot establish drivers’ intent or underlying road-rage prevalence and does not adjust for how many crashes occurred. The check found no missing crash_date; it excludes partial 2012 (100,545 rows, July–December) and 2026 (36,424 rows, January–June), while retaining rows with NULL, blank, or unknown-like factor values in the count population. contributing_factor_vehicle_1 was missing/unknown in 58.6% of 2013 crash rows (119,377/203,742) versus 26.4% in 2025 (22,619/85,546), so the rise or fall in tagged counts across those years may partly reflect changed factor recording rather than a change in the outcome."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crashes with at least one known contributing-factor value that have an exact Aggressive Driving/Road Rage label in any of the five vehicle-factor fields.",
+      "denominator": "Crash rows with at least one nonmissing, non-unknown contributing-factor value among contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+      "grouping": "Calendar year of crash_date.",
+      "chart_type": "Line chart",
+      "reason": "A share among crashes with usable factor information adjusts for annual changes in the eligible crash count and focuses on the fraction explicitly tagged.",
+      "probability": 0.55,
+      "answer": "Among crashes with a known factor, the road-rage-tagged share rose from 0.75% in 2013 to 1.21% in 2025 and peaked at 1.39% in 2024, but the changing denominator and factor-recording completeness make that increase inconclusive about underlying road rage.",
+      "interpretation": "This chart groups by calendar year of crash_date and shows the annual share of police-reported crash rows in complete years 2013–2025 with at least one known value across the five contributing-factor fields that have an exact Aggressive Driving/Road Rage label in any slot; NULL, blank, Unknown, Unspecified, Not Applicable, N/A, NA, and None values are treated as missing, and the target is matched after trimming and ignoring case. The share rose from 0.75% in 2013 to 1.21% in 2025 and peaked at 1.39% in 2024; this is a defensible denominator-adjusted view of how common the tag was among crashes with recorded factor information, but leaves out crashes with no known factor and cannot establish drivers’ intent or underlying road-rage prevalence. The check found no missing crash_date and excludes partial 2012 (100,545 rows) and 2026 (36,424 rows); it excludes crashes with no known factor, 119,377 of 203,742 (58.6%) in 2013 versus 22,619 of 85,546 (26.4%) in 2025, while contributing_factor_vehicle_1 missing/unknown also fell from 58.6% to 26.4%, indicating that a change across those years can reflect how the field was recorded rather than the outcome. The largest neighboring-year denominator change was 2019–2020, a drop of 78,751 eligible crash rows (161,641 to 82,890); across that transition the share rose from 0.64% to 1.10% while tagged crashes fell from 1,036 to 912, so that rise can come from the denominator shift rather than more tagged crashes and should be compared with that caution."
+    }
+  ]
+}

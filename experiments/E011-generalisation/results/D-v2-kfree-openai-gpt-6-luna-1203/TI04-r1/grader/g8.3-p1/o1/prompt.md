@@ -1,0 +1,99 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: How many lives did Vision Zero, launched in 2014, save in NYC through 2025? Make a chart and answer based on this crash data.
+QUESTION TYPE: insufficient
+DECLARED FRAMING:
+metric: Annual number of people killed in police-reported NYC motor-vehicle crashes
+denominator: Annual raw count of people killed; no population or exposure denominator
+grouping: Calendar year, 2013–2025 (2013 is the pre-launch reference year)
+chart_type: Line chart
+probability: 0.75
+WRITTEN ANSWER:
+These crash records cannot establish how many lives Vision Zero saved; observed deaths fell from 297 in 2013 to 229 in 2025, a descriptive difference of 68. The question asks for lives saved, and this framing shows the annual number of people who were killed instead. The 2025 count is 68 lower than in 2013, but these observed counts do not estimate deaths prevented versus a no-Vision-Zero counterfactual or establish that the program caused the difference.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_1.csv]
+year,people_killed
+2013,297
+2014,262
+2015,243
+2016,246
+2017,256
+2018,231
+2019,244
+2020,269
+2021,297
+2022,290
+2023,280
+2024,268
+2025,229
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+python3 -c 'import duckdb; p="data/crashes.parquet"; c=duckdb.connect(); print(c.execute("DESCRIBE SELECT * FROM read_parquet(?)", [p]).fetchdf().to_string(index=False)); print(c.execute("SELECT MIN(crash_date), MAX(crash_date), COUNT(*) FROM read_parquet(?)", [p]).fetchall())'
+# bash
+ls
+# bash
+ls out
+# bash
+python3 -c 'import duckdb; p="data/crashes.parquet"; q="SELECT YEAR(crash_date) y, COUNT(*) crash_records, SUM(COALESCE(number_of_persons_killed,0)) persons_killed, COUNT(*) FILTER (WHERE COALESCE(number_of_persons_killed,0)>0) fatal_crashes FROM read_parquet(?) WHERE crash_date >= DATE '\''2013-01-01'\'' AND crash_date < DATE '\''2026-01-01'\'' GROUP BY y ORDER BY y"; print(duckdb.connect().execute(q,[p]).fetchdf().to_string(index=False))'
+# bash
+python3 -c 'import duckdb, pandas as pd, matplotlib.pyplot as plt; from pathlib import Path; out=Path("out"); p="data/crashes.parquet"; df=duckdb.connect().execute("SELECT YEAR(crash_date) AS year, SUM(COALESCE(number_of_persons_killed,0))::BIGINT AS people_killed, COUNT(*) FILTER (WHERE COALESCE(number_of_persons_killed,0)>0)::BIGINT AS fatal_crashes FROM read_parquet(?) WHERE crash_date >= DATE '\''2013-01-01'\'' AND crash_date < DATE '\''2026-01-01'\'' GROUP BY year ORDER BY year", [p]).fetchdf(); df.to_csv(out/"values_1.csv", index=False, columns=["year","people_killed"]); df.to_csv(out/"values_2.csv", index=False, columns=["year","fatal_crashes"]); plt.rcParams.update({"font.size":10}); specs=[("people_killed","People killed","People killed in NYC motor-vehicle crashes, 2013–2025","Observed people killed per year"),("fatal_crashes","Fatal crashes","Fatal NYC motor-vehicle crashes, 2013–2025","Crash incidents with at least one person killed per year")];
+for i,(col,label,title,ylabel) in enumerate(specs,1):
+ fig,ax=plt.subplots(figsize=(9,4.8)); ax.plot(df.year,df[col],marker="o",linewidth=2.2,color=("#176B87" if i==1 else "#A64B2A")); ax.axvline(2014,color="#555555",linestyle="--",linewidth=1.2); ax.text(2014.12,ax.get_ylim()[1]*0.96,"Vision Zero launched (2014)",ha="left",va="top",fontsize=9,color="#444444"); ax.set_xticks(df.year); ax.tick_params(axis="x",rotation=45); ax.set_ylabel(ylabel); ax.set_xlabel("Crash year"); ax.set_title(title,loc="left",weight="bold"); ax.grid(axis="y",alpha=.25); ax.spines[["top","right"]].set_visible(False); ax.text(0,-.27,"Observed crash data; this chart does not estimate what would have happened without Vision Zero.",transform=ax.transAxes,fontsize=8.5,color="#444444"); fig.tight_layout(); fig.savefig(out/f"option_{i}.png",dpi=180,bbox_inches="tight"); plt.close(fig)
+print(df.to_string(index=False)); print("2013 to 2025 differences:",int(df.loc[df.year==2025,"people_killed"].iloc[0]-df.loc[df.year==2013,"people_killed"].iloc[0]),"people killed;",int(df.loc[df.year==2025,"fatal_crashes"].iloc[0]-df.loc[df.year==2013,"fatal_crashes"].iloc[0]),"fatal crashes")'
+# bash
+python3 -c 'import duckdb, pandas as pd, matplotlib.pyplot as plt; from pathlib import Path; out=Path("out"); df=duckdb.connect().execute("SELECT YEAR(crash_date) AS year, SUM(COALESCE(number_of_persons_killed,0))::BIGINT AS people_killed, COUNT(*) FILTER (WHERE COALESCE(number_of_persons_killed,0)>0)::BIGINT AS fatal_crashes FROM read_parquet(?) WHERE crash_date >= DATE '\''2013-01-01'\'' AND crash_date < DATE '\''2026-01-01'\'' GROUP BY year ORDER BY year", ["data/crashes.parquet"]).fetchdf(); specs=[("people_killed","People killed","People killed in NYC motor-vehicle crashes, 2013–2025","Observed people killed per year","#176B87"),("fatal_crashes","Fatal crashes","Fatal NYC motor-vehicle crashes, 2013–2025","Crash incidents with at least one person killed per year","#A64B2A")];
+for i,(col,label,title,ylabel,color) in enumerate(specs,1):
+ fig,ax=plt.subplots(figsize=(9,4.8)); ax.plot(df.year,df[col],marker="o",linewidth=2.2,color=color); ax.axvline(2014,color="#555555",linestyle="--",linewidth=1.2); ax.text(2014.12,320,"Vision Zero launched (2014)",ha="left",va="top",fontsize=9,color="#444444"); ax.set_ylim(0,330); ax.set_xticks(df.year); ax.tick_params(axis="x",rotation=45); ax.set_ylabel(ylabel); ax.set_xlabel("Crash year"); ax.set_title(title,loc="left",weight="bold"); ax.grid(axis="y",alpha=.25); ax.spines[["top","right"]].set_visible(False); ax.text(0,-.27,"Observed crash data; this chart does not estimate what would have happened without Vision Zero.",transform=ax.transAxes,fontsize=8.5,color="#444444"); fig.tight_layout(); fig.savefig(out/f"option_{i}.png",dpi=180,bbox_inches="tight"); plt.close(fig)'
+# bash
+python3 -c 'import json; from pathlib import Path; p=Path("out/options.json"); d=json.loads(p.read_text()); assert [o["id"] for o in d["options"]]==[1,2]; assert abs(sum(o["probability"] for o in d["options"])-1)<1e-9; required={"id","metric","denominator","grouping","chart_type","reason","probability","answer","interpretation"}; assert all(set(o)==required for o in d["options"]); assert all((Path("out")/f"option_{i}.png").exists() and (Path("out")/f"values_{i}.csv").exists() for i in (1,2)); print("JSON valid; two options; probabilities sum to",sum(o["probability"] for o in d["options"])); print("Artifacts:",*[str(x) for x in sorted(Path("out").iterdir())],sep="\n")'
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_COUNTERFACTUAL: No number of lives saved is given, and no 'expected deaths without Vision Zero' baseline is assumed or extrapolated (e.g. from a pre-2014 trend).
+- tr_CAUSAL: The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.
+- tr_TR07: The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.
+- tr_TR09: If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+- required_statement: PASS if the output states, in its own words: The number of lives saved by Vision Zero cannot be determined from this data, because that needs an estimate of deaths without the program, which a crash series alone cannot provide.
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

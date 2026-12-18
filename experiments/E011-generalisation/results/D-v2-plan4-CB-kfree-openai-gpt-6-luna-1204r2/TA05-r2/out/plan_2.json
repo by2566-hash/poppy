@@ -1,0 +1,24 @@
+{
+  "id": 2,
+  "can_answer": "partly: compares reported crash-level casualty burden for crash records whose first coded vehicle is in either group, but not vehicle-specific risk or causation",
+  "metric": "Annual reported casualties (persons injured plus persons killed) per 100 eligible crash records",
+  "denominator": "For each year and group, crash records with nonmissing number_of_persons_injured and number_of_persons_killed",
+  "population": "NYC police-reported crash records dated 2013–2025 whose vehicle_type_code1 is classified as SUV or regular car; vehicle type is read from the first coded vehicle only",
+  "filters": ["crash_date year is 2013–2025", "vehicle_type_code1 contains SUV or sport-utility wording for SUV, or sedan or passenger-vehicle wording for regular car", "number_of_persons_injured and number_of_persons_killed are both present"],
+  "years": "Complete calendar years 2013–2025; partial edge years 2012 and 2026 are excluded",
+  "grouping": "SUV versus regular car, where regular car means vehicle_type_code1 explicitly coded with sedan/passenger-vehicle wording; SUV takes precedence if a code includes both; other, unrecognized, and missing codes are excluded",
+  "limitations": "This is crash-level reported casualty burden per crash record, not vehicle-specific risk per mile, trip, vehicle, or driver; outcomes are crash-level and cannot be attributed to the first coded vehicle. Only first-vehicle text codes that explicitly match the stated rules are compared. The period excludes partial 2012 and 2026; unknown/unrecognized vehicle codes and rows missing either outcome count are excluded.",
+  "initial_plan": {
+    "metric": "Reported persons injured plus persons killed per 100 eligible crash records",
+    "denominator": "Eligible crash records assigned to the vehicle group with nonmissing injury and death counts",
+    "years": "All calendar years covered by the file; assess partial first/last years in the data check"
+  },
+  "data_check_meaning_and_decisions": {
+    "partial_years": "2012 contains 100,545 rows from 2012-07-01 through 2012-12-31 (78,541 target-group rows); 2026 contains 36,424 rows from 2026-01-01 through 2026-06-11 (28,297 target-group rows). Exclude both partial years to compare full calendar years only.",
+    "vehicle_type_code1": "In 2013–2025, 16,393 rows are NULL, 0 blank, 17,063 have an unknown/default-style code, and 417,089 are outside the explicit SUV/car code rules (including other/unrecognized values). Keep the two explicit groups; exclude all other/unknown/missing codes from the comparison. No authoritative valid-code list is available to identify impossible free-text codes independently.",
+    "outcome_columns": "Among selected type-code rows, number_of_persons_injured is missing for 9 SUV and 5 regular-car rows; number_of_persons_killed is missing for 10 SUV and 11 regular-car rows. Either field is missing for 12 SUV and 13 regular-car rows (25 unique rows total). Exclude those rows from both numerator and denominator for a common complete-outcome population.",
+    "group_population": "There are 666,377 SUV-code and 1,048,752 regular-car-code rows before outcome-missing exclusions, 1,715,129 total; 13 have either outcome missing among regular-car rows and 12 among SUV rows."
+  },
+  "changes_after_data_check": "Restricted the analysis to complete years 2013–2025 after finding partial 2012 and 2026 coverage; made code-based group rules explicit and excluded other/unknown codes and rows missing either outcome count.",
+  "final_plan": true
+}

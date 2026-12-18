@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: this NYC-only file can show annual counts of fatal crashes in New York City from 2013 through 2025, but has no observations for other large US cities and cannot establish whether NYC deaths fell faster than theirs",
+    "metric": "annual count of crash rows with number_of_persons_killed greater than zero",
+    "denominator": "none; an annual count of fatal crash rows",
+    "population": "police-reported motor vehicle crashes in NYC with a crash_date in calendar years 2013–2025; a fatal crash is a row reporting at least one person killed",
+    "filters": ["crash_date in calendar years 2013–2025", "number_of_persons_killed greater than zero to count fatal crashes"],
+    "years": "2013–2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "meaning": "The final population's denominator falls from 211,486 rows in 2019 to 112,917 in 2020, a 98,569-row decrease, so a deaths-per-crash view distinguishes deaths from crash volume. The outcome column has 36 missing rows in the 2013–2025 candidate years; its values were not counted by value during the check.",
+    "decisions": "Keep complete-year crash rows in the candidate population. Exclude rows with missing number_of_persons_killed from any outcome calculation and disclose the count. Treat crash rows as the denominator for a deaths-per-1,000-reported-crashes rate.",
+    "change": "After checking, replace the initial fatal-crash count framing with annual deaths per 1,000 reported crashes, using the same checked years and columns. This better distinguishes death burden from the substantial change in crash-row volume."
+  },
+  "final_plan": {
+    "answerability": "partly: this NYC-only file can show annual deaths per 1,000 police-reported crash rows in New York City from 2013 through 2025, but has no observations for other large US cities and cannot establish whether NYC deaths fell faster than theirs",
+    "metric": "annual sum of known number_of_persons_killed divided by count of candidate crash rows with known number_of_persons_killed, multiplied by 1,000",
+    "denominator": "number of police-reported NYC crash rows in that calendar year with a nonmissing number_of_persons_killed value",
+    "population": "police-reported motor vehicle crashes in NYC with a crash_date in calendar years 2013–2025 and a nonmissing number_of_persons_killed value",
+    "filters": ["crash_date in calendar years 2013–2025", "exclude rows with missing number_of_persons_killed"],
+    "years": "2013–2025 inclusive; observed dates cover January 1 through December 31 for both boundary years",
+    "grouping": "calendar year of crash_date",
+    "limitations": "This is deaths per 1,000 police-reported crashes, not deaths per resident, trip, mile traveled, or vehicle; the file has no other cities, so a relative decline versus other large US cities cannot be assessed. 36 candidate-year crash rows have a missing killed count and are excluded; the denominator falls by 98,569 rows from 2019 to 2020.",
+    "data_check_decisions": "Exclude the 36 rows missing number_of_persons_killed rather than treating missing values as zero; include all other candidate-year crash rows in their year's denominator."
+  }
+}

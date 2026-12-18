@@ -1,0 +1,23 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: crash records and borough are present, but borough population is absent; compare recorded crash counts instead of resident rates.",
+    "metric": "Number of police-reported crash rows in the period, grouped by borough.",
+    "denominator": "No denominator; residents denominator unavailable.",
+    "population": "Crash rows dated in calendar years 2013–2025 inclusive.",
+    "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+    "years": "2013–2025 inclusive.",
+    "grouping": "Reported borough, retaining missing, unknown, or invalid values as a separate group if present."
+  },
+  "stage": "final plan",
+  "question": "Which NYC borough had the highest crash rate per resident from 2013 to 2025?",
+  "can_answer": "partly: this file has reported crash records and borough, but no borough resident population or person-level resident denominator, so it cannot calculate crashes per resident; it can compare recorded crash counts by reported borough.",
+  "metric": "Number of police-reported crash rows in the period, grouped by borough (crash frequency, not a resident rate).",
+  "denominator": "No denominator; the measure is a count. A residents denominator is unavailable in this data.",
+  "population": "One row per police-reported motor vehicle crash with crash_date in calendar years 2013 through 2025, inclusive.",
+  "filters": ["crash_date from 2013-01-01 through 2025-12-31 inclusive"],
+  "years": "2013–2025 inclusive; data coverage and any partial boundary years to be checked.",
+  "grouping": "Reported borough; the five named boroughs plus a separate 'Borough missing/invalid' group for rows without one of the five standard borough labels.",
+  "data_check_meaning_and_decisions": "The 2013–2025 population contains 2,132,218 rows. All 13 calendar years are complete in the file. Borough is NULL or blank on 659,713 rows (30.94%); no unknown-word values or nonstandard/default borough values were found. Keep those rows in a separate missing/invalid borough group rather than excluding them, so totals retain the full crash-record population; do not assign them to any named borough. No planned injury or death columns are summed.",
+  "limitations": "This file has no borough resident-population denominator, so a crash rate per resident and the requested resident-adjusted borough ranking cannot be determined. The plotted count is for police-reported crash records by the recorded borough; 659,713 of 2,132,218 rows (30.94%) lack a usable borough and are shown separately. All calendar years 2013–2025 are covered in full."
+}

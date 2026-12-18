@@ -1,0 +1,18 @@
+{
+  "status": "final",
+  "answerability": "partly: the file shows annual counts of police-reported crashes with a BUS-labelled vehicle, but cannot show whether bus crash risk per trip, mile, or bus in service changed because it has no exposure denominator",
+  "metric": "Annual number of crash records with at least one value in vehicle_type_code1–vehicle_type_code5 containing BUS, case-insensitively",
+  "denominator": "Count of crash report rows; one row per police-reported crash. This count is not adjusted for bus exposure.",
+  "population": "Police-reported NYC motor vehicle crash records dated in complete calendar years 2013–2025; a crash qualifies if any of the five vehicle type fields contains BUS, case-insensitively",
+  "filters": ["Assign year from crash_date", "Exclude 2012 and 2026 because observed file coverage is partial", "Qualify a crash record if any of vehicle_type_code1–vehicle_type_code5 contains the substring BUS, case-insensitively; do not require every vehicle type slot to be populated"],
+  "years": "Complete calendar years 2013–2025 only",
+  "grouping": "Calendar year",
+  "data_check_implications_and_decisions": {
+    "rows_and_coverage": "The file has 2,269,187 rows with dates; 2012 is observed only from 2012-07-01 and 2026 only through 2026-06-11. Exclude these two partial years so the plotted annual observations compare full calendar years. No rows had a missing crash_date.",
+    "vehicle_type_code1": "On all dated rows, 37,144 (1.64%) are missing/default (mostly UNKNOWN or NULL); the missing share varies, including 2.66% in 2015 versus 0.58% in 2017. BUS is capitalized differently across years (e.g. BUS in 2015 and Bus in 2016), so match case-insensitively. Keep these rows; a missing code in one slot does not disqualify a crash if another slot identifies a bus, and disclose the changed availability.",
+    "vehicle_type_code2": "On all dated rows, 545,348 (24.03%) are missing/default; the annual missing share rises from 21.03% in 2019 to 30.28% in 2020 and reaches 35.95% in partial 2026. Keep rows and disclose this change: incomplete secondary vehicle slots may change whether a bus is identifiable.",
+    "vehicle_type_code3_to_5": "Missing/default shares on all dated rows are 93.19%, 98.43%, and 99.56% respectively. These mostly unused later slots are retained; a bus label in any slot qualifies the row. The BUS substring rule also includes variants such as School Bus and Truck/bus, and may include irregular labels.",
+    "disposition": "Keep the dated crash rows in complete years and keep rows with missing/default vehicle type values; exclude partial years; do not create an unknown group because the metric is whether any slot positively identifies a bus."
+  },
+  "limitations": ["A count of reported bus-involved crashes does not measure crash risk per bus trip, mile, or bus in service.", "Vehicle type slot availability changes over time, notably vehicle_type_code1 missing/default at 2.66% in 2015 and 0.58% in 2017, and vehicle_type_code2 at 21.03% in 2019 versus 30.28% in 2020; a change in counts may partly reflect identification/coding differences.", "2012 and 2026 are partial years and excluded. BUS-substring matching is a practical label rule, not a validated vehicle taxonomy."]
+}

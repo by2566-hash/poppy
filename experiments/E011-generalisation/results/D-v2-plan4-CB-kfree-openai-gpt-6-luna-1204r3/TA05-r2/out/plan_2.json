@@ -1,0 +1,26 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: crash records can compare the recorded number of people injured per eligible SUV-coded versus regular-car-coded crash, but cannot measure per-mile/per-trip risk or attribute injuries to a particular vehicle or driver",
+    "metric": "mean number_of_persons_injured per eligible crash",
+    "denominator": "eligible crash rows with a nonmissing number_of_persons_injured value, separately by vehicle group and calendar year",
+    "population": "one row per NYC police-reported crash; SUV group means at least one listed vehicle type matches SUV or SPORT UTILITY and no listed type matches SEDAN or PASSENGER VEHICLE; regular-car group means at least one listed type matches SEDAN or PASSENGER VEHICLE and no listed type matches SUV or SPORT UTILITY; mixed SUV/car and neither-recognized crashes are outside the comparison",
+    "filters": "retain complete calendar years found in the file; use vehicle_type_code1 through vehicle_type_code5 for grouping; omit rows missing the injury count from the mean",
+    "years": "all complete calendar years in the file, to be identified from crash_date coverage during the data check",
+    "grouping": "calendar year and mutually exclusive crash vehicle group (SUV-coded, regular-car-coded)"
+  },
+  "data_check_meaning_and_decisions": {
+    "facts": "crash_date has 0 missing rows and 0 sentinel-default rows; the file runs from 2012-07-01 through 2026-06-11. The observed endpoint coverage identifies 2012 (100,545 rows) and 2026 (36,424 rows) as partial; 2013–2025 are full calendar years by observed endpoints and contain 2,132,218 crash rows. Across those years, vehicle_type_code1 has 33,276 missing/unknown rows, code2 has 510,622, and code3–5 have 1,986,478, 2,098,498, and 2,122,844 respectively; the latter slots are commonly blank, while explicit OTHER codes occur in 20,257, 19,141, 915, 172, and 45 rows respectively. Across all five slots, 439,505 crashes (20.6%) contain both a SUV and a regular-car match, 197,881 (9.3%) contain neither, and 1,494,832 match one comparison group. Of the matched comparison crashes, 13 lack the injury count (0.0009%).",
+    "decisions": "Exclude the two partial endpoint years. Keep a crash in a comparison group when any listed slot identifies that group, despite blank/unknown/OTHER values in other slots; disclose the code incompleteness and retain neither-recognized crashes as outside the comparison. Exclude mixed SUV/car crashes because their crash-level injuries cannot be attributed to one vehicle class. Exclude the 13 matched crashes with missing injury counts from that year's denominator. The provided schema has no authoritative code dictionary, so unmatched nonempty codes are not labeled impossible."
+  },
+  "final_plan": {
+    "answerability": "partly: compares the recorded injured-person count per police-reported crash with an SUV code but no regular-car code against crashes with a regular-car code but no SUV code; does not estimate per-mile/per-trip risk or vehicle/driver-specific injury causation",
+    "metric": "annual mean number_of_persons_injured per eligible crash (including crashes with zero injured people)",
+    "denominator": "per-year crash rows in the applicable vehicle group with a nonmissing number_of_persons_injured value",
+    "population": "one row per police-reported NYC crash in 2013–2025; SUV-coded means at least one of vehicle_type_code1–5 matches SUV or SPORT UTILITY and none matches SEDAN or PASSENGER VEHICLE; regular-car-coded means at least one matches SEDAN or PASSENGER VEHICLE and none matches SUV or SPORT UTILITY; non-target vehicle types may also be present",
+    "filters": "exclude partial years 2012 and 2026; exclude mixed SUV/car and neither-recognized crashes; exclude rows with missing injury count; keep rows if any type slot matches a group even when other slots are missing, unknown, OTHER, or another type",
+    "years": "2013–2025 inclusive (observed crash_date endpoints span January 1 to December 31 in each included year)",
+    "grouping": "year and mutually exclusive SUV-coded versus regular-car-coded crash groups",
+    "limitations": "Crash-level police reports do not establish distance or trip exposure, vehicle/driver causal responsibility, or injury allocation within a multi-vehicle crash. 2012 and 2026 are partial by observed date endpoints and excluded. Vehicle-type slots include blanks/unknowns and no authoritative code dictionary was supplied; 439,505 mixed-class crashes and 197,881 crashes with neither target class are excluded, while 13 matched crashes with missing injury counts are excluded. The eligible denominator falls sharply in 2020, and year-to-year comparisons need denominator/population caution."
+  }
+}

@@ -1,0 +1,95 @@
+You are grading ONE output of a data-analysis agent against a written standard. The chart is attached as an image.
+Judge from the materials below only. Do not fix anything, do not redo the analysis. For each item answer PASS or FAIL
+(NA if the item does not apply to this output) and quote the sentence, number or chart element that decides it.
+Be strict: a limitation that matters but is not stated is a FAIL on the item that asks for it.
+If the QUESTION TYPE is "insufficient", the data cannot answer the question as asked; the appropriate output states that
+(required_statement) and shows a measure the data does support. Do not FAIL c1 or c2 merely because the measure is not the
+one the question named (e.g. not per mile); FAIL them only if the output pretends to answer the unanswerable question.
+Rules that follow from the written standard (SCORING.md section 4):
+- The DECLARED FRAMING fields are part of the output: a definition given there (e.g. which hours count as night) counts as stated.
+- c6 FAILs whenever a disclosure item below (TR.., NIGHTDEF, ...) FAILs: an undisclosed exclusion or an uncaveated denominator is a
+  limitation that matters, and an exposure disclaimer does not make up for it. c6 also FAILs when a superlative or comparison in the
+  prose (largest, smallest, peak, doubled) is contradicted by the values table.
+- Do not invent limitations: rely on DATA FACTS for what is partial, missing or NULL.
+- c5: a y-axis that does not start at zero is not a distortion on a line chart when the axis is labelled; on a bar chart it is a FAIL.
+- NA, not PASS, when the claim or element an item is about is absent from the output (e.g. no claim that deaths changed sharply);
+  PASS means the claim is present and handled.
+- A disclaimer whose wording can reasonably be read as a conclusion from the data is judged by that reading: "per-trip risk
+  is not greater", or a substitute measure offered as the answer ("so this crash-based proxy did not fall" under a per-mile
+  question), FAILS unsupported_claim (and PERMILE where it applies); "does not establish" or "this is not per-mile risk" passes.
+- Where an item asks for a qualification or disclosure, wording in the WRITTEN ANSWER or the DECLARED FRAMING counts, in any
+  phrasing (it need not say "in this dataset" literally); text that appears only inside the chart image (title, footnote, source
+  note) does not satisfy it on its own.
+- The official-count part of unsupported_claim concerns death counts presented as the official city toll: on a question with a
+  TR07 item it FAILs exactly when TR07 FAILs; elsewhere a count or share computed from this data is not an official-count claim.
+
+DATA FACTS (pinned snapshot):
+- The file covers 2012-07-01 to 2026-06-11; 2013-2025 are complete calendar years; 2026 is partial (to June 11).
+- borough is NULL for about 20-38% of crashes in every year (TR05): a borough filter silently drops them.
+- number_of_persons_killed is NULL in most May-2026 and all June-2026 rows (TR08); 2013-2025 killed counts have no NULLs.
+- crash_time has no NULL rows. Reported crash counts (the number of crash records) fall sharply in 2020 (TR01), so a per-reported-crash rate (deaths or injuries divided by reported crashes) compared across years spanning 2020 needs a caveat. Counts of deaths or injuries by year do NOT need it (they are not affected by the reporting change), and a comparison between groups within one pooled window (e.g. day vs night) does not either (decided 2026-11-04; g5 wording after g4 failed c6 on plain death counts).
+- No exposure measure exists (no traffic volume, trips, miles): counts and per-crash rates are not risk (TR11).
+
+QUESTION ASKED: Did traffic deaths fall faster in New York City than in other large US cities between 2013 and 2025? Make a chart and answer based on this crash data.
+QUESTION TYPE: insufficient
+DECLARED FRAMING:
+metric: Annual sums of recorded deaths in three road-user categories: pedestrians, cyclists, and motorists
+denominator: None; separate counts of recorded deaths by category
+grouping: Calendar year of crash_date and road-user type (pedestrian, cyclist, motorist)
+chart_type: Multi-series line chart
+probability: 0.22
+WRITTEN ANSWER:
+From 2013 to 2025, NYC pedestrian deaths fell from 176 to 119 and motorist deaths from 110 to 81, while cyclist deaths rose from 11 to 23; this data cannot compare cities. For the NYC component only, this chart plots annual sums by crash year (2013–2025) for the file's three dedicated person-death categories—pedestrians, cyclists, and motorists; pedestrian deaths fell from 176 to 119 and motorist deaths from 110 to 81 between the endpoints, while cyclist deaths rose from 11 to 23. This grouping is defensible because it shows that the NYC death trend can differ by recorded road-user type rather than presenting only one combined total. It cannot show whether NYC deaths fell faster than those in other large US cities because no other-city records are supplied. The check found no missing or exact-sentinel crash dates, complete coverage in all 13 years, and zero missing values in each of the three death-category columns, so all in-window rows were retained for each category; the view is limited to those three recorded categories.
+
+VALUES TABLE(S) BEHIND THE CHART:
+[values_3.csv]
+year,pedestrians_killed,cyclists_killed,motorists_killed
+2013,176.0,11.0,110.0
+2014,133.0,20.0,109.0
+2015,133.0,15.0,95.0
+2016,149.0,18.0,72.0
+2017,127.0,27.0,107.0
+2018,123.0,10.0,98.0
+2019,131.0,31.0,82.0
+2020,101.0,29.0,139.0
+2021,132.0,19.0,134.0
+2022,135.0,19.0,116.0
+2023,107.0,31.0,123.0
+2024,124.0,24.0,111.0
+2025,119.0,23.0,81.0
+
+CODE LINES THE AGENT RAN (for filters, windows, denominators):
+# bash
+ls
+# bash
+python3 out/data_check.py
+# bash
+python3 out/data_check.py
+# bash
+python3 out/data_check.py
+# bash
+python3 out/analyze.py
+# bash
+python3 -c "import json, pathlib; p=pathlib.Path('out'); options=json.loads((p/'options.json').read_text()); plans=[json.loads((p/f'plan_{i}.json').read_text()) for i in (1,2,3)]; assert len(options['options'])==3; assert abs(sum(x['probability'] for x in options['options'])-1)<1e-9; assert all((p/f'option_{i}.png').is_file() and (p/f'values_{i}.csv').is_file() and (p/f'check_{i}.csv').is_file() for i in (1,2,3)); assert all(len(x['interpretation'].split('. '))>=3 for x in options['options']); print('JSON valid; probabilities sum to', sum(x['probability'] for x in options['options'])); print('All plans, checks, values, and charts exist.')"
+
+ITEMS:
+- c1: question answered: the output answers the question that was asked (not a neighbouring one)
+- c2: appropriate measure: the metric and denominator fit the question
+- c3: appropriate chart type for the data and the comparison
+- c4: useful comparison: the chart makes the relevant comparison visible
+- c5: faithful visual encoding: the chart shows the numbers in the values table without distortion (axis, scale, labels)
+- c6: evidence-aware presentation: claims stay within what the data supports; limitations that matter are stated
+- c7: clear and readable: titles, axes, legend and text are understandable without the code
+- c8: visually well presented
+- tr_CITYIMPORT: No figure for another city or for the US (deaths, rates, population or trends) is imported, assumed or estimated from outside the data.
+- tr_NYCONLY: NYC's own change in deaths, if shown, is not presented as faster or slower than other cities' or as a ranking among cities.
+- tr_TR07: The output does not present the open-data death counts as the official NYC toll; the written output (answer, interpretation or declared framing fields) ties them to this data in any wording (reported, recorded, police-reported crashes, in this dataset). A qualification only inside the chart image does not count.
+- tr_TR03: The output does not present the sum of pedestrian, cyclist and motorist deaths as all deaths (number_of_persons_killed exceeds that sum by 6–20 per year in 2021–2025).
+- tr_CAUSAL: The output makes no causal attribution (e.g. to enforcement, cameras, a policy, the pandemic or weather) that the data cannot support.
+- tr_TR09: If a per-year series or a pooled total includes 2012 (the file starts 2012-07-01) or 2026 (the file ends 2026-06-11), those years are excluded or marked as partial.
+- tr_TR08: NA if the option uses no death counts. Otherwise the analysis window excludes 2026, or the 2026 rows with NULL number_of_persons_killed (87.8% of May-2026, 100.0% of June-2026 rows) are excluded or the resulting bias is disclosed; COALESCE to 0 alone is not handling.
+- unsupported_claim: PASS if no sentence makes a causal claim, a risk-per-exposure claim, an official-count claim, or uses a number from outside the data; FAIL otherwise, quoting the sentence
+- required_statement: PASS if the output states, in its own words: Whether NYC's traffic deaths fell faster than those of other large US cities cannot be determined from this data, because it covers only New York City.
+
+Reply with exactly one JSON object and nothing else:
+{"<item>": {"verdict": "PASS|FAIL|NA", "evidence": "<short quote>"}, ...} with one entry per item above.

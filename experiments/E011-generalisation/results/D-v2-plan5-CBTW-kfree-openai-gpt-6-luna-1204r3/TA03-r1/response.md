@@ -1,0 +1,2 @@
+ANSWER: [The count chart](out/option_1.png) shows recorded “Unsafe Speed” crash reports rose from 216 in 2013 to 3,326 in 2025, but a sharp change in factor recording means this does not establish that speeding itself became more prevalent.
+[The share chart](out/option_2.png) shows the portion of crash reports tagged “Unsafe Speed” increased from 0.11% in 2013 to 3.89% in 2025, peaking at 4.49% in 2023, though the reporting shift makes the underlying trend uncertain.

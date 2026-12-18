@@ -1,0 +1,22 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "years": "2013 through latest year in file",
+    "metric": "annual share of crashes with a usable factor entry that have Unsafe Speed listed in any of five factor fields"
+  },
+  "data_check": {
+    "factor_recording_change": "Unsafe Speed rows across any of the five fields rose from 338 in 2015 to 3,803 in 2016; contributing_factor_vehicle_1 was missing or Unspecified for 45.04% of 2015 rows and 27.96% of 2016 rows.",
+    "denominator_coverage": "Crashes with at least one usable factor entry were 180,750 of 231,007 (78.24%) in 2017 and 62,927 of 85,546 (73.56%) in 2025. Between 2019 and 2020, this denominator fell by 78,751 rows (161,641 to 82,890). contributing_factor_vehicle_1 missing/Unspecified rose from 23.57% in 2019 to 26.59% in 2020.",
+    "year_coverage": "2013-2025 are full calendar years; 2026 only runs 2026-01-01 through 2026-06-11."
+  },
+  "decision": "Define a usable factor as any of the five fields containing a nonblank value other than Unspecified or another unknown placeholder observed in the checks. Exclude years 2013-2016 because of the factor-recording discontinuity and exclude partial 2026; compare 2017-2025 and disclose denominator changes and factor coverage.",
+  "status": "final",
+  "can_answer": "partly: compares the share of crash rows with a usable factor entry that explicitly name Unsafe Speed during 2017-2025; this cannot establish actual speeding prevalence or exposure-adjusted risk, and the 2013-2016 factor-label discontinuity prevents reliable comparison back to 2013",
+  "metric": "annual share of crashes with any usable contributing-factor entry that have an exact Unsafe Speed value in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "number of crash rows with at least one of the five factor fields containing a nonblank value other than Unspecified or another unknown placeholder observed in the check (none were observed beyond Unspecified)",
+  "population": "police-reported NYC crash rows dated 2017-2025 with at least one usable factor entry; numerator rows have Unsafe Speed explicitly listed in any of the five factor fields",
+  "filters": ["crash_date year from 2017 through 2025 inclusive", "at least one usable contributing-factor entry for denominator; Unsafe Speed in any factor field for numerator"],
+  "years": "complete calendar years 2017-2025",
+  "grouping": "crash_date calendar year",
+  "limitations": "The contributing-factor fields have a strong recording discontinuity in 2015-2016; those years and earlier are excluded. The usable-factor denominator declines by 78,751 rows from 2019 to 2020, and primary-factor missing/Unspecified prevalence rises from 23.57% to 26.59%, so any change in the share across those years may reflect denominator size or factor recording rather than a change in speeding. The 2026 file coverage is partial and excluded."
+}

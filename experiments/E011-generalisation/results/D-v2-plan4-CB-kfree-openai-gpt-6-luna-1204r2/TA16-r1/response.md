@@ -1,0 +1,4 @@
+The file spans 2012-07-01 through 2026-06-11, so its first and last calendar years are partial. I’m limiting both comparisons to the complete observed calendar years, 2013–2025; the check also shows substantial “Unspecified” factor fields, which will be kept in the denominator and disclosed rather than treated as alcohol-negative.
+ANSWER:
+The annual count of NYC crashes explicitly coded with alcohol involvement fell 38.4% from its 2016 peak of 2,769 to 1,705 in 2025, but remained above 2013’s 1,593.
+The share of crashes explicitly coded with alcohol involvement rose from 0.78% in 2013 to 1.99% in 2025, despite a slight dip from 2.03% in 2024.

@@ -1,0 +1,6 @@
+I’ll compare two defensible measures of “bigger problem”: the annual number of crashes where speeding was recorded as a contributing factor, and that number as a share of all reported crashes. Both use the same crash-level definition, so the difference is whether the overall crash volume is treated as context.
+The data-quality check found a sharp reporting discontinuity around 2015–2016: the first contributing-factor field’s missing/unknown/impossible share fell from 45.04% to 28.00%, while “Unsafe Speed” entries in that field jumped from 273 to 3,198. I’m retaining the full 2013–2025 comparison but treating this as a recorded-factor trend, and excluding 2026 because the file only covers January 1 through June 11.
+ANSWER:
+
+- The number of NYC crash rows with “Unsafe Speed” recorded rose from 216 in 2013 to 3,326 in 2025, peaking at 4,452 in 2021; a sharp factor-recording change around 2016 makes the long-run increase uncertain ([count chart](./out/option_1.png)).
+- The share of reported crashes with “Unsafe Speed” recorded rose from 0.11% in 2013 to 3.89% in 2025, but the trend is confounded by factor-recording changes and a smaller crash-row denominator ([share chart](./out/option_2.png)).

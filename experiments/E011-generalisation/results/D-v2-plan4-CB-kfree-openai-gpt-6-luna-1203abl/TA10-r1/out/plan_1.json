@@ -1,0 +1,19 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "question": "Are motorcycle crashes a growing problem in NYC?",
+  "data_can_answer": "partly: can show the yearly count of crashes whose recorded vehicle-type codes identify a motorcycle; cannot establish motorcycle exposure, risk per rider/trip, severity, causation, or whether this is a 'problem' beyond the trend in police-reported crashes.",
+  "metric": "Annual count of police-reported crash rows with at least one of vehicle_type_code1–vehicle_type_code5 exactly equal to MOTORCYCLE after trimming whitespace and converting to uppercase; each row is counted at most once.",
+  "denominator": "No rate denominator; one crash row per collision_id as described.",
+  "population": "All police-reported NYC motor vehicle crash rows dated from 2013-01-01 through 2025-12-31, grouped by calendar year.",
+  "filters": ["Exclude the incomplete endpoint calendar years 2012 and 2026 from the annual comparison.", "For the count, include a row only when at least one of vehicle_type_code1–vehicle_type_code5 is exactly MOTORCYCLE after trimming whitespace and case normalization; count a row at most once."],
+  "years": "2013–2025 inclusive; omit 2012 and 2026 because the file covers only 2012-07-01–2012-12-31 and 2026-01-01–2026-06-11, respectively.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_and_decisions": {
+    "change_from_initial_plan": "Changed from all years represented to 2013–2025 after the check showed 2012 and 2026 were partial calendar years; partial years would distort annual count comparisons.",
+    "population_and_coverage": "The initial candidate scope had 2,269,187 rows with valid crash_date and no missing/impossible crash dates. The complete-endpoint-year scope has 2,132,218 rows across 2013–2025. Exclude 2012 (100,545 rows; July–December only) and 2026 (36,424 rows; January 1–June 11 only) so partial annual counts are not presented as full-year counts.",
+    "vehicle_type_data_quality": "In the final-year population, vehicle_type_code1–code5 had 33,355, 511,065, 1,986,490, 2,098,501, and 2,122,845 rows, respectively, with NULL/blank/unknown-form values; the corresponding unknown-default sentinel counts were 16,962, 71,787, 2,843, 504, and 83. There were 23,611 rows with all five slots unavailable and 89,352 with at least one unknown-default sentinel. No crash rows are dropped for these conditions; the count includes only explicitly motorcycle-coded rows, so unrecorded involvement can be missed. The supplied schema gives no allowed-code dictionary to adjudicate other vehicle strings as impossible.",
+    "decision": "Keep all rows in the complete-year population and disclose that motorcycle status is code-dependent; count only an exact normalized MOTORCYCLE code."
+  },
+  "limitations": "Counts police-reported crashes identified by an exact normalized MOTORCYCLE vehicle-type code, not motorcycle trips, riders, or vehicle miles; coding omissions can miss motorcycle crashes. It does not establish risk, severity, or causation."
+}

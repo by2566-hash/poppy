@@ -1,0 +1,35 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: the file can track the share of reported crash rows with a recorded alcohol-involvement contributing factor, but cannot establish all crashes actually involving alcohol or causation",
+    "metric": "Annual percentage of all crash rows with a valid crash_date in that calendar year that have 'Alcohol Involvement' recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "All police-reported crash rows with a valid crash_date in each calendar year represented in the file",
+    "population": "All police-reported crash rows with a valid crash_date in a calendar year represented in the file; numerator is rows where any of the five contributing-factor fields equals 'Alcohol Involvement'",
+    "filters": ["Valid crash_date; include all calendar years represented in the file", "Alcohol indicator is true when any of the five contributing factor fields exactly equals 'Alcohol Involvement'; other and missing factor values do not count as recorded alcohol involvement"],
+    "years": "All calendar years represented in the file, assessed for partial-year coverage",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check": {
+    "population_and_coverage": "2,269,187 rows have nonmissing crash_date. 2012 is partial (2012-07-01 through 2012-12-31; 100,545 rows) and 2026 is partial (2026-01-01 through 2026-06-11; 36,424 rows). 2013-2025 are complete calendar years, with 2,132,218 rows total. Missing crash_date rows: 0.",
+    "factor_field_missing_or_unknown_final_years": {
+      "contributing_factor_vehicle_1": 695002,
+      "contributing_factor_vehicle_2": 1844340,
+      "contributing_factor_vehicle_3": 2121456,
+      "contributing_factor_vehicle_4": 2130140,
+      "contributing_factor_vehicle_5": 2131639
+    },
+    "other_check_facts": "695,002 rows have all five factor fields missing/unknown; 2,131,639 have at least one field missing/unknown. Factor fields pile up at default labels (including Unspecified and Other); check_2.csv records per-field counts by year and in aggregate. A syntactic screen finds nonempty labels with no letters in factor fields 1-5 on 111, 27, 4, 0, and 0 rows, respectively. The schema supplies no closed allowed-value list, so this screen cannot validate all impossible categorical labels; the analysis uses exact matching to the named Alcohol Involvement label.",
+    "meaning_and_decisions": "The share's denominator includes all rows, including rows with unknown, missing, default, and no-letter factor values; these rows do not enter the numerator unless another factor slot exactly records Alcohol Involvement, which can make the recorded share lower than true alcohol involvement. To avoid comparing incomplete calendar years, the plan changes from all represented years to complete years 2013-2025, excluding 136,969 rows from partial 2012 and 2026. Keep factor-missing and syntactically implausible rows in the denominator and disclose this classification limitation; no crash rows with missing crash_date exist to exclude.",
+    "denominator_change": "Among complete adjacent years, the largest absolute change in all-crash rows is a decrease of 98,568 from 2019 (211,486 rows) to 2020 (112,918 rows)."
+  },
+  "final_plan": {
+    "can_answer": "partly: it measures the annual share of reported crash rows with a recorded Alcohol Involvement contributing factor; it cannot establish the share of all crashes actually involving alcohol or causal involvement",
+    "metric": "Annual percentage of all crash rows where at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equals 'Alcohol Involvement'",
+    "denominator": "All police-reported crash rows with valid crash_date in each complete calendar year 2013-2025",
+    "population": "All police-reported crash rows with valid crash_date during complete calendar years 2013-2025; numerator counts each qualifying crash row once",
+    "filters": ["Use complete calendar years 2013 through 2025 only", "Count a row in the numerator if any of the five factor fields exactly equals 'Alcohol Involvement'; missing, unknown, default, and other factor values remain in the denominator but do not count in the numerator"],
+    "years": "2013-2025 inclusive; complete calendar years only",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The field records a contributing-factor label, not independently verified alcohol involvement; missing and unspecified factors remain in the denominator and may leave alcohol involvement unrecorded. Only complete years are compared: 2012 covers July-December and 2026 covers January 1-June 11. Factor fields lack a supplied allowed-value dictionary; a syntactic screen found no-letter values in 111, 27, 4, 0, and 0 rows for fields 1-5, respectively, and exact label matching is used. The all-crash denominator changed most between 2019 and 2020, which can affect comparisons independently of the outcome."
+  }
+}

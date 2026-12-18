@@ -1,0 +1,161 @@
+fact,value
+file date coverage (min to max non-NULL crash_date),2012-07-01 to 2026-06-11
+rows with NULL crash_date in file (year cannot be assigned),0
+non-NULL crash_date values that are impossible,0 possible: parquet DATE type only permits valid dates
+known default-date values in file,"counts checked for 1900-01-01, 1970-01-01, 9999-12-31 in candidate years below"
+included complete-window years,"2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025"
+partial years at file boundaries,2012 begins at 2012-07-01; 2026 ends at 2026-06-11; any boundary year lacking either full comparison window is excluded
+year 2012: rows in full calendar year before date-window filter,100545
+year 2012: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2012: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2012: pre window date range,2012-10-07 to 2012-11-03 (28 expected calendar dates)
+year 2012: pre phase selected/grouped value (crash rows),14558
+year 2012: pre window dates with zero recorded crash rows,0
+year 2012: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2012: post window date range,2012-11-05 to 2012-12-02 (28 expected calendar dates)
+year 2012: post phase selected/grouped value (crash rows),15389
+year 2012: post window dates with zero recorded crash rows,0
+year 2012: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2013: rows in full calendar year before date-window filter,203742
+year 2013: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2013: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2013: pre window date range,2013-10-06 to 2013-11-02 (28 expected calendar dates)
+year 2013: pre phase selected/grouped value (crash rows),15966
+year 2013: pre window dates with zero recorded crash rows,0
+year 2013: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2013: post window date range,2013-11-04 to 2013-12-01 (28 expected calendar dates)
+year 2013: post phase selected/grouped value (crash rows),16516
+year 2013: post window dates with zero recorded crash rows,0
+year 2013: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2014: rows in full calendar year before date-window filter,206046
+year 2014: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2014: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2014: pre window date range,2014-10-05 to 2014-11-01 (28 expected calendar dates)
+year 2014: pre phase selected/grouped value (crash rows),16375
+year 2014: pre window dates with zero recorded crash rows,0
+year 2014: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2014: post window date range,2014-11-03 to 2014-11-30 (28 expected calendar dates)
+year 2014: post phase selected/grouped value (crash rows),15797
+year 2014: post window dates with zero recorded crash rows,0
+year 2014: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2015: rows in full calendar year before date-window filter,217708
+year 2015: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2015: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2015: pre window date range,2015-10-04 to 2015-10-31 (28 expected calendar dates)
+year 2015: pre phase selected/grouped value (crash rows),17813
+year 2015: pre window dates with zero recorded crash rows,0
+year 2015: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2015: post window date range,2015-11-02 to 2015-11-29 (28 expected calendar dates)
+year 2015: post phase selected/grouped value (crash rows),17100
+year 2015: post window dates with zero recorded crash rows,0
+year 2015: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2016: rows in full calendar year before date-window filter,229833
+year 2016: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2016: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2016: pre window date range,2016-10-09 to 2016-11-05 (28 expected calendar dates)
+year 2016: pre phase selected/grouped value (crash rows),18240
+year 2016: pre window dates with zero recorded crash rows,0
+year 2016: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2016: post window date range,2016-11-07 to 2016-12-04 (28 expected calendar dates)
+year 2016: post phase selected/grouped value (crash rows),17865
+year 2016: post window dates with zero recorded crash rows,0
+year 2016: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2017: rows in full calendar year before date-window filter,231007
+year 2017: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2017: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2017: pre window date range,2017-10-08 to 2017-11-04 (28 expected calendar dates)
+year 2017: pre phase selected/grouped value (crash rows),18518
+year 2017: pre window dates with zero recorded crash rows,0
+year 2017: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2017: post window date range,2017-11-06 to 2017-12-03 (28 expected calendar dates)
+year 2017: post phase selected/grouped value (crash rows),18195
+year 2017: post window dates with zero recorded crash rows,0
+year 2017: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2018: rows in full calendar year before date-window filter,231564
+year 2018: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2018: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2018: pre window date range,2018-10-07 to 2018-11-03 (28 expected calendar dates)
+year 2018: pre phase selected/grouped value (crash rows),18887
+year 2018: pre window dates with zero recorded crash rows,0
+year 2018: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2018: post window date range,2018-11-05 to 2018-12-02 (28 expected calendar dates)
+year 2018: post phase selected/grouped value (crash rows),17995
+year 2018: post window dates with zero recorded crash rows,0
+year 2018: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2019: rows in full calendar year before date-window filter,211486
+year 2019: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2019: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2019: pre window date range,2019-10-06 to 2019-11-02 (28 expected calendar dates)
+year 2019: pre phase selected/grouped value (crash rows),15802
+year 2019: pre window dates with zero recorded crash rows,0
+year 2019: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2019: post window date range,2019-11-04 to 2019-12-01 (28 expected calendar dates)
+year 2019: post phase selected/grouped value (crash rows),15595
+year 2019: post window dates with zero recorded crash rows,0
+year 2019: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2020: rows in full calendar year before date-window filter,112918
+year 2020: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2020: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2020: pre window date range,2020-10-04 to 2020-10-31 (28 expected calendar dates)
+year 2020: pre phase selected/grouped value (crash rows),8705
+year 2020: pre window dates with zero recorded crash rows,0
+year 2020: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2020: post window date range,2020-11-02 to 2020-11-29 (28 expected calendar dates)
+year 2020: post phase selected/grouped value (crash rows),8420
+year 2020: post window dates with zero recorded crash rows,0
+year 2020: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2021: rows in full calendar year before date-window filter,110558
+year 2021: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2021: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2021: pre window date range,2021-10-10 to 2021-11-06 (28 expected calendar dates)
+year 2021: pre phase selected/grouped value (crash rows),9234
+year 2021: pre window dates with zero recorded crash rows,0
+year 2021: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2021: post window date range,2021-11-08 to 2021-12-05 (28 expected calendar dates)
+year 2021: post phase selected/grouped value (crash rows),8607
+year 2021: post window dates with zero recorded crash rows,0
+year 2021: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2022: rows in full calendar year before date-window filter,103887
+year 2022: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2022: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2022: pre window date range,2022-10-09 to 2022-11-05 (28 expected calendar dates)
+year 2022: pre phase selected/grouped value (crash rows),8084
+year 2022: pre window dates with zero recorded crash rows,0
+year 2022: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2022: post window date range,2022-11-07 to 2022-12-04 (28 expected calendar dates)
+year 2022: post phase selected/grouped value (crash rows),7576
+year 2022: post window dates with zero recorded crash rows,0
+year 2022: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2023: rows in full calendar year before date-window filter,96607
+year 2023: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2023: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2023: pre window date range,2023-10-08 to 2023-11-04 (28 expected calendar dates)
+year 2023: pre phase selected/grouped value (crash rows),7756
+year 2023: pre window dates with zero recorded crash rows,0
+year 2023: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2023: post window date range,2023-11-06 to 2023-12-03 (28 expected calendar dates)
+year 2023: post phase selected/grouped value (crash rows),7449
+year 2023: post window dates with zero recorded crash rows,0
+year 2023: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2024: rows in full calendar year before date-window filter,91316
+year 2024: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2024: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2024: pre window date range,2024-10-06 to 2024-11-02 (28 expected calendar dates)
+year 2024: pre phase selected/grouped value (crash rows),7140
+year 2024: pre window dates with zero recorded crash rows,0
+year 2024: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2024: post window date range,2024-11-04 to 2024-12-01 (28 expected calendar dates)
+year 2024: post phase selected/grouped value (crash rows),6802
+year 2024: post window dates with zero recorded crash rows,0
+year 2024: post window crash_date missing/default share,0% missing; known default dates are counted above
+year 2025: rows in full calendar year before date-window filter,85546
+year 2025: crash_date missing-share before filter,0% among rows with an assignable year; NULL dates are unassignable and counted at file level above
+"year 2025: known default dates (1900-01-01, 1970-01-01, 9999-12-31)",0
+year 2025: pre window date range,2025-10-05 to 2025-11-01 (28 expected calendar dates)
+year 2025: pre phase selected/grouped value (crash rows),6746
+year 2025: pre window dates with zero recorded crash rows,0
+year 2025: pre window crash_date missing/default share,0% missing; known default dates are counted above
+year 2025: post window date range,2025-11-03 to 2025-11-30 (28 expected calendar dates)
+year 2025: post phase selected/grouped value (crash rows),6706
+year 2025: post window dates with zero recorded crash rows,0
+year 2025: post window crash_date missing/default share,0% missing; known default dates are counted above

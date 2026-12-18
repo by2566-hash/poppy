@@ -1,0 +1,4 @@
+The file runs through 2026-06-11, so I’m using complete calendar years 2013–2025. The checks also show six Manhattan crash rows with missing fatality counts in 2017–2018; those will be excluded from the eligible crash denominator as well as the fatality measure.
+ANSWER:
+1. Only partly: recorded persons killed per 100 eligible Manhattan crash records measured 0.094 in 2013, 0.234 in 2025, and peaked at 0.269 in 2024 ([chart](out/option_1.png), [values](out/values_1.csv)).
+2. Only partly: the share of eligible Manhattan crash records with one or more persons killed was 0.094% in 2013, 0.234% in 2025, and 0.235% in 2024 ([chart](out/option_2.png), [values](out/values_2.csv)).

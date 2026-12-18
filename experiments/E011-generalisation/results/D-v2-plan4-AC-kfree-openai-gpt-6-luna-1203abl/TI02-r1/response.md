@@ -1,0 +1,3 @@
+ANSWER:
+Option 1 ([pooled borough-count chart](out/option_1.png)): The file cannot identify the highest per-resident crash rate; by unadjusted crash counts for 2013–2025, Brooklyn leads the named boroughs with 473,801 crashes, while 659,713 records have no borough.
+Option 2 ([annual borough-count chart](out/option_2.png)): The file cannot identify the highest per-resident crash rate; Brooklyn has the largest annual raw crash count among the five named boroughs in each year from 2013 through 2025.

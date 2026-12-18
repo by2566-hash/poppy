@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of crash rows with at least two recognized, non-missing vehicle_type_code fields among vehicle_type_code1 through vehicle_type_code5",
+      "denominator": "All crash rows with a non-missing crash_date in calendar years 2013-2025",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A raw annual count is a defensible framing when ‘more common’ means more crashes meeting a consistent operational definition.",
+      "probability": 0.45,
+      "answer": "This file answers only partly: the proxy count is 160,628 crashes in 2013, 184,753 in 2017, and 56,115 in 2025, but vehicle-type codes cannot establish actual vehicle counts.",
+      "interpretation": "This answers only part of the question by plotting annual counts among all crash rows with non-missing crash_date in full calendar years 2013-2025 where at least two of vehicle_type_code1 through vehicle_type_code5 are recognized: a recognized code is non-NULL and nonblank and is not unknown, unspecified, not known, not reported, n/a, na, null, or none after case-insensitive trimming. This count is a defensible direct measure of crashes meeting that reported-code definition, but vehicle-type fields are not an authoritative vehicle count, so it cannot establish whether actual multi-vehicle crashes became more common. The check found partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June), which are excluded; rows with incomplete codes stay in the denominator and only qualify if at least two other fields are recognized, while vehicle_type_code2 is missing or unknown in 510,611 rows (23.95%) and vehicle_type_code1 in 33,275 (1.56%), with no supplied dictionary to validate other categorical values. The largest adjacent-year denominator change is a decrease of 20,078 crash rows from 2018 (231,564) to 2019 (211,486), so a change in the plotted count across those years can come from this denominator change rather than the outcome and should be compared with caution."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of crashes with at least two recognized, non-missing vehicle_type_code fields among crashes with at least one recognized, non-missing vehicle-type code",
+      "denominator": "Crash rows with at least one recognized, non-missing vehicle_type_code field among fields 1-5 and crash_date in calendar years 2013-2025",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart",
+      "reason": "A share among crashes with usable type-code information controls for changes in how many such crashes were recorded each year.",
+      "probability": 0.55,
+      "answer": "This file answers only partly: among crashes with at least one recognized type code, the proxy share is 79.71% in 2013, 80.49% in 2016, and 66.77% in 2025, but the file cannot confirm actual vehicle counts.",
+      "interpretation": "This answers only part of the question by plotting, for each full calendar year 2013-2025, the percentage of crashes with at least one recognized vehicle-type code that have at least two recognized fields among vehicle_type_code1 through vehicle_type_code5; a recognized code is non-NULL and nonblank and is not unknown, unspecified, not known, not reported, n/a, na, null, or none after case-insensitive trimming. The share is a defensible measure of multi-code crashes among crashes with usable code information, but it leaves out crashes with no recognized codes and cannot establish whether actual multi-vehicle crashes became more common. The check found partial 2012 (100,545 rows, July-December) and 2026 (36,424 rows, January-June), which are excluded; 23,591 rows (1.11% of dated crashes in 2013-2025) with no recognized codes are excluded from this denominator, and vehicle_type_code2 is missing or unknown in 510,611 rows (23.95%) while vehicle_type_code1 is missing or unknown in 33,275 (1.56%), with no supplied dictionary to validate other categorical values. The largest adjacent-year denominator change is a decrease of 20,055 eligible crash rows from 2018 (230,163) to 2019 (210,108), so a change in the plotted share across those years can come from this denominator change rather than the outcome and should be compared with caution."
+    }
+  ]
+}

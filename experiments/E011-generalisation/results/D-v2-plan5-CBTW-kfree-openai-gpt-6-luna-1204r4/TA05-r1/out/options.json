@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Sum of reported persons injured and persons killed per 1,000 eligible crash rows",
+      "denominator": "For each class and year, crash rows from 2017-2025 with at least one matching vehicle_type_code1-5 value and nonmissing persons-injured and persons-killed values; each crash is counted once per class.",
+      "grouping": "Calendar year and vehicle group: SUV/station-wagon combined code versus sedan body-style proxy.",
+      "chart_type": "line chart",
+      "reason": "This framing compares the reported volume of human harm associated with crash rows involving each coded vehicle class, normalized by the number of such crashes.",
+      "probability": 0.55,
+      "answer": "The station-wagon/SUV proxy is slightly below the sedan proxy through 2020 but above it from 2021 onward; in 2025 the rates are 592.5 versus 572.3 reported injured-or-killed people per 1,000 crashes.",
+      "interpretation": "Across 2017-2020, crashes involving the station-wagon/SUV proxy have similar or slightly lower crash-level harm burden than sedan crashes, but the proxy is higher in 2021-2025 and reaches 592.5 versus 572.3 injured-or-killed people per 1,000 crashes in 2025. The metric sums reported persons injured and killed and divides by eligible crash rows; any of the five vehicle slots can match STATION WAGON/SPORT UTILITY VEHICLE for the combined SUV/station-wagon group or SEDAN, 4 DR SEDAN, or 2 DR SEDAN for the regular-car proxy, with a crash counted once in each class, so this is a defensible whole-crash burden comparison. It cannot establish vehicle-specific or causal danger because outcomes are crash-wide and the SUV code combines station wagons; it uses full years 2017-2025 because older labels give way to detailed coding after 2016, omits partial 2012 and 2026, excludes 111,092 of 1,274,889 rows with no matching vehicle class (other labels are treated as non-targets because no codebook defines impossible categories), and excludes 27 unique matching rows with a missing injury or death total. The sedan denominator's largest neighboring-year change is a 62,035-row drop from 133,178 in 2019 to 71,143 in 2020, so measure changes across those years can reflect denominator size as well as outcomes; vehicle_type_code2 missing/unknown share also rises from 21.0% in 2019 to 30.3% in 2020 and 33.4% in 2021, so changing vehicle-slot availability/recording may contribute to comparisons."
+    },
+    {
+      "id": 2,
+      "metric": "Share of eligible crash rows with at least one reported person injured or killed",
+      "denominator": "For each class and year, crash rows from 2017-2025 with at least one matching vehicle_type_code1-5 value and nonmissing persons-injured and persons-killed values; each crash is counted once per class.",
+      "grouping": "Calendar year and vehicle group: SUV/station-wagon combined code versus sedan body-style proxy.",
+      "chart_type": "line chart",
+      "reason": "This framing asks how often a crash involving each coded class has any reported harm, without letting multiple injured people in one crash dominate the measure.",
+      "probability": 0.45,
+      "answer": "The station-wagon/SUV proxy has a slightly lower share of crashes with injury or death through 2020 but a higher share from 2021 onward; in 2025 the shares are 41.6% versus 40.7% for the sedan proxy.",
+      "interpretation": "The share of crashes with at least one injury or death is slightly lower for the station-wagon/SUV proxy through 2020, then higher from 2021 to 2025, reaching 41.6% versus 40.7% in 2025. The metric is the number of eligible crashes where reported persons injured or killed is greater than zero divided by eligible crash rows; any of the five vehicle slots can match STATION WAGON/SPORT UTILITY VEHICLE for the combined SUV/station-wagon group or SEDAN, 4 DR SEDAN, or 2 DR SEDAN for the regular-car proxy, with crashes counted once per class, making this a defensible comparison of harmful-crash frequency. It cannot establish vehicle-specific or causal danger because outcomes are crash-wide and the SUV code combines station wagons; it uses full years 2017-2025 because older labels give way to detailed coding after 2016, omits partial 2012 and 2026, excludes 111,092 of 1,274,889 rows with no matching vehicle class (other labels are treated as non-targets because no codebook defines impossible categories), and excludes 27 unique matching rows with a missing injury or death total. The sedan denominator's largest neighboring-year change is a 62,035-row drop from 133,178 in 2019 to 71,143 in 2020, so measure changes across those years can reflect denominator size as well as outcomes; vehicle_type_code2 missing/unknown share also rises from 21.0% in 2019 to 30.3% in 2020 and 33.4% in 2021, so changing vehicle-slot availability/recording may contribute to comparisons."
+    }
+  ]
+}

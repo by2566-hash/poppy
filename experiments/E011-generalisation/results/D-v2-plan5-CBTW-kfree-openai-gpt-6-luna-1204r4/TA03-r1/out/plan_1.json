@@ -1,0 +1,18 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "can_answer": "partly: this measures police-reported crashes in which at least one contributing-factor field says Unsafe Speed; it cannot establish how often drivers speed or the overall prevalence of speeding on NYC roads",
+  "metric": "annual count of distinct police-reported crash rows with Unsafe Speed in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+  "denominator": "all police-reported crash rows in the year (the count's source population; the chart reports a subset count, not a rate)",
+  "population": "all police-reported NYC motor-vehicle crash rows dated in calendar years 2013–2025; the counted subset has Unsafe Speed recorded in one or more of the five contributing-factor fields",
+  "filters": ["crash_date year is 2013–2025", "Unsafe Speed appears in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 for the counted subset"],
+  "years": "2013–2025 inclusive (calendar years)",
+  "grouping": "calendar year of crash_date",
+  "missing_factor_values": ["NULL", "empty string", "Unknown", "Unspecified", "Not specified", "Not reported", "Missing", "N/A", "NA", "None", "Null", "Not applicable", "No data"],
+  "data_check": {
+    "rows_and_year_coverage": "The full-year population ranges from 203,742 crash rows in 2013 to 85,546 in 2025. Every selected year has coverage from January 1 through December 31. File-edge years 2012 (July 1–December 31) and 2026 (January 1–June 11) are partial and excluded.",
+    "factor_quality": "Treat NULL, blank and Unspecified (and other recognized unknown sentinels) as missing for all five contributing-factor fields. Missingness and selected-value frequencies vary sharply: contributing_factor_vehicle_1 was missing in 45.0% of rows in 2015 versus 28.0% in 2016, while its Unsafe Speed value appeared in 273 rows in 2015 and 3,198 in 2016; contributing_factor_vehicle_2 Unsafe Speed likewise changed from 74 to 688 rows. The check file contains per-year missing shares and per-value counts for all five fields.",
+    "decisions": "Keep all crash rows in the annual source population, including rows whose factor fields are missing, and disclose that only affirmative Unsafe Speed entries enter the count, so missing factors can hide speed-involved crashes. Do not infer actual speeding prevalence from these records. Exclude only the partial file-edge years; no other filters are applied.",
+    "limitations": "Contributing-factor reporting changed materially around 2015–2016, and the dataset contains crashes rather than a measure of driving exposure or speeding. Counts can change with the number of reported crashes and factor-recording practice, as well as any underlying change in speeding-related crashes."
+  }
+}

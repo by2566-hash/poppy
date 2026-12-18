@@ -1,0 +1,4 @@
+The data check confirms complete calendar-year coverage from 2013–2025, but the file lacks trip or mileage exposure and its vehicle codes cannot verify private ownership. I’m therefore framing the charts as comparisons among crashes coded as taxi-involved versus passenger-car-involved, with missing injury counts excluded from both numerator and denominator.
+ANSWER:
+1. [Injury-crash share chart](out/option_1.png) ([values](out/values_1.csv)): In 2025, 52.0% of taxi-coded crashes versus 41.0% of passenger-car-coded crashes involved at least one reported injury, but this does not establish which trip is safer.
+2. [Injuries per 100 crashes chart](out/option_2.png) ([values](out/values_2.csv)): In 2025, taxi-coded crashes averaged 70.0 reported injured people per 100 crashes versus 56.4 for passenger-car-coded crashes, a crash-based comparison rather than per-trip risk.

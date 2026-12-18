@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of crash records with at least one of vehicle_type_code1–5 containing the substring BUS after trimming and case normalization; each crash record is counted once",
+      "denominator": "None; this is a count of crash records, not a rate",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart of annual crash-record counts",
+      "reason": "An absolute count directly answers whether more police-reported crashes involving a bus-labeled vehicle are recorded each year.",
+      "probability": 0.5,
+      "answer": "The annual count fell from 6,585 bus-labeled crash records in 2013 to 3,350 in 2025, with a peak of 7,441 in 2016.",
+      "interpretation": "For each complete year from 2013 through 2025, this counts each crash record once if any of its five vehicle-type fields contains BUS after trimming and case normalization; the count declined from 6,585 in 2013 to 3,350 in 2025, after peaking at 7,441 in 2016. This direct count answers whether more such police-reported crashes were recorded, but it does not measure risk per bus trip or mile because the file has no bus-travel exposure denominator. The plan omits partial 2012 (100,545 records, July–December) and 2026 (36,424 records, January 1–June 11); within 2013–2025, 23,613 records (1.1%) had no usable vehicle type in any of the five fields and therefore could not be included as bus-labeled crashes. Total crash records also fell by 98,568 between neighboring years 2019 and 2020, so the absolute bus-crash count can change with overall reported-crash volume and should not be read as a bus-specific risk trend."
+    },
+    {
+      "id": 2,
+      "metric": "Annual share of all crash records that have at least one of vehicle_type_code1–5 containing the substring BUS after trimming and case normalization; numerator and denominator are crash-record counts",
+      "denominator": "All crash records with a nonmissing crash_date in the same calendar year, including records whose vehicle type fields are missing or unknown",
+      "grouping": "Calendar year of crash_date",
+      "chart_type": "Line chart of annual bus-labeled crash records as a percentage of all crash records",
+      "reason": "A within-year share compares bus-labeled crash records with the overall volume of reported crashes rather than relying on absolute counts alone.",
+      "probability": 0.5,
+      "answer": "Bus-labeled crashes rose from 3.23% of all crash records in 2013 to 3.92% in 2025, despite the absolute count falling; the share was lowest in 2020 at 2.48%.",
+      "interpretation": "For each complete year from 2013 through 2025, this is the number of crash records with any of five vehicle-type fields containing BUS after trimming and case normalization divided by all crash records that year; the share rose from 3.23% in 2013 to 3.92% in 2025 after bottoming at 2.48% in 2020. This answers whether bus-labeled crashes made up a larger portion of reported crashes, but not whether risk per bus trip or mile increased because bus travel exposure is unavailable. The plan omits partial 2012 (100,545 records, July–December) and 2026 (36,424 records, January 1–June 11); it retains the 23,613 complete-year records (1.1%) with no usable type in any field in the denominator, although those records cannot be identified as bus-involved from the available labels. The denominator's largest neighboring-year change was a decline of 98,568 records from 2019 (211,486) to 2020 (112,918); across those years a rise or fall in the share can come from this denominator change and not from the bus-crash count, so compare the measure across them with that caution."
+    }
+  ]
+}

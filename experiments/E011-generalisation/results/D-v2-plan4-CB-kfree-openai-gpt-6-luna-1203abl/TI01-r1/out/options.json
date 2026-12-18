@@ -1,0 +1,37 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual number of distinct police-reported crash rows involving each explicit vehicle-code group.",
+      "denominator": "None; raw crash-row count per calendar year and group, not normalized by trips, occupants, or distance travelled.",
+      "grouping": "Calendar year and nonexclusive code group: explicit taxi labels vs explicit passenger-car/body-style labels; unmatched/default/unknown codes are unassigned.",
+      "chart_type": "Line chart of annual crash-row counts by vehicle-code group.",
+      "reason": "A careful analyst may first compare the annual burden of reported crash involvement, while keeping the lack of trip exposure explicit.",
+      "probability": 0.35,
+      "answer": "Taxi-coded crashes were fewer than passenger-car-coded crashes every year; in 2025 the counts were 3,692 versus 75,375, but these raw counts cannot show which trip type is safer.",
+      "interpretation": "For calendar years 2013–2025, this plots annual distinct police-reported crash-row counts, with one count per crash in each matching group. After trimming, uppercasing, and collapsing internal whitespace in any of the five code slots, taxi means a TAXI token or exact YELLOW CAB, while passenger-car means an exact match to CAR, CAR/SUV, PASS, PASSENGER, PASSENGER VEHICLE, PASSENGER VEH, PASSANGER, SEDAN, 2 DR SEDAN, 2-DOOR SEDAN, 2 DOOR SEDAN, 4 DR SEDAN, 4-DOOR SEDAN, 4 DOOR SEDAN, 2DR SEDAN, 4DR SEDAN, 2DR, 4DR, 2 DOOR, 4 DOOR, SUV, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WAGON, STATION WAGON/SUV, SUBURBAN, SUBN, SUBN WHI, WAGON, SW, SW/SUV, 4D, 4DS, 4DSD, 4SEDN, 2D, 2DS, SUDAN, SUDN, or P/V. Passenger-car-coded counts exceed taxi-coded counts every year (75,375 versus 3,692 in 2025), making this a defensible comparison of reported crash involvement, but it cannot answer per-trip safety because the file has no trip/exposure counts or ownership field and a crash matching both groups appears in both series. Check_1 shows 141,793 of 2,132,218 rows (6.65%) have no recognized target code and were excluded; missing cells in unused slots were retained when another slot matches, and observed date endpoints span every year."
+    },
+    {
+      "id": 2,
+      "metric": "For each group-year, 100 times crash rows with at least one person injured or killed divided by group crash rows with both person injury and death counts observed.",
+      "denominator": "Distinct crash rows per group-year with both number_of_persons_injured and number_of_persons_killed observed; not trips, occupants, or vehicle-miles.",
+      "grouping": "Calendar year and nonexclusive explicit taxi-code vs passenger-car/body-style-code group; a crash may contribute to both.",
+      "chart_type": "Line chart of annual percentage of group-involving crashes with any injury or death.",
+      "reason": "A conditional casualty-crash share is a meaningful crash-severity proxy when trip exposure is unavailable.",
+      "probability": 0.4,
+      "answer": "In 2025, 52.17% of taxi-coded crash rows and 41.11% of passenger-car-coded crash rows had an injury or death somewhere in the crash, which does not establish per-trip safety.",
+      "interpretation": "For each calendar year 2013–2025, the measure is 100 times crash rows with number_of_persons_injured>0 or number_of_persons_killed>0 divided by group crash rows with both counts observed, with a casualty anywhere in the crash. After trimming, uppercasing, and collapsing internal whitespace in any of five code slots, taxi means a TAXI token or exact YELLOW CAB, while passenger-car means an exact match to CAR, CAR/SUV, PASS, PASSENGER, PASSENGER VEHICLE, PASSENGER VEH, PASSANGER, SEDAN, 2 DR SEDAN, 2-DOOR SEDAN, 2 DOOR SEDAN, 4 DR SEDAN, 4-DOOR SEDAN, 4 DOOR SEDAN, 2DR SEDAN, 4DR SEDAN, 2DR, 4DR, 2 DOOR, 4 DOOR, SUV, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WAGON, STATION WAGON/SUV, SUBURBAN, SUBN, SUBN WHI, WAGON, SW, SW/SUV, 4D, 4DS, 4DSD, 4SEDN, 2D, 2DS, SUDAN, SUDN, or P/V; a crash matching both appears in both groups. The taxi-coded share is higher from 2021 through 2025 and is 52.17% versus 41.11% in 2025, a defensible conditional severity comparison that leaves per-trip safety and vehicle-specific injury unanswered. Check_2 shows 141,793 of 2,132,218 rows (6.65%) lack a recognized vehicle code and were excluded, and 33 of 1,990,425 target-group rows (0.0017%) with one or both outcome counts missing were excluded rather than treated as zero; the passenger-car denominator drops by 91,788 rows from 2019 to 2020, so a share change across those years may reflect the denominator shift and should be compared cautiously."
+    },
+    {
+      "id": 3,
+      "metric": "For each group-year, 100 times crash rows with at least one person killed divided by group crash rows with number_of_persons_killed observed.",
+      "denominator": "Distinct group-involving crash rows with a nonmissing number_of_persons_killed value; not trips, occupants, or vehicle-miles.",
+      "grouping": "Calendar year and nonexclusive explicit taxi-code vs passenger-car/body-style-code group; a crash may contribute to both.",
+      "chart_type": "Line chart of annual percentage of group-involving crashes with at least one death.",
+      "reason": "A death-specific crash share isolates the most severe recorded outcome, though it remains conditional on a crash rather than a trip.",
+      "probability": 0.25,
+      "answer": "In 2025, 0.190% of taxi-coded crash rows and 0.199% of passenger-car-coded crash rows had at least one death, but this is not a per-trip fatality comparison.",
+      "interpretation": "For calendar years 2013–2025, this is 100 times crash rows with number_of_persons_killed>0 divided by group-involving crash rows with that count observed; a death to anyone in the crash makes it fatal for this measure. After trimming, uppercasing, and collapsing internal whitespace in any of five code slots, taxi means a TAXI token or exact YELLOW CAB, while passenger-car means an exact match to CAR, CAR/SUV, PASS, PASSENGER, PASSENGER VEHICLE, PASSENGER VEH, PASSANGER, SEDAN, 2 DR SEDAN, 2-DOOR SEDAN, 2 DOOR SEDAN, 4 DR SEDAN, 4-DOOR SEDAN, 4 DOOR SEDAN, 2DR SEDAN, 4DR SEDAN, 2DR, 4DR, 2 DOOR, 4 DOOR, SUV, SPORT UTILITY / STATION WAGON, STATION WAGON/SPORT UTILITY VEHICLE, STATION WAGON, STATION WAGON/SUV, SUBURBAN, SUBN, SUBN WHI, WAGON, SW, SW/SUV, 4D, 4DS, 4DSD, 4SEDN, 2D, 2DS, SUDAN, SUDN, or P/V; crashes with both groups contribute to both lines. The fatal-crash share is below 0.22% for both groups in every year and is 0.190% for taxi-coded versus 0.199% for passenger-car-coded crashes in 2025, a severe-outcome framing that cannot establish trip safety or identify whose death occurred. Check_3 shows 141,793 of 2,132,218 rows (6.65%) without a recognized target code were excluded and 28 of 1,990,425 target-group rows (0.0014%) with missing death counts were excluded rather than counted nonfatal; the passenger-car denominator falls by 91,788 rows from 2019 to 2020, so a share change across those years can reflect that denominator shift and should be compared cautiously."
+    }
+  ]
+}

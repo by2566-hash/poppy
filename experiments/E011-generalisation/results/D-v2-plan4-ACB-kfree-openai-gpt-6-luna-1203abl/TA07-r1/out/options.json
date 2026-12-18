@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "For each calendar year, the percentage of eligible rush-hour reported crashes with at least one person injured or killed, calculated as 100 × qualifying crashes / eligible crashes.",
+      "denominator": "Eligible rush-hour police-reported crashes with both number_of_persons_injured and number_of_persons_killed nonmissing.",
+      "grouping": "Calendar year, 2013–2025 inclusive.",
+      "chart_type": "Annual line chart",
+      "reason": "A harm-involvement share compares how commonly a reported rush-hour crash causes recorded human harm, independent of raw crash totals.",
+      "probability": 0.6,
+      "answer": "Only partly: the share of eligible NYC rush-hour reported crashes involving at least one injury or death is 19.19% in 2013, 44.77% in 2024, and 44.59% in 2025, but this does not measure danger per trip or mile.",
+      "interpretation": "Only partly: for all boroughs combined, this plots by calendar year 2013–2025 the percentage of police-reported crashes recorded 07:00–09:59 or 16:00–18:59 with at least one person injured or killed, using as denominator the rush-hour crashes with both person-count fields reported; the values are 19.19% in 2013, 44.77% in 2024, and 44.59% in 2025. This harm-involvement share is a defensible view of how frequently a reported rush-hour crash includes recorded human harm, but it leaves unanswered risk per trip, traveler, or distance because the file has no exposure denominator. The data check found 2012 only covers July–December (100,545 dated rows) and 2026 only January 1–June 11 (36,424 dated rows), so both partial years were excluded; 15 otherwise eligible rush-hour rows in 2013–2025 were excluded because at least one injury/death count is missing (6 injury-field missings and 13 death-field missings, with overlap), while 23,787 midnight-stamped rows are outside the chosen time windows. The eligible-crash denominator in the check is 72,995 in 2019 and 36,138 in 2020, a decrease of 36,857 rows; across those years a change in the percentage can reflect the changing denominator and reported-crash mix, not just outcome counts, so compare the measure across that boundary cautiously."
+    },
+    {
+      "id": 2,
+      "metric": "For each calendar year, mean injured-plus-killed persons per eligible rush-hour reported crash, calculated as the total number_of_persons_injured plus number_of_persons_killed divided by eligible crashes.",
+      "denominator": "Eligible rush-hour police-reported crashes with both number_of_persons_injured and number_of_persons_killed nonmissing.",
+      "grouping": "Calendar year, 2013–2025 inclusive.",
+      "chart_type": "Annual line chart",
+      "reason": "The average number of people harmed per crash reflects the amount of recorded harm when a single crash injures or kills multiple people.",
+      "probability": 0.4,
+      "answer": "Only partly: the annual mean of injured plus killed people per eligible NYC rush-hour reported crash is 0.261 in 2013, 0.587 in 2024, and 0.575 in 2025, but this does not measure danger per trip or mile.",
+      "interpretation": "Only partly: for all boroughs combined, this plots by calendar year 2013–2025 the mean number of people injured plus killed per police-reported crash recorded 07:00–09:59 or 16:00–18:59, with the sum of the two person counts divided by rush-hour crashes where both counts are reported; the means are 0.261 in 2013, 0.587 in 2024, and 0.575 in 2025. This average is defensible because a crash can injure or kill multiple people, but it leaves unanswered risk per trip, traveler, or distance because the file has no exposure denominator. The data check found 2012 only covers July–December (100,545 dated rows) and 2026 only January 1–June 11 (36,424 dated rows), so both partial years were excluded; 15 otherwise eligible rush-hour rows in 2013–2025 were excluded because at least one injury/death count is missing (6 injury-field missings and 13 death-field missings, with overlap), while 23,787 midnight-stamped rows are outside the chosen time windows. The eligible-crash denominator in the check is 72,995 in 2019 and 36,138 in 2020, a decrease of 36,857 rows; across those years a change in the mean can reflect the changing denominator and reported-crash mix, not just outcome totals, so compare the measure across that boundary cautiously."
+    }
+  ]
+}

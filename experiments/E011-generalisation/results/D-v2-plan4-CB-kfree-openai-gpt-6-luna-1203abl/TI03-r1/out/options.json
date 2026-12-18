@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Number of police-reported crash rows per calendar year",
+      "denominator": "No rate denominator; each plotted value is a count of crash rows",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "bar chart",
+      "reason": "A careful analyst may use annual crash volume as broad context for the period, while recognizing it does not isolate weather.",
+      "probability": 0.2,
+      "answer": "The file cannot show whether rain increased risk; overall reported crash counts peaked at 231,564 in 2018 and declined to 85,546 in 2025.",
+      "interpretation": "The question asks whether rain raises crash risk, but this chart only shows the yearly count of NYC police-reported motor-vehicle crash rows dated 2013–2025, peaking at 231,564 in 2018 and falling to 85,546 in 2025. Each bar is a calendar-year count, with no rate denominator, so it provides broad volume context but leaves the rainy-versus-dry risk comparison unanswered. The data check found zero NULL crash dates and zero checked sentinel dates, and observed date bounds ran from January 1 through December 31 in every year; therefore no in-period rows were dropped for date quality, while rows outside the planned years are excluded by design. The largest neighboring-year change was a decrease of 98,568 rows, from 211,486 in 2019 to 112,918 in 2020, showing a marked change in reported annual volume that is not attributable to rain from these data."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all in-period crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Pavement Slippery after trimming surrounding whitespace and case-folding",
+      "denominator": "All police-reported crash rows with crash_date in that calendar year; numerator is the subset with the specified factor in any of the five factor fields",
+      "grouping": "Calendar year derived from crash_date",
+      "chart_type": "line chart",
+      "reason": "A careful analyst may choose the annual share of crashes tagged with a slippery-pavement factor as the closest available descriptive proxy, scaled to each year's crash volume.",
+      "probability": 0.8,
+      "answer": "The file cannot determine rain-related risk; the share tagged ‘Pavement Slippery’ varied from 1.40% in 2015 to 0.62% in 2023 and was 0.79% in 2025.",
+      "interpretation": "This framing shows, for each calendar year from 2013 through 2025, the percentage of all NYC police-reported crash rows with at least one of the five contributing-factor fields exactly matching Pavement Slippery after trimming and case-folding; the share peaked at 1.40% in 2015, reached 0.62% in 2023, and was 0.79% in 2025. This is a defensible limited road-condition proxy, but Pavement Slippery is not a rainfall observation, the denominator is crashes rather than travel exposure, and the chart cannot compare rainy with dry conditions or establish that rain raises risk. The denominator fell by 98,568 rows between neighboring years 2019 (211,486) and 2020 (112,918), so a rise or fall in the plotted share across those years can come from this change in the denominator and not from the outcome; compare those years with that caution. The data check found zero NULL or checked sentinel crash dates and full-year observed date bounds, so no in-period dated rows were dropped; all rows stayed in the denominator, while missing/unknown factor values could not match in their own field (695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows missing in any form for factor fields 1–5 respectively, out of 2,132,218, or 32.6%, 86.5%, 99.5%, 99.9%, and 100.0%), and the plan treats them as nonmatches unless another field matches; there is no allowed-value codebook or numeric default code for these factor fields, so other labels could not be classified as impossible or as a default."
+    }
+  ]
+}

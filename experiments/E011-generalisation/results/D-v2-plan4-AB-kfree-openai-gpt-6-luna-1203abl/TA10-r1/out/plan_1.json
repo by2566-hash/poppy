@@ -1,0 +1,18 @@
+{
+  "stage": "final plan",
+  "question": "Are motorcycle crashes a growing problem in NYC?",
+  "data_can_answer": "partly: the data can show the annual number of police-reported crash rows identified as involving a motorcycle, but cannot establish motorcycle crash risk, exposure-adjusted rates, or a causal explanation.",
+  "metric": "Annual count of crash rows with at least one of vehicle_type_code1 through vehicle_type_code5 containing MOTORCYCLE after trimming and case normalization.",
+  "denominator": "All police-reported crash rows in the year form the source population; the plotted metric is an unadjusted count, not a rate.",
+  "population": "All NYC police-reported motor vehicle crash rows dated in complete calendar years 2013 through 2025.",
+  "filters": "Exclude 2012 and 2026 because the file covers only part of those years. No geographic or injury-outcome filters. A row is identified as a motorcycle crash if any of the five vehicle type code fields contains the word MOTORCYCLE after trimming and case normalization.",
+  "years": "2013-2025 inclusive (complete calendar years).",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_findings_and_decisions": {
+    "coverage": "The file runs from 2012-07-01 to 2026-06-11; 2012 and 2026 are partial. Exclude these years, leaving 2013-2025. This removes 136969 source crash rows across the partial years.",
+    "date_quality": "No rows have a missing crash_date and none use the checked default dates 1900-01-01 or 1970-01-01; retain the complete-year rows.",
+    "vehicle_type_quality": "In the 2132218 rows in complete years, vehicle_type_code1 through vehicle_type_code5 have 33274, 510609, 1986478, 2098498, and 2122844 rows with NULL/blank/recognized unknown values, respectively; 122821 rows have at least one checked default label, and 23590 have all five type fields missing or unknown. The schema supplies no allowed-code reference list, so impossible free-text labels cannot be independently counted. Keep all complete-year rows in the source population: a type code is sufficient to identify a motorcycle when any slot names one; rows without such a code stay in the source population but are not identified in the numerator. This can undercount motorcycle crashes where the type is not reported or is coded in an unrecognized way.",
+    "plan_changes": "After checking coverage, changed the year scope from all years represented to complete years only. Clarified the source population as all annual crash reports rather than only already-identified motorcycle rows, so missing vehicle-type records and year-to-year changes in the report pool remain visible in the check; the metric itself remains an unadjusted count of motorcycle-coded rows."
+  },
+  "limitations": "This is a police-report count, not a rate adjusted for motorcycle trips, traffic volume, population, or changes in reporting. Motorcycle involvement is inferred only from a vehicle-type value containing MOTORCYCLE; 23590 complete-year records have all five type fields missing or unknown and 122821 have at least one checked default label, and these are retained in the source population but not counted as motorcycle crashes unless another slot identifies one. Unknown or impossible codes cannot be reliably classified without an allowed-code reference. Partial 2012 and 2026 are excluded."
+}

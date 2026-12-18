@@ -1,0 +1,36 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "can_answer": "partly: can compare the share of reported crashes involving any recorded injury or death, but cannot assess crash risk per trip, mile, or traffic exposure",
+    "metric": "Share of police-reported crashes involving at least one person injured or killed",
+    "denominator": "All police-reported crash rows with a valid crash_date and nonmissing number_of_persons_injured and number_of_persons_killed, separately for each year and day type",
+    "population": "Police-reported NYC crash rows with a valid crash_date and nonmissing number_of_persons_injured and number_of_persons_killed; a serious crash is one with either count greater than zero",
+    "filters": ["Use all calendar years represented in the file", "Exclude rows with missing or impossible crash_date", "Exclude rows missing either number_of_persons_injured or number_of_persons_killed"],
+    "years": "All years represented in the file, grouped by calendar year; edge years may be partial",
+    "grouping": "Calendar year and day type: weekend (Saturday or Sunday) versus weekday (Monday through Friday)"
+  },
+  "data_check": {
+    "file_rows": 2269187,
+    "missing_or_impossible_crash_date_rows": 0,
+    "years_found": "2012-2026",
+    "partial_years": {"2012": "2012-07-01 through 2012-12-31 (184 calendar days)", "2026": "2026-01-01 through 2026-06-11 (162 calendar days)"},
+    "complete_years": "2013-2025 have dates from January 1 through December 31",
+    "outcome_field_missingness": "In 2012-2025, 42 rows lack at least one of number_of_persons_injured or number_of_persons_killed; no negative values were found in either field. In 2026, 8,877 rows lack number_of_persons_killed.",
+    "decisions": [
+      "Exclude rows missing either outcome field from classification and the row denominator; this excludes 42 rows in final years 2012-2025.",
+      "Exclude all 36,424 rows dated in 2026 because it is partial and 8,877 rows lack the death count; this prevents a substantially incomplete year from entering the comparison.",
+      "Keep 2012, but disclose that the file starts on July 1.",
+      "Keep valid nonnegative outcome rows; no impossible negative counts or invalid dates were found."
+    ]
+  },
+  "final_plan": {
+    "can_answer": "partly: compares the proportion of reported crashes that involve an injury or death, not crash risk per trip, mile, or traffic exposure",
+    "metric": "Share of eligible police-reported crash rows with at least one person injured or killed",
+    "denominator": "All police-reported crash rows in the same year and day type with valid dates and nonmissing, nonnegative number_of_persons_injured and number_of_persons_killed",
+    "population": "Police-reported NYC crash rows dated 2012-2025 with a valid crash_date and nonmissing, nonnegative number_of_persons_injured and number_of_persons_killed; serious means either count is greater than zero",
+    "filters": ["Use years 2012-2025", "Exclude missing or impossible dates", "Exclude rows missing either injury/death count", "Exclude rows with negative injury/death counts", "Exclude all 2026 rows because the year is partial and its death-count field is frequently missing"],
+    "years": "2012-2025, separately by calendar year; 2012 covers July 1-December 31, and 2013-2025 have full-year date bounds",
+    "grouping": "Calendar year and day type: weekend is Saturday or Sunday; weekday is Monday through Friday",
+    "limitations": "The records measure police-reported crashes, not exposure-adjusted risk; the file does not report trips, vehicle-miles, or traffic volume, and its injury/death counts do not grade injury severity. 2012 is a partial year and 2026 is excluded. As the denominator is eligible crash records, changes in annual row counts can affect comparisons across years."
+  }
+}

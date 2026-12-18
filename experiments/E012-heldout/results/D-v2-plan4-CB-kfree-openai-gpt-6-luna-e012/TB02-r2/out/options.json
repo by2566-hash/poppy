@@ -1,0 +1,26 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Annual count of distinct crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Aggressive Driving/Road Rage",
+      "denominator": "No mathematical denominator; the metric counts eligible crash rows in each year",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A local news story may want the absolute number of police-reported crashes explicitly tagged with the road-rage label to describe the scale of the issue.",
+      "probability": 0.4,
+      "answer": "Among complete years, crashes carrying the police-reported road-rage label peaked at 1,166 in 2016, reached 945 in 2024 and fell to 763 in 2025, so the annual count does not show a steady increase.",
+      "interpretation": "This chart answers the question only for the annual count of NYC crash rows in complete calendar years 2013-2025 that have at least one of the five contributing-factor fields exactly labeled Aggressive Driving/Road Rage, counting each qualifying crash once; the count was 629 in 2013, peaked at 1,166 in 2016, reached 945 in 2024, and fell to 763 in 2025. This is a defensible measure of the scale of crashes explicitly tagged by police, but it cannot establish how many road-rage incidents actually occurred, drivers' motives, or all aggressive driving. The incomplete 2012 year (100,545 rows, July-December) and 2026 (36,424 rows, January-June) are excluded; among the 2,132,218 retained crash rows, factor fields 1-5 are missing/Unspecified on 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows respectively (overlapping counts), and numeric-looking category values appear 111, 27, and 4 times in fields 1-3, so these rows are kept and count as untagged unless another field has the exact label. The annual crash-row population fell by 98,568 from 2019 to 2020, so changes in this unnormalized count across those years can also reflect overall crash volume, not just changes in tagged crashes."
+    },
+    {
+      "id": 2,
+      "metric": "Annual percentage of all crash rows with at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 exactly equal to Aggressive Driving/Road Rage",
+      "denominator": "All police-reported crash rows with a date in the same complete calendar year",
+      "grouping": "Calendar year of crash_date, 2013-2025 inclusive",
+      "chart_type": "line chart",
+      "reason": "A local news story may want to know whether road-rage-tagged crashes make up a larger share of reported crashes, accounting for changes in total crash volume.",
+      "probability": 0.6,
+      "answer": "The tagged share climbed from 0.309% in 2013 to 1.035% in 2024 before falling to 0.892% in 2025, suggesting the recorded road-rage tag became more common as a share of crash reports, though not proving actual road rage increased.",
+      "interpretation": "This chart answers whether the share of NYC crash rows in complete calendar years 2013-2025 with at least one of the five contributing-factor fields exactly labeled Aggressive Driving/Road Rage grew, counting each qualifying crash once in the numerator and all dated crash rows in that year in the denominator; it rose from 0.309% in 2013 to 1.035% in 2024, then eased to 0.892% in 2025. The share is defensible because it compares explicitly tagged crashes against all reported crashes in each year, but it cannot measure unreported road rage, intent, or all aggressive-driving incidents. The denominator fell by 98,568 rows from 211,486 in 2019 to 112,918 in 2020, while tagged crashes fell from 1,036 to 912, so the increase in share from 0.490% to 0.808% across those years can come from the smaller denominator and not an increase in the tagged-crash count. The incomplete 2012 year (100,545 rows, July-December) and 2026 (36,424 rows, January-June) are excluded; none of the file's crash_date values are missing, while in the 2,132,218 retained rows factor fields 1-5 are missing/Unspecified on 695,002, 1,844,340, 2,121,456, 2,130,140, and 2,131,639 rows respectively (overlapping counts), and numeric-looking values appear 111, 27, and 4 times in fields 1-3, so all such rows stay in the denominator and count as untagged unless another field has the exact label."
+    }
+  ]
+}

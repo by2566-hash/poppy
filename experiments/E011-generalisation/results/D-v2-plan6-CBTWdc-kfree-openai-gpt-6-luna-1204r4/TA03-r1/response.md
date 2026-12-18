@@ -1,0 +1,4 @@
+The full period is available through 2025, with every year complete. The check shows a substantial shift in how contributing factors were recorded—especially the primary factor field—so I’m retaining all crashes and treating “Unsafe Speed” only as a recorded factor, with that limitation called out in both comparisons.
+ANSWER:
+Count framing: crashes tagged “Unsafe Speed” rose from 216 in 2013 to 3,326 in 2025 (peaking at 4,452 in 2021), but recording changes mean this does not establish that speeding itself became more common; chart: `out/option_1.png`.
+Share framing: the tagged share rose from 0.11% in 2013 to 3.89% in 2025 (peaking at 4.49% in 2023), but recording changes mean this does not establish a real-world increase in speeding; chart: `out/option_2.png`.

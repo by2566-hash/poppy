@@ -1,0 +1,16 @@
+{
+  "status": "final",
+  "initial_plan": "Compare annual counts across all represented years.",
+  "can_answer": "partly: this compares counts of police-reported fatal crashes with truck involvement explicitly identified in the vehicle-type fields, but cannot establish truck travel exposure or identify truck involvement when type coding is absent or unrecognized",
+  "metric": "annual count of police-reported crashes with number_of_persons_killed greater than zero and at least one of vehicle_type_code1 through vehicle_type_code5 containing 'truck' (case-insensitive)",
+  "denominator": "none; a count of crash rows",
+  "population": "dated police-reported NYC crashes in complete calendar years 2013–2025 that have a nonmissing number_of_persons_killed and at least one vehicle type code containing the word truck; fatal means at least one reported person killed in that crash",
+  "filters": ["crash_date in calendar years 2013–2025", "at least one of vehicle_type_code1 through vehicle_type_code5 contains 'truck' case-insensitively", "number_of_persons_killed is nonmissing"],
+  "years": "complete calendar years 2013–2025 only",
+  "grouping": "calendar year of crash_date",
+  "data_check": {
+    "facts": "No crash_date values are missing. The file's observed date range is 2012-07-01 through 2026-06-11; 2012 and 2026 are partial years. In 2013–2025, 181,516 crash rows have a vehicle type code containing 'truck'; 3 of those have number_of_persons_killed missing (2 in 2018 and 1 in 2025). Across the candidate crashes in these years, vehicle-type fields contain many NULL/blank/unknown or Other/default entries, especially later vehicle slots; among truck-keyword rows, missing/unknown counts by slots 1–5 are 127, 15,919, 166,290, 177,554, and 180,270.",
+    "meaning_and_decisions": "Exclude partial years 2012 and 2026 to make annual totals comparable. Exclude the 3 truck-keyword rows with missing killed counts because fatal status cannot be determined. Keep otherwise qualifying rows even when other vehicle-code slots are empty or unknown, since any one of five slots can identify a truck; classify only explicit case-insensitive 'truck' matches as truck and do not impute Other/unknown types."
+  },
+  "limitations": "This counts fatal crash rows rather than deaths or risk per truck trip/mile, and truck involvement is limited to type codes explicitly containing 'truck'; unrecognized or generic vehicle codes can cause under-identification. Annual crash counts also reflect the overall volume of reported crashes."
+}

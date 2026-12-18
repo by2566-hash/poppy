@@ -1,0 +1,26 @@
+{
+  "initial_plan": {
+    "can_answer": "partly: can track crashes whose primary reported contributing factor is explicitly distraction-related, not all distracted driving",
+    "metric": "Annual share of crash rows whose contributing_factor_vehicle_1 value contains 'distraction', 'cell phone', or 'texting' (case-insensitive)",
+    "denominator": "All crash rows in each calendar year",
+    "population": "All police-reported NYC motor vehicle crash rows in years present in the file",
+    "filters": ["No crash-row exclusions; a crash qualifies only when contributing_factor_vehicle_1 matches the stated text rule"],
+    "years": "All calendar years represented in crash_date, one annual point per year; data coverage to be checked",
+    "grouping": "Calendar year of crash_date"
+  },
+  "data_check_interpretation": {
+    "population_and_coverage": "The 2,269,187-row file has no missing crash_date values and covers 2012-07-01 through 2026-06-11. 2012 (100,545 rows) and 2026 (36,424 rows) are partial years; the primary trend will use only complete calendar years 2013-2025.",
+    "factor_recording": "The sole filter field, contributing_factor_vehicle_1, is missing-like in 45.036% of 2015 rows (98,047/217,708) but 27.956% of 2016 rows (64,251/229,833). The selected cell-phone label changes capitalization (Cell Phone (hand-held) / Cell Phone (hand-Held)); Texting first appears in 2016, and the case-insensitive rule captures hand-held variants.",
+    "decision": "Exclude partial years 2012 and 2026 from the annual trend. Keep all other crash rows in the denominator; missing-like/Unspecified primary factors do not qualify and are disclosed rather than removed or imputed."
+  },
+  "final_plan": {
+    "can_answer": "partly: measures the share of police-reported crash rows whose primary reported contributing factor is explicitly distraction-related, not all distracted driving",
+    "metric": "Annual percent of crash rows whose contributing_factor_vehicle_1 contains 'distraction', 'cell phone', or 'texting' (case-insensitive)",
+    "denominator": "All police-reported NYC crash rows dated in each complete calendar year 2013-2025, including rows with missing-like or Unspecified primary factors",
+    "population": "All police-reported NYC motor vehicle crashes from 2013 through 2025; the numerator is limited to rows with an explicitly matching primary factor in contributing_factor_vehicle_1",
+    "filters": ["Keep complete calendar years 2013-2025 only", "No crash exclusions; case-insensitive text match for distraction, cell phone, or texting in contributing_factor_vehicle_1; missing-like/Unspecified values do not match and remain in the denominator"],
+    "years": "Complete calendar years 2013-2025",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "This stricter measure includes only crashes whose first/primary factor is explicitly coded with a matching label and can miss distraction listed only in a later factor field; the open-text field has no supplied valid-value list, so alternate or impossible labels cannot be independently validated. The primary factor is missing-like in 98,047/217,708 (45.036%) of 2015 rows and 64,251/229,833 (27.956%) of 2016 rows, so changes across that break may reflect recording as well as crashes. Missing-like/Unspecified rows remain in the denominator and do not qualify; the partial years 2012 and 2026 are excluded."
+  }
+}

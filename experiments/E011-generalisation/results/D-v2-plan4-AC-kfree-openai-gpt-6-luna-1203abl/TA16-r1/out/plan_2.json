@@ -1,0 +1,21 @@
+{
+  "status": "final",
+  "can_answer": "partly: the file can show the annual share of police-reported crashes with a contributing factor recorded as Alcohol Involvement, but cannot establish all alcohol-related crashes, alcohol causation, or exposure-adjusted risk.",
+  "metric": "Annual percentage of all police-reported crashes with a valid crash_date whose contributing factors include Alcohol Involvement in at least one contributing_factor_vehicle_1..5 field.",
+  "denominator": "All police-reported crashes with a valid crash_date in each analyzed year, including those with missing or unspecified contributing factors.",
+  "population": "All police-reported NYC motor vehicle crashes with a valid crash_date in the analyzed years; each collision is one row.",
+  "filters": [
+    "Retain complete calendar years 2013 through 2025; exclude partial years 2012 and 2026.",
+    "Numerator: classify a crash as alcohol-factor-recorded when any of contributing_factor_vehicle_1..5, after trimming and case normalization, equals 'Alcohol Involvement'.",
+    "Keep crashes with missing or unspecified contributing factors in the denominator; they cannot qualify as numerator cases unless another field contains the exact label."
+  ],
+  "years": "Complete calendar years 2013-2025.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_decisions": {
+    "change_from_initial_plan": "The initial scope allowed all represented years pending a completeness check; the final scope excludes the partial 2012 and 2026 calendar years and uses only full calendar years 2013-2025.",
+    "rows_used": "There are 2,132,218 crashes in the final 2013-2025 population. Keep every crash in the annual denominator, including rows without usable contributing-factor labels; only exact Alcohol Involvement labels in any of the five fields count in the numerator, so missing factors remain unclassified rather than confirmed alcohol-negative.",
+    "rows_excluded": "Exclude 136,969 rows in partial boundary years: 100,545 in 2012 (coverage starts July 1) and 36,424 in 2026 (coverage ends June 11). There are no rows with missing or unparseable crash_date.",
+    "factor_quality": "Among the final population, 695,002 rows (32.595260%) have all five contributing-factor fields missing, blank, or unspecified; individual missing/unknown/default counts are 695,002 (32.595260%) for field 1, 1,844,340 (86.498660%) for field 2, 2,121,456 (99.495267%) for field 3, 2,130,140 (99.902543%) for field 4, and 2,131,639 (99.972845%) for field 5. Keep these rows in the denominator and disclose their uncertain classification.",
+    "limitations": "The share measures crashes with a recorded Alcohol Involvement label divided by all reported crashes; factor missingness can make the numerator incomplete, and the supplied schema has no allowed-value dictionary to identify impossible non-placeholder factor labels. The data do not establish all alcohol-related crashes, causal alcohol involvement, or alcohol-related risk per mile or trip."
+  }
+}

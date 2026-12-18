@@ -1,0 +1,13 @@
+{
+  "status": "partly",
+  "answerable_part": "The annual share of truck-coded crashes that were fatal, as a crash-level severity measure.",
+  "metric": "Fatal truck-involved crashes divided by all truck-involved crashes with a known number_of_persons_killed, per calendar year; fatal means number_of_persons_killed > 0.",
+  "denominator": "Count of truck-involved crash rows with a known number_of_persons_killed in that year.",
+  "population": "Candidate population: one row per police-reported crash in a complete calendar year with at least one vehicle_type_code1..5 containing TRUCK, case-insensitive. The share denominator excludes rows with a missing number_of_persons_killed.",
+  "filters": ["Any of vehicle_type_code1..vehicle_type_code5 contains TRUCK, case-insensitive", "number_of_persons_killed is known", "complete calendar years only"],
+  "years": "2013–2025 inclusive; 2012 (2012-07-01 to 2012-12-31) and 2026 (2026-01-01 to 2026-06-11) are partial and excluded.",
+  "grouping": "Calendar year of crash_date.",
+  "data_check_interpretation": "number_of_persons_killed is missing for 2 truck-coded crashes in 2018 (2/27,928; 0.0072%) and 1 in 2025 (1/8,860; 0.0113%); exclude these from both numerator and denominator. The truck labels are not stable across years: vehicle_type_code1 has 3,361 PICK-UP TRUCK and 227 FIRE TRUCK values in 2015, while 2016 has 3,399 Box Truck, 4,737 Pick-up Truck, and 1,647 Tractor Truck Diesel values; truck-coded rows rise from 7,008 in 2015 to 21,729 in 2016 (+14,721). vehicle_type_code2 missing share rises from 21.0% in 2019 to 30.3% in 2020 (+9.2 percentage points), and is 34.4% in 2025. These shifts can change which crashes enter the denominator independently of fatality risk.",
+  "decisions": {"crash_date": "0 rows have a missing date; retain all date-assignable rows in complete years", "partial_years": "exclude 2012 and 2026", "unknown_death_count": "exclude the 3 truck-coded crashes with missing number_of_persons_killed", "vehicle_type_code1..vehicle_type_code5": "retain the broad case-insensitive TRUCK substring rule, count all matching rows, and disclose its changing labels and missingness; do not narrow to labels first seen in 2016 because that would discard earlier truck-coded records and not create a consistently observed heavy-truck series"},
+  "limitations": "This is the fatal-crash share among reported truck-coded crashes, not risk per vehicle-mile or trip and not proof trucks caused the deaths. TRUCK substring matching includes pickups and fire/tow trucks and can miss trucks described without that word. The marked label/missingness shifts make year comparisons especially uncertain around 2016 and 2020."
+}

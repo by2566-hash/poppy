@@ -1,0 +1,35 @@
+{
+  "initial_plan": {
+    "answerability": "partly: the data can identify crashes with an alcohol-related contributing factor, but cannot establish alcohol impairment or causal responsibility beyond recorded factors",
+    "metric": "Annual count of police-reported crashes with at least one contributing_factor_vehicle_1 through contributing_factor_vehicle_5 value equal to Alcohol Involvement (case-insensitive)",
+    "denominator": "No denominator; count of qualifying crash rows",
+    "population": "All police-reported NYC motor-vehicle crash rows in each calendar year",
+    "filters": [
+      "At least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 is Alcohol Involvement, case-insensitive"
+    ],
+    "years": "Every calendar year represented in the file; data check will identify coverage and partial years",
+    "grouping": "Calendar year of crash_date",
+    "data_check": null,
+    "final_plan": null
+  },
+  "data_check": {
+    "source": "check_1.csv",
+    "findings_summary": "See check CSV for annual row counts, date coverage and factor-column missing/unknown/default-like shares and selected alcohol-factor counts by year.",
+    "impact_and_decisions": "The factor columns contain many missing/unknown/default-like entries: across dated rows, 33.7% of vehicle_1, 86.7% of vehicle_2, 99.5% of vehicle_3, 99.9% of vehicle_4 and 100.0% of vehicle_5 are missing-like; this matters because alcohol can only be counted when recorded in at least one slot. Vehicle_1's missing-like share changes markedly, from 58.6% in 2013 to 21.8% in 2017, indicating changing recording/completeness; retain all rows and disclose this limitation rather than interpreting a count change solely as a change in alcohol-related crashes. The file covers only 2012-07-01 through 2012-12-31 and 2026-01-01 through 2026-06-11 in its endpoint years; exclude those 136,969 rows and compare only complete calendar years 2013-2025. No rows are excluded based on contributing-factor missingness; crashes with no recorded alcohol factor remain outside the numerator.",
+    "changes_to_plan": "Changed the year range from all represented calendar years to complete calendar years 2013-2025 because 2012 and 2026 are partial and their annual counts are not comparable to full years; factor-column missingness is retained and disclosed."
+  },
+  "final_plan": {
+    "answerability": "partly: identifies recorded Alcohol Involvement as a contributing factor, not measured impairment or causal responsibility",
+    "metric": "Annual count of distinct crash rows with Alcohol Involvement recorded in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 (case-insensitive exact category match)",
+    "denominator": "No denominator; count of qualifying crash rows",
+    "population": "All police-reported crash rows dated in complete calendar years 2013-2025",
+    "filters": [
+      "crash_date is within 2013-01-01 through 2025-12-31",
+      "At least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement, case-insensitive, for the numerator"
+    ],
+    "years": "2013-2025, complete calendar years only; partial 2012 and 2026 excluded",
+    "grouping": "Calendar year of crash_date",
+    "limitations": "The data measure police-reported Alcohol Involvement contributing-factor records, not all alcohol-impaired driving or causation; factor completeness/recording varies substantially over time, including vehicle_1 missing-like values falling from 58.6% in 2013 to 21.8% in 2017.",
+    "analysis_code": "out/analyze.py"
+  }
+}

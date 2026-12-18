@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 58 960 366" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#697d80"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#006b61"/></marker></defs>
+<rect y="58" width="960" height="366" fill="#fff"/>
+
+<!-- row 1: question -> sampling -> readings -->
+<rect x="24" y="92" width="116" height="48" rx="24" fill="#edf2f1"/>
+<text x="82" y="121" font-size="15" font-weight="bold" fill="#183242" text-anchor="middle">Question</text>
+<line x1="140" y1="116" x2="186" y2="116" stroke="#697d80" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="188" y="92" width="150" height="48" rx="6" fill="#1d486d"/>
+<text x="263" y="121" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Sample readings</text>
+<g stroke="#697d80" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M338,116 C362,116 362,82 386,82"/><line x1="338" y1="116" x2="386" y2="116"/><path d="M338,116 C362,116 362,150 386,150"/></g>
+<g font-size="13" fill="#1d486d">
+<rect x="388" y="68" width="150" height="28" rx="5" fill="#e8eef4"/><text x="400" y="87">Reading A</text><text x="526" y="87" text-anchor="end" font-weight="bold">p = 0.5</text>
+<rect x="388" y="102" width="150" height="28" rx="5" fill="#e8eef4"/><text x="400" y="121">Reading B</text><text x="526" y="121" text-anchor="end" font-weight="bold">p = 0.3</text>
+<rect x="388" y="136" width="150" height="28" rx="5" fill="#e8eef4"/><text x="400" y="155">Reading C</text><text x="526" y="155" text-anchor="end" font-weight="bold">p = 0.2</text>
+</g>
+<text x="562" y="121" font-size="13" fill="#465e67">e.g. bus count, bus share, …</text>
+<path d="M463,164 V176 H108 V228" stroke="#697d80" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+
+<!-- loop -->
+<rect x="24" y="186" width="752" height="160" rx="12" fill="none" stroke="#006b61" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="36" y="338" font-size="12" fill="#006b61">for each reading</text>
+<g font-size="15" font-weight="bold" fill="#006b61" text-anchor="middle">
+<rect x="58" y="230" width="100" height="46" rx="6" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="108" y="258">Plan</text>
+<rect x="196" y="230" width="100" height="46" rx="6" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="246" y="258">Check</text>
+<rect x="334" y="230" width="100" height="46" rx="6" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="384" y="258">Finalize</text>
+<rect x="472" y="230" width="100" height="46" rx="6" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="522" y="258">Run</text>
+<path d="M670,215 L730,253 L670,291 L610,253 Z" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="670" y="258">Review</text>
+</g>
+<g stroke="#697d80" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<line x1="158" y1="253" x2="194" y2="253"/><line x1="296" y1="253" x2="332" y2="253"/>
+<line x1="434" y1="253" x2="470" y2="253"/><line x1="572" y1="253" x2="608" y2="253"/>
+<line x1="730" y1="253" x2="812" y2="253"/></g>
+<path d="M670,215 C670,204 522,204 522,228" stroke="#006b61" stroke-width="1.6" fill="none" marker-end="url(#t)"/>
+<text x="596" y="203" font-size="12" fill="#006b61" text-anchor="middle">fix</text>
+
+<g font-size="12.5" fill="#183242" text-anchor="middle">
+<text x="108" y="300">what to count</text>
+<text x="246" y="300"><tspan x="246">missing data,</tspan><tspan x="246" dy="16" fill="#a44b1d" font-weight="bold">year by year</tspan></text>
+<text x="384" y="300"><tspan x="384">revise plan,</tspan><tspan x="384" dy="16">note limits</tspan></text>
+<text x="522" y="300"><tspan x="522">chart + answer,</tspan><tspan x="522" dy="16" fill="#a44b1d" font-weight="bold">name recording changes</tspan></text>
+<text x="670" y="310">does it all agree?</text>
+</g>
+
+<!-- output: stacked docs -->
+<g>
+<path d="M830,220 H930 V262 C912,256 896,272 878,266 C860,260 846,272 830,268 Z" fill="#dfe7e5"/>
+<path d="M822,228 H922 V270 C904,264 888,280 870,274 C852,268 838,280 822,276 Z" fill="#e8eeed"/>
+<path d="M814,236 H914 V278 C896,272 880,288 862,282 C844,276 830,288 814,284 Z" fill="#edf2f1" stroke="#c9d6d3"/>
+<text x="864" y="263" font-size="14" font-weight="bold" fill="#183242" text-anchor="middle">Chart options</text>
+<text x="868" y="310" font-size="12.5" fill="#183242" text-anchor="middle"><tspan x="868">one per reading,</tspan><tspan x="868" dy="16">with its p</tspan></text>
+</g>
+
+<!-- legend -->
+<g font-size="12.5" fill="#465e67">
+<rect x="24" y="372" width="12" height="12" rx="2" fill="#1d486d"/><text x="42" y="382">Verbalized sampling</text>
+<rect x="196" y="372" width="12" height="12" rx="2" fill="#fff" stroke="#006b61" stroke-width="2"/><text x="214" y="382">Plan–Check–Finalize</text>
+<text x="374" y="382"><tspan fill="#a44b1d" font-weight="bold">Orange</tspan>: added in the final version</text>
+<text x="24" y="410">GPT-6 Luna writes and runs its own Python on the NYC crash records.</text>
+</g>
+</svg>

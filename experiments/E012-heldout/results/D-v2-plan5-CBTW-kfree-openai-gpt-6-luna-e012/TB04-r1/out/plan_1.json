@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "yes, for a descriptive before/after comparison of recorded NYC crashes; this does not establish that the clock change caused any difference",
+    "metric": "mean number of police-reported crash rows per calendar day in each period, calculated separately by year",
+    "denominator": "28 calendar days in each period in each included year",
+    "population": "all police-reported NYC crash rows dated in either comparison period",
+    "filters": "For each year, define fall-back as the first Sunday in November; pre period is the 28 dates immediately before it, post period is the 28 dates immediately after it. Exclude the transition Sunday itself. Include only years for which both complete periods are within file coverage.",
+    "years": "All years with both complete 28-day periods within the observed file date coverage; to be determined in the data check",
+    "grouping": "calendar year and period (pre vs post)",
+    "limitations": "To be completed from the data check. This observational window comparison does not control for weather, holidays, traffic exposure, or other seasonal changes."
+  },
+  "data_check": {
+    "facts_file": "./out/check_1.csv",
+    "meaning": "The file covers 2012-07-01 through 2026-06-11. It has 0 NULL crash_date values; 2012–2025 have 0 known default-date values (1900-01-01, 1970-01-01, 9999-12-31), all 14 years have all 28 dates in both windows, and there are no zero-crash dates within those windows. crash_date is a DATE, so impossible dates cannot be represented. The 2012 file year is partial but the planned windows are complete; 2026 is partial and lacks the fall windows.",
+    "decisions": "Keep all crash rows in the complete 2012–2025 windows and disclose partial file coverage in 2012; exclude 2026 and rows outside the specified windows. No crash-date rows are dropped for missing or checked default values. Final-plan change: after confirming that all 14 included years have both full 28-date windows, pool the periods into two phase averages (392 dates each) rather than charting year-by-year estimates, for a direct summary of the question across all complete years."
+  },
+  "final_plan": {
+    "answerability": "yes, as a descriptive comparison of recorded NYC crash rows before and after fall-back, not as evidence that the clock change caused any difference",
+    "metric": "mean number of police-reported NYC crash rows per calendar date in the pre and post windows, pooled across included years",
+    "denominator": "392 calendar dates per period (28 dates × 14 years)",
+    "population": "all police-reported NYC crash rows dated in either comparison window in 2012–2025",
+    "filters": "In each year, fall-back is the first Sunday in November; pre is the 28 calendar dates immediately before it, post is the 28 dates immediately after it. The transition Sunday is excluded. Keep only dates in the complete windows for 2012–2025.",
+    "years": "2012–2025 inclusive",
+    "grouping": "period (pre vs post), pooled across years",
+    "limitations": "File coverage is 2012-07-01 to 2026-06-11: 2012 has partial calendar-year coverage but both comparison windows are complete, while 2026 is excluded because its fall windows are not in the file. No NULL or checked default crash dates occur in the included years. This descriptive comparison does not control for weather, holidays, traffic exposure, or other seasonal changes, so it cannot attribute a difference to the clock change."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "options": [
+    {
+      "id": 1,
+      "metric": "Share of class-involved crashes with at least one reported person injured or killed.",
+      "denominator": "Number of class-involved crash rows with nonmissing persons-injured and persons-killed fields, counting a crash once within each class; group denominators can overlap.",
+      "grouping": "SUV/sport-utility-coded (including combined station-wagon/sport-utility labels) versus regular passenger-car-coded crashes (PASSENGER VEHICLE/PASSENGER, sedan, 2/4-door, or CAR labels); a crash can be in both groups.",
+      "chart_type": "Bar chart",
+      "reason": "A crash-level casualty share gives a direct, interpretable comparison of how often crashes involving each recorded class had reported harm.",
+      "probability": 0.6,
+      "answer": "Among complete-outcome crashes, 23.40% of SUV/sport-utility/station-wagon-coded crashes versus 22.65% of regular passenger-car-coded crashes involved an injury or death, a 0.75 percentage-point difference.",
+      "interpretation": "This answers whether a reported injury-or-death outcome is more common per crash involving the recorded classes: the chart shows 23.40% for SUV/sport-utility/station-wagon-coded crashes and 22.65% for passenger-car-coded crashes. It pools crashes dated 2012-07-01 through 2026-06-11, defines a casualty crash as at least one reported person injured or killed, excludes rows missing either outcome, identifies classes from any of the five vehicle-type-code fields (SUV/SPORT UTILITY versus PASSENGER VEHICLE or exact PASSENGER, sedan/2-or-4-door/exact CAR), and counts a dual-class crash in both groups. This is a defensible crash-severity comparison, but it cannot isolate SUVs from station wagons or measure vehicle-level danger or exposure; 460,411 crashes are in both groups. The check found 3,218 SUV-group and 5,286 car-group rows missing a planned outcome (excluded), missing/unknown vehicle codes in 1.63%, 24.01%, 93.19%, 98.43%, and 99.56% of slots 1–5, OTHER-like values and 23/32 numeric- or punctuation-only impossible-format candidates in slots 1–2, 212,942 rows with neither class identified, and partial 2012 and 2026 coverage; common labels combine SUVs and station wagons; the largest adjacent-year denominator change is passenger-car-involved rows falling from 133,178 in 2019 to 71,143 in 2020 (-62,035), so across those years an annual measure could change because its denominator changed and not because outcomes changed, requiring caution even though this chart pools years.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "Before class selection, missing/unknown entries are 37,063 (1.63%) in slot 1, 544,881 (24.01%) in slot 2, 2,114,651 (93.19%) in slot 3, 2,233,538 (98.43%) in slot 4, and 2,259,293 (99.56%) in slot 5; slot 1 and 2 also have 23,055 and 22,176 OTHER-like entries and 23 and 32 numeric-/punctuation-only impossible-format candidates. In the final 2,048,742-row complete-outcome population, missing/unknown shares in slots 1–5 are 0.40%, 21.17%, 92.57%, 98.28%, and 99.52%, with OTHER-like counts 11,760, 14,382, 760, 144, and 45 and 12/29 invalid-format candidates in slots 1/2; 212,942 total crash rows have neither selected class identified.",
+          "limits": "Vehicle class can be missing, malformed, unidentified, or broad-coded; later-slot blanks largely indicate no vehicle recorded in that position, and the chart includes only crashes with at least one recognizable selected class. OTHER or malformed values may hide additional vehicle involvement when no other slot identifies it."
+        },
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "Common labels combine station wagons with sport utility vehicles: in slot 1 there are 180,291 SPORT UTILITY / STATION WAGON and 518,578 Station Wagon/Sport Utility Vehicle labels, with 140,204 and 363,824 respectively in slot 2; rare labels include CAR/SUV, Black suv, and USPS SUV (one each).",
+          "limits": "The SUV grouping is an SUV/sport-utility/station-wagon-coded proxy, not a pure SUV classification; unusual mixed labels may also be ambiguous."
+        },
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "460,411 crash rows have both a selected SUV/sport-utility and passenger-car type recorded.",
+          "limits": "Those crashes count in both groups, so groups are overlapping and the comparison is not an isolated vehicle-to-vehicle contrast."
+        },
+        {
+          "column": "number_of_persons_injured and number_of_persons_killed",
+          "found": "Injured counts are missing for 9 SUV-group and 6 car-group rows; killed counts are missing for 3,216 and 5,284 rows; either planned outcome is missing for 3,218 and 5,286 rows, respectively.",
+          "limits": "Rows missing either outcome are excluded from the corresponding denominators, so reported rates apply to complete-outcome rows."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers 2012-07-01 through 2026-06-11, with 2012 only from July onward and 2026 only through June 11.",
+          "limits": "The pooled mix of crash years includes partial endpoint years rather than complete calendar years."
+        },
+        {
+          "column": "vehicle exposure (not present)",
+          "found": "The dataset contains crash rows but no vehicle-mile, trip, or vehicle-population exposure denominator.",
+          "limits": "The chart compares outcomes per recorded crash, not the likelihood of a vehicle being involved in a crash or its risk per unit of travel."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "metric": "Share of class-involved crashes with at least one reported person killed.",
+      "denominator": "Number of class-involved crash rows with nonmissing number_of_persons_killed, counting a crash once within each class; group denominators can overlap.",
+      "grouping": "SUV/sport-utility-coded (including combined station-wagon/sport-utility labels) versus regular passenger-car-coded crashes (PASSENGER VEHICLE/PASSENGER, sedan, 2/4-door, or CAR labels); a crash can be in both groups.",
+      "chart_type": "Bar chart",
+      "reason": "Fatal-crash share isolates the most severe reported outcome and can reveal a difference not apparent from the broader injury-or-death measure.",
+      "probability": 0.4,
+      "answer": "Among crashes with a recorded killed count, 0.133% of SUV/sport-utility/station-wagon-coded crashes versus 0.096% of regular passenger-car-coded crashes were fatal, a 0.037 percentage-point difference.",
+      "interpretation": "This answers whether a fatal outcome is more common per crash involving the recorded classes: the chart shows 0.133% for SUV/sport-utility/station-wagon-coded crashes and 0.096% for passenger-car-coded crashes. It pools crashes dated 2012-07-01 through 2026-06-11, defines a fatal crash as at least one reported person killed, excludes rows missing the killed count, identifies classes from any of the five vehicle-type-code fields (SUV/SPORT UTILITY versus PASSENGER VEHICLE or exact PASSENGER, sedan/2-or-4-door/exact CAR), and counts a dual-class crash in both groups. This is a defensible severe-outcome comparison, but it cannot isolate SUVs from station wagons or measure vehicle-level danger or exposure; 460,411 crashes are in both groups. The check found killed counts missing for 3,216 SUV-group and 5,284 car-group rows (excluded), missing/unknown vehicle codes in 1.63%, 24.01%, 93.19%, 98.43%, and 99.56% of slots 1–5, OTHER-like values and 23/32 numeric- or punctuation-only impossible-format candidates in slots 1–2, 212,942 rows with neither class identified, and partial 2012 and 2026 coverage; common labels combine SUVs and station wagons; the largest adjacent-year denominator change is passenger-car-involved rows falling from 133,178 in 2019 to 71,143 in 2020 (-62,035), so across those years an annual measure could change because its denominator changed and not because outcomes changed, requiring caution even though this chart pools years.",
+      "data_caveats": [
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "Before class selection, missing/unknown entries are 37,063 (1.63%) in slot 1, 544,881 (24.01%) in slot 2, 2,114,651 (93.19%) in slot 3, 2,233,538 (98.43%) in slot 4, and 2,259,293 (99.56%) in slot 5; slot 1 and 2 also have 23,055 and 22,176 OTHER-like entries and 23 and 32 numeric-/punctuation-only impossible-format candidates. In the final 2,048,746-row complete-outcome population, missing/unknown shares in slots 1–5 are 0.40%, 21.17%, 92.57%, 98.28%, and 99.52%, with OTHER-like counts 11,760, 14,382, 760, 144, and 45 and 12/29 invalid-format candidates in slots 1/2; 212,942 total crash rows have neither selected class identified.",
+          "limits": "Vehicle class can be missing, malformed, unidentified, or broad-coded; later-slot blanks largely indicate no vehicle recorded in that position, and the chart includes only crashes with at least one recognizable selected class. OTHER or malformed values may hide additional vehicle involvement when no other slot identifies it."
+        },
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "Common labels combine station wagons with sport utility vehicles: in slot 1 there are 180,291 SPORT UTILITY / STATION WAGON and 518,578 Station Wagon/Sport Utility Vehicle labels, with 140,204 and 363,824 respectively in slot 2; rare labels include CAR/SUV, Black suv, and USPS SUV (one each).",
+          "limits": "The SUV grouping is an SUV/sport-utility/station-wagon-coded proxy, not a pure SUV classification; unusual mixed labels may also be ambiguous."
+        },
+        {
+          "column": "vehicle_type_code1 through vehicle_type_code5",
+          "found": "460,411 crash rows have both a selected SUV/sport-utility and passenger-car type recorded.",
+          "limits": "Those crashes count in both groups, so groups are overlapping and the comparison is not an isolated vehicle-to-vehicle contrast."
+        },
+        {
+          "column": "number_of_persons_killed",
+          "found": "Killed counts are missing for 3,216 SUV-group and 5,284 car-group rows.",
+          "limits": "Rows missing the killed count are excluded from the denominator, so fatal-crash rates apply only to complete records."
+        },
+        {
+          "column": "crash_date",
+          "found": "The file covers 2012-07-01 through 2026-06-11, with 2012 only from July onward and 2026 only through June 11.",
+          "limits": "The pooled mix of crash years includes partial endpoint years rather than complete calendar years."
+        },
+        {
+          "column": "vehicle exposure (not present)",
+          "found": "The dataset contains crash rows but no vehicle-mile, trip, or vehicle-population exposure denominator.",
+          "limits": "The chart compares fatal outcomes per recorded crash, not the likelihood of a vehicle being involved in a crash or its risk per unit of travel."
+        }
+      ]
+    }
+  ]
+}

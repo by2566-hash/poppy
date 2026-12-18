@@ -1,0 +1,3 @@
+ANSWER:
+- This data cannot establish whether rain raised NYC crash risk; the share of reported crashes with a “Pavement Slippery” factor was 1.40% in 2015, 0.79% in 2025, and lowest at 0.62% in 2023 ([share chart](out/option_1.png)).
+- This data cannot establish whether rain raised NYC crash risk; crashes with that factor numbered 3,053 in 2015, 673 in 2025, and lowest at 596 in 2023 ([count chart](out/option_2.png)).

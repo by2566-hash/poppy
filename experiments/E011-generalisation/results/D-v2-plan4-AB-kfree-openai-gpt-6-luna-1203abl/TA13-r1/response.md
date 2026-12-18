@@ -1,0 +1,2 @@
+ANSWER: The crash-volume framing puts ZIP 11207 highest at 31,169 qualifying reported crashes, though this is an unadjusted count rather than a crash-risk rate.
+The injury-plus-death framing puts ZIP 11207 highest at 13,222 reported casualties, also not exposure-adjusted.

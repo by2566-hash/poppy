@@ -1,0 +1,4 @@
+I’ll compare rush-hour crash outcomes across complete calendar years, while being explicit that the dataset has no traffic or trip-volume exposure measure. I’m starting with two defensible readings of “danger”: harm per reported crash and the share of reported crashes involving harm.
+ANSWER:
+This answers only part of the question: mean recorded persons injured or killed per weekday NYC rush-hour crash was 0.257 in 2013 and 0.577 in 2025, with a 2013–2025 high of 0.587 in 2024.
+This answers only part of the question: the share of weekday NYC rush-hour crashes involving injury or death was 19.3% in 2013 and 45.1% in 2025, with a 2013–2025 high of 45.3% in 2024.

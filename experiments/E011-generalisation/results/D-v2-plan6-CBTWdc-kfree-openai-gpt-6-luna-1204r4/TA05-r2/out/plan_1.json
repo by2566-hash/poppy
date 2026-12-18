@@ -1,0 +1,19 @@
+{
+  "status": "final",
+  "can_answer": "partly: the crash records can compare crash-level injury burden associated with coded SUV versus regular-car involvement, but cannot establish that a vehicle type caused the injuries or attribute injuries to a particular vehicle or occupant",
+  "metric": "mean number of persons injured per crash row involving the vehicle group, by calendar year",
+  "denominator": "crash rows in that vehicle group and year with a recorded number_of_persons_injured value",
+  "population": "all police-reported NYC crash rows with at least one coded SUV or regular passenger-car type and a recorded number_of_persons_injured value; a row may belong to both groups if both vehicle types are coded",
+  "filters": ["SUV proxy: any vehicle_type_code1..5 value containing SUV or SPORT UTILITY, case-insensitively", "regular passenger-car proxy: any vehicle_type_code1..5 value containing SEDAN, or exactly PASSENGER VEHICLE after trimming and case normalization", "exclude rows with missing crash_date, no matching group, or missing number_of_persons_injured from the relevant group's metric; scan all five vehicle-type slots, retaining a row if any slot matches"],
+  "years": "all calendar years represented in crash_date (2012 through 2026), including partial 2012 and 2026; group and compare by calendar year",
+  "grouping": "calendar year and inclusive vehicle group (SUV-involved; regular-car-involved); crashes with both are counted in both groups",
+  "data_check_response": [
+    "crash_date is present on all 2,269,187 rows; retain all dated years, but identify 2012 (July 1-December 31) and 2026 (January 1-June 11) as partial rather than treating them as full-year observations.",
+    "number_of_persons_injured is missing on 18 rows (1 in 2016, 11 in 2017, 5 in 2018, and 1 in 2021); exclude those rows from the relevant group denominator and injury mean rather than treating missing as zero.",
+    "vehicle type slots contain many missing/default cells and their shares change by year: vehicle_type_code2 missing/default share rises from 21.0% in 2019 to 30.3% in 2020 and 36.0% in 2026; slots 3-5 are also mostly empty and vary by year (code3 90.4%-94.1%, code4 97.3%-98.8%, code5 99.2%-99.7%). Scan all five slots, keep a crash if any slot establishes a group, and exclude 212,941 usable rows with no matching type from the comparison. In the usable population, both group flags occur together on 460,406 crash rows, so retain inclusive groups and count those rows in both denominators.",
+    "vehicle_type_code1 coding changes between 2015 and 2016: PASSENGER VEHICLE falls from 112,947 to 20,889 values in that slot while explicit sedan labels rise from 77 to 97,097; keep the planned normalized category rules and disclose this recoding, which is not fully resolved by normalization.",
+    "SUV codes include combined labels such as SPORT UTILITY / STATION WAGON and Station Wagon/Sport Utility Vehicle, while PASSENGER VEHICLE is a broad label; keep these as the available proxies and disclose the resulting classification ambiguity.",
+    "the group denominators change most between 2019 and 2020: regular-car-involved rows decline from 133,178 to 71,143 and SUV-involved rows from 116,087 to 57,058; retain both years and explicitly caution that the denominator/population change can affect year-to-year means."
+  ],
+  "limitations": "This is a crash-level association, not a vehicle-specific or causal risk comparison. The SUV and regular-car labels are proxies with mixed or broad source categories; crashes involving both are included in both groups. The measure is injury burden per crash, not injury risk per vehicle, occupant, trip, or distance traveled, and it does not compare deaths. Year coverage is partial in 2012 and 2026, and source vehicle fields change in completeness and coding across years."
+}

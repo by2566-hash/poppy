@@ -1,0 +1,27 @@
+{
+  "initial_plan": {
+    "answerability": "partly: this NYC-only file can show annual traffic deaths in New York City from 2013 through 2025, but has no observations for other large US cities and cannot establish whether NYC deaths fell faster than theirs",
+    "metric": "annual sum of number_of_persons_killed on crash rows",
+    "denominator": "none; an annual count of persons reported killed in crashes",
+    "population": "police-reported motor vehicle crashes in NYC with a crash_date in calendar years 2013–2025",
+    "filters": ["crash_date in calendar years 2013–2025"],
+    "years": "2013–2025 inclusive",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check_assessment": {
+    "meaning": "There are 36 candidate-year rows with a missing number_of_persons_killed value, with no negative values. Missingness is very small and does not show a sharp year-to-year recording shift; both 2013 and 2025 cover the full calendar year. The crash row count changes substantially over time, notably from 211,486 in 2019 to 112,918 in 2020.",
+    "decisions": "Exclude rows with missing number_of_persons_killed from the death sum rather than treating missing as zero; disclose their number. Keep all other candidate-year crashes and compare full calendar years.",
+    "change": "No change to the metric or years; make the exclusion of missing killed counts explicit in the final population."
+  },
+  "final_plan": {
+    "answerability": "partly: this NYC-only file can show annual reported traffic deaths in New York City from 2013 through 2025, but has no observations for other large US cities and cannot establish whether NYC deaths fell faster than theirs",
+    "metric": "annual sum of known number_of_persons_killed on crash rows",
+    "denominator": "none; annual count of persons reported killed",
+    "population": "police-reported motor vehicle crashes in NYC with a crash_date in calendar years 2013–2025 and a nonmissing number_of_persons_killed value",
+    "filters": ["crash_date in calendar years 2013–2025", "exclude rows with missing number_of_persons_killed"],
+    "years": "2013–2025 inclusive; observed dates cover January 1 through December 31 for both boundary years",
+    "grouping": "calendar year of crash_date",
+    "limitations": "The data contain NYC only and cannot compare NYC with other large US cities or establish a faster decline. The count is of reported deaths and is not adjusted for residents, trips, miles traveled, or crash volume. 36 candidate-year rows have missing killed counts and are excluded.",
+    "data_check_decisions": "Exclude the 36 rows missing number_of_persons_killed rather than treating missing values as zero; include all other candidate-year crash rows in the annual sum."
+  }
+}

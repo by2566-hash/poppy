@@ -1,0 +1,31 @@
+{
+  "id": 2,
+  "initial_plan": {
+    "answerability": "partly: the file can show the share of crashes with at least two reported vehicle-type codes among crashes with at least one recognized code, but cannot establish true vehicle counts when codes are missing or misreported",
+    "metric": "annual percentage of crashes with at least two recognized, non-missing vehicle_type_code fields among crashes with at least one recognized, non-missing vehicle-type code",
+    "denominator": "crash rows with at least one recognized, non-missing vehicle_type_code field and a non-missing crash_date in the year",
+    "population": "police-reported motor vehicle crash rows with at least one recognized vehicle-type code and a non-missing crash_date",
+    "filters": ["non-missing crash_date", "at least one recognized, non-missing vehicle_type_code among fields 1-5"],
+    "years": "all calendar years represented by non-missing crash_date in the file; assess first/last year for partial coverage",
+    "grouping": "calendar year of crash_date",
+    "metric_inputs": ["vehicle_type_code1", "vehicle_type_code2", "vehicle_type_code3", "vehicle_type_code4", "vehicle_type_code5"],
+    "initial_data_check_decisions": "Check year coverage and all five vehicle-type fields for missing, unknown, impossible, or default-like values, including before applying the at-least-one-code filter. Exclude rows with no recognized vehicle-type codes from the denominator and disclose them; among included rows, fewer than two reported types are not counted as multi-coded."
+  },
+  "data_check": {
+    "facts_file": "check_2.csv",
+    "findings_and_decisions": "The file covers 2012-07-01 through 2026-06-11. Exclude 2012 (100545 rows; partial) and 2026 (36424 rows; partial) and compare full calendar years 2013-2025. The final population contains 2108627 rows with at least one recognized type code; 23591 rows (1.11% of the 2132218 dated crashes) have none and are excluded from this denominator. The five code fields are missing/unknown in 33275 (1.56%), 510611 (23.95%), 1986478 (93.16%), 2098498 (98.42%), and 2122844 (99.56%) of dated rows, respectively; keep eligible rows and disclose missing code limitations. The supplied description has no vehicle-code dictionary to identify other impossible/default categorical values. Crash_date is DATE-typed with no missing values. No injury or death columns are summed.",
+    "changes_from_initial_plan": "Changed the year range from all observed years to full calendar years 2013-2025 because 2012 and 2026 are partial. Retained the at-least-one-recognized-code denominator rule."
+  },
+  "final_plan": {
+    "answerability": "partly: shows the annual share of coded crashes meeting a reported-code proxy; cannot determine the true number of vehicles involved or establish the full trend in actual multi-vehicle crashes",
+    "metric": "annual percentage of crashes with at least two recognized, non-missing vehicle_type_code fields among crashes with at least one recognized, non-missing vehicle-type code",
+    "denominator": "crash rows with at least one recognized, non-missing vehicle_type_code field among fields 1-5, and crash_date in calendar years 2013-2025",
+    "population": "police-reported motor vehicle crash rows dated in full calendar years 2013-2025 with at least one recognized vehicle-type code",
+    "filters": ["crash_date is in 2013-2025", "at least one recognized, non-missing vehicle_type_code among fields 1-5"],
+    "years": "2013-2025 inclusive, full calendar years only; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "vehicle_code_definition": "A recognized code is a non-NULL, nonblank string other than unknown, unspecified, not known, not reported, n/a, na, null, or none (case-insensitive after trimming). A crash meets the proxy when at least two of the five code fields are recognized.",
+    "data_quality_decision": "Exclude from the denominator the 23591 rows with no recognized vehicle-type code (1.11% of dated crashes in 2013-2025). Among included rows, those with fewer than two recognized codes do not enter the numerator; disclose that this does not establish actual vehicle count. Disclose missingness in the code fields and lack of an external validation dictionary.",
+    "limitations": "This is the share among crashes with at least one recognized type code, not among all crashes; missing/unknown codes can affect numerator classification, and the file has no authoritative vehicle count or supplied dictionary for other invalid categorical values. Years 2012 and 2026 are partial and excluded; this is descriptive of police-reported crashes only."
+  }
+}

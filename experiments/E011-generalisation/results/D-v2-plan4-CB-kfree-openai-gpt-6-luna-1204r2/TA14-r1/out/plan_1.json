@@ -1,0 +1,14 @@
+{
+  "id": 1,
+  "stage": "final plan",
+  "initial_plan": "Same metric over all years represented; the data check revealed partial edge years.",
+  "can_answer": "yes, for whether the annual count of truck-involved crashes with at least one reported death has risen; not whether truck crash risk has risen because exposure is unavailable",
+  "metric": "Annual number of crashes with at least one reported person killed and at least one vehicle type code explicitly containing 'truck' (case-insensitive)",
+  "denominator": "No denominator; absolute count of qualifying crash rows",
+  "population": "New York City police-reported crashes in complete calendar years 2013-2025, with number_of_persons_killed greater than zero and a truck-indicating value in any of vehicle_type_code1 through vehicle_type_code5",
+  "filters": ["crash_date year 2013-2025", "number_of_persons_killed > 0", "at least one vehicle_type_code1..5 contains 'truck' case-insensitively"],
+  "years": "Complete calendar years 2013-2025; exclude partial 2012 and 2026",
+  "grouping": "Calendar year of crash_date",
+  "data_check_decisions": "The file has 0 missing/invalid crash dates, but only covers 2012-07-01 through 2026-06-11; exclude partial years 2012 and 2026. Vehicle code slots are frequently blank as later slots may be unused; 23,613 rows have all five slots missing/unknown in 2013-2025, including 98 fatal crashes, so these cannot be classified as truck-involved and are excluded from this truck-coded numerator. Exclude 36 crashes with missing/impossible number_of_persons_killed from fatal classification. Retain only explicit truck text; no vehicle taxonomy is supplied to map other codes into truck classes.",
+  "limitations": "Counts cover only police-reported crashes whose recorded vehicle type explicitly includes the word 'truck'; vehicle labels without that text may still describe truck classes. No traffic, vehicle-mile, or truck-exposure denominator is available, and all-five-type-blank fatal crashes cannot be assigned to the truck group. Comparing absolute counts does not measure risk."
+}

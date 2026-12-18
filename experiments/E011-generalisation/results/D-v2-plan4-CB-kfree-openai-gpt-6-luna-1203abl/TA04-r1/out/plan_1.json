@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "answerability": "partly: the file can show the annual number of police-reported crashes with Driver Inattention/Distraction recorded as a contributing factor, but not actual distracted-driving prevalence or whether drivers' behavior is worsening.",
+    "metric": "Annual count of crashes with Driver Inattention/Distraction recorded in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No denominator; count of qualifying crash rows.",
+    "population": "All police-reported crashes with a nonmissing crash_date in a represented calendar year; each collision_id/crash row counts once.",
+    "filters": ["Use rows with a valid crash_date; include a crash in the measure when any of the five contributing-factor fields exactly equals Driver Inattention/Distraction."],
+    "years": "All calendar years represented by nonmissing crash_date values in the file; report by calendar year.",
+    "grouping": "Calendar year of crash_date."
+  },
+  "data_check": {
+    "findings": "The file has 0 rows with missing crash_date and 0 rows at the checked common default dates 1900-01-01 and 1970-01-01. Observed date bounds are 2012-07-01 through 2026-06-11; 2012 (100,545 rows) and 2026 (36,424 rows) are partial, while each year 2013-2025 has observed dates from January 1 through December 31. In 2013-2025, factor fields have many missing/default values: factor 1 has 7,966 NULL/empty, 687,036 unknown/default, and 111 malformed values; factor 2 has 349,166, 1,495,174, and 27; factor 3 has 1,977,334, 144,122, and 4; factor 4 has 2,096,656, 33,484, and 0; factor 5 has 2,122,441, 9,198, and 0. Rows with no usable value in any factor field range from 119,377 in 2013 to 22,619 in 2025.",
+    "decision": "Exclude the two partial boundary years and use 2013-2025. Keep all dated crash rows in those years for context; a crash with no usable factor record has no recorded match, not proof of no distraction. Do not create an unknown-factor group because this option counts only exact recorded matches."
+  },
+  "final_plan": {
+    "answerability": "Partly: reports the yearly count of police-reported crashes where Driver Inattention/Distraction was recorded, but does not measure actual distracted-driving prevalence or prove a behavioral trend.",
+    "metric": "Annual count of crash rows with the exact contributing-factor value Driver Inattention/Distraction in at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5.",
+    "denominator": "No separate denominator; each qualifying crash row is counted once.",
+    "population": "All police-reported crash rows dated in 2013-2025; each row is one crash.",
+    "filters": ["Use calendar years 2013-2025 inclusive, the years with observed crash dates spanning January 1 through December 31.", "A row is counted when any of the five contributing-factor fields exactly equals Driver Inattention/Distraction; rows with no usable factor value remain in the crash population but cannot match."],
+    "years": "Calendar years 2013-2025 inclusive.",
+    "grouping": "Calendar year of crash_date.",
+    "limitations": "Driver Inattention/Distraction is a police-reported contributing-factor label, not a direct measure of distraction. Factor fields frequently contain NULL/empty, Unspecified/other unknown-default values, or malformed values; rows with no usable factor information are treated as no recorded match. The partial 2012 and 2026 years are excluded (100,545 and 36,424 rows, respectively)."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "initial_plan": {
+    "can_answer": "partly: the data can show how many police-reported crashes had a contributing-factor field explicitly recorded as alcohol involvement, but cannot establish that alcohol truly caused every crash or capture unreported alcohol involvement",
+    "metric": "annual count of distinct crash rows with Alcohol Involvement in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "one crash row per counted crash; no exposure denominator",
+    "population": "all police-reported NYC motor vehicle crashes in the calendar years represented in the file, each crash counted once",
+    "filters": ["Any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement (case-insensitive after trimming)."],
+    "years": "all calendar years represented by crash_date; endpoint completeness to be checked",
+    "grouping": "calendar year of crash_date"
+  },
+  "data_check": {
+    "population_and_years": "The file contains 2,269,187 crash rows from 2012-07-01 through 2026-06-11. 2012 has only 2012-07-01 through 2012-12-31 (100,545 rows), and 2026 only 2026-01-01 through 2026-06-11 (36,424 rows); 2013-2025 are complete calendar years.",
+    "recording_findings": "All five contributing-factor fields use Alcohol Involvement as a value across the comparison years, but unspecified/missing values are common and vary notably. In contributing_factor_vehicle_1, unspecified/missing is 58.6% in 2013 and 21.8% in 2017 (26.4% in 2025); fields 2-5 are even more often unspecified/missing. In 2016, factor fields also contain numeric-like values 80 and 1, which are not valid factor labels.",
+    "decisions": "Exclude the partial endpoint years 2012 and 2026 so every plotted year covers a full calendar year. Keep all crash rows in 2013-2025 as the crash population; count a crash only when Alcohol Involvement is explicitly present in at least one of the five factor fields, and do not treat unspecified or missing fields as evidence of no alcohol involvement. The numeric-like values 80 and 1 are treated as invalid/uninformative for checks, not as named alcohol factors.",
+    "plan_changes": "Changed the year range from all available years to complete calendar years 2013-2025 based on endpoint coverage; otherwise retained the initial count framing."
+  },
+  "final_plan": {
+    "can_answer": "partly: the data can show the annual number of police-reported crashes with Alcohol Involvement explicitly recorded in a contributing-factor field, not actual alcohol causation or unreported involvement",
+    "metric": "annual count of distinct crash rows with case-insensitive, trimmed Alcohol Involvement in any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5",
+    "denominator": "one crash row per counted crash; an unadjusted count with no exposure or rate denominator",
+    "population": "all police-reported NYC motor vehicle crash rows with crash_date in complete calendar years 2013-2025; each crash counted once even if Alcohol Involvement appears in multiple fields",
+    "filters": ["A row is counted if any of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Alcohol Involvement after trimming whitespace and ignoring case; unspecified, missing, and invalid values do not match."],
+    "years": "complete calendar years 2013-2025; exclude partial 2012 and 2026",
+    "grouping": "calendar year of crash_date",
+    "limitations": "Contributing-factor fields are police-recorded, not an independent measure of alcohol use or causal responsibility. Unspecified/missing factor values are common and their prevalence varies by year, especially in contributing_factor_vehicle_1 (58.6% in 2013 versus 21.8% in 2017); this can change the number of alcohol-involvement crashes identified. The chart counts crashes, not a risk-adjusted rate, and annual total crash-row volume also changes."
+  }
+}

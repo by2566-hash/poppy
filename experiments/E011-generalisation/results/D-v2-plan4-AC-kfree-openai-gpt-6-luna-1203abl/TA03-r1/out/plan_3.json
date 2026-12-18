@@ -1,0 +1,26 @@
+{
+  "id": 3,
+  "initial_plan": {
+    "can_answer": "partly: can count people injured or killed in crashes with an explicitly reported Unsafe Speed factor, but cannot establish that speeding caused those injuries/deaths or measure the overall speeding risk",
+    "metric": "Annual sum of number_of_persons_injured plus number_of_persons_killed among crashes with at least one contributing-factor field equal to Unsafe Speed",
+    "denominator": "None for a count; each crash row in the selected years is eligible, and each person's injury/death count is included once through the crash totals",
+    "population": "One row per police-reported NYC motor vehicle crash dated 2013 or later; only crashes with an explicit Unsafe Speed factor contribute to the metric",
+    "filters": ["crash_date year >= 2013"],
+    "years": "2013 through the latest year present in the file; check whether the endpoint year is partial",
+    "grouping": "Calendar year of crash_date; combine persons injured and persons killed as persons harmed, attributed only at the crash level"
+  },
+  "data_check_decisions": {
+    "facts": "There are 2,132,218 crash rows in complete calendar years 2013-2025, of which 40,149 have an explicit Unsafe Speed factor. The file ends on 2026-06-11, making 2026 partial (36,424 rows), so it is excluded. crash_date has no NULL rows. Among the eligible speed-factor crash rows, number_of_persons_injured and number_of_persons_killed each have 0 missing rows, so no eligible rows need to be dropped for unavailable outcome fields. In the full 2013-2025 crash population, contributing_factor_vehicle_1 is NULL in 7,966 rows and Unspecified in 687,036 rows (32.2%); factor1 missing/unknown/default values fall from 119,377 of 203,742 (58.6%) in 2013 to 64,251 of 229,833 (28.0%) in 2016, coinciding with a sharp increase in explicit speed-factor records. Slots 2-5 have no blank strings but contain many NULL/Unspecified entries, largely optional additional-factor slots; 2,131,639 rows have at least one such entry. The data dictionary has no exhaustive factor-category list to identify impossible strings.",
+    "decisions": "Exclude incomplete 2026 and retain the eligible rows in complete years 2013-2025. Include injury and death sums only for crashes with an explicit Unsafe Speed label; all such rows have both outcome fields present, so no rows are excluded for outcome missingness. Keep missing/Unspecified factor entries outside the eligible subgroup and do not interpret their absence as confirmed absence of speeding. State that injury/death totals are associated with crashes mentioning Unsafe Speed, not casualties proven to have been caused by speeding; changing factor reporting around 2015-2016 also weakens comparisons."
+  },
+  "final_plan": {
+    "can_answer": "partly: can show people injured or killed in crashes that report Unsafe Speed as a contributing factor, but cannot prove speed caused those outcomes or measure all speeding",
+    "metric": "Annual sum of number_of_persons_injured plus number_of_persons_killed for crashes with any of the five contributing-factor fields equal to Unsafe Speed, matched case-insensitively after trimming whitespace",
+    "denominator": "None for a count; sum only over explicitly Unsafe Speed-labeled crash rows in the year, with each crash's injury and death counts included once",
+    "population": "Police-reported NYC motor vehicle crashes in complete calendar years 2013-2025 with an explicit Unsafe Speed contributing factor",
+    "filters": ["crash_date >= 2013-01-01", "crash_date < 2026-01-01", "at least one of contributing_factor_vehicle_1 through contributing_factor_vehicle_5 equals Unsafe Speed", "both number_of_persons_injured and number_of_persons_killed are non-NULL"],
+    "years": "Complete calendar years 2013-2025; exclude partial 2026",
+    "grouping": "Calendar year of crash_date; sum persons injured and persons killed as a combined people-harmed count",
+    "limitations": "Injuries and deaths are the crash's overall person totals, not individual casualties causally attributed to speeding; the measure includes all harm in crashes where Unsafe Speed was listed. The contributing-factor reporting completeness changes materially from 2015 to 2016, weakening comparability, and 2026 is omitted because the file covers only through 2026-06-11."
+  }
+}
